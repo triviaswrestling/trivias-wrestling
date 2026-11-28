@@ -186,7 +186,7 @@ status: "Inactivo",wrestlers:[
 {id: "John Cena",from: "13/09/2023",to:"01/11/2023" }]
 },
 {id: "Javier", name: "Javier", country: "🇸🇻",
-status: "inactivo",wrestlers:[
+status: "Inactivo",wrestlers:[
 {id: "JD McDonagh",from: "09/09/2025",to:"12/05/2026" }]
 },
 {id: "Jean Paul", name: "Jean Paul", country: "🇨🇷",
@@ -276,7 +276,7 @@ status: "Activo",wrestlers:[
 {id: "Batista",from: "30/10/2024",to: null}]
 },
 {id: "Martin-1", name: "Martinn", country: "🇨🇱",
-status: "inactivo",wrestlers:[
+status: "Inactivo",wrestlers:[
 {id: "Kevin Owens",from: "10/05/2023",to:"09/01/2025" }]
 },
 {id: "Martin", name: "Martin", country: "🇦🇷",
@@ -319,7 +319,7 @@ status: "Inactivo",wrestlers:[
 {id: "Kofi",from: "27/02/2023",to:"06/09/2023"}]
 },
 {id: "Nicko", name: "Nicko", country: "🇦🇷",
-status: "inactivo",wrestlers:[
+status: "Inactivo",wrestlers:[
 {id: "AJ Styles",from: "27/02/2023",to:"20/09/2025"}]
 },
 {id: "Nico", name: "Nico Paz", country: "🇦🇷",
@@ -455,7 +455,7 @@ status: "Inactivo",wrestlers:[
 },
 
 {id: "Tinn", name: "Tinn", country: "🇨🇷",
-status: "inactivo",wrestlers:[
+status: "Inactivo",wrestlers:[
 {id: "Bobby Lashley",from: "10/05/2023",to: "31/05/2023"}]
 },
 
@@ -487,7 +487,7 @@ status: "Activo",wrestlers:[
 },
 
 {id: "WU", name: "WU", country: "🇨🇱",
-status: "inactivo",wrestlers:[
+status: "Inactivo",wrestlers:[
 {id: "Enzo Amore",from: "03/04/2024",to:"17/04/2024" }]
 },
 
