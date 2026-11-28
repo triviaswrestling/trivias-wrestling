@@ -35,11 +35,11 @@ status: "Inactivo",wrestlers:[
 status: "Inactivo",wrestlers:[
 {id: "Rey Fenix",from: "04/12/2025",to:"19/06/2026" }]
 },
-{id: "Ancari", name: "Ancari", country: "",
+{id: "Ancari", name: "Ancari", country: "🇧🇴",
 status: "Inactivo",wrestlers:[
 {id: "Penta",from: "10/07/2025",to:"27/01/2026"}]
 },
-{id: "Andrey Parra", name: "Andrey Parra", country: "",
+{id: "Andrey Parra", name: "Andrey Parra", country: "🇨🇴",
 status: "Inactivo",wrestlers:[
 {id: "Velveteen Dream",from: "13/01/2026",to:"26/01/2026" }]
 },
@@ -47,7 +47,7 @@ status: "Inactivo",wrestlers:[
 status: "Activo",wrestlers:[
 {id: "Bret Hart",from: "23/08/2023",to:null}]
 },
-{id: "Antony", name: "Antony", country: "",
+{id: "Antony", name: "Antony", country: "🇦🇷",
 status: "Inactivo",wrestlers:[
 {id: "Je'Von Evans",from: "05/05/2026",to:"25/08/2026" }]
 },
@@ -84,7 +84,7 @@ status: "Activo",wrestlers:[
 },
 {id: "Carlos VF", name: "Carlos VF", country: "🇲🇽",
 status: "Activo",wrestlers:[
-{id: "Zilla Fatu",from: "30/09/2026",to: }]
+{id: "Zilla Fatu",from: "30/09/2026",to:null }]
 },
 {id: "Ceci", name: "Ceci", country: "🇦🇷",
 status: "Inactivo",wrestlers:[
@@ -215,7 +215,7 @@ status: "Inactivo",wrestlers:[
 },
 {id: "Joaco", name: "Joaco", country: "🇦🇷",
 status: "Activo",wrestlers:[
-{id: "Tommaso Ciampa",from: "07/02/2024",to:"18/08/2025" }
+{id: "Tommaso Ciampa",from: "07/02/2024",to:"18/08/2025" },
 {id: "Chris Benoit",from: "23/08/2025",to:null }]
 },
 {id: "Jona", name: "Jona", country: "🇲🇽",
@@ -273,7 +273,7 @@ status: "Activo",wrestlers:[
 },
 {id: "Luis Salvador", name: "Luis Salvador", country: "🇵🇪",
 status: "Activo",wrestlers:[
-{id: "Batista",from: "30/10/2024",to: }]
+{id: "Batista",from: "30/10/2024",to: null}]
 },
 {id: "Martin-1", name: "Martinn", country: "🇨🇱",
 status: "inactivo",wrestlers:[
