@@ -67,6 +67,7 @@ export const wrestlers = [
   alteregos: [] },
    
   {id: "Tommaso Ciampa", name: "Tommaso Ciampa", nickname: "",
+   finisher:"DIY",
     stable: "", brand: "Alumni",
     timeline: [{ from: "07/02/2024", to: "27/06/2025",
         image: "images/renders/tommaso-ciampa.webp"
