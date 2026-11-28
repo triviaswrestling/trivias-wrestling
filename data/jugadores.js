@@ -471,7 +471,7 @@ status: "Activo",wrestlers:[
 
 {id: "Vision", name: "Vision", country: "🇵🇪",
 status: "Inactivo",wrestlers:[
-{id: "Bray Wyatt",from: "07/08/2023",to:"07/08/2023" }
+{id: "Bray Wyatt",from: "07/08/2023",to:"07/08/2023" },
 {id: "Solo Sikoa",from: "16/08/2023",to:"25/02/2024" },
 {id: "Bray Wyatt",from: "08/03/2024",to:"17/05/2024" }]
 },
