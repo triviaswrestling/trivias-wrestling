@@ -85,12 +85,19 @@ export const wrestlers = [
     ]
   },
 
-{id: "Triple H",name: "Triple H",nickname: "The Game",
+{id: "Triple H",name: "Triple H",nickname: "CEO",
  stable: "",brand: "ADMIN",timeline: [
 {from: "",to: null,image: "images/renders/triple-h-actual.webp"}
   ],
   alteregos: []
 },
+
+{id: "Jeff Jarrett",name: "Jeff Jarrett",nickname: "General Manager",
+ stable: "",brand: "ADMIN",timeline: [
+{from: "",to: null,image: "images/renders/triple-h-actual.webp"}
+  ],
+  alteregos: []
+}, 
    
 ];
 
