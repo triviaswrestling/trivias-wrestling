@@ -68,23 +68,15 @@ export const wrestlers = [
    
   {id: "Tommaso Ciampa", name: "Tommaso Ciampa", nickname: "",
    finisher:"DIY",
-    stable: "", brand: "Alumni",
-    timeline: [{ from: "07/02/2024", to: "27/06/2025",
-        image: "images/renders/tommaso-ciampa.webp"
-      },
-      { from: "19/08/2025",to: null,
-        image: "images/renders/tommaso-ciampa.webp"
-      }
-    ],
-   
-    alteregos:[{
-        name: "The Riddler",
-        from: "28/06/2025",
-        to: "18/08/2025",
-        image: "images/renders/the-riddler.webp"
-      }
-    ]
-  },
+  {id: "Tommaso Ciampa", name: "Tommaso Ciampa", nickname: "",
+  attributes: {power: 88,charisma:86, micro:84},
+  finisher: "DIY", stable: "", brand: "Alumni",
+  timeline: [
+    { from: "07/02/2024", to: "27/06/2025", image: "images/renders/tommaso-ciampa.webp" },
+    { from: "19/08/2025", to: null, image: "images/renders/tommaso-ciampa.webp" }
+  ],
+  alteregos: [ { name: "The Riddler", from: "28/06/2025", to: "18/08/2025", image: "images/renders/the-riddler.webp" }]
+},
 
 {id: "Triple H",name: "Triple H",nickname: "CEO",
  stable: "",brand: "ADMIN",timeline: [
