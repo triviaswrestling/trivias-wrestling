@@ -68,7 +68,6 @@ export const wrestlers = [
    
   {id: "Tommaso Ciampa", name: "Tommaso Ciampa", nickname: "",
    finisher:"DIY",
-  {id: "Tommaso Ciampa", name: "Tommaso Ciampa", nickname: "",
   attributes: {power: 88,charisma:86, micro:84},
   finisher: "DIY", stable: "", brand: "Alumni",
   timeline: [
