@@ -46,14 +46,13 @@ export const wrestlers = [
       { from: "01/01/2026", to: null, image: "images/renders/cody-rhodes-actual.webp"}],
     alteregos:[{ name: "Undashing Cody Rhodes",from: "10/02/2025", to: "08/08/2025", image: "images/renders/cody-undashing.webp"}]
 },
-{ id: "Chad Gable", name: "Chad Gable", nickname: "Alpha Male",
-  stable: "",brand: "NXT", timeline: [
-    { from: "12/07/2023", to: "25/10/2025",
-      image: "images/renders/chad-gable-2023.webp"},
-    { from: "24/09/2026", to: null,
-      image: "images/renders/chad-gable-actual.webp"}],
-  alteregos:[{ name: "OG Grande Americano", from: "26/10/2025", to: "23/09/2026", image: "images/renders/og-grande-americano.webp"}]
+{id: "Chad Gable", name: "Chad Gable", nickname: "Alpha Male", finisher:"",
+stable: "",brand: "NXT", timeline: [
+{from: "12/07/2023", to: "25/10/2025",image: "images/renders/chad-gable-2023.webp"},
+{from: "26/10/2025", to: "26/10/2025", image: "images/renders/chad-gable-actual.webp"}],
+alteregos:[{ name: "OG Grande Americano", from:"27/10/2025" , to: null, image: "images/renders/og-grande-americano.webp"}]
 },
+   
 {id: "CM Punk", name: "CM Punk", nickname: "The Best in the World",
   stable: "", brand: "NXT", timeline: [
     {from: "", to: null, image: "images/renders/cm-punk-actual.webp"},
