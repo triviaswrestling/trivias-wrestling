@@ -532,13 +532,13 @@ attributes: {power: 0,charisma:0, micro:0}, stable: "The Vision", brand: "Smackd
 alteregos:[{ name: "", from: "", to: "", image: "" }]
 },
 
-{id: "Shawn Michaels", name: "", nickname: "", finisher:"",
+{id: "Shawn Michaels", name: "Shawn Michaels", nickname: "HBK", finisher:"Sweet Chin Music",
 attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "", timeline:[
 {from: "", to: null, image: ""}], 
 alteregos:[{ name: "", from: "", to: "", image: "" }]
 },
 
-{id: "Shawn Spears", name: "", nickname: "", finisher:"",
+{id: "Shawn Spears", name: "Shawn Spears", nickname: "", finisher:"",
 attributes: {power: 0,charisma:0, micro:0}, stable: "Re Hart Foundation", brand: "NXT", timeline:[
 {from: "", to: null, image: ""}], 
 alteregos:[{ name: "", from: "", to: "", image: "" }]
