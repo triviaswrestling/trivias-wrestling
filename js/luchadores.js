@@ -26,8 +26,7 @@ const CONFIG = {
 export const wrestlers = [
 
 
-
-{id: "Adam Cole", name: "Adam Cole", nickname: "The Panama City Playboy",
+{id: "Adam Cole", name: "🇺🇲 Adam Cole", nickname: "The Panama City Playboy",
   stable: "", brand: "Alumni", timeline:[
 {from: "", to: null, image: "images/renders/adam-cole-actual.webp"}
 ],alteregos: []},
@@ -50,17 +49,82 @@ attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Alumni", timelin
 alteregos:[{ name: "Malakai Black", from: "07/07/2021", to: "10/02/2025", image: "" }]
 },
 
+{id: "Andrade", name: "Andrade", nickname: "El Idolo", finisher:"",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Alumni", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Austin Theory", name: "Austin Theory", nickname: "", finisher:"",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "NXT", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
 {id: "Axiom", name: "Axiom", nickname: "", stable: "",
 brand: "Smackdown",timeline:[ 
 {from: "", to: null,image: "images/renders/axiom-actual.webp"}],
   alteregos: []
 },
 
-{id: "Cody Rhodes", name: "Cody Rhodes", nickname: "The American Nightmare",finisher:"",
-stable: "",brand: "RAW", timeline:[
-{from: "1/01/2023", to: "9/2/2025", image: "images/renders/cody-rhodes-2023.webp"},
-{from: "01/01/2026", to: null, image: "images/renders/cody-rhodes-actual.webp"}],
-alteregos:[{ name: "Undashing Cody Rhodes",from: "10/02/2025", to: "08/08/2025", image: "images/renders/cody-undashing.webp"}]
+{id: "Batista", name: "Batista", nickname: "The Animal", finisher:"Batista Bomb",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "NXT", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Big Cass", name: "Big Cass", nickname: "", finisher:"",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "NXT", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Bo Dallas", name: "Bo Dallas", nickname: "", finisher:"",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "NXT", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Bobby Lashley", name: "Bobby Lashley", nickname: "All Mighty", finisher:"Hurt Lock",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Alumni", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Bravo Americano", name: "Bravo Americano", nickname: "", finisher:"",
+attributes: {power: 0,charisma:0, micro:0}, stable: "Los Americanos", brand: "NXT", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Bray Wyatt", name: "Bray Wyatt", nickname: "", finisher:"Sister Abigail",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Alumni", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Bret Hart", name: "Bret Hart", nickname: "The Darkman", finisher:"Sharpshooter",
+attributes: {power: 0,charisma:0, micro:0}, stable: "Re Hart Foundation", brand: "RAW", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Brock Lesnar", name: "Brock Lesnar", nickname: "The Beast", finisher:"F5",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Alumni", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Bron Breakker", name: "Bron Breakker", nickname: "", finisher:"Spear",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "NXT", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Bryan Danielson", name: "Bryan Danielson", nickname: "American Dragon", finisher:"Running Knee",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "RAW", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
 },
 
 {id: "Chad Gable", name: "Chad Gable", nickname: "Alpha Male", finisher:"",
@@ -70,11 +134,95 @@ attributes: {power: 10,charisma:20, micro:30}, stable: "", brand: "NXT", timelin
 alteregos:[{ name: "OG Grande Americano", from: "27/10/2025", to: null, image: "images/renders/og-grande-americano.webp" }]
 },
 
+{id: "Buddy Murphy", name: "Buddy Matthews", nickname: "", finisher:"Murphy's Law",
+attributes: {power: 0,charisma:0, micro:0}, stable: "The Vision", brand: "Smackdown", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Carmelo Hayes", name: "Carmelo Hayes", nickname: "", finisher:"",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "NXT", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Cesaro", name: "Claudio Castagnoli", nickname: "", finisher:"Ricola Bomb",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Alumni", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Charlie Dempsey", name: "Charlie Dempsey", nickname: "", finisher:"",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "RAW", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Chris Benoit", name: "Chris Benoit", nickname: "Rabid Wolverine", finisher:"Diving Headbutt",
+attributes: {power: 0,charisma:0, micro:0}, stable: "Re-Hart Foundation", brand: "RAW", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Chris Jericho", name: "Chris Jericho", nickname: "", finisher:"Judas Effect",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Alumni", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Christian", name: "Christian Cage", nickname: "", finisher:"Killswitch",
+attributes: {power: 0,charisma:0, micro:0}, stable: "Re-Hart Foundation", brand: "Smackdown", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
 {id: "CM Punk", name: "CM Punk", nickname: "The Best in the World",
 stable: "", brand: "NXT", timeline: [
 {from: "", to: null, image: "images/renders/cm-punk-actual.webp"},
 {from: "", to: null, nickname: "Chicago Made", image: "images/renders/cm-punk-chicago-made.webp"} ],
   alteregos: []
+},
+
+{id: "Cody Rhodes", name: "Cody Rhodes", nickname: "The American Nightmare", finisher:"Cross Rhodes",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "RAW", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Damian Priest", name: "Damian Priest", nickname: "", finisher:"",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Alumni", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Dolph Ziggler", name: "Nic Nemeth", nickname: "", finisher:"Zig-Zag",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Alumni", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Dominik Mysterio", name: "Dominik Mysterio", nickname: "El Sucio", finisher:"Frog Splash",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Alumni", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Dragon Lee", name: "Dragon Lee", nickname: "", finisher:"",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "NXT", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Drew McIntyre", name: "Drew McIntyre", nickname: "", finisher:"Claymore",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Alumni", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Eddie Guerrero", name: "Eddie Guerrero", nickname: "Latino Heat", finisher:"Frog Splash",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Alumni", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
 },
 
 {id: "Jeff Jarrett",name: "Jeff Jarrett",nickname: "General Manager",
@@ -84,10 +232,58 @@ stable: "", brand: "NXT", timeline: [
   alteregos: []
 }, 
 
+{id: "Edge", name: "Adam Copeland", nickname: "Rated R Superstar", finisher:"Spear",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Alumni", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
 {id: "El Grande Americano",name: "El Grande Americano",nickname: "",
   stable: "",brand: "AAA", timeline:[
     {from: "", to: null, image: "images/renders/el-grande-americano-actual.webp"}],
   alteregos: [] },
+
+{id: "Enzo Amore", name: "nZo", nickname: "Certified G", finisher:"",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Alumni", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Ethan Page", name: "Ethan Page", nickname: "All Ego", finisher:"",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Alumni", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Finn Balor", name: "Finn Balor", nickname: "", finisher:"1916",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Smackdown", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Grayson Waller", name: "Grayson Waller", nickname: "", finisher:"",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "NXT", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "GUNTHER", name: "GUNTHER", nickname: "Ring General", finisher:"Golden Bomb",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Alumni", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Ilja Dragunov", name: "Ilja Dragunov", nickname: "", finisher:"",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Alumni", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Jacob Fatu", name: "Jacob Fatu", nickname: "Samoan Worewolf", finisher:"",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "RAW", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
    
 {id: "Tommaso Ciampa", name: "Tommaso Ciampa", nickname: "", finisher:"DIY",
 attributes: {power: 88,charisma:86, micro:84}, stable: "", brand: "Alumni", timeline:[
@@ -96,14 +292,384 @@ attributes: {power: 88,charisma:86, micro:84}, stable: "", brand: "Alumni", time
 ], alteregos:[{ name: "The Riddler", from: "28/06/2025", to: "18/08/2025", image: "images/renders/the-riddler.webp" }]
 },
 
+{id: "JD McDonagh", name: "JD McDonagh", nickname: "", finisher:"",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Alumni", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Je'Von Evans", name: "Je'Von Evans", nickname: "", finisher:"",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Alumni", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Jeff Hardy", name: "Jeff Hardy", nickname: "Charismatic Enigma", finisher:"Swanton Bomb",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Alumni", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Jey Uso", name: "Jey Uso", nickname: "Main Event", finisher:"Spear",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Alumni", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Jimmy Uso", name: "Jimmy Uso", nickname: "", finisher:"Uso Splash",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "NXT", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Joe Hendry", name: "Joe Hendry", nickname: "", finisher:"",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Alumni", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "John Cena", name: "John Cena", nickname: "", finisher:"",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Alumni", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Johnny Gargano", name: "Johnny Gargano", nickname: "", finisher:"",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Alumni", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Jon Moxley", name: "Jon Moxley", nickname: "", finisher:"Death Rider",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "RAW", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Kane", name: "Kane", nickname: "", finisher:"Chokeslam",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Alumni", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Karrion Kross", name: "Karrion Kross", nickname: "", finisher:"",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "NXT", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Keith Lee", name: "Keith Lee", nickname: "Limitless", finisher:"",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Alumni", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Kenny Omega", name: "Kenny Omega", nickname: "Cleaner", finisher:"One Winged Angel",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Alumni", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Kevin Owens", name: "Kevin Owens", nickname: "", finisher:"Stunner",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Alumni", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Kofi Kingston", name: "Kofi Kingston", nickname: "", finisher:"Trouble in Paradise",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Alumni", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Kyle O'Reilly", name: "Kyle O'Reilly", nickname: "", finisher:"",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Smackdown", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "LA Knight", name: "LA Knight", nickname: "", finisher:"BFT",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Smackdown", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Leon Slater", name: "Leon Slater", nickname: "", finisher:"",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Alumni", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Logan Paul", name: "Logan Paul", nickname: "Maverick", finisher:"",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Alumni", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Ludwig Kaiser", name: "Ludwig Kaiser", nickname: "", finisher:"",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Alumni", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Mistico", name: "Mistico", nickname: "", finisher:"La Mistica",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "NXT", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "MJF", name: "MJF", nickname: "", finisher:"",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Alumni", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Nathan Frazer", name: "Nathan Frazer", nickname: "", finisher:"450° Splash",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Alumni", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "PAC", name: "PAC", nickname: "", finisher:"Black Arrow",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Alumni", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Owen Hart", name: "Owen Hart", nickname: "", finisher:"Sharpshooter",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Alumni", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Penta", name: "Penta", nickname: "", finisher:"Mexican Destroyer",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "NXT", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Pete Dunne", name: "Pete Dunne", nickname: "", finisher:"",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Alumni", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Psycho Clown", name: "Psycho Clown", nickname: "", finisher:"",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "NXT", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "R-Truth", name: "R-Truth", nickname: "", finisher:"Little Jimmy",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Alumni", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Randy Orton", name: "Randy Orton", nickname: "The Viper", finisher:"RKO",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Smackdown", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Rey Fenix", name: "Rey Fenix", nickname: "", finisher:"",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Alumni", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Rey Mysterio", name: "Rey Mysterio", nickname: "", finisher:"619",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "NXT", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Ricky Saints", name: "Ricky Saints", nickname: "", finisher:"",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "NXT", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "RICOCHET", name: "RICOCHET", nickname: "", finisher:"630° Senton",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Alumni", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "RVD", name: "Rob Van Dam", nickname: "", finisher:"Five star frog splash",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Alumni", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Roderick Strong", name: "Roderick Strong", nickname: "", finisher:"End Of Heartache",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Alumni", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Roman Reigns", name: "Roman Reigns", nickname: "Tribal Chief", finisher:"Spear",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Alumni", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Sami Zayn", name: "Sami Zayn", nickname: "", finisher:"Helluva Kick",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Alumni", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Santos Escobar", name: "Santos Escobar", nickname: "", finisher:"",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "NXT", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Seth Rollins", name: "Seth Rollins", nickname: "Visionary", finisher:"Curb Stomp",
+attributes: {power: 0,charisma:0, micro:0}, stable: "The Vision", brand: "Smackdown", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Shawn Michaels", name: "", nickname: "", finisher:"",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Shawn Spears", name: "", nickname: "", finisher:"",
+attributes: {power: 0,charisma:0, micro:0}, stable: "Re Hart Foundation", brand: "NXT", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Sheamus", name: "Sheamus", nickname: "Celtic Warrior", finisher:"Brogue Kick",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "NXT", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Shinsuke Nakamura", name: "Shinsuke Nakamura", nickname: "King of Strong Style", finisher:"Kinshasa",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Alumni", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Sin Cara", name: "Sin Cara", nickname: "", finisher:"Swanton Bomb",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Alumni", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Solo Sikoa", name: "Solo Sikoa", nickname: "", finisher:"Samoan Spike",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Alumni", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Swerve Strickland", name: "Swerve Strickland", nickname: "", finisher:"",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "NXT", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Tama Tonga", name: "Tama Tonga", nickname: "", finisher:"",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Alumni", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Ted DiBiase", name: "Ted DiBiase Jr", nickname: "", finisher:"",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Alumni", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "The Miz", name: "The Miz", nickname: "", finisher:"Skull Crushing Finale",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Alumni", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "The Rock", name: "The Rock", nickname: "Greatest One", finisher:"People's Elbow",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Alumni", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "The Sandman", name: "The Sandman", nickname: "", finisher:"",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Alumni", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "The Undertaker", name: "The Undertaker", nickname: "The Phenom", finisher:"Tombstone Piledriver",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Alumni", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Timothy Thatcher", name: "Timothy Thatcher", nickname: "", finisher:"",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Alumni", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Tonga Loa", name: "Tonga Loa", nickname: "", finisher:"",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Alumni", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Trick Williams", name: "Trick Williams", nickname: "", finisher:"",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "RAW", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Tyler Bate", name: "Tyler Bate", nickname: "", finisher:"",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Alumni", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Velveteen Dream", name: "Velveteen Dream", nickname: "", finisher:"",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Alumni", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Wade Barrett", name: "Wade Barrett", nickname: "", finisher:"",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Alumni", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Wes Lee", name: "Wes Lee", nickname: "", finisher:"",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "NXT", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Matt Cardona", name: "Matt Cardona", nickname: "", finisher:"",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Alumni", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
+{id: "Zilla Fatu", name: "Zilla Fatu", nickname: "", finisher:"",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "NXT", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
+},
+
 {id: "Triple H",name: "Triple H",nickname: "CEO",
  stable: "",brand: "ADMIN",timeline: [
 {from: "",to: null,image: "images/renders/triple-h-actual.webp"}
   ],
-  alteregos: []
-},
-   
-];
+  alteregos: []},
+   ];
 
 /* 3. UTILIDADES */
 
