@@ -25,11 +25,7 @@ const CONFIG = {
 
 export const wrestlers = [
 
-{id: "", name: "", nickname: "", finisher:"",
-attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "", timeline:[
-{from: "", to: null, image: ""}], 
-alteregos:[{ name: "", from: "", to: "", image: "" }]
-},
+
 
 {id: "Adam Cole", name: "Adam Cole", nickname: "The Panama City Playboy",
   stable: "", brand: "Alumni", timeline:[
