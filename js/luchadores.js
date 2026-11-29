@@ -24,63 +24,60 @@ const CONFIG = {
 /* 2. BASE DE DATOS */
 
 export const wrestlers = [
-{ id: "Adam Cole", name: "Adam Cole", nickname: "The Panama City Playboy",
-  stable: "", brand: "Alumni",
-  timeline: [{
-  from: "", to: null, image: "images/renders/adam-cole-actual.webp"}
-  ],alteregos: []
+
+{id: "", name: "", nickname: "", finisher:"",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "", timeline:[
+{from: "", to: null, image: ""}], 
+alteregos:[{ name: "", from: "", to: "", image: "" }]
 },
-{ id: "Alberto Del Rio",name: "Alberto Del Rio",nickname: "The Essence of Excellence",
-  stable: "",brand: "NXT", timeline:[
-    {from: "", to: null, image: "images/renders/alberto-del-rio-actual.webp"}],
-  alteregos: [] 
+
+{id: "Adam Cole", name: "Adam Cole", nickname: "The Panama City Playboy",
+  stable: "", brand: "Alumni", timeline:[
+{from: "", to: null, image: "images/renders/adam-cole-actual.webp"}
+],alteregos: []},
+
+{id: "AJ Styles", name: "AJ Styles", nickname: "The Phenomenal One", finisher:"Styles Clash",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Alumni", 
+timeline:[ {from: "", to: null, image: ""} ], 
+alteregos:[]
 },
-{ id: "Axiom", name: "Axiom", nickname: "", stable: "",
-  brand: "Smackdown",timeline:[ 
-      { from: "", to: null,image: "images/renders/axiom-actual.webp"}],
+
+{id: "Alberto Del Rio",name: "Alberto Del Rio",nickname: "The Essence of Excellence",
+stable: "",brand: "NXT", 
+timeline:[ {from: "", to: null, image: "images/renders/alberto-del-rio-actual.webp"}],
+alteregos: [] 
+},
+
+{id: "Aleister", name: "Aleister Black", nickname: "", finisher:"Black Mass",
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Alumni", timeline:[
+{from: "11/02/2025", to: null, image: ""}], 
+alteregos:[{ name: "Malakai Black", from: "07/07/2021", to: "10/02/2025", image: "" }]
+},
+
+{id: "Axiom", name: "Axiom", nickname: "", stable: "",
+brand: "Smackdown",timeline:[ 
+{from: "", to: null,image: "images/renders/axiom-actual.webp"}],
   alteregos: []
 },
-{ id: "Cody Rhodes", name: "Cody Rhodes", nickname: "The American Nightmare",
-  stable: "",brand: "RAW", timeline:[
-      { from: "1/01/2023", to: "9/2/2025", image: "images/renders/cody-rhodes-2023.webp"},
-      { from: "01/01/2026", to: null, image: "images/renders/cody-rhodes-actual.webp"}],
-    alteregos:[{ name: "Undashing Cody Rhodes",from: "10/02/2025", to: "08/08/2025", image: "images/renders/cody-undashing.webp"}]
+
+{id: "Cody Rhodes", name: "Cody Rhodes", nickname: "The American Nightmare",finisher:"",
+stable: "",brand: "RAW", timeline:[
+{from: "1/01/2023", to: "9/2/2025", image: "images/renders/cody-rhodes-2023.webp"},
+{from: "01/01/2026", to: null, image: "images/renders/cody-rhodes-actual.webp"}],
+alteregos:[{ name: "Undashing Cody Rhodes",from: "10/02/2025", to: "08/08/2025", image: "images/renders/cody-undashing.webp"}]
 },
-   
+
 {id: "Chad Gable", name: "Chad Gable", nickname: "Alpha Male", finisher:"",
 attributes: {power: 10,charisma:20, micro:30}, stable: "", brand: "NXT", timeline:[
 {from: "12/07/2023", to: "25/10/2025", image: "images/renders/chad-gable-2023.webp"},
 {from: "26/10/2025", to: "26/10/2025", image: "images/renders/chad-gable-actual.webp"}], 
 alteregos:[{ name: "OG Grande Americano", from: "27/10/2025", to: null, image: "images/renders/og-grande-americano.webp" }]
 },
-   
+
 {id: "CM Punk", name: "CM Punk", nickname: "The Best in the World",
-  stable: "", brand: "NXT", timeline: [
-    {from: "", to: null, image: "images/renders/cm-punk-actual.webp"},
-    {from: "", to: null, nickname: "Chicago Made", image: "images/renders/cm-punk-chicago-made.webp"} ],
-  alteregos: []
-},
-
-{id: "El Grande Americano",name: "El Grande Americano",nickname: "",
-  stable: "",brand: "AAA", timeline:[
-    {from: "", to: null, image: "images/renders/el-grande-americano-actual.webp"}],
-  alteregos: [] },
-   
-  {id: "Tommaso Ciampa", name: "Tommaso Ciampa", nickname: "",
-   finisher:"DIY",
-  attributes: {power: 88,charisma:86, micro:84},
-  finisher: "DIY", stable: "", brand: "Alumni",
-  timeline: [
-    { from: "07/02/2024", to: "27/06/2025", image: "images/renders/tommaso-ciampa.webp" },
-    { from: "19/08/2025", to: null, image: "images/renders/tommaso-ciampa.webp" }
-  ],
-  alteregos: [ { name: "The Riddler", from: "28/06/2025", to: "18/08/2025", image: "images/renders/the-riddler.webp" }]
-},
-
-{id: "Triple H",name: "Triple H",nickname: "CEO",
- stable: "",brand: "ADMIN",timeline: [
-{from: "",to: null,image: "images/renders/triple-h-actual.webp"}
-  ],
+stable: "", brand: "NXT", timeline: [
+{from: "", to: null, image: "images/renders/cm-punk-actual.webp"},
+{from: "", to: null, nickname: "Chicago Made", image: "images/renders/cm-punk-chicago-made.webp"} ],
   alteregos: []
 },
 
@@ -90,6 +87,25 @@ alteregos:[{ name: "OG Grande Americano", from: "27/10/2025", to: null, image: "
   ],
   alteregos: []
 }, 
+
+{id: "El Grande Americano",name: "El Grande Americano",nickname: "",
+  stable: "",brand: "AAA", timeline:[
+    {from: "", to: null, image: "images/renders/el-grande-americano-actual.webp"}],
+  alteregos: [] },
+   
+{id: "Tommaso Ciampa", name: "Tommaso Ciampa", nickname: "", finisher:"DIY",
+attributes: {power: 88,charisma:86, micro:84}, stable: "", brand: "Alumni", timeline:[
+{from: "07/02/2024", to: "27/06/2025", image: "images/renders/tommaso-ciampa.webp"},
+{from: "19/08/2025", to: null, image: "images/renders/tommaso-ciampa.webp"}
+], alteregos:[{ name: "The Riddler", from: "28/06/2025", to: "18/08/2025", image: "images/renders/the-riddler.webp" }]
+},
+
+{id: "Triple H",name: "Triple H",nickname: "CEO",
+ stable: "",brand: "ADMIN",timeline: [
+{from: "",to: null,image: "images/renders/triple-h-actual.webp"}
+  ],
+  alteregos: []
+},
    
 ];
 
