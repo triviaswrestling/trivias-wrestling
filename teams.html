@@ -1,55 +1,75 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-teams-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-    <meta name="theme-color" content="#05070b">
-    <meta name="description" content="Equipos, parejas y agrupaciones de MI WRESTLING 2.0.">
-    <title>Equipos | MI WRESTLING 2.0</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="Catálogo de equipos, parejas, tríos y stables de Trivias Wrestling.">
+  <title>Teams | Trivias Wrestling</title>
 
-    <!-- Fuentes base -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,800;1,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Estilos -->
-    <link rel="stylesheet" href="css/mi-wrestling.css">
-    <link rel="stylesheet" href="css/pages/teams.css">
+  <link rel="stylesheet" href="css/mi-wrestling.css">
+  <link rel="stylesheet" href="css/pages/teams.css">
 
-    <!-- Sistema de datos -->
-  
-    <script src="js/theme-rotation.js" defer></script>
-    
-    <!-- Sistema global y sonidos -->
-    <script src="js/mi-wrestling.js" defer></script>
-    <script src="js/sound-effects.js" defer></script>
+  <script src="js/mi-wrestling.js" defer></script>
+  <script src="js/sound-effects.js" defer></script>
+  <script type="module" src="js/pages/teams.js"></script>
 </head>
 <body data-page="teams">
-    <main class="site-main mw-teams-page" data-page-content>
+  <main class="site-main tw-teams-page" data-page-content>
+    <header class="tw-teams-header">
+      <div class="tw-teams-heading">
+        <p class="tw-teams-kicker">TRIVIAS WRESTLING <span>/</span> TAG TEAMS &amp; FACTIONS</p>
+        <h1>TEAMS <span>&amp; STABLES</span></h1>
+        <p class="tw-teams-subtitle">PAREJAS, TRÍOS Y AGRUPACIONES</p>
+      </div>
 
-        <!-- Encabezado -->
-        <header class="mw-page-header teams-hero">
-            <div class="teams-hero-content">
-                <div class="teams-eyebrow">
-                    <span>MI WRESTLING 2.0</span>
-                    <span>/</span>
-                    <span>TAG TEAMS &amp; FACTIONS</span>
-                </div>
-                <h1 class="teams-title"><span>EQUIPOS</span></h1>
-                <p class="teams-description">LAS ALIANZAS HACEN HISTORIA.<span>Parejas, equipos y agrupaciones que dejaron su marca en el universo de MI WRESTLING.</span></p>
-            </div>
-        </header>
+      <button class="tw-theme-toggle" type="button" data-theme-toggle aria-label="Cambiar a modo claro" title="Cambiar modo">
+        <span class="tw-theme-icon" data-theme-icon aria-hidden="true">☼</span>
+        <span data-theme-label>CLARO</span>
+      </button>
+    </header>
 
-        <!-- Catálogo -->
-        <section id="teams-grid" class="mw-teams-grid" aria-label="Catálogo de equipos" aria-live="polite">
-            <p class="mw-catalog-loading">CARGANDO EQUIPOS…</p>
-        </section>
-    </main>
+    <section class="tw-teams-tools" aria-label="Buscar y filtrar equipos">
+      <label class="tw-teams-search-wrap">
+        <span class="tw-search-symbol" aria-hidden="true">⌕</span>
+        <input type="search" data-team-search placeholder="BUSCAR EQUIPO..." autocomplete="off" aria-label="Buscar equipo">
+      </label>
 
-    <!-- Modal -->
-    <div class="mw-modal-root" id="mw-modal-root"></div>
+      <nav class="tw-team-filters" aria-label="Filtrar por tipo">
+        <button class="is-active" type="button" data-team-filter="all" aria-pressed="true">TODOS</button>
+        <button type="button" data-team-filter="tag" aria-pressed="false">TAG TEAMS</button>
+        <button type="button" data-team-filter="trio" aria-pressed="false">TRÍOS</button>
+        <button type="button" data-team-filter="stable" aria-pressed="false">STABLES</button>
+      </nav>
+    </section>
 
-    <!-- Pie de página -->
-    <footer class="footer">MI WRESTLING 2.0 · TAG TEAMS &amp; FACTIONS</footer>
+    <p class="tw-teams-count" data-team-count aria-live="polite"></p>
+
+    <section class="tw-teams-featured" data-team-featured aria-label="Equipos destacados"></section>
+    <section class="tw-teams-grid" data-team-grid aria-label="Catálogo de equipos" aria-live="polite">
+      <p class="tw-teams-loading">CARGANDO EQUIPOS...</p>
+    </section>
+    <p class="tw-teams-empty" data-team-empty hidden>No se encontraron equipos con esos criterios.</p>
+  </main>
+
+  <div class="tw-team-modal" data-team-modal hidden>
+    <button class="tw-team-modal-backdrop" type="button" data-modal-close aria-label="Cerrar ficha"></button>
+    <section class="tw-team-modal-panel" role="dialog" aria-modal="true" aria-labelledby="tw-modal-title">
+      <button class="tw-team-modal-close" type="button" data-modal-close aria-label="Cerrar">×</button>
+      <div class="tw-team-modal-image-wrap"><img data-modal-image alt="" class="tw-team-modal-image"></div>
+      <div class="tw-team-modal-content">
+        <p class="tw-team-modal-kicker" data-modal-type></p>
+        <h2 id="tw-modal-title" data-modal-title></h2>
+        <p class="tw-team-modal-status" data-modal-status></p>
+        <div data-modal-history></div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="footer">TRIVIAS WRESTLING · TEAMS &amp; STABLES</footer>
 </body>
 </html>
