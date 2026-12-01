@@ -1,0 +1,37 @@
+
+/* =========================================================================
+   TRIVIAS WRESTLING — EQUIPOS.JS
+   Base de datos de equipos, tríos y facciones.
+   Referencias mediante IDs canónicos de luchadores.
+   ========================================================================= */
+
+/* 1. BASE DE DATOS */
+
+export const teams = [
+
+{id: ["Tommaso Ciampa", "Johnny Gargano"],
+name: "#DIY", image: "images/teams/diy.webp",
+type: "tag", status: "Inactivo",
+from: "10/02/2024", to: "28/04/2024"
+},
+
+{id: ["Cody Rhodes", "Bryan Danielson", "Jon Moxley", "Finn Balor"], 
+name: "Blackpool Combat Club", image: "images/teams/blackpool-combat-club.webp", type: "stable", status: "Activo", timeline:[
+{from: "14/06/2023", to: null, members:[
+{id: "Cody Rhodes", from: "", to: null},
+{id: "Bryan Danielson", from: "", to: null},
+{id: "Jon Moxley", from: "", to: null},
+{id: "Finn Balor", from: "", to: null}
+]}
+]},
+
+{id: ["Alberto Del Rio", "Rey Mysterio", "Andrade"], 
+name: "LWO", image: "images/teams/lwo.webp", type: "stable", status: "Inactivo", timeline:[
+{from: "25/03/2024", to: "27/05/2024", members:[
+{id: "Alberto Del Rio", from: "", to: ""},
+{id: "Rey Mysterio", from: "", to: ""},
+{id: "Andrade", from: "", to: ""}
+]}
+]},
+
+];
