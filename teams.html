@@ -2,7 +2,7 @@
 <html lang="es" data-teams-theme="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#090909">
   <meta name="description" content="Catálogo de equipos, parejas, tríos y stables de Trivias Wrestling.">
   <title>Teams | Trivias Wrestling</title>
@@ -26,7 +26,6 @@
         <h1>TEAMS <span>&amp; STABLES</span></h1>
         <p class="tw-teams-subtitle">PAREJAS, TRÍOS Y AGRUPACIONES</p>
       </div>
-
       <button class="tw-theme-toggle" type="button" data-theme-toggle aria-label="Cambiar a modo claro" title="Cambiar modo">
         <span class="tw-theme-icon" data-theme-icon aria-hidden="true">☼</span>
         <span data-theme-label>CLARO</span>
@@ -39,6 +38,12 @@
         <input type="search" data-team-search placeholder="BUSCAR EQUIPO..." autocomplete="off" aria-label="Buscar equipo">
       </label>
 
+      <nav class="tw-team-status-filters" aria-label="Filtrar por estado">
+        <button class="is-active" type="button" data-status-filter="all" aria-pressed="true">TODOS</button>
+        <button type="button" data-status-filter="Activo" aria-pressed="false">ACTIVOS</button>
+        <button type="button" data-status-filter="Inactivo" aria-pressed="false">INACTIVOS</button>
+      </nav>
+
       <nav class="tw-team-filters" aria-label="Filtrar por tipo">
         <button class="is-active" type="button" data-team-filter="all" aria-pressed="true">TODOS</button>
         <button type="button" data-team-filter="tag" aria-pressed="false">TAG TEAMS</button>
@@ -48,7 +53,6 @@
     </section>
 
     <p class="tw-teams-count" data-team-count aria-live="polite"></p>
-
     <section class="tw-teams-featured" data-team-featured aria-label="Equipos destacados"></section>
     <section class="tw-teams-grid" data-team-grid aria-label="Catálogo de equipos" aria-live="polite">
       <p class="tw-teams-loading">CARGANDO EQUIPOS...</p>
@@ -56,19 +60,56 @@
     <p class="tw-teams-empty" data-team-empty hidden>No se encontraron equipos con esos criterios.</p>
   </main>
 
-  <div class="tw-team-modal" data-team-modal hidden>
-    <button class="tw-team-modal-backdrop" type="button" data-modal-close aria-label="Cerrar ficha"></button>
-    <section class="tw-team-modal-panel" role="dialog" aria-modal="true" aria-labelledby="tw-modal-title">
-      <button class="tw-team-modal-close" type="button" data-modal-close aria-label="Cerrar">×</button>
-      <div class="tw-team-modal-image-wrap"><img data-modal-image alt="" class="tw-team-modal-image"></div>
-      <div class="tw-team-modal-content">
-        <p class="tw-team-modal-kicker" data-modal-type></p>
-        <h2 id="tw-modal-title" data-modal-title></h2>
-        <p class="tw-team-modal-status" data-modal-status></p>
-        <div data-modal-history></div>
+  <!-- La ficha ocupa la misma página; no navega a otra URL. -->
+  <section class="tw-team-detail" data-team-detail aria-hidden="true">
+    <div class="tw-team-detail-panel" role="region" aria-labelledby="tw-detail-title" tabindex="-1">
+      <header class="tw-detail-header">
+        <button class="tw-detail-back" type="button" data-detail-back>
+          <span aria-hidden="true">‹</span> VOLVER AL CATÁLOGO
+        </button>
+        <div class="tw-detail-header-tools">
+          <span class="tw-detail-brand">TRIVIAS WRESTLING / TEAMS</span>
+          <button class="tw-detail-theme" type="button" data-detail-theme aria-label="Cambiar modo de color">☼</button>
+        </div>
+      </header>
+      <div class="tw-detail-scroll" data-detail-scroll>
+        <div class="tw-detail-hero">
+          <div class="tw-detail-identity">
+            <p class="tw-detail-kicker" data-detail-type></p>
+            <h2 id="tw-detail-title" data-detail-title></h2>
+            <div class="tw-detail-meta">
+              <span data-detail-status></span>
+              <span data-detail-period></span>
+            </div>
+          </div>
+        </div>
+
+        <section class="tw-detail-section">
+          <div class="tw-section-heading">
+            <p>THE LINE-UP</p>
+            <h3>INTEGRANTES</h3>
+          </div>
+          <div class="tw-member-grid" data-detail-members></div>
+        </section>
+
+        <section class="tw-detail-section">
+          <div class="tw-section-heading">
+            <p>THE RECORD</p>
+            <h3>HISTORIAL DE LUCHA</h3>
+          </div>
+          <div class="tw-match-timeline" data-detail-matches></div>
+        </section>
+
+        <section class="tw-detail-section">
+          <div class="tw-section-heading">
+            <p>ACCOMPLISHMENTS</p>
+            <h3>LOGROS DEL EQUIPO</h3>
+          </div>
+          <div class="tw-achievements" data-detail-achievements></div>
+        </section>
       </div>
-    </section>
-  </div>
+    </div>
+  </section>
 
   <footer class="footer">TRIVIAS WRESTLING · TEAMS &amp; STABLES</footer>
 </body>
