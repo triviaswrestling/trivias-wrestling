@@ -1077,3 +1077,37 @@ body[data-page="events"] .site-main.tw-events-page {
     transition: none !important;
   }
 }
+
+/* ==========================================================
+   FIX TIPOGRAFÍA — EVENTS & SHOWS
+   Igual que TEAMS
+   ========================================================== */
+
+body[data-page="events"] .tw-events-header > div > h1 {
+  margin: 0;
+  color: var(--ev-text);
+  font-family: "Barlow Condensed", Impact, sans-serif;
+  font-size: clamp(38px, 5.8vw, 68px);
+  font-weight: 900;
+  font-style: normal;
+  line-height: .9;
+  letter-spacing: -.7px;
+  text-transform: uppercase;
+}
+
+body[data-page="events"] .tw-events-header > div > h1 span {
+  font-family: "Barlow Condensed", Impact, sans-serif;
+  font-weight: 900;
+  font-style: italic;
+}
+
+body[data-page="events"] .tw-events-kicker,
+body[data-page="events"] .tw-events-subtitle {
+  font-family: Inter, sans-serif;
+}
+
+@media (max-width: 650px) {
+  body[data-page="events"] .tw-events-header > div > h1 {
+    font-size: clamp(37px, 11vw, 54px);
+  }
+}
