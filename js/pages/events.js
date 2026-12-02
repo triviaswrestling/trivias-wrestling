@@ -1,829 +1,851 @@
+
 /* ==========================================================
-   MI WRESTLING 2.0 — EVENTOS DINÁMICOS · ESTILO PS5
+   TRIVIAS WRESTLING — EVENTS
+   Catálogo · temporadas · eventos · Match Cards
    ========================================================== */
-(async function () {
-    "use strict";
 
-    const root = document.querySelector("[data-events-catalog]");
-    if (!root) return;
+import { renderMatchCard } from "../components/match-card.js";
 
-    /* ==========================================================
-       UTILIDADES
-       ========================================================== */
-    const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-    })[c]);
+const root = document.querySelector("[data-events-root]");
 
-    const norm = value => String(value ?? "").toLowerCase().trim()
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .replace(/[^a-z0-9]/g, "");
+if (root) {
+  const $ = (selector, parent = root) => parent.querySelector(selector);
 
-    const get = async path => {
-        const response = await fetch(path);
+  const esc = value => String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
 
-        if (!response.ok) {
-            throw new Error(`No se pudo cargar ${path} (HTTP ${response.status})`);
-        }
+  const normalize = value => String(value ?? "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]/g, "");
 
-        return response.json();
+  const array = value => Array.isArray(value) ? value : [];
+
+  const fetchJSON = async path => {
+    const response = await fetch(path);
+
+    if (!response.ok) {
+      throw new Error(`No se pudo cargar ${path}: HTTP ${response.status}`);
+    }
+
+    return response.json();
+  };
+
+  const dateLabel = value => {
+    if (!value) return "FECHA PENDIENTE";
+
+    const date = new Date(`${value}T00:00:00Z`);
+
+    if (Number.isNaN(date.getTime())) {
+      return String(value);
+    }
+
+    return new Intl.DateTimeFormat("es-AR", {
+      day: "2-digit",
+      month: "long",
+      year: "numeric",
+      timeZone: "UTC"
+    }).format(date).toUpperCase();
+  };
+
+  const yearOf = event =>
+    Number(event.year || String(event.date || "").slice(0, 4)) || 0;
+
+  const eventName = event =>
+    event.title || event.name || event.id || "EVENTO SIN NOMBRE";
+
+  const brandName = value => {
+    const key = normalize(value);
+
+    const names = {
+      raw: "RAW",
+      smackdown: "SMACKDOWN",
+      nxt: "NXT",
+      speed: "SPEED",
+      aaa: "AAA",
+      aew: "AEW",
+      ple: "PLE",
+      tna: "TNA",
+      specials: "ESPECIALES",
+      weekly: "WEEKLY"
     };
 
-    const arr = value => Array.isArray(value) ? value :
-        Array.isArray(value?.events) ? value.events :
-        Array.isArray(value?.items) ? value.items : [];
+    return names[key] || String(value || "EVENTO").toUpperCase();
+  };
 
-    const yearOf = event =>
-        Number(event.year || String(event.date || "").slice(0, 4)) || 0;
-
-    const nameOf = event =>
-        event.name || event.title || event.id || "Evento";
-
-    const fmtDate = event => {
-        if (!event.date) return "Fecha pendiente";
-
-        const date = new Date(`${event.date}T00:00:00Z`);
-
-        return Number.isNaN(date.getTime()) ? "Fecha pendiente" :
-            new Intl.DateTimeFormat("es-AR", {
-                day: "2-digit",
-                month: "short",
-                year: "numeric",
-                timeZone: "UTC"
-            }).format(date);
-    };
-
-    const brandInfo = {
-        raw: {
-            name: "RAW",
-            subtitle: "RAW · NETFLIX",
-            theme: "raw",
-            description: "Archivo semanal de RAW."
-        },
-
-        smackdown: {
-            name: "SmackDown",
-            subtitle: "SMACKDOWN · USA NETWORK",
-            theme: "smackdown",
-            description: "Archivo semanal de SmackDown."
-        }
-    };
+  const themeOf = value => {
+    const key = normalize(value);
 
     const themes = {
-        ple: "ple",
-        premiumliveevents: "ple",
-        weekly: "weekly",
-        raw: "raw",
-        wwraw: "raw",
-        mondaynightraw: "raw",
-        smackdown: "smackdown",
-        wwesmackdown: "smackdown",
-        fridaynightsmackdown: "smackdown",
-        nxt: "nxt",
-        speed: "speed",
-        wwespeed: "speed",
-        aaa: "aaa",
-        aew: "aew",
-        tna: "tna",
-        specials: "specials",
-        special: "specials",
-        especiales: "specials"
+      raw: "raw",
+      smackdown: "smackdown",
+      nxt: "nxt",
+      speed: "speed",
+      aaa: "aaa",
+      aew: "aew",
+      ple: "ple",
+      tna: "tna",
+      weekly: "weekly",
+      specials: "specials"
     };
 
-    const themeOf = value =>
-        themes[norm(value)] || norm(value) || "specials";
+    return themes[key] || "neutral";
+  };
 
-    const matchesShow = (event, showId) => {
-        const values = [
-            event.brand,
-            event.brandId,
-            event.show,
-            event.showId,
-            event.categoryId,
-            event.category,
-            event.promotion
-        ].map(norm);
+  const stateFromURL = () => {
+    const params = new URLSearchParams(location.search);
 
-        const accepted = showId === "raw"
-            ? ["raw", "wwraw", "mondaynightraw"]
-            : ["smackdown", "wwesmackdown", "fridaynightsmackdown"];
-
-        return values.some(value => accepted.includes(value));
+    return {
+      category: params.get("category") || "",
+      year: params.get("year") || "all",
+      show: params.get("show") || "all",
+      search: ""
     };
-
-    const isTakeover = event => [
-        event.id,
-        event.name,
-        event.title,
-        event.division,
-        event.subcategory,
-        event.eventType,
-        event.tournamentType,
-        event.mode,
-        event.type,
-        event.category,
-        event.categoryName
-    ].some(value => /takeover|ascenso/i.test(String(value ?? "")));
-
-    /* ==========================================================
-       CARGA DE DATOS
-       ========================================================== */
-    try {
-        const [
-            catalog,
-            indexData,
-            brandsData,
-            promotionsData,
-            wrestlersData
-        ] = await Promise.all([
-            get("data/events/catalog.json"),
-            get("data/events/events.json").catch(() => []),
-            get("data/brands/brands.json").catch(() => []),
-            get("data/promotions/promotions.json").catch(() => []),
-            get("data/wrestlers/wrestlers.json").catch(() => [])
-        ]);
-
-        if (!Array.isArray(catalog.categories)) {
-            throw new Error("El catálogo no contiene categorías válidas.");
-        }
-
-        const allEvents = [];
-        const knownIds = new Set();
-
-        for (const category of catalog.categories) {
-            for (const season of category.seasons || []) {
-                try {
-                    const file = await get(season.path);
-                    const events = Array.isArray(file) ? file : file?.events;
-
-                    if (!Array.isArray(events)) continue;
-
-                    for (const event of events) {
-                        if (!event?.id || knownIds.has(String(event.id))) {
-                            continue;
-                        }
-
-                        knownIds.add(String(event.id));
-
-                        allEvents.push({
-                            ...event,
-                            id: String(event.id),
-                            categoryId: event.categoryId || category.id,
-                            categoryName: event.categoryName || category.name,
-                            year: event.year || file.year || season.year,
-                            seasonId: event.seasonId || season.id || file.id || null
-                        });
-                    }
-                } catch (error) {
-                    console.warn(
-                        "[MI WRESTLING] Temporada omitida:",
-                        season.path
-                    );
-                }
-            }
-        }
-
-        for (const event of arr(indexData)) {
-            if (!event?.id || knownIds.has(String(event.id))) continue;
-
-            knownIds.add(String(event.id));
-            allEvents.push({
-                ...event,
-                id: String(event.id)
-            });
-        }
-
-        const brands = arr(brandsData);
-        const promotions = arr(promotionsData);
-        const wrestlers = arr(wrestlersData);
-
-        const hasTNA = allEvents.some(event =>
-            /tna/i.test(
-                `${event.categoryId || ""} ${event.brand || ""} ${event.promotion || ""}`
-            )
-        ) || brands.some(item =>
-            /tna/i.test(`${item.id || ""} ${item.name || ""}`)
-        ) || promotions.some(item =>
-            /tna/i.test(`${item.id || ""} ${item.name || ""}`)
-        ) || wrestlers.some(item =>
-            /tna/i.test(String(item.brand || ""))
-        );
-
-        const priority = {
-            ple: 1,
-            weekly: 2,
-            nxt: 3,
-            speed: 4,
-            aaa: 5,
-            aew: 6,
-            specials: 7,
-            tna: 8
-        };
-
-        const categories = catalog.categories
-            .filter(category =>
-                category.id !== "tna" || hasTNA || category.show === true
-            )
-            .sort((a, b) =>
-                (priority[a.id] || 99) - (priority[b.id] || 99) ||
-                (a.order || 99) - (b.order || 99)
-            );
-
-        /* ==========================================================
-           ESTADO DE LA VISTA
-           ========================================================== */
-        const readState = () => {
-            const params = new URLSearchParams(location.search);
-
-            return {
-                category: params.get("category"),
-                year: params.get("year") || "all",
-                show: params.get("show")
-            };
-        };
-
-        let state = readState();
-        let transitionId = 0;
-
-        /* ==========================================================
-           FILTRADO
-           ========================================================== */
-        const countFor = category => allEvents.filter(event => {
-            if (category.id === "weekly") {
-                return matchesShow(event, "raw") ||
-                    matchesShow(event, "smackdown") ||
-                    norm(event.categoryId) === "weekly";
-            }
-
-            return norm(event.categoryId) === norm(category.id) ||
-                norm(event.brand) === norm(category.id) ||
-                norm(event.promotion) === norm(category.id);
-        });
-
-        const cardTheme = (event, selected, show) => {
-            if (selected?.id === "weekly" && brandInfo[show]) {
-                return brandInfo[show].theme;
-            }
-
-            if (selected) {
-                return themeOf(selected.theme || selected.id);
-            }
-
-            return themeOf(event.brand || event.show || event.categoryId);
-        };
-
-        /* ==========================================================
-           COMPONENTES HTML
-           ========================================================== */
-
-        const categoryCard = category => {
-            const events = countFor(category);
-            const years = new Set(events.map(yearOf).filter(Boolean)).size;
-
-            return `
-                <a class="mw-event-category-card theme-${esc(themeOf(category.theme || category.id))}"
-                   href="events.html?category=${encodeURIComponent(category.id)}">
-
-                    <span class="mw-event-category-card__flash" aria-hidden="true"></span>
-
-                    <span class="mw-event-category-card__eyebrow">${category.id === "ple" ? "PREMIUM LIVE EVENTS" : "EVENT ARCHIVE"}</span>
-
-                    <strong>${esc(category.name)}</strong>
-
-                    <span class="mw-event-category-card__subtitle">${esc(category.subtitle || category.description || "")}</span>
-
-                    <span class="mw-event-category-card__footer">
-                        <span>${years || "—"} año(s)</span>
-                        <span>${events.length} evento(s) ↗</span>
-                    </span>
-                </a>`;
-        };
-
-        const showCard = showId => {
-            const brand = brandInfo[showId];
-
-            const count = allEvents.filter(event =>
-                matchesShow(event, showId)
-            ).length;
-
-            return `
-                <a class="mw-event-category-card theme-${brand.theme}"
-                   href="events.html?category=weekly&amp;show=${showId}">
-
-                    <span class="mw-event-category-card__flash" aria-hidden="true"></span>
-
-                    <span class="mw-event-category-card__eyebrow">${showId === "raw" ? "MONDAY NIGHT" : "FRIDAY NIGHT"}</span>
-
-                    <strong>${esc(brand.name)}</strong>
-
-                    <span class="mw-event-category-card__subtitle">${esc(brand.subtitle)}</span>
-
-                    <span class="mw-event-category-card__footer">
-                        <span>${count} evento(s)</span>
-                        <span>EXPLORAR ↗</span>
-                    </span>
-                </a>`;
-        };
-
-        const eventCards = (events, selected, show) => {
-            if (!events.length) {
-                return `
-                    <div class="mw-event-empty">
-                        <h3>Sin eventos disponibles</h3>
-                        <p>Probá con otro año o volvé más adelante.</p>
-                    </div>`;
-            }
-
-            return events.map(event => `
-                <a class="mw-event-card theme-${esc(cardTheme(event, selected, show))}"
-                   href="event.html?id=${encodeURIComponent(event.id)}">
-
-                    <span class="mw-event-card__meta">${esc(event.status || event.mode || event.type || "EVENTO")}</span>
-
-                    <strong>${esc(nameOf(event))}</strong>
-
-                    <span>${esc(fmtDate(event))}${event.location ? ` · ${esc(event.location)}` : ""}</span>
-
-                    <span class="mw-event-card__open">VER CARTELERA ↗</span>
-                </a>`).join("");
-        };
-
-        const yearFilter = (years, selectedYear) => `
-            <div class="mw-event-year-filter">
-                <label>FILTRAR POR AÑO</label>
-
-                <div class="mw-event-year-buttons">
-                    <button type="button"
-                        class="mw-event-year-button ${selectedYear === "all" ? "is-active" : ""}"
-                        data-year="all"
-                        aria-pressed="${selectedYear === "all"}">TODOS</button>
-
-                    ${years.map(year => `
-                        <button type="button"
-                            class="mw-event-year-button ${String(year) === selectedYear ? "is-active" : ""}"
-                            data-year="${year}"
-                            aria-pressed="${String(year) === selectedYear}">${year}</button>
-                    `).join("")}
-                </div>
-            </div>`;
-
-        /* ==========================================================
-           CONSTRUIR LA VISTA ACTUAL
-           ========================================================== */
-        const displayName = (selected, current) => {
-            if (!selected) return "Eventos";
-
-            if (selected.id === "weekly" && brandInfo[current.show]) {
-                return brandInfo[current.show].name;
-            }
-
-            return selected.name;
-        };
-
-        const render = () => {
-            state = readState();
-
-            const selected = categories.find(category =>
-                category.id === state.category
-            ) || null;
-
-            const weeklySelector = selected?.id === "weekly" && !state.show;
-
-            const weeklyBrand = selected?.id === "weekly" &&
-                Boolean(brandInfo[state.show]);
-
-            const display = weeklyBrand ? brandInfo[state.show] : selected;
-
-            let html = `
-                <section class="page-hero mw-events-hero">
-                    <div class="eyebrow">MI WRESTLING 2.0 / EVENT ARCHIVE</div>
-                    <h1>EVENTOS</h1>
-                    <p class="lead">Explorá las marcas, los eventos premium y sus carteleras por año.</p>
-                </section>`;
-
-            if (!selected) {
-                html += `
-                    <section class="mw-event-category-section">
-                        <div class="mw-event-section-heading">
-                            <div>
-                                <span class="mw-event-kicker">ELEGÍ TU UNIVERSO</span>
-                                <h2>Catálogo de eventos</h2>
-                            </div>
-
-                            <span>${categories.length} categorías</span>
-                        </div>
-
-                        <div class="mw-event-category-grid">
-                            ${categories.map(categoryCard).join("")}
-                        </div>
-                    </section>`;
-            } else if (weeklySelector) {
-                html += `
-                    <a class="mw-event-back" href="events.html">← TODOS LOS EVENTOS</a>
-
-                    <section class="mw-event-category-hero theme-weekly">
-                        <span>WEEKLY ARCHIVE</span>
-                        <h1>RAW + SMACKDOWN</h1>
-                        <p>Elegí una marca para consultar sus carteleras.</p>
-                    </section>
-
-                    <section class="mw-event-section">
-                        <div class="mw-event-disclosure">
-                            <button type="button"
-                                class="mw-event-disclosure__toggle"
-                                aria-expanded="false">PROGRAMACIÓN SEMANAL</button>
-
-                            <div class="mw-event-disclosure__content">
-                                <div class="mw-event-category-grid">
-                                    ${showCard("raw")}
-                                    ${showCard("smackdown")}
-                                </div>
-                            </div>
-                        </div>
-                    </section>`;
-            } else {
-                const events = allEvents.filter(event => {
-                    if (selected.id === "weekly") {
-                        return matchesShow(event, state.show);
-                    }
-
-                    return norm(event.categoryId) === norm(selected.id) ||
-                        norm(event.brand) === norm(selected.id) ||
-                        norm(event.promotion) === norm(selected.id);
-                });
-
-                const years = [...new Set(events.map(yearOf).filter(Boolean))]
-                    .sort((a, b) => b - a);
-
-                const filtered = events
-                    .filter(event =>
-                        state.year === "all" ||
-                        yearOf(event) === Number(state.year)
-                    )
-                    .sort((a, b) =>
-                        String(b.date || "").localeCompare(String(a.date || ""))
-                    );
-
-                const backUrl = weeklyBrand
-                    ? "events.html?category=weekly"
-                    : "events.html";
-
-                html += `
-                    <a class="mw-event-back" href="${backUrl}">← ${weeklyBrand ? "RAW + SMACKDOWN" : "TODAS LAS CATEGORÍAS"}</a>
-
-                    <section class="mw-event-category-hero theme-${esc(display.theme || display.id)}">
-                        <span>${esc(display.subtitle || "EVENT ARCHIVE")}</span>
-                        <h1>${esc(display.name)}</h1>
-                        <p>${esc(display.description || "")}</p>
-                    </section>
-
-                    <section class="mw-event-section theme-${esc(display.theme || display.id)}">
-                        <div class="mw-event-section-heading">
-                            <div>
-                                <span class="mw-event-kicker">ARCHIVO</span>
-                                <h2>Carteleras</h2>
-                            </div>
-
-                            <span>${filtered.length} evento(s)</span>
-                        </div>
-
-                        ${yearFilter(years, state.year)}
-
-                        ${selected.id === "nxt" ? `
-                            <div class="mw-event-disclosure is-open">
-                                <button type="button"
-                                    class="mw-event-disclosure__toggle"
-                                    aria-expanded="true">NXT ROAD</button>
-
-                                <div class="mw-event-disclosure__content">
-                                    <div class="mw-event-grid">
-                                        ${eventCards(
-                                            filtered.filter(event => !isTakeover(event)),
-                                            selected,
-                                            state.show
-                                        )}
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="mw-event-disclosure">
-                                <button type="button"
-                                    class="mw-event-disclosure__toggle"
-                                    aria-expanded="false">NXT TAKEOVER · TORNEO DE ASCENSO</button>
-
-                                <div class="mw-event-disclosure__content">
-                                    <div class="mw-event-grid">
-                                        ${eventCards(
-                                            filtered.filter(isTakeover),
-                                            selected,
-                                            state.show
-                                        )}
-                                    </div>
-                                </div>
-                            </div>
-                        ` : `
-                            <div class="mw-event-grid">
-                                ${eventCards(filtered, selected, state.show)}
-                            </div>
-                        `}
-                    </section>`;
-            }
-
-            root.innerHTML = html;
-
-            document.title = `${displayName(selected, state)}${state.year !== "all" ? " · " + state.year : ""} | MI WRESTLING 2.0`;
-        };
-
-        /* ==========================================================
-           NAVEGACIÓN INTERNA SIN RECARGAR
-           ========================================================== */
-        const navigate = (url, direction = "forward") => {
-            const target = new URL(url, location.href);
-
-            if (target.pathname !== location.pathname) {
-                location.href = target.href;
-                return;
-            }
-
-            if (target.search === location.search) return;
-
-            history.pushState(
-                {},
-                "",
-                target.pathname + target.search + target.hash
-            );
-
-            transition(direction);
-        };
-
-        const transition = (direction = "forward") => {
-            const id = ++transitionId;
-
-            root.classList.remove(
-                "mw-panel-enter-right",
-                "mw-panel-enter-left"
-            );
-
-            root.classList.add(
-                direction === "back"
-                    ? "mw-panel-leave-right"
-                    : "mw-panel-leave-left"
-            );
-
-            setTimeout(() => {
-                if (id !== transitionId) return;
-
-                render();
-
-                root.classList.remove(
-                    "mw-panel-leave-left",
-                    "mw-panel-leave-right"
-                );
-
-                root.classList.add(
-                    direction === "back"
-                        ? "mw-panel-enter-left"
-                        : "mw-panel-enter-right"
-                );
-
-                requestAnimationFrame(() => {
-                    requestAnimationFrame(() => {
-                        if (id === transitionId) {
-                            root.classList.remove(
-                                "mw-panel-enter-right",
-                                "mw-panel-enter-left"
-                            );
-                        }
-                    });
-                });
-
-                window.scrollTo({
-                    top: 0,
-                    behavior: "smooth"
-                });
-            }, 160);
-        };
-
-        /* ==========================================================
-           SELECCIÓN PERSISTENTE Y DESTELLO CHROMA
-           ========================================================== */
-        let selectedCard = null;
-        let chromaTimer = null;
-        let navigationTimer = null;
-
-        const CHROMA_DURATION = 1450;
-        const NAVIGATION_DELAY = 1100;
-
-        const clearCardSelection = () => {
-            clearTimeout(chromaTimer);
-
-            if (selectedCard) {
-                selectedCard.classList.remove(
-                    "is-selected",
-                    "is-animating"
-                );
-
-                selectedCard = null;
-            }
-        };
-
-        const selectCard = (card, restart = false) => {
-            if (!card || !root.contains(card)) return;
-
-            if (selectedCard === card && !restart) return;
-
-            if (selectedCard && selectedCard !== card) {
-                selectedCard.classList.remove(
-                    "is-selected",
-                    "is-animating"
-                );
-            }
-
-            clearTimeout(chromaTimer);
-
-            selectedCard = card;
-
-            card.classList.remove("is-animating");
-            card.classList.add("is-selected");
-
-            // Reinicia el destello CSS.
-            void card.offsetWidth;
-            card.classList.add("is-animating");
-
-            chromaTimer = setTimeout(() => {
-                card.classList.remove("is-animating");
-            }, CHROMA_DURATION);
-        };
-       /* MÓVIL: activar el efecto apenas se apoya el dedo */
-root.addEventListener("pointerdown", event => {
-    if (event.pointerType === "mouse") return;
-
-    const card = event.target.closest(
-        ".mw-event-category-card"
+  };
+
+  let state = stateFromURL();
+  let catalog = null;
+  let categories = [];
+  let events = [];
+  let matches = [];
+  let seasonErrors = [];
+
+  /* --------------------------------------------------------
+     CARGA DE BASES DE DATOS
+     -------------------------------------------------------- */
+
+  async function loadDatabase() {
+    const [catalogData, matchesData] = await Promise.all([
+      fetchJSON("data/events/catalog.json"),
+      fetchJSON("data/matches/matches.json")
+    ]);
+
+    if (!Array.isArray(catalogData.categories)) {
+      throw new Error("El catálogo de eventos no contiene categorías válidas.");
+    }
+
+    catalog = catalogData;
+    matches = array(matchesData);
+
+    const loadedEvents = [];
+    const knownIds = new Set();
+
+    const seasons = catalog.categories.flatMap(category =>
+      array(category.seasons).map(season => ({
+        ...season,
+        categoryId: category.id,
+        categoryName: category.name
+      }))
     );
 
-    if (!card || !root.contains(card)) return;
+    const results = await Promise.allSettled(
+      seasons.map(async season => {
+        const file = await fetchJSON(season.path);
+        const seasonEvents = array(file.events);
 
-    clearTimeout(navigationTimer);
-    selectCard(card, true);
-});
+        return seasonEvents.map(event => ({
+          ...event,
+          id: String(event.id),
+          categoryId: event.categoryId || season.categoryId,
+          categoryName: event.categoryName || season.categoryName,
+          year: event.year || file.year || season.year,
+          seasonId: event.seasonId || season.id,
+          seasonName: event.seasonName || season.name
+        }));
+      })
+    );
 
-        /* PC: activar el destello al entrar con el cursor */
-        root.addEventListener("pointerover", event => {
-            if (event.pointerType !== "mouse") return;
-
-            const card = event.target.closest(
-                ".mw-event-category-card"
-            );
-
-            if (!card || !root.contains(card)) return;
-
-            // No reiniciar al moverse entre elementos internos.
-            if (
-                event.relatedTarget &&
-                card.contains(event.relatedTarget)
-            ) {
-                return;
-            }
-
-            selectCard(card);
+    results.forEach((result, index) => {
+      if (result.status === "rejected") {
+        seasonErrors.push({
+          path: seasons[index].path,
+          reason: result.reason
         });
+        return;
+      }
 
-        /* ==========================================================
-           CLICS: FILTROS, DESPLEGABLES Y NAVEGACIÓN
-           ========================================================== */
-        root.addEventListener("click", event => {
-            const yearButton = event.target.closest("[data-year]");
+      result.value.forEach(event => {
+        if (!event.id || knownIds.has(event.id)) return;
 
-            if (yearButton) {
-                clearCardSelection();
-                clearTimeout(navigationTimer);
+        knownIds.add(event.id);
+        loadedEvents.push(event);
+      });
+    });
 
-                const next = new URL(location.href);
+    /*
+      Archivo histórico complementario.
+      Solo añade eventos que no estén ya en las temporadas.
+    */
 
-                if (yearButton.dataset.year === "all") {
-                    next.searchParams.delete("year");
-                } else {
-                    next.searchParams.set(
-                        "year",
-                        yearButton.dataset.year
-                    );
-                }
+    try {
+      const legacyEvents = await fetchJSON("data/events/events.json");
 
-                navigate(next.href);
-                return;
-            }
+      array(legacyEvents).forEach(event => {
+        if (!event?.id) return;
 
-            const disclosure = event.target.closest(
-                ".mw-event-disclosure__toggle"
-            );
+        const id = String(event.id);
+        if (knownIds.has(id)) return;
 
-            if (disclosure) {
-                const panel = disclosure.closest(".mw-event-disclosure");
-                const open = panel.classList.toggle("is-open");
-
-                disclosure.setAttribute(
-                    "aria-expanded",
-                    String(open)
-                );
-
-                return;
-            }
-
-            const link = event.target.closest("a[href]");
-
-            if (
-                !link ||
-                event.ctrlKey ||
-                event.metaKey ||
-                event.shiftKey ||
-                event.altKey
-            ) {
-                return;
-            }
-
-            if (
-                link.target === "_blank" ||
-                link.hasAttribute("download")
-            ) {
-                return;
-            }
-
-            const target = new URL(link.href, location.href);
-
-            if (target.origin !== location.origin) return;
-
-            const card = link.closest(".mw-event-category-card");
-
-            if (card) {
-                event.preventDefault();
-
-                clearTimeout(navigationTimer);
-
-                // En cada toque se reinicia el destello.
-                selectCard(card, true);
-
-                navigationTimer = setTimeout(() => {
-                    navigate(target.href);
-                }, NAVIGATION_DELAY);
-
-                return;
-            }
-
-            if (target.pathname !== location.pathname) return;
-
-            event.preventDefault();
-
-            clearTimeout(navigationTimer);
-            clearCardSelection();
-
-            navigate(target.href);
+        knownIds.add(id);
+        loadedEvents.push({
+          ...event,
+          id
         });
-
-        /* Tocar fuera de las tarjetas deselecciona */
-        root.addEventListener("pointerdown", event => {
-            if (event.target.closest(".mw-event-category-card")) {
-                return;
-            }
-
-            if (
-                event.target.closest(
-                    "button, a, input, select, textarea, [role='button']"
-                )
-            ) {
-                return;
-            }
-
-            clearTimeout(navigationTimer);
-            clearCardSelection();
-        });
-
-        window.addEventListener("popstate", () => {
-            clearTimeout(navigationTimer);
-            clearCardSelection();
-            transition("back");
-        });
-
-        /* ==========================================================
-           INICIO
-           ========================================================== */
-        root.classList.add("mw-events-panel");
-        render();
-
+      });
     } catch (error) {
-        console.error(
-            "[MI WRESTLING] Error cargando eventos:",
-            error
-        );
-
-        root.innerHTML = `
-            <section class="mw-event-empty">
-                <h1>No se pudo cargar el catálogo</h1>
-                <p>${esc(error.message || error)}</p>
-            </section>`;
+      console.info("[Events] Archivo complementario no disponible.");
     }
-})();
+
+    events = loadedEvents;
+
+    categories = catalog.categories
+      .filter(category => {
+        if (category.show !== false) return true;
+
+        return category.showWhenDataPresent === true &&
+          events.some(event =>
+            normalize(event.categoryId) === normalize(category.id)
+          );
+      })
+      .sort((a, b) =>
+        (Number(a.order) || 99) - (Number(b.order) || 99)
+      );
+  }
+
+  /* --------------------------------------------------------
+     RELACIONES
+     -------------------------------------------------------- */
+
+  function eventsForCategory(category) {
+    return events.filter(event => {
+      if (normalize(category.id) === "weekly") {
+        return normalize(event.categoryId) === "weekly" ||
+          ["raw", "smackdown"].includes(normalize(event.brand));
+      }
+
+      return normalize(event.categoryId) === normalize(category.id) ||
+        normalize(event.brand) === normalize(category.id) ||
+        normalize(event.promotion) === normalize(category.id);
+    });
+  }
+
+  function matchesForEvent(event) {
+    const ids = array(event.matchIds).map(String);
+
+    if (ids.length) {
+      const byId = new Map(matches.map(match => [
+        String(match.id),
+        match
+      ]));
+
+      return ids
+        .map(id => byId.get(id))
+        .filter(Boolean)
+        .sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
+    }
+
+    return matches
+      .filter(match => String(match.eventId) === String(event.id))
+      .sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
+  }
+
+  function matchesShow(event, show) {
+    if (show === "all") return true;
+
+    return normalize(event.brand) === normalize(show) ||
+      normalize(event.show) === normalize(show) ||
+      normalize(event.showId) === normalize(show);
+  }
+
+  function filteredEvents(category) {
+    let result = eventsForCategory(category);
+
+    if (state.year !== "all") {
+      result = result.filter(event =>
+        String(yearOf(event)) === state.year
+      );
+    }
+
+    if (normalize(category.id) === "weekly") {
+      result = result.filter(event =>
+        matchesShow(event, state.show)
+      );
+    }
+
+    if (state.search) {
+      const query = normalize(state.search);
+
+      result = result.filter(event => normalize([
+        event.title,
+        event.name,
+        event.brand,
+        event.type,
+        event.date,
+        event.categoryName
+      ].join(" ")).includes(query));
+    }
+
+    return result.sort((a, b) =>
+      String(b.date || "").localeCompare(String(a.date || ""))
+    );
+  }
+
+  /* --------------------------------------------------------
+     ESTRUCTURA GENERAL
+     -------------------------------------------------------- */
+
+  function renderShell() {
+    root.innerHTML = `
+      <header class="tw-events-header">
+        <div class="tw-events-heading">
+          <p class="tw-events-kicker">
+            TRIVIAS WRESTLING <span>/</span> EVENT ARCHIVE
+          </p>
+
+          <h1>EVENTS <span>&amp; SHOWS</span></h1>
+
+          <p class="tw-events-subtitle">
+            ARCHIVO DE EVENTOS, SHOWS Y CARTELERAS
+          </p>
+        </div>
+
+        <button
+          class="tw-events-theme"
+          type="button"
+          data-events-theme-toggle
+          aria-label="Cambiar modo de color"
+        >
+          <span data-events-theme-icon>☼</span>
+          <span data-events-theme-label>CLARO</span>
+        </button>
+      </header>
+
+      <section class="tw-events-tools">
+        <label class="tw-events-search">
+          <span aria-hidden="true">⌕</span>
+          <input
+            type="search"
+            data-events-search
+            placeholder="BUSCAR EVENTO, SHOW O AÑO..."
+            autocomplete="off"
+          >
+        </label>
+
+        <div class="tw-events-tools-info">
+          <span data-events-total></span>
+          <span>EVENT DATABASE</span>
+        </div>
+      </section>
+
+      <section
+        class="tw-events-content"
+        data-events-content
+        aria-live="polite"
+      >
+        <p class="tw-events-loading">CARGANDO ARCHIVO...</p>
+      </section>
+    `;
+
+    initTheme();
+  }
+
+  /* --------------------------------------------------------
+     TEMA CLARO / OSCURO
+     -------------------------------------------------------- */
+
+  function applyTheme(theme) {
+    const next = theme === "light" ? "light" : "dark";
+
+    document.documentElement.dataset.eventsTheme = next;
+
+    try {
+      localStorage.setItem("tw-events-theme", next);
+    } catch (_) {}
+
+    const dark = next === "dark";
+
+    const icon = $("[data-events-theme-icon]");
+    const label = $("[data-events-theme-label]");
+    const button = $("[data-events-theme-toggle]");
+
+    if (icon) icon.textContent = dark ? "☼" : "☾";
+    if (label) label.textContent = dark ? "CLARO" : "OSCURO";
+
+    if (button) {
+      button.setAttribute(
+        "aria-label",
+        dark ? "Cambiar a modo claro" : "Cambiar a modo oscuro"
+      );
+    }
+
+    const meta = document.querySelector('meta[name="theme-color"]');
+
+    if (meta) {
+      meta.content = dark ? "#090909" : "#f4f4f4";
+    }
+  }
+
+  function initTheme() {
+    let saved = "dark";
+
+    try {
+      saved = localStorage.getItem("tw-events-theme") || "dark";
+    } catch (_) {}
+
+    applyTheme(saved);
+  }
+
+  /* --------------------------------------------------------
+     TARJETAS DE CATEGORÍA
+     -------------------------------------------------------- */
+
+  function categoryCard(category) {
+    const categoryEvents = eventsForCategory(category);
+    const years = new Set(
+      categoryEvents.map(yearOf).filter(Boolean)
+    );
+
+    return `
+      <a
+        class="tw-event-category theme-${esc(themeOf(category.theme || category.id))}"
+        href="events.html?category=${encodeURIComponent(category.id)}"
+        data-category-link="${esc(category.id)}"
+      >
+        <span class="tw-event-category__eyebrow">
+          ${esc(category.subtitle || "EVENT ARCHIVE")}
+        </span>
+
+        <strong class="tw-event-category__title">
+          ${esc(category.name)}
+        </strong>
+
+        <span class="tw-event-category__description">
+          ${esc(category.description || "")}
+        </span>
+
+        <span class="tw-event-category__footer">
+          <span>${years.size} TEMPORADAS</span>
+          <span>${categoryEvents.length} EVENTOS <b>↗</b></span>
+        </span>
+      </a>
+    `;
+  }
+
+  /* --------------------------------------------------------
+     FILTROS DE CATEGORÍA
+     -------------------------------------------------------- */
+
+  function yearFilters(category, categoryEvents) {
+    const years = [...new Set(
+      categoryEvents.map(yearOf).filter(Boolean)
+    )].sort((a, b) => b - a);
+
+    return `
+      <nav class="tw-events-years" aria-label="Filtrar por año">
+        <button
+          type="button"
+          data-year-filter="all"
+          class="${state.year === "all" ? "is-active" : ""}"
+        >TODOS</button>
+
+        ${years.map(year => `
+          <button
+            type="button"
+            data-year-filter="${year}"
+            class="${state.year === String(year) ? "is-active" : ""}"
+          >${year}</button>
+        `).join("")}
+      </nav>
+    `;
+  }
+
+  function showFilters() {
+    if (normalize(state.category) !== "weekly") return "";
+
+    return `
+      <nav class="tw-events-shows" aria-label="Filtrar por show">
+        <button
+          type="button"
+          data-show-filter="all"
+          class="${state.show === "all" ? "is-active" : ""}"
+        >RAW + SMACKDOWN</button>
+
+        <button
+          type="button"
+          data-show-filter="raw"
+          class="${state.show === "raw" ? "is-active" : ""}"
+        >RAW</button>
+
+        <button
+          type="button"
+          data-show-filter="smackdown"
+          class="${state.show === "smackdown" ? "is-active" : ""}"
+        >SMACKDOWN</button>
+      </nav>
+    `;
+  }
+
+  /* --------------------------------------------------------
+     DESPLEGABLE DE EVENTO + MATCH CARDS
+     -------------------------------------------------------- */
+
+  function eventMarkup(event) {
+    const eventMatches = matchesForEvent(event);
+    const image = event.image || "";
+    const theme = themeOf(event.brand || event.categoryId);
+
+    const imageMarkup = image
+      ? `<img src="${esc(image)}" alt="${esc(eventName(event))}" loading="lazy">`
+      : `<span class="tw-event-entry__placeholder">${esc(eventName(event))}</span>`;
+
+    return `
+      <details
+        class="tw-event-entry theme-${esc(theme)}"
+        data-event-id="${esc(event.id)}"
+      >
+        <summary class="tw-event-entry__summary">
+          <span class="tw-event-entry__image">
+            ${imageMarkup}
+          </span>
+
+          <span class="tw-event-entry__identity">
+            <span class="tw-event-entry__eyebrow">
+              ${esc(brandName(event.brand || event.categoryName))}
+              · ${esc(event.type || "EVENTO")}
+            </span>
+
+            <strong>${esc(eventName(event))}</strong>
+
+            <span class="tw-event-entry__date">
+              ${esc(dateLabel(event.date))}
+            </span>
+          </span>
+
+          <span class="tw-event-entry__meta">
+            <span>${eventMatches.length} COMBATES</span>
+            <span class="tw-event-entry__arrow">⌄</span>
+          </span>
+        </summary>
+
+        <div class="tw-event-entry__content">
+          <div class="tw-event-entry__information">
+            <div>
+              <span>EVENTO</span>
+              <strong>${esc(eventName(event))}</strong>
+            </div>
+
+            <div>
+              <span>FECHA</span>
+              <strong>${esc(dateLabel(event.date))}</strong>
+            </div>
+
+            <div>
+              <span>MARCA</span>
+              <strong>${esc(brandName(event.brand || event.categoryName))}</strong>
+            </div>
+
+            <div>
+              <span>MODALIDAD</span>
+              <strong>${esc(event.mode || "NO INDICADA")}</strong>
+            </div>
+          </div>
+
+          <section class="tw-event-matches">
+            <header class="tw-event-matches__heading">
+              <div>
+                <span>CARD ARCHIVE</span>
+                <h3>MATCH CARD</h3>
+              </div>
+
+              <span>${eventMatches.length} COMBATES</span>
+            </header>
+
+            ${eventMatches.length
+              ? eventMatches.map(match =>
+                  renderMatchCard(match, event)
+                ).join("")
+              : `
+                <div class="tw-events-empty-matches">
+                  <strong>CARTELERA PENDIENTE</strong>
+                  <p>
+                    Este evento todavía no tiene combates vinculados
+                    en la base de datos.
+                  </p>
+                </div>
+              `
+            }
+          </section>
+        </div>
+      </details>
+    `;
+  }
+
+  /* --------------------------------------------------------
+     VISTAS
+     -------------------------------------------------------- */
+
+  function renderCategories() {
+    const content = $("[data-events-content]");
+
+    const visibleCategories = categories.filter(category => {
+      if (!state.search) return true;
+
+      return normalize([
+        category.name,
+        category.subtitle,
+        category.description
+      ].join(" ")).includes(normalize(state.search));
+    });
+
+    content.innerHTML = `
+      <header class="tw-events-section-heading">
+        <div>
+          <span>EXPLORE THE DATABASE</span>
+          <h2>CATÁLOGO DE EVENTOS</h2>
+        </div>
+
+        <span>${visibleCategories.length} CATEGORÍAS</span>
+      </header>
+
+      <section class="tw-events-category-grid">
+        ${visibleCategories.map(categoryCard).join("")}
+      </section>
+
+      ${visibleCategories.length ? "" : `
+        <div class="tw-events-empty">
+          <strong>SIN RESULTADOS</strong>
+          <p>No encontramos categorías con esa búsqueda.</p>
+        </div>
+      `}
+    `;
+  }
+
+  function renderCategory() {
+    const content = $("[data-events-content]");
+
+    const selected = categories.find(category =>
+      normalize(category.id) === normalize(state.category)
+    );
+
+    if (!selected) {
+      state.category = "";
+      renderCategories();
+      return;
+    }
+
+    const allCategoryEvents = eventsForCategory(selected);
+    const filtered = filteredEvents(selected);
+
+    const title = normalize(selected.id) === "weekly"
+      ? "WEEKLY SHOWS"
+      : selected.name;
+
+    content.innerHTML = `
+      <div class="tw-events-back-row">
+        <button type="button" data-back-catalog>
+          <span>‹</span> VOLVER AL CATÁLOGO
+        </button>
+
+        <span>${esc(selected.subtitle || "EVENT ARCHIVE")}</span>
+      </div>
+
+      <header class="tw-events-section-heading tw-events-section-heading--category">
+        <div>
+          <span>${esc(selected.name)} / EVENT DATABASE</span>
+          <h2>${esc(title)}</h2>
+          <p>${esc(selected.description || "")}</p>
+        </div>
+
+        <span>${filtered.length} EVENTOS</span>
+      </header>
+
+      ${yearFilters(selected, allCategoryEvents)}
+      ${showFilters()}
+
+      <section class="tw-events-list">
+        ${filtered.map(eventMarkup).join("")}
+      </section>
+
+      ${filtered.length ? "" : `
+        <div class="tw-events-empty">
+          <strong>NO HAY EVENTOS PARA MOSTRAR</strong>
+          <p>Probá con otro año, show o búsqueda.</p>
+        </div>
+      `}
+    `;
+  }
+
+  function renderContent() {
+    if (state.category) {
+      renderCategory();
+    } else {
+      renderCategories();
+    }
+
+    const total = $("[data-events-total]");
+
+    if (total) {
+      total.textContent = `${events.length} EVENTOS REGISTRADOS`;
+    }
+
+    const search = $("[data-events-search]");
+
+    if (search && search.value !== state.search) {
+      search.value = state.search;
+    }
+  }
+
+  /* --------------------------------------------------------
+     NAVEGACIÓN
+     -------------------------------------------------------- */
+
+  function navigate(params = {}) {
+    const url = new URL(location.href);
+
+    ["category", "year", "show"].forEach(key => {
+      if (params[key] && params[key] !== "all") {
+        url.searchParams.set(key, params[key]);
+      } else {
+        url.searchParams.delete(key);
+      }
+    });
+
+    history.pushState({}, "", url.pathname + url.search);
+    state = stateFromURL();
+    renderContent();
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  }
+
+  /* --------------------------------------------------------
+     EVENTOS DE INTERFAZ
+     -------------------------------------------------------- */
+
+  root.addEventListener("click", event => {
+    const themeButton = event.target.closest("[data-events-theme-toggle]");
+
+    if (themeButton) {
+      const current = document.documentElement.dataset.eventsTheme;
+      applyTheme(current === "dark" ? "light" : "dark");
+      return;
+    }
+
+    const categoryLink = event.target.closest("[data-category-link]");
+
+    if (categoryLink) {
+      event.preventDefault();
+
+      navigate({
+        category: categoryLink.dataset.categoryLink,
+        year: "all",
+        show: "all"
+      });
+
+      return;
+    }
+
+    if (event.target.closest("[data-back-catalog]")) {
+      navigate({
+        category: "",
+        year: "all",
+        show: "all"
+      });
+      return;
+    }
+
+    const yearButton = event.target.closest("[data-year-filter]");
+
+    if (yearButton) {
+      navigate({
+        category: state.category,
+        year: yearButton.dataset.yearFilter,
+        show: state.show
+      });
+      return;
+    }
+
+    const showButton = event.target.closest("[data-show-filter]");
+
+    if (showButton) {
+      navigate({
+        category: state.category,
+        year: state.year,
+        show: showButton.dataset.showFilter
+      });
+    }
+  });
+
+  root.addEventListener("input", event => {
+    if (!event.target.matches("[data-events-search]")) return;
+
+    state.search = event.target.value.trim();
+    renderContent();
+
+    const input = $("[data-events-search]");
+
+    if (input) {
+      input.focus();
+      input.setSelectionRange(
+        state.search.length,
+        state.search.length
+      );
+    }
+  });
+
+  window.addEventListener("popstate", () => {
+    state = stateFromURL();
+    renderContent();
+  });
+
+  /* --------------------------------------------------------
+     INICIO
+     -------------------------------------------------------- */
+
+  async function init() {
+    renderShell();
+
+    try {
+      await loadDatabase();
+
+      console.info(
+        `[Trivias Wrestling] ${events.length} eventos y ${matches.length} combates cargados.`
+      );
+
+      if (seasonErrors.length) {
+        console.warn(
+          "[Events] Temporadas que no pudieron cargarse:",
+          seasonErrors
+        );
+      }
+
+      renderContent();
+    } catch (error) {
+      console.error("[Events] Error:", error);
+
+      const content = $("[data-events-content]");
+
+      if (content) {
+        content.innerHTML = `
+          <div class="tw-events-error">
+            <strong>NO SE PUDO CARGAR EVENTS</strong>
+            <p>${esc(error.message || error)}</p>
+            <button type="button" onclick="location.reload()">
+              VOLVER A INTENTAR
+            </button>
+          </div>
+        `;
+      }
+    }
+  }
+
+  init();
+}
