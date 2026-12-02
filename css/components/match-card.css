@@ -786,3 +786,120 @@
     transition:none;
   }
 }
+
+/* =========================================
+   MATCH CARD — COMPOSICIÓN REFINADA
+========================================= */
+
+/* TÍTULOS Y FECHA */
+
+.tw-match-card__header {
+  z-index: 15;
+}
+
+.tw-match-card__championship {
+  top: 13%;
+  z-index: 15;
+  font-size: clamp(18px, 2.4vw, 29px);
+  max-width: 92%;
+  width: max-content;
+}
+
+/* RENDERS */
+
+.tw-match-card__participants {
+  z-index: 6;
+  top: 23%;
+  bottom: 0;
+  overflow: visible;
+}
+
+.tw-match-card.is-singles .tw-match-person {
+  height: 100%;
+  width: 54%;
+}
+
+.tw-match-card.is-singles .tw-match-person:first-child {
+  left: 27%;
+}
+
+.tw-match-card.is-singles .tw-match-person:last-child {
+  left: 73%;
+}
+
+/* OVERLAY */
+
+.tw-match-overlay {
+  z-index: 10;
+}
+
+/* NOMBRES: CAPA INDEPENDIENTE */
+
+.tw-match-names {
+  position: absolute;
+  z-index: 13;
+  inset: 0;
+  pointer-events: none;
+}
+
+.tw-match-names .tw-match-person__name {
+  position: absolute;
+  left: calc(
+    (var(--person-index) + .5) *
+    100% / var(--person-total)
+  );
+  bottom: 5%;
+  width: 48%;
+  transform: translateX(-50%);
+  font-size: clamp(22px, 2.6vw, 34px);
+  white-space: normal;
+  overflow-wrap: normal;
+  text-shadow: 0 3px 7px #000;
+}
+
+/* MARCADOR */
+
+.tw-match-score-marker strong {
+  font-size: clamp(38px, 5vw, 60px);
+  font-weight: 900;
+  letter-spacing: .12em;
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+
+  .tw-match-card__championship {
+    top: 16%;
+    max-width: 94%;
+    font-size: clamp(17px, 4.5vw, 25px);
+    line-height: 1.1;
+  }
+
+  .tw-match-card__participants {
+    top: 25%;
+  }
+
+  .tw-match-card.is-singles .tw-match-person {
+    width: 60%;
+    height: 100%;
+  }
+
+  .tw-match-card.is-singles .tw-match-person:first-child {
+    left: 29%;
+  }
+
+  .tw-match-card.is-singles .tw-match-person:last-child {
+    left: 71%;
+  }
+
+  .tw-match-names .tw-match-person__name {
+    bottom: 5%;
+    width: 48%;
+    font-size: clamp(21px, 5.5vw, 29px);
+  }
+
+  .tw-match-score-marker strong {
+    font-size: clamp(38px, 10vw, 52px);
+  }
+}
