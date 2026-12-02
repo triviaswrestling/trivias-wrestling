@@ -1,7 +1,8 @@
 
 /* ==========================================================
    TRIVIAS WRESTLING — MATCH CARD UNIVERSAL
-   1v1 · TAG · TRÍOS · MULTIWAY · CHAMBER · RUMBLE
+   SINGLES · TAG TEAM · MULTIWAY · RUMBLE · CHAMBER
+   Compatible con objetos y arrays JSON
    ========================================================== */
 
 import { wrestlers } from "../luchadores.js";
@@ -23,6 +24,140 @@ const normalize = value => String(value ?? "")
   .replace(/[^a-z0-9]/g, "");
 
 const asArray = value => Array.isArray(value) ? value : [];
+
+/* ----------------------------------------------------------
+   FECHAS
+   ---------------------------------------------------------- */
+
+function formatDate(value) {
+  if (!value) return "FECHA NO REGISTRADA";
+
+  const raw = String(value).trim();
+  let date;
+
+  if (/^\d{2}\/\d{2}\/\d{4}$/.test(raw)) {
+    const [day, month, year] = raw.split("/").map(Number);
+    date = new Date(Date.UTC(year, month - 1, day));
+  } else if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) {
+    date = new Date(`${raw}T00:00:00Z`);
+  } else {
+    date = new Date(raw);
+  }
+
+  if (Number.isNaN(date.getTime())) return raw;
+
+  return new Intl.DateTimeFormat("es-AR", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC"
+  }).format(date).toUpperCase();
+}
+
+/* ----------------------------------------------------------
+   CONVERSIÓN DE FORMATOS JSON
+   ---------------------------------------------------------- */
+
+export function normalizeMatchData(raw) {
+  // Formato array:
+  // ["AJ Styles","Damian Priest",3,2,{championship:"..."}]
+  if (Array.isArray(raw)) {
+    const metadata = raw[4] && typeof raw[4] === "object"
+      ? raw[4]
+      : {};
+
+    return {
+      ...metadata,
+      type: "SINGLES",
+      participants: [
+        { name: raw[0], score: raw[2], side: "side-a" },
+        { name: raw[1], score: raw[3], side: "side-b" }
+      ],
+      sideScores: [raw[2], raw[3]]
+    };
+  }
+
+  const match = raw && typeof raw === "object" ? raw : {};
+
+  // Formato TAG TEAM:
+  // team1: ["Luchador A", "Luchador B"]
+  // team2: ["Luchador C", "Luchador D"]
+  if (Array.isArray(match.team1) || Array.isArray(match.team2)) {
+    const team1 = asArray(match.team1);
+    const team2 = asArray(match.team2);
+
+    return {
+      ...match,
+      type: match.type || "TAG TEAM",
+      participants: [
+        ...team1.map(item => ({
+          name: typeof item === "string" ? item : item.name,
+          wrestlerId: typeof item === "object" ? item.id : undefined,
+          side: "side-a"
+        })),
+        ...team2.map(item => ({
+          name: typeof item === "string" ? item : item.name,
+          wrestlerId: typeof item === "object" ? item.id : undefined,
+          side: "side-b"
+        }))
+      ],
+      sideScores: [match.score1, match.score2]
+    };
+  }
+
+  // Formato FATAL 4-WAY:
+  // participants: ["A", "B", "C", "D"]
+  // scores: [1, 0, 5, 3]
+  if (
+    Array.isArray(match.participants) &&
+    match.participants.some(item => typeof item === "string")
+  ) {
+    return {
+      ...match,
+      participants: match.participants.map((item, index) => ({
+        name: typeof item === "string" ? item : item.name,
+        wrestlerId: typeof item === "object" ? item.id : undefined,
+        score: asArray(match.scores)[index]
+      }))
+    };
+  }
+
+  // Formato SINGLES:
+  // wrestler1 / wrestler2
+  if (match.wrestler1 || match.wrestler2) {
+    return {
+      ...match,
+      participants: [
+        {
+          name: match.wrestler1,
+          wrestlerId: match.wrestler1Id,
+          score: match.score1,
+          side: "side-a"
+        },
+        {
+          name: match.wrestler2,
+          wrestlerId: match.wrestler2Id,
+          score: match.score2,
+          side: "side-b"
+        }
+      ],
+      sideScores: [match.score1, match.score2],
+      stipulation: match.stipulation || match.match || ""
+    };
+  }
+
+  // Formato de participantes ya normalizado.
+  return {
+    ...match,
+    participants: asArray(match.participants).map(item =>
+      typeof item === "string" ? { name: item } : item
+    )
+  };
+}
+
+/* ----------------------------------------------------------
+   BASE DE DATOS
+   ---------------------------------------------------------- */
 
 function findWrestler(id, name) {
   const keys = [normalize(id), normalize(name)].filter(Boolean);
@@ -51,6 +186,7 @@ function currentRender(wrestler) {
   if (!wrestler) return "images/renders/Vacante.webp";
 
   const timeline = asArray(wrestler.timeline);
+
   const current = [...timeline].reverse().find(item =>
     item && item.to == null && item.image
   );
@@ -64,94 +200,29 @@ function currentRender(wrestler) {
   if (latest) return latest.image;
 
   const alteregos = asArray(wrestler.alteregos);
-  const alternate = [...alteregos].reverse().find(item =>
-    item && item.to == null && item.image
-  ) || [...alteregos].reverse().find(item =>
-    item && item.image
-  );
+
+  const alternate =
+    [...alteregos].reverse().find(item => item && item.to == null && item.image) ||
+    [...alteregos].reverse().find(item => item && item.image);
 
   return alternate?.image || "images/renders/Vacante.webp";
 }
 
-function formatDate(value) {
-  if (!value) return "FECHA NO REGISTRADA";
+function getTeamName(teamId) {
+  const key = normalize(teamId);
+  if (!key) return "";
 
-  const date = new Date(`${value}T00:00:00Z`);
+  const team = teams.find(item =>
+    normalize(item.name) === key ||
+    asArray(item.id).some(id => normalize(id) === key)
+  );
 
-  if (Number.isNaN(date.getTime())) return String(value);
-
-  return new Intl.DateTimeFormat("es-AR", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-    timeZone: "UTC"
-  }).format(date).toUpperCase();
-}
-
-function matchText(match, event) {
-  return [
-    match.type,
-    match.format,
-    match.stipulation,
-    ...asArray(match.stipulationIds),
-    event?.title,
-    event?.name
-  ].filter(Boolean).join(" ").toLowerCase();
+  return team?.name || "";
 }
 
 /* ----------------------------------------------------------
-   DETECCIÓN AUTOMÁTICA DEL FORMATO
+   TIPO DE COMBATE
    ---------------------------------------------------------- */
-
-export function inferMatchType(match = {}, event = {}) {
-  const text = normalize(matchText(match, event));
-  const participants = asArray(match.participants).filter(p =>
-    !p.role || p.role === "competitor"
-  );
-
-  const count = participants.length;
-  const explicit = normalize(match.type);
-
-  if (text.includes("royalrumble")) return "royal-rumble";
-  if (text.includes("battleroyal")) return "battle-royal";
-
-  if (text.includes("eliminationchamber") && count >= 10) {
-    return "tag-team-chamber";
-  }
-
-  if (text.includes("eliminationchamber")) {
-    return "elimination-chamber";
-  }
-
-  if (text.includes("ladder")) {
-    return count > 2 ? "multi-ladder" : "ladder";
-  }
-
-  if (explicit.includes("rumble")) return "royal-rumble";
-  if (explicit.includes("battle")) return "battle-royal";
-  if (explicit.includes("chamber") && count >= 10) {
-    return "tag-team-chamber";
-  }
-  if (explicit.includes("chamber")) return "elimination-chamber";
-
-  if (
-    explicit.includes("tag") ||
-    explicit.includes("team") ||
-    explicit.includes("trios") ||
-    explicit.includes("six-man")
-  ) {
-    return "team";
-  }
-
-  if (count === 2) return "singles";
-  if (count === 3) return "triple-threat";
-  if (count === 4) return "fatal-four-way";
-  if (count === 5) return "five-way";
-  if (count === 6) return "six-way";
-  if (count === 7) return "seven-way";
-
-  return count > 7 ? "multi-way" : "unknown";
-}
 
 const TYPE_LABELS = {
   singles: "ONE ON ONE",
@@ -171,92 +242,65 @@ const TYPE_LABELS = {
   unknown: "MATCH"
 };
 
-function getTeamName(teamId) {
-  const key = normalize(teamId);
-  if (!key) return "";
+function matchText(match, event) {
+  return [
+    match.type,
+    match.format,
+    match.stipulation,
+    match.match,
+    event?.title,
+    event?.name
+  ].filter(Boolean).join(" ").toLowerCase();
+}
 
-  const team = teams.find(item =>
-    normalize(item.name) === key ||
-    asArray(item.id).some(id => normalize(id) === key)
-  );
+export function inferMatchType(raw = {}, event = {}) {
+  const match = normalizeMatchData(raw);
+  const text = normalize(matchText(match, event));
+  const participants = asArray(match.participants);
+  const count = participants.length;
+  const explicit = normalize(match.type);
 
-  return team?.name || "";
+  if (text.includes("royalrumble")) return "royal-rumble";
+  if (text.includes("battleroyal")) return "battle-royal";
+  if (text.includes("eliminationchamber") && count >= 10) return "tag-team-chamber";
+  if (text.includes("eliminationchamber")) return "elimination-chamber";
+  if (text.includes("ladder")) return count > 2 ? "multi-ladder" : "ladder";
+
+  if (explicit.includes("tag") || explicit.includes("team") || explicit.includes("trios")) {
+    return "team";
+  }
+
+  if (count === 2) return "singles";
+  if (count === 3) return "triple-threat";
+  if (count === 4) return "fatal-four-way";
+  if (count === 5) return "five-way";
+  if (count === 6) return "six-way";
+  if (count === 7) return "seven-way";
+
+  return count > 7 ? "multi-way" : "unknown";
 }
 
 /* ----------------------------------------------------------
-   DISTRIBUCIÓN DE LADOS Y EQUIPOS
+   DISTRIBUCIÓN DE EQUIPOS
    ---------------------------------------------------------- */
 
 function getSides(match, participants, type) {
-  const explicitGroups = new Map();
+  const groups = new Map();
 
   participants.forEach((participant, index) => {
     const key = participant.side || participant.teamId;
-
     if (!key) return;
 
-    const groupKey = String(key);
+    if (!groups.has(key)) groups.set(key, []);
 
-    if (!explicitGroups.has(groupKey)) {
-      explicitGroups.set(groupKey, []);
-    }
-
-    explicitGroups.get(groupKey).push({
-      participant,
-      index
-    });
+    groups.get(key).push({ participant, index });
   });
 
-  if (explicitGroups.size > 1) {
-    return [...explicitGroups.entries()].map(([key, members], index) => ({
+  if (groups.size > 1) {
+    return [...groups.entries()].map(([key, members], index) => ({
       key,
-      label: getTeamName(key) || members[0]?.participant?.sideLabel ||
-        `LADO ${index + 1}`,
+      label: getTeamName(key) || `EQUIPO ${index + 1}`,
       members
-    }));
-  }
-
-  const format = normalize(match.format);
-  const teamFormat = format.match(/^(\d+)v(\d+)$/);
-
-  if (teamFormat) {
-    const leftSize = Number(teamFormat[1]);
-    const rightSize = Number(teamFormat[2]);
-
-    if (leftSize + rightSize === participants.length) {
-      return [
-        {
-          key: "side-a",
-          label: "EQUIPO 1",
-          members: participants.slice(0, leftSize).map((participant, index) => ({
-            participant,
-            index
-          }))
-        },
-        {
-          key: "side-b",
-          label: "EQUIPO 2",
-          members: participants.slice(leftSize, leftSize + rightSize).map((participant, index) => ({
-            participant,
-            index: index + leftSize
-          }))
-        }
-      ];
-    }
-  }
-
-  if (
-    type === "tag-team-chamber" &&
-    participants.length === 12
-  ) {
-    return Array.from({ length: 6 }, (_, teamIndex) => ({
-      key: `team-${teamIndex + 1}`,
-      label: `EQUIPO ${teamIndex + 1}`,
-      members: participants.slice(teamIndex * 2, teamIndex * 2 + 2)
-        .map((participant, index) => ({
-          participant,
-          index: teamIndex * 2 + index
-        }))
     }));
   }
 
@@ -297,26 +341,13 @@ function getSides(match, participants, type) {
    PARTICIPANTES
    ---------------------------------------------------------- */
 
-function participantResult(match, participant) {
-  if (participant.result) return participant.result;
-
-  const winnerIds = asArray(match.winnerIds).map(normalize);
-  const participantId = normalize(participant.wrestlerId);
-
-  if (participantId && winnerIds.includes(participantId)) {
-    return "win";
-  }
-
-  return "unknown";
-}
-
 function participantMarkup(match, participant, index, total) {
   const wrestler = findWrestler(
     participant.wrestlerId,
     participant.name
   );
 
-  const displayName =
+  const name =
     wrestler?.name ||
     participant.name ||
     participant.wrestlerName ||
@@ -324,123 +355,86 @@ function participantMarkup(match, participant, index, total) {
     "SUPERSTRELLA";
 
   const image = currentRender(wrestler);
-  const result = participantResult(match, participant);
-  const score = participant.score;
-
   const player = findPlayer(participant.interpreterId);
   const interpreter = player?.name || participant.interpreterId || "";
 
-  const winnerClass = result === "win" ? "is-winner" : "";
-  const depth = index % 4;
-
   return `
-    <article
-      class="tw-match-person ${winnerClass}"
-      data-result="${esc(result)}"
-      style="--person-index:${index};--person-total:${total};--person-depth:${depth}"
-    >
+    <article class="tw-match-person"
+      style="--person-index:${index};--person-total:${total};--person-depth:${index % 4}">
       <div class="tw-match-person__portrait">
-        <img
-          src="${esc(image)}"
-          alt="${esc(displayName)}"
-          loading="lazy"
-          onerror="this.onerror=null;this.src='images/renders/Vacante.webp';"
-        >
+        <img src="${esc(image)}" alt="${esc(name)}" loading="lazy"
+          onerror="this.onerror=null;this.src='images/renders/Vacante.webp';">
       </div>
 
-      <div class="tw-match-person__name">
-        ${esc(displayName)}
-      </div>
+      <div class="tw-match-person__name">${esc(name)}</div>
 
-      ${score !== undefined && score !== null ? `
-        <span class="tw-match-person__score">${esc(score)}</span>
-      ` : ""}
+      ${participant.score !== undefined && participant.score !== null
+        ? `<span class="tw-match-person__score">${esc(participant.score)}</span>`
+        : ""}
 
-      ${result === "win" ? `
-        <span class="tw-match-person__winner">GANADOR</span>
-      ` : ""}
-      
-      ${interpreter ? `
-        <span class="tw-match-person__interpreter">
-          ${esc(interpreter)}
-        </span>
-      ` : ""}
+      ${interpreter
+        ? `<span class="tw-match-person__interpreter">${esc(interpreter)}</span>`
+        : ""}
     </article>
   `;
 }
 
 /* ----------------------------------------------------------
-   PUNTUACIÓN
+   MARCADOR
    ---------------------------------------------------------- */
 
 function scoreMarkup(match, type, participants) {
-  if (
-    type === "battle-royal" ||
-    type === "royal-rumble"
+  if (type === "battle-royal" || type === "royal-rumble") return "";
+
+  let scores = null;
+
+  if (Array.isArray(match.scores) && match.scores.length) {
+    scores = match.scores;
+  } else if (Array.isArray(match.sideScores)) {
+    scores = match.sideScores;
+  } else if (
+    match.score1 !== undefined &&
+    match.score2 !== undefined
   ) {
-    return "";
+    scores = [match.score1, match.score2];
   }
 
-  const sideScores = Array.isArray(match.sideScores)
-    ? match.sideScores
-    : Array.isArray(match.score)
-      ? match.score
-      : null;
+  if (scores) {
+    return `
+      <div class="tw-match-score-marker" aria-label="Marcador">
+        <span class="tw-match-score-marker__label">RESULTADO</span>
+        <strong>${esc(scores.join(" – "))}</strong>
+      </div>
+    `;
+  }
 
-  const legacy = match.legacy || {};
-  const legacyScores = [
-    legacy.score1,
-    legacy.score2
-  ];
-
-  const hasLegacyScores = legacyScores.every(value =>
-    value !== null &&
-    value !== undefined &&
-    value !== "" &&
-    Number.isFinite(Number(value))
+  const participantScores = participants.some(p =>
+    p.score !== undefined && p.score !== null
   );
 
-  const scores = sideScores ||
-    (hasLegacyScores ? legacyScores : null);
-
-  const hasParticipantScores = participants.some(p =>
-    p.score !== null && p.score !== undefined
-  );
-
-  if (!scores && !hasParticipantScores) return "";
-
-  const label = scores
-    ? `${scores[0] ?? "—"} – ${scores[1] ?? "—"}`
-    : "RESULTADO";
+  if (!participantScores) return "";
 
   return `
-    <div class="tw-match-score-marker" aria-label="Marcador">
+    <div class="tw-match-score-marker">
       <span class="tw-match-score-marker__label">RESULTADO</span>
-      <strong>${esc(label)}</strong>
+      <strong>${esc(participants.map(p => p.score ?? "—").join(" – "))}</strong>
     </div>
   `;
 }
 
 /* ----------------------------------------------------------
-   COMPONENTE PÚBLICO
+   TARJETA UNIVERSAL
    ---------------------------------------------------------- */
 
-export function renderMatchCard(match, event = {}) {
-  const participants = asArray(match.participants).filter(p =>
-    !p.role || p.role === "competitor"
-  );
-
+export function renderMatchCard(rawMatch, event = {}) {
+  const match = normalizeMatchData(rawMatch);
+  const participants = asArray(match.participants);
   const type = inferMatchType(match, event);
   const label = TYPE_LABELS[type] || "MATCH";
   const sides = getSides(match, participants, type);
 
-  const isRoyal = type === "royal-rumble";
-  const isBattleRoyal = type === "battle-royal";
-  const isLarge = participants.length >= 8;
-
   const date = formatDate(match.date || event.date);
-  const stipulation = match.stipulation ||
-    asArray(match.stipulationIds).join(" · ");
+  const stipulation = match.stipulation || match.match || "";
 
   const championship =
     match.championship ||
@@ -448,94 +442,69 @@ export function renderMatchCard(match, event = {}) {
     "";
 
   const sideMarkup = sides.map((side, sideIndex) => `
-    <section
-      class="tw-match-side"
+    <section class="tw-match-side"
       data-side="${esc(side.key)}"
-      data-side-index="${sideIndex}"
-    >
-      ${side.label ? `
-        <h4 class="tw-match-side__title">${esc(side.label)}</h4>
-      ` : ""}
-
+      data-side-index="${sideIndex}">
+      ${side.label
+        ? `<h4 class="tw-match-side__title">${esc(side.label)}</h4>`
+        : ""}
       <div class="tw-match-portraits">
         ${side.members.map(item =>
-          participantMarkup(
-            match,
-            item.participant,
-            item.index,
-            participants.length
-          )
+          participantMarkup(match, item.participant, item.index, participants.length)
         ).join("")}
       </div>
     </section>
   `).join("");
 
-  const detailsParticipants = participants.map(participant => {
-    const wrestler = findWrestler(
-      participant.wrestlerId,
-      participant.name
-    );
-
+  const details = participants.map(participant => {
+    const wrestler = findWrestler(participant.wrestlerId, participant.name);
     const player = findPlayer(participant.interpreterId);
 
     return `
       <li>
-        <strong>${esc(wrestler?.name || participant.name || participant.wrestlerId || "Luchador")}</strong>
-        ${player?.name || participant.interpreterId
-          ? `<span>Intérprete: ${esc(player?.name || participant.interpreterId)}</span>`
-          : ""}
-        ${participant.result
-          ? `<span>Resultado: ${esc(participant.result)}</span>`
+        <strong>${esc(wrestler?.name || participant.name || "Luchador")}</strong>
+        ${player?.name
+          ? `<span>Intérprete: ${esc(player.name)}</span>`
           : ""}
       </li>
     `;
   }).join("");
 
-  const classes = [
-    "tw-match-card",
-    `is-${type}`,
-    isLarge ? "is-large" : "",
-    isRoyal ? "is-rumble" : "",
-    isBattleRoyal ? "is-battle-royal" : ""
-  ].filter(Boolean).join(" ");
-
   return `
-    <article
-      class="${classes}"
-      data-match-id="${esc(match.id || "")}"
+    <article class="tw-match-card is-${type}"
       data-match-type="${esc(type)}"
-      data-participant-count="${participants.length}"
-    >
+      data-participant-count="${participants.length}">
+
       <header class="tw-match-card__header">
         <div>
-          <span class="tw-match-card__eyebrow">${esc(label)}</span>
+          <span class="tw-match-card__eyebrow">
+            ${esc(match.position || label)}
+          </span>
           <span class="tw-match-card__format">
-            ${esc(match.format || `${participants.length} PARTICIPANTES`)}
+            ${esc(match.type || label)}
           </span>
         </div>
         <time>${esc(date)}</time>
       </header>
 
-      ${championship ? `
-        <div class="tw-match-card__championship">
-          ${esc(championship)}
-        </div>
-      ` : ""}
+      ${championship
+        ? `<div class="tw-match-card__championship">${esc(championship)}</div>`
+        : ""}
 
       <div class="tw-match-card__visual">
         <div class="tw-match-card__participants">
           ${sideMarkup}
         </div>
 
-        ${sides.length > 1 && participants.length <= 12 ? `
-          <span class="tw-match-card__versus">VS</span>
-        ` : ""}
+        ${sides.length > 1 && participants.length <= 12
+          ? `<span class="tw-match-card__versus">VS</span>`
+          : ""}
 
         ${scoreMarkup(match, type, participants)}
       </div>
 
       <footer class="tw-match-card__footer">
-        <span>${esc(event.title || event.name || "EVENTO")}</span>
+        <span>${esc(event.name || event.title || "EVENTO")}</span>
         ${stipulation ? `<span>${esc(stipulation)}</span>` : ""}
       </footer>
 
@@ -549,18 +518,18 @@ export function renderMatchCard(match, event = {}) {
           <p><strong>Formato:</strong> ${esc(label)}</p>
           <p><strong>Participantes:</strong> ${participants.length}</p>
           ${stipulation ? `<p><strong>Estipulación:</strong> ${esc(stipulation)}</p>` : ""}
-          <h5>PARTICIPANTES E INTÉRPRETES</h5>
-          <ul>${detailsParticipants || "<li>Sin participantes registrados.</li>"}</ul>
-          ${match.notes ? `<p>${esc(match.notes)}</p>` : ""}
+          <h5>PARTICIPANTES</h5>
+          <ul>${details}</ul>
         </div>
       </details>
     </article>
   `;
 }
 
-/* API reutilizable para otras secciones */
+/* API compartida */
 
 window.TriviasMatchCard = Object.freeze({
   render: renderMatchCard,
+  normalize: normalizeMatchData,
   inferType: inferMatchType
 });
