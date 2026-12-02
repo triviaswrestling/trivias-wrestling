@@ -5,9 +5,9 @@
    RAW / SMACKDOWN / NXT / SPEED / PLE / AAA / AEW / TNA
    ========================================================== */
 
-import { wrestlers } from "../js/luchadores.js";
-import { teams } from "../js/equipos.js";
-import { players } from "../data/jugadores.js";
+import { wrestlers } from "../luchadores.js";
+import { teams } from "../equipos.js";
+import { players } from "../../data/jugadores.js";
 
 /* ==========================================================
    UTILIDADES
