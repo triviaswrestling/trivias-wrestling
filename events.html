@@ -2,187 +2,79 @@
 <!DOCTYPE html>
 <html lang="es" data-events-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#090909">
-  <meta name="description" content="Catálogo de eventos y shows de Trivias Wrestling.">
-  <title>Eventos & Shows | Trivias Wrestling</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="css/mi-wrestling.css">
-  <link rel="stylesheet" href="css/pages/events.css">
-  <link rel="stylesheet" href="css/components/match-card.css">
-
-  <script src="js/mi-wrestling.js" defer></script>
-  <script src="js/sound-effects.js" defer></script>
-  <script type="module" src="js/pages/events.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090909">
+<title>Events & Shows | Trivias Wrestling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/mi-wrestling.css">
+<link rel="stylesheet" href="css/pages/events.css">
+<link rel="stylesheet" href="css/components/match-card.css">
+<script src="js/mi-wrestling.js" defer></script>
+<script src="js/sound-effects.js" defer></script>
+<script type="module" src="js/pages/events.js"></script>
 </head>
-
 <body data-page="events">
+<main class="site-main tw-events-page">
 
-  <main class="site-main tw-events-page" data-page-content>
+<header class="tw-events-header">
+<div>
+<p class="tw-events-kicker">TRIVIAS WRESTLING / EVENT ARCHIVE</p>
+<h1>EVENTS <span>& SHOWS</span></h1>
+<p class="tw-events-subtitle">EL ARCHIVO COMPLETO DEL WRESTLING</p>
+</div>
+<button class="tw-events-theme" data-events-theme-toggle type="button">
+<span data-events-theme-icon>☼</span>
+<span data-events-theme-label>CLARO</span>
+</button>
+</header>
 
-    <header class="tw-events-header">
-      <div class="tw-events-heading">
-        <p class="tw-events-kicker">
-          TRIVIAS WRESTLING <span>/</span> EVENT ARCHIVE
-        </p>
-        <h1>EVENTS <span>&amp; SHOWS</span></h1>
-        <p class="tw-events-subtitle">
-          EL ARCHIVO COMPLETO DEL WRESTLING
-        </p>
-      </div>
+<section class="tw-events-catalog" data-catalog-view>
+<div class="tw-events-catalog-heading">
+<div><p class="tw-events-overline">EXPLORAR ARCHIVO</p><h2>CATÁLOGO</h2></div>
+<span>01 / 10</span>
+</div>
+<nav class="tw-events-filters">
+<button class="tw-events-filter is-active" data-event-filter="ple"><span>01</span> PLE <i>↗</i></button>
+<button class="tw-events-filter" data-event-filter="weekly"><span>02</span> RAW / SMACKDOWN <i>↗</i></button>
+<button class="tw-events-filter" data-event-filter="nxt"><span>03</span> NXT <i>↗</i></button>
+<button class="tw-events-filter" data-event-filter="specials"><span>04</span> ESPECIALES <i>↗</i></button>
+<button class="tw-events-filter" data-event-filter="live"><span>05</span> LIVE EVENTS <i>↗</i></button>
+<button class="tw-events-filter" data-event-filter="aaa"><span>06</span> AAA <i>↗</i></button>
+<button class="tw-events-filter" data-event-filter="aew"><span>07</span> AEW <i>↗</i></button>
+<button class="tw-events-filter" data-event-filter="speed"><span>08</span> SPEED <i>↗</i></button>
+<button class="tw-events-filter" data-event-filter="takeovers"><span>09</span> NXT TAKEOVERS <i>↗</i></button>
+<button class="tw-events-filter" data-event-filter="tna"><span>10</span> TNA <i>↗</i></button>
+</nav>
+</section>
 
-      <button
-        class="tw-events-theme"
-        type="button"
-        data-events-theme-toggle
-        aria-label="Cambiar a modo claro"
-        title="Cambiar modo de color"
-      >
-        <span data-events-theme-icon aria-hidden="true">☼</span>
-        <span data-events-theme-label>CLARO</span>
-      </button>
-    </header>
+<section class="tw-events-panel tw-search-panel" data-search-panel aria-hidden="true">
+<header class="tw-panel-header">
+<button class="tw-back-button" data-back-catalog type="button">← CATÁLOGO</button>
+<div><p class="tw-events-overline">EVENT ARCHIVE</p><h2 data-search-title>PLE</h2></div>
+<span data-events-total>0 EVENTOS</span>
+</header>
+<div class="tw-search-controls">
+<label class="tw-search-box"><span>BUSCAR EVENTO</span><input type="search" data-event-search placeholder="Nombre, ciudad o palabra..."></label>
+<label><span>AÑO</span><select data-event-year><option value="all">TODOS</option></select></label>
+<label><span>SAGA</span><select data-event-saga><option value="all">TODAS</option></select></label>
+</div>
+<div class="tw-event-results" data-events-content></div>
+</section>
 
-    <section class="tw-events-catalog" aria-label="Catálogo de eventos">
+<section class="tw-events-panel tw-detail-panel" data-detail-panel aria-hidden="true">
+<header class="tw-detail-topbar">
+<button class="tw-back-button" data-back-search type="button">← BUSCADOR</button>
+<span data-detail-counter>EVENT 01</span>
+</header>
+<div data-event-detail-content></div>
+</section>
 
-      <div class="tw-events-catalog-heading">
-        <div>
-          <p class="tw-events-overline">EXPLORAR ARCHIVO</p>
-          <h2>CATÁLOGO</h2>
-        </div>
-        <span class="tw-events-catalog-index">01 / 10</span>
-      </div>
-
-      <nav class="tw-events-filters" aria-label="Filtrar por categoría">
-
-        <button class="tw-events-filter is-active"
-          type="button" data-event-filter="ple"
-          aria-pressed="true">
-          <span class="tw-filter-number">01</span>
-          <span class="tw-filter-name">PLE</span>
-          <span class="tw-filter-arrow" aria-hidden="true">↗</span>
-        </button>
-
-        <button class="tw-events-filter"
-          type="button" data-event-filter="weekly"
-          aria-pressed="false">
-          <span class="tw-filter-number">02</span>
-          <span class="tw-filter-name">RAW / SMACKDOWN</span>
-          <span class="tw-filter-arrow" aria-hidden="true">↗</span>
-        </button>
-
-        <button class="tw-events-filter"
-          type="button" data-event-filter="nxt"
-          aria-pressed="false">
-          <span class="tw-filter-number">03</span>
-          <span class="tw-filter-name">NXT</span>
-          <span class="tw-filter-arrow" aria-hidden="true">↗</span>
-        </button>
-
-        <button class="tw-events-filter"
-          type="button" data-event-filter="specials"
-          aria-pressed="false">
-          <span class="tw-filter-number">04</span>
-          <span class="tw-filter-name">ESPECIALES</span>
-          <span class="tw-filter-arrow" aria-hidden="true">↗</span>
-        </button>
-
-        <button class="tw-events-filter"
-          type="button" data-event-filter="live"
-          aria-pressed="false">
-          <span class="tw-filter-number">05</span>
-          <span class="tw-filter-name">LIVE EVENTS</span>
-          <span class="tw-filter-arrow" aria-hidden="true">↗</span>
-        </button>
-
-        <button class="tw-events-filter"
-          type="button" data-event-filter="aaa"
-          aria-pressed="false">
-          <span class="tw-filter-number">06</span>
-          <span class="tw-filter-name">AAA</span>
-          <span class="tw-filter-arrow" aria-hidden="true">↗</span>
-        </button>
-
-        <button class="tw-events-filter"
-          type="button" data-event-filter="aew"
-          aria-pressed="false">
-          <span class="tw-filter-number">07</span>
-          <span class="tw-filter-name">AEW</span>
-          <span class="tw-filter-arrow" aria-hidden="true">↗</span>
-        </button>
-
-        <button class="tw-events-filter"
-          type="button" data-event-filter="speed"
-          aria-pressed="false">
-          <span class="tw-filter-number">08</span>
-          <span class="tw-filter-name">SPEED</span>
-          <span class="tw-filter-arrow" aria-hidden="true">↗</span>
-        </button>
-
-        <button class="tw-events-filter"
-          type="button" data-event-filter="takeovers"
-          aria-pressed="false">
-          <span class="tw-filter-number">09</span>
-          <span class="tw-filter-name">NXT TAKEOVERS</span>
-          <span class="tw-filter-arrow" aria-hidden="true">↗</span>
-        </button>
-
-        <button class="tw-events-filter"
-          type="button" data-event-filter="tna"
-          aria-pressed="false">
-          <span class="tw-filter-number">10</span>
-          <span class="tw-filter-name">TNA</span>
-          <span class="tw-filter-arrow" aria-hidden="true">↗</span>
-        </button>
-
-      </nav>
-    </section>
-
-    <section class="tw-events-results" aria-live="polite">
-
-      <header class="tw-events-results-header">
-        <div>
-          <p class="tw-events-overline" data-events-category-kicker>
-            WWE / PREMIUM LIVE EVENTS
-          </p>
-          <h2 data-events-category-title>PLE</h2>
-        </div>
-
-        <div class="tw-events-results-count">
-          <span data-events-total>—</span>
-          <small>EVENTOS</small>
-        </div>
-      </header>
-
-      <div class="tw-events-content" data-events-content>
-        <div class="tw-events-loading">
-          <span class="tw-loading-mark"></span>
-          <p>CARGANDO ARCHIVO DE EVENTOS...</p>
-        </div>
-      </div>
-
-      <p class="tw-events-empty" data-events-empty hidden>
-        NO HAY EVENTOS DISPONIBLES EN ESTA CATEGORÍA.
-      </p>
-
-    </section>
-
-    <footer class="tw-events-page-footer">
-      <span>TRIVIAS WRESTLING</span>
-      <span>EVENT ARCHIVE</span>
-      <span>EST. 2023</span>
-    </footer>
-
-  </main>
-
-  <footer class="footer">
-    TRIVIAS WRESTLING · EVENTS &amp; SHOWS
-  </footer>
-
+<footer class="tw-events-page-footer">
+<span>TRIVIAS WRESTLING</span><span>EVENT ARCHIVE</span><span>EST. 2023</span>
+</footer>
+</main>
 </body>
 </html>
