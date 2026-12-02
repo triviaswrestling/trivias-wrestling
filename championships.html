@@ -1,192 +1,293 @@
 
 <!DOCTYPE html>
-<html lang="es">
-
+<html lang="es" data-championships-theme="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=no">
-
-  <title>Campeonatos | Trivias Wrestling</title>
-
-  <link rel="stylesheet" href="css/mi-wrestling.css">
-  <link rel="stylesheet" href="css/campeonatos.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="Catálogo de campeonatos y sus historiales de Trivias Wrestling.">
+  <title>Championships | Trivias Wrestling</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link
-    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  >
+  <link rel="stylesheet" href="css/mi-wrestling.css">
+  <link rel="stylesheet" href="css/pages/championships.css">
+
+  <script src="js/mi-wrestling.js" defer></script>
+  <script src="js/sound-effects.js" defer></script>
+  <script type="module" src="js/pages/championships.js"></script>
 </head>
 
-<body>
+<body data-page="championships">
 
-  <!-- NAVEGACIÓN GLOBAL -->
+  <main class="site-main tw-championships-page" data-page-content>
 
-  <header class="main-header"></header>
+    <!-- ENCABEZADO -->
 
-  <main class="championship-page">
+    <header class="tw-championships-header">
 
-    <!-- =====================================================
-         VISTA 1 — CATÁLOGO
-    ====================================================== -->
-
-    <section
-      id="championship-catalog-view"
-      class="championship-view is-active"
-      aria-hidden="false"
-    >
-
-      <div class="championship-hero">
-
-        <span class="championship-eyebrow">
-          TRIVIAS WRESTLING DATABASE
-        </span>
-
-        <h1>CHAMPIONSHIP COLLECTION</h1>
-
-        <p>
-          Explora los campeonatos y sus historias.
+      <div class="tw-championships-heading">
+        <p class="tw-championships-kicker">
+          TRIVIAS WRESTLING <span>/</span> TITLE ARCHIVE
         </p>
 
+        <h1>CHAMPIONSHIP <span>COLLECTION</span></h1>
+
+        <p class="tw-championships-subtitle">
+          CAMPEONATOS, CAMPEONES E HISTORIA
+        </p>
       </div>
 
-      <!-- RESUMEN -->
+      <button
+        class="tw-champ-theme"
+        type="button"
+        data-theme-toggle
+        aria-label="Cambiar a modo claro"
+        title="Cambiar modo"
+      >
+        <span data-theme-icon aria-hidden="true">☼</span>
+        <span data-theme-label>CLARO</span>
+      </button>
 
-      <div class="championship-summary">
+    </header>
 
-        <div class="summary-item">
-          <span id="championship-total">0</span>
-          <p>CAMPEONATOS</p>
-        </div>
 
-        <div class="summary-item">
-          <span id="championship-active">0</span>
-          <p>ACTIVOS</p>
-        </div>
+    <!-- BUSCADOR Y FILTROS -->
 
-      </div>
+    <section class="tw-champ-tools" aria-label="Buscar y filtrar campeonatos">
 
-      <!-- BUSCADOR -->
-
-      <div class="championship-toolbar">
+      <label class="tw-champ-search-wrap">
+        <span class="tw-champ-search-icon" aria-hidden="true">⌕</span>
 
         <input
           type="search"
-          id="championship-search"
-          placeholder="Buscar campeonato..."
+          data-champ-search
+          placeholder="BUSCAR CAMPEONATO..."
           autocomplete="off"
+          aria-label="Buscar campeonato"
         >
+      </label>
 
-        <select id="championship-status">
-          <option value="all">Todos los estados</option>
-          <option value="Activo">Activos</option>
-          <option value="Inactivo">Inactivos</option>
-        </select>
+      <nav class="tw-champ-status-filters" aria-label="Filtrar por estado">
 
-      </div>
-
-      <!-- CATÁLOGO -->
-
-      <div
-        id="championship-grid"
-        class="championship-grid"
-      ></div>
-
-      <p
-        id="championship-empty"
-        class="championship-empty"
-        hidden
-      >
-        No se encontraron campeonatos.
-      </p>
-
-    </section>
-
-
-    <!-- =====================================================
-         VISTA 2 — HISTORIAL DEL CAMPEONATO
-    ====================================================== -->
-
-    <section
-      id="championship-detail-view"
-      class="championship-view championship-detail-view"
-      aria-hidden="true"
-      inert
-    >
-
-      <!-- ENCABEZADO DEL PANEL -->
-
-      <div class="championship-detail-header">
-
-        <button
-          type="button"
-          id="championship-back"
-          class="championship-back"
-          aria-label="Volver al catálogo"
-        >
-          <span aria-hidden="true">←</span>
-          <span>CAMPEONATOS</span>
+        <button class="is-active" type="button" data-status-filter="all" aria-pressed="true">
+          TODOS
         </button>
 
-        <div class="championship-detail-heading">
+        <button type="button" data-status-filter="Activo" aria-pressed="false">
+          ACTIVOS
+        </button>
 
-          <span class="championship-eyebrow">
-            CHAMPIONSHIP HISTORY
-          </span>
+        <button type="button" data-status-filter="Inactivo" aria-pressed="false">
+          INACTIVOS
+        </button>
 
-          <h2 id="detail-championship-name"></h2>
+      </nav>
 
-          <span
-            id="detail-championship-status"
-            class="championship-detail-status"
-          ></span>
+      <nav class="tw-champ-category-filters" aria-label="Filtrar por categoría">
 
-        </div>
+        <button class="is-active" type="button" data-category-filter="all" aria-pressed="true">
+          TODOS
+        </button>
 
-      </div>
+        <button type="button" data-category-filter="world" aria-pressed="false">
+          MUNDIALES
+        </button>
 
-      <!-- INFORMACIÓN GENERAL -->
+        <button type="button" data-category-filter="midcard" aria-pressed="false">
+          MIDCARD
+        </button>
 
-      <div
-        id="detail-current-champion"
-        class="detail-current-champion"
-      ></div>
+        <button type="button" data-category-filter="tag" aria-pressed="false">
+          PAREJAS
+        </button>
 
-      <!-- HISTORIAL -->
+        <button type="button" data-category-filter="other" aria-pressed="false">
+          OTROS
+        </button>
 
-      <div class="championship-history-heading">
-
-        <h3>HISTORIAL DE REINADOS</h3>
-
-        <span id="detail-reign-total">0 REINADOS</span>
-
-      </div>
-
-      <!-- LISTA DE BOLETOS -->
-
-      <div
-        id="championship-reigns"
-        class="championship-reigns"
-      ></div>
-
-      <p
-        id="championship-reigns-empty"
-        class="championship-empty"
-        hidden
-      >
-        Todavía no hay reinados cargados.
-      </p>
+      </nav>
 
     </section>
+
+
+    <!-- CONTADOR -->
+
+    <p class="tw-champ-count" data-champ-count aria-live="polite"></p>
+
+
+    <!-- DESTACADOS -->
+
+    <section
+      class="tw-champ-featured"
+      data-champ-featured
+      aria-label="Campeonatos destacados"
+    ></section>
+
+
+    <!-- CATÁLOGO -->
+
+    <section
+      class="tw-champ-grid"
+      data-champ-grid
+      aria-label="Catálogo de campeonatos"
+      aria-live="polite"
+    >
+      <p class="tw-champ-loading">CARGANDO CAMPEONATOS...</p>
+    </section>
+
+    <p class="tw-champ-empty" data-champ-empty hidden>
+      NO SE ENCONTRARON CAMPEONATOS CON ESOS CRITERIOS.
+    </p>
 
   </main>
 
-  <!-- SCRIPTS GLOBALES Y DE LA SECCIÓN -->
 
-  <script src="js/mi-wrestling.js" defer></script>
-  <script type="module" src="js/campeonatos.js"></script>
+  <!-- =====================================================
+       FICHA INDIVIDUAL DEL CAMPEONATO
+  ====================================================== -->
+
+  <section
+    class="tw-champ-detail"
+    data-champ-detail
+    aria-hidden="true"
+    inert
+  >
+
+    <div
+      class="tw-champ-detail-panel"
+      role="region"
+      aria-labelledby="tw-champ-detail-title"
+      tabindex="-1"
+    >
+
+      <!-- BARRA SUPERIOR -->
+
+      <header class="tw-champ-detail-header">
+
+        <button class="tw-champ-detail-back" type="button" data-detail-back>
+          <span aria-hidden="true">‹</span>
+          VOLVER AL CATÁLOGO
+        </button>
+
+        <div class="tw-champ-detail-header-tools">
+
+          <span class="tw-champ-detail-brand">
+            TRIVIAS WRESTLING / CHAMPIONSHIPS
+          </span>
+
+          <button
+            class="tw-champ-detail-theme"
+            type="button"
+            data-detail-theme
+            aria-label="Cambiar modo de color"
+          >
+            ☼
+          </button>
+
+        </div>
+
+      </header>
+
+
+      <!-- CONTENIDO DESPLAZABLE -->
+
+      <div class="tw-champ-detail-scroll" data-detail-scroll>
+
+        <!-- IDENTIDAD DEL CAMPEONATO -->
+
+        <section class="tw-champ-detail-hero">
+
+          <div class="tw-champ-detail-identity">
+
+            <p class="tw-champ-detail-kicker" data-detail-category></p>
+
+            <h2 id="tw-champ-detail-title" data-detail-title></h2>
+
+            <div class="tw-champ-detail-meta">
+
+              <span data-detail-status></span>
+
+              <span data-detail-brand></span>
+
+              <span data-detail-reign-count></span>
+
+            </div>
+
+          </div>
+
+          <div class="tw-champ-detail-belt" data-detail-belt>
+          </div>
+
+        </section>
+
+
+        <!-- CAMPEÓN ACTUAL -->
+
+        <section class="tw-champ-detail-section">
+
+          <div class="tw-champ-section-heading">
+            <p>CURRENT CHAMPION</p>
+            <h3>CAMPEÓN ACTUAL</h3>
+          </div>
+
+          <div class="tw-current-champion" data-detail-current>
+          </div>
+
+        </section>
+
+
+        <!-- DISEÑOS DEL CAMPEONATO -->
+
+        <section class="tw-champ-detail-section">
+
+          <div class="tw-champ-section-heading">
+            <p>THE EVOLUTION</p>
+            <h3>DISEÑOS DEL CAMPEONATO</h3>
+          </div>
+
+          <div class="tw-champ-design-timeline" data-detail-designs>
+          </div>
+
+        </section>
+
+
+        <!-- HISTORIAL DE REINADOS -->
+
+        <section class="tw-champ-detail-section">
+
+          <div class="tw-champ-section-heading tw-champ-history-heading">
+
+            <div>
+              <p>THE LEGACY</p>
+              <h3>HISTORIAL DE REINADOS</h3>
+            </div>
+
+            <span data-detail-total>0 REINADOS</span>
+
+          </div>
+
+          <div class="tw-champ-reigns" data-detail-reigns>
+          </div>
+
+          <p class="tw-champ-empty" data-detail-reigns-empty hidden>
+            TODAVÍA NO HAY REINADOS REGISTRADOS.
+          </p>
+
+        </section>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <footer class="footer">
+    TRIVIAS WRESTLING · CHAMPIONSHIP COLLECTION
+  </footer>
 
 </body>
 </html>
