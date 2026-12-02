@@ -1,27 +1,14 @@
 
 /* ==========================================================
-   TRIVIAS WRESTLING — MATCH CARD
-   DESKTOP 16:9 / MOBILE 4:5
-   ========================================================== */
-
-:root {
-  --mc-bg:#090a0d;
-  --mc-panel:#111318;
-  --mc-line:#626873;
-  --mc-silver:#d9dde3;
-  --mc-muted:#9da4ae;
-  --mc-gold:#d8bd78;
-}
-
-/* ==========================================================
-   TARJETA PRINCIPAL
+   TRIVIAS WRESTLING — UNIVERSAL MATCH CARD
+   PC 16:9 | MOBILE 4:5
    ========================================================== */
 
 .tw-match-card {
-  --mc-accent:#c7cbd1;
-  --mc-marker-bg:#111318;
-  --mc-marker-border:#8c929c;
-  --mc-marker-ink:#fff;
+  --mc-accent:#d62828;
+  --mc-secondary:#fff;
+  --mc-gray:#aaa;
+  --mc-dark:#111;
 
   position:relative;
   isolation:isolate;
@@ -30,58 +17,64 @@
 
   width:100%;
   min-width:0;
+
+  overflow:hidden;
+  border:1px solid var(--mc-accent);
+  background:#090909;
+  color:#fff;
+
+  box-shadow:0 10px 28px #0007;
+}
+
+/* ==========================================================
+   LIENZO PRINCIPAL
+   ========================================================== */
+
+.tw-match-card__visual {
+  position:relative;
+  isolation:isolate;
+
+  width:100%;
   aspect-ratio:16/9;
 
   overflow:hidden;
-  scroll-snap-align:start;
-  scroll-snap-stop:always;
 
-  border:1px solid var(--mc-accent);
+  background-color:var(--mc-dark);
 
   background-image:
-    linear-gradient(180deg,#08090a40,#08090a70),
-    var(--mc-bg-desktop,
-      radial-gradient(ellipse at 50% 42%,
-      #30343c 0,#15181e 44%,#08090c 78%)
-    );
-
-  background-size:cover;
-  background-position:var(--mc-bg-position-desktop,center);
-
-  color:#f5f6f8;
-  box-shadow:0 16px 36px #0009;
-}
-
-.tw-match-card::before {
-  content:"";
-  position:absolute;
-  z-index:0;
-  inset:0;
-  pointer-events:none;
-
-  background:
     linear-gradient(
       180deg,
-      #0007 0%,
-      transparent 25%,
-      transparent 65%,
-      #000b 100%
+      #0002 0%,
+      transparent 45%,
+      #0002 100%
     ),
-    repeating-linear-gradient(
-      135deg,
-      transparent 0 35px,
-      #ffffff08 36px 37px,
-      transparent 38px 70px
+    var(
+      --mc-bg-desktop,
+      radial-gradient(ellipse at center,#343434,#090909 75%)
     );
+
+  background-position:var(--mc-bg-position-desktop,center);
+  background-size:cover;
+  background-repeat:no-repeat;
 }
 
-.tw-match-card::after {
+/* Sombra muy suave para integrar los renders. */
+
+.tw-match-card__visual::before {
   content:"";
   position:absolute;
-  z-index:25;
-  inset:8px;
-  border:1px solid #ffffff24;
+  z-index:1;
+  inset:0;
+
   pointer-events:none;
+
+  background:linear-gradient(
+    180deg,
+    #0005 0%,
+    transparent 28%,
+    transparent 58%,
+    #0004 100%
+  );
 }
 
 /* ==========================================================
@@ -89,37 +82,50 @@
    ========================================================== */
 
 .tw-match-card__header {
-  position:relative;
-  z-index:5;
+  position:absolute;
+  z-index:15;
+
+  top:0;
+  left:0;
+  right:0;
 
   display:flex;
   align-items:flex-start;
   justify-content:space-between;
   gap:12px;
 
-  flex:0 0 auto;
-  padding:18px 25px 5px;
+  padding:3% 4%;
 
+  pointer-events:none;
   text-transform:uppercase;
 }
 
-.tw-match-card__header > div {
+.tw-match-card__heading {
   display:flex;
   flex-direction:column;
   gap:5px;
+  min-width:0;
 }
 
 .tw-match-card__eyebrow {
   color:#fff;
-  font:900 25px/.95 "Barlow Condensed",Impact,sans-serif;
+
+  font:900 clamp(17px,2.3vw,29px)/.95
+    "Barlow Condensed",Impact,sans-serif;
+
   letter-spacing:.12em;
+  text-shadow:0 2px 5px #000;
 }
 
 .tw-match-card__format,
 .tw-match-card__header time {
-  color:#c3c8d0;
-  font:800 9px Inter,sans-serif;
+  color:#fff;
+
+  font:800 clamp(8px,.8vw,11px)/1.2
+    Inter,sans-serif;
+
   letter-spacing:.15em;
+  text-shadow:0 2px 4px #000;
 }
 
 .tw-match-card__header time {
@@ -132,53 +138,47 @@
    ========================================================== */
 
 .tw-match-card__championship {
-  position:relative;
-  z-index:5;
+  position:absolute;
+  z-index:14;
 
-  align-self:center;
+  top:16%;
+  left:50%;
+
+  transform:translateX(-50%);
+
+  width:max-content;
   max-width:85%;
-  margin:6px auto 0;
-  padding:5px 13px;
 
-  border-block:1px solid var(--mc-accent);
+  padding:5px 12px;
 
   color:#fff;
-  font:900 16px "Barlow Condensed",Impact,sans-serif;
+
+  font:900 clamp(10px,1.5vw,17px)/1
+    "Barlow Condensed",Impact,sans-serif;
+
   letter-spacing:.12em;
   text-align:center;
   text-shadow:0 2px 5px #000;
-}
 
-/* ==========================================================
-   ÁREA VISUAL
-   ========================================================== */
-
-.tw-match-card__visual {
-  position:relative;
-  z-index:1;
-
-  display:flex;
-  flex:1 1 auto;
-  min-height:0;
-
-  padding:4px 5px 0;
-}
-
-.tw-match-card__participants {
-  position:absolute;
-  z-index:2;
-  inset:0;
-
-  overflow:hidden;
+  border-bottom:1px solid var(--mc-accent);
 }
 
 /* ==========================================================
    PARTICIPANTES
    ========================================================== */
 
+.tw-match-card__participants {
+  position:absolute;
+  z-index:3;
+
+  inset:0;
+  overflow:hidden;
+}
+
 .tw-match-person {
   position:absolute;
 
+  top:0;
   bottom:0;
 
   left:calc(
@@ -187,10 +187,8 @@
   );
 
   width:calc(
-    100% / var(--person-total) * 1.15
+    100% / var(--person-total) * 1.2
   );
-
-  height:94%;
 
   transform:translateX(-50%);
 
@@ -201,8 +199,13 @@
   pointer-events:none;
 }
 
+/* Render 3:4.
+   Recorte vertical de cabeza a pecho/cintura.
+   Sin deformar proporciones. */
+
 .tw-match-person__portrait {
   position:absolute;
+
   inset:0;
 
   display:flex;
@@ -212,12 +215,16 @@
   overflow:hidden;
 
   -webkit-mask-image:linear-gradient(
-    #000 0 87%,
+    to bottom,
+    #000 0%,
+    #000 82%,
     transparent 100%
   );
 
   mask-image:linear-gradient(
-    #000 0 87%,
+    to bottom,
+    #000 0%,
+    #000 82%,
     transparent 100%
   );
 }
@@ -228,10 +235,28 @@
   width:100%;
   height:100%;
 
-  object-fit:contain;
-  object-position:center bottom;
+  object-fit:cover;
+  object-position:center 12%;
 
-  filter:drop-shadow(0 5px 8px #000d);
+  filter:drop-shadow(0 3px 9px #0009);
+}
+
+/* ==========================================================
+   1 VS 1
+   DOS LUCHADORES EN EXTREMOS OPUESTOS
+   ========================================================== */
+
+.tw-match-card.is-singles .tw-match-person {
+  width:57%;
+  height:100%;
+}
+
+.tw-match-card.is-singles .tw-match-person:first-child {
+  left:27%;
+}
+
+.tw-match-card.is-singles .tw-match-person:last-child {
+  left:73%;
 }
 
 /* ==========================================================
@@ -240,26 +265,20 @@
 
 .tw-match-person__name {
   position:absolute;
-  z-index:4;
+  z-index:6;
 
-  bottom:12px;
   left:50%;
+  bottom:26%;
 
   width:100%;
+
   transform:translateX(-50%);
 
-  padding:6px 3px;
-
-  background:linear-gradient(
-    90deg,
-    transparent,
-    #090a0de8 18% 82%,
-    transparent
-  );
+  padding:5px 3px;
 
   color:#fff;
 
-  font:900 clamp(14px,2.2vw,25px)/.95
+  font:900 clamp(12px,1.8vw,22px)/.95
     "Barlow Condensed",Impact,sans-serif;
 
   text-align:center;
@@ -273,17 +292,26 @@
 }
 
 /* ==========================================================
-   DISTRIBUCIÓN DE PARTICIPANTES
+   MULTI-PERSON MATCHES
+   3, 4, 5, 6 PARTICIPANTES
 
-   2: dos extremos.
-   3: tres posiciones.
-   4: cuatro posiciones.
-   5: cinco posiciones.
-   6: seis posiciones.
+   No VS. No EQUIPO 1 / EQUIPO 2.
    ========================================================== */
 
-.tw-match-card.is-triple-threat .tw-match-person,
-.tw-match-card.is-fatal-four-way .tw-match-person,
+.tw-match-card.is-multi-participant .tw-match-person {
+  width:calc(
+    100% / var(--person-total) * 1.2
+  );
+  height:100%;
+}
+
+.tw-match-card.is-multi-participant .tw-match-person__name {
+  bottom:26%;
+  font-size:clamp(9px,1.4vw,17px);
+}
+
+/* Cinco o seis luchadores. */
+
 .tw-match-card.is-five-way .tw-match-person,
 .tw-match-card.is-six-way .tw-match-person,
 .tw-match-card.is-seven-way .tw-match-person,
@@ -291,75 +319,25 @@
   width:calc(
     100% / var(--person-total) * 1.35
   );
-  height:88%;
-}
-
-.tw-match-card.is-triple-threat .tw-match-person__name,
-.tw-match-card.is-fatal-four-way .tw-match-person__name,
-.tw-match-card.is-five-way .tw-match-person__name,
-.tw-match-card.is-six-way .tw-match-person__name,
-.tw-match-card.is-seven-way .tw-match-person__name,
-.tw-match-card.is-multi-way .tw-match-person__name {
-  bottom:10px;
-  font-size:clamp(11px,1.7vw,19px);
-}
-
-/* 5 y 6 participantes: retratos más compactos. */
-
-.tw-match-card.is-five-way .tw-match-person,
-.tw-match-card.is-six-way .tw-match-person,
-.tw-match-card.is-seven-way .tw-match-person,
-.tw-match-card.is-multi-way .tw-match-person {
-  height:78%;
-  width:calc(
-    100% / var(--person-total) * 1.5
-  );
 }
 
 .tw-match-card.is-five-way .tw-match-person__name,
 .tw-match-card.is-six-way .tw-match-person__name,
 .tw-match-card.is-seven-way .tw-match-person__name,
 .tw-match-card.is-multi-way .tw-match-person__name {
-  font-size:clamp(9px,1.3vw,15px);
-}
-
-/* ==========================================================
-   EQUIPOS REALES
-   Solo se muestran cuando el tipo es TAG TEAM.
-   ========================================================== */
-
-.tw-match-team-label {
-  position:absolute;
-  z-index:8;
-
-  top:9px;
-  left:calc(
-    (var(--team-index) + .5) * 50%
-  );
-
-  transform:translateX(-50%);
-
-  padding:6px 13px;
-
-  border:1px solid #ffffff38;
-  background:#08090bbf;
-
-  color:#fff;
-  font:800 10px Inter,sans-serif;
-
-  white-space:nowrap;
+  font-size:clamp(8px,1.1vw,13px);
 }
 
 /* ==========================================================
    VS
-   Solo aparece en ONE ON ONE y TAG TEAM.
+   SOLO 1 VS 1 Y TAG TEAM
    ========================================================== */
 
 .tw-match-card__versus {
   position:absolute;
-  z-index:15;
+  z-index:10;
 
-  top:49%;
+  top:47%;
   left:50%;
 
   transform:translate(-50%,-50%) skew(-8deg);
@@ -367,102 +345,160 @@
   display:grid;
   place-items:center;
 
-  min-width:76px;
-  min-height:53px;
-  padding:6px 16px;
+  min-width:65px;
+  min-height:46px;
+
+  padding:6px 14px;
 
   border:1px solid var(--mc-accent);
-  background:#090a0df2;
+  background:#08090de8;
 
   color:#fff;
-  font:900 30px/.9 "Barlow Condensed",Impact,sans-serif;
+
+  font:900 clamp(23px,3vw,34px)/.9
+    "Barlow Condensed",Impact,sans-serif;
 
   text-shadow:0 2px 5px #000;
 }
 
 /* ==========================================================
-   RESULTADO
-   ÚNICO MARCADOR, CENTRADO Y ABAJO DEL VS.
+   ETIQUETAS DE EQUIPOS
+   SOLO TAG TEAM
    ========================================================== */
 
-.tw-match-score-marker {
+.tw-match-team-label {
   position:absolute;
-  z-index:18;
+  z-index:11;
 
-  left:50%;
-  bottom:7%;
+  top:29%;
+
+  left:calc(
+    (var(--team-index) + .5) * 50%
+  );
 
   transform:translateX(-50%);
+
+  padding:5px 12px;
+
+  border:1px solid #ffffff60;
+  background:#090909d9;
+
+  color:#fff;
+
+  font:800 9px Inter,sans-serif;
+  white-space:nowrap;
+}
+
+/* ==========================================================
+   PANEL GRIS
+   FRANJA LIMPIA DETRÁS DEL LOGO
+   ========================================================== */
+
+.tw-match-brand-panel {
+  position:absolute;
+  z-index:12;
+
+  left:0;
+  right:0;
+  bottom:0;
+
+  height:25%;
 
   display:flex;
   flex-direction:column;
   align-items:center;
   justify-content:center;
 
-  min-width:112px;
-  padding:7px 15px;
+  background:linear-gradient(
+    180deg,
+    color-mix(in srgb,var(--mc-gray) 85%,transparent),
+    color-mix(in srgb,var(--mc-gray) 94%,transparent)
+  );
 
-  border:1px solid var(--mc-marker-border);
-  background:var(--mc-marker-bg);
+  border-top:1px solid #ffffff70;
+}
 
-  color:var(--mc-marker-ink);
+/* ==========================================================
+   LOGO DEL SHOW
+   ========================================================== */
 
-  box-shadow:0 5px 16px #000b;
+.tw-match-brand-logo-wrap {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  width:100%;
+  height:67%;
+
+  padding:2% 8%;
+}
+
+.tw-match-brand-logo {
+  display:block;
+
+  width:auto;
+  max-width:75%;
+  height:100%;
+
+  object-fit:contain;
+  object-position:center;
+}
+
+.tw-match-brand-fallback {
+  display:grid;
+  place-items:center;
+
+  color:#fff;
+
+  font:900 clamp(25px,4vw,55px)/.9
+    "Barlow Condensed",Impact,sans-serif;
+
+  letter-spacing:.04em;
+  text-shadow:0 2px 4px #0008;
+}
+
+/* ==========================================================
+   RESULTADO
+   DEBAJO DEL LOGO
+   ÚNICO MARCADOR
+   ========================================================== */
+
+.tw-match-score-marker {
+  position:relative;
+  z-index:14;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  width:100%;
+  height:33%;
+
+  padding:1% 5%;
+
+  background:transparent;
+  border:0;
+  box-shadow:none;
+
+  color:#fff;
   text-align:center;
 }
 
 .tw-match-score-marker__label {
-  color:var(--mc-accent);
-  font:800 8px Inter,sans-serif;
-  letter-spacing:.18em;
+  display:none;
 }
 
 .tw-match-score-marker strong {
-  margin-top:3px;
-
   color:#fff;
-  font:900 31px/.95 "Barlow Condensed",Impact,sans-serif;
-  letter-spacing:.08em;
-}
 
-/* ==========================================================
-   MARCADORES POR MARCA
-   ========================================================== */
+  font:900 clamp(20px,3vw,38px)/.9
+    "Barlow Condensed",Impact,sans-serif;
 
-.tw-match-card[data-brand="RAW"] {
-  --mc-accent:#d62828;
-}
+  letter-spacing:.1em;
 
-.tw-match-card[data-brand="SMACKDOWN"] {
-  --mc-accent:#3989db;
-}
-
-.tw-match-card[data-brand="NXT"] {
-  --mc-accent:#e5c66f;
-}
-
-.tw-match-card[data-brand="SPEED"] {
-  --mc-accent:#25c9b5;
-}
-
-.tw-match-card[data-brand="PLE"] {
-  --mc-accent:#e5c66f;
-}
-
-.tw-match-card[data-brand="SPEED"] .tw-match-score-marker {
-  min-width:120px;
-  border-width:2px;
-  box-shadow:0 0 15px #25c9b533,0 5px 16px #000b;
-}
-
-.tw-match-card[data-brand="SPEED"] .tw-match-score-marker strong {
-  font-size:34px;
-  letter-spacing:.12em;
-}
-
-.tw-match-card[data-brand="SPEED"] .tw-match-card__eyebrow {
-  font-style:italic;
-  letter-spacing:.18em;
+  text-shadow:
+    0 2px 3px #000,
+    0 0 8px #0008;
 }
 
 /* ==========================================================
@@ -478,25 +514,22 @@
   justify-content:space-between;
   gap:8px;
 
-  flex:0 0 auto;
-  min-height:39px;
-  padding:8px 16px;
+  min-height:34px;
+  padding:8px 13px;
 
-  border-top:1px solid #ffffff2b;
-  background:linear-gradient(
-    90deg,
-    #11141a,
-    #252a33 50%,
-    #11141a
-  );
+  background:#101216;
 
-  color:#c5cad2;
+  border-top:1px solid #ffffff25;
+
+  color:#c4c8ce;
+
   font:800 8px Inter,sans-serif;
   letter-spacing:.12em;
 }
 
 .tw-match-card__footer span {
   min-width:0;
+
   overflow:hidden;
   text-overflow:ellipsis;
   white-space:nowrap;
@@ -508,17 +541,17 @@
 }
 
 /* ==========================================================
-   DETALLES
+   DETALLES DESPLEGABLES
    ========================================================== */
 
 .tw-match-details {
   position:relative;
-  z-index:30;
+  z-index:20;
 
   flex:0 0 auto;
 
-  background:#090a0df5;
-  border-top:1px solid #555d68;
+  background:#090a0d;
+  border-top:1px solid #444;
 }
 
 .tw-match-details summary {
@@ -526,14 +559,16 @@
   align-items:center;
   justify-content:space-between;
 
-  min-height:36px;
-  padding:8px 15px;
+  min-height:39px;
+  padding:9px 15px;
 
   color:#dce0e6;
+
   cursor:pointer;
 
   font:800 9px Inter,sans-serif;
   letter-spacing:.15em;
+
   list-style:none;
 }
 
@@ -551,39 +586,42 @@
 }
 
 .tw-match-details__content {
-  max-height:180px;
+  max-height:220px;
   overflow:auto;
 
-  padding:9px 15px 13px;
+  padding:12px 15px;
 
   border-top:1px solid #ffffff20;
+
   color:#c4cad3;
 
-  font:10px/1.5 Inter,sans-serif;
+  font:10px/1.6 Inter,sans-serif;
 }
 
 .tw-match-details__content p {
-  margin:3px 0;
+  margin:4px 0;
 }
 
 .tw-match-details__content h5 {
-  margin:10px 0 4px;
+  margin:12px 0 6px;
+
   color:var(--mc-accent);
+
   font:900 10px Inter,sans-serif;
 }
 
 .tw-match-details__content ul {
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:4px 14px;
+  gap:5px 15px;
 
   margin:0;
-  padding-left:16px;
+  padding-left:17px;
 }
 
 .tw-match-details__content li span {
   display:block;
-  color:#8f98a5;
+  color:#9299a3;
   font-size:8px;
 }
 
@@ -593,25 +631,16 @@
 
 @media(max-width:700px) {
 
-  .tw-match-card {
-    flex:0 0 88vw;
-    width:88vw;
+  .tw-match-card__visual {
     aspect-ratio:4/5;
 
-    max-height:none;
-
     background-image:
-      linear-gradient(180deg,#08090a35,#08090a65),
+      linear-gradient(180deg,#0002,transparent 55%,#0002),
       var(
         --mc-bg-mobile,
         var(
           --mc-bg-desktop,
-          radial-gradient(
-            ellipse at 50% 42%,
-            #30343c 0,
-            #15181e 44%,
-            #08090c 78%
-          )
+          radial-gradient(ellipse at center,#343434,#090909 75%)
         )
       );
 
@@ -620,11 +649,15 @@
   }
 
   .tw-match-card__header {
-    padding:16px 15px 6px;
+    padding:4% 4%;
+  }
+
+  .tw-match-card__heading {
+    gap:4px;
   }
 
   .tw-match-card__eyebrow {
-    font-size:23px;
+    font-size:clamp(19px,5vw,27px);
   }
 
   .tw-match-card__format,
@@ -633,54 +666,65 @@
   }
 
   .tw-match-card__championship {
-    max-width:90%;
-    margin-top:6px;
+    top:15%;
     font-size:12px;
   }
 
-  /* 1 vs 1: dos retratos grandes, uno a cada lado. */
+  /* Dos renders 3:4, extremos opuestos. */
 
   .tw-match-card.is-singles .tw-match-person {
-    width:58%;
-    height:91%;
+    width:61%;
+    height:100%;
+  }
+
+  .tw-match-card.is-singles .tw-match-person:first-child {
+    left:27%;
+  }
+
+  .tw-match-card.is-singles .tw-match-person:last-child {
+    left:73%;
+  }
+
+  .tw-match-person__portrait img {
+    object-position:center 10%;
   }
 
   .tw-match-card.is-singles .tw-match-person__name {
-    bottom:13px;
-    font-size:clamp(15px,4vw,21px);
+    bottom:27%;
+    font-size:clamp(15px,4.4vw,23px);
   }
 
   .tw-match-card__versus {
-    top:49%;
-    min-width:65px;
-    min-height:46px;
-    font-size:26px;
+    top:47%;
+
+    min-width:55px;
+    min-height:40px;
+
+    font-size:25px;
   }
 
-  /* 3 y 4 participantes. */
+  /* Tres y cuatro participantes. */
 
-  .tw-match-card.is-triple-threat .tw-match-person,
-  .tw-match-card.is-fatal-four-way .tw-match-person {
+  .tw-match-card.is-multi-participant .tw-match-person {
     width:calc(
-      100% / var(--person-total) * 1.35
+      100% / var(--person-total) * 1.2
     );
-    height:85%;
   }
 
   .tw-match-card.is-triple-threat .tw-match-person__name,
   .tw-match-card.is-fatal-four-way .tw-match-person__name {
-    font-size:clamp(10px,2.8vw,15px);
+    bottom:26%;
+    font-size:clamp(10px,2.9vw,15px);
   }
 
-  /* 5 y 6 participantes. */
+  /* Cinco y seis participantes. */
 
   .tw-match-card.is-five-way .tw-match-person,
   .tw-match-card.is-six-way .tw-match-person,
   .tw-match-card.is-seven-way .tw-match-person,
   .tw-match-card.is-multi-way .tw-match-person {
-    height:73%;
     width:calc(
-      100% / var(--person-total) * 1.5
+      100% / var(--person-total) * 1.4
     );
   }
 
@@ -688,42 +732,53 @@
   .tw-match-card.is-six-way .tw-match-person__name,
   .tw-match-card.is-seven-way .tw-match-person__name,
   .tw-match-card.is-multi-way .tw-match-person__name {
-    bottom:9px;
+    bottom:26%;
     font-size:clamp(8px,2.1vw,12px);
   }
 
   .tw-match-team-label {
-    top:8px;
-    padding:5px 8px;
+    top:28%;
+    padding:4px 8px;
     font-size:8px;
   }
 
-  .tw-match-score-marker {
-    bottom:6%;
-    min-width:100px;
-    padding:6px 12px;
+  /* Franja gris y logo. */
+
+  .tw-match-brand-panel {
+    height:25%;
   }
 
-  .tw-match-score-marker__label {
-    font-size:7px;
+  .tw-match-brand-logo-wrap {
+    height:67%;
+    padding:2% 7%;
+  }
+
+  .tw-match-brand-logo {
+    max-width:78%;
+  }
+
+  .tw-match-brand-fallback {
+    font-size:clamp(28px,8vw,45px);
+  }
+
+  /* Resultado exactamente debajo del logo. */
+
+  .tw-match-score-marker {
+    height:33%;
   }
 
   .tw-match-score-marker strong {
-    font-size:27px;
-  }
-
-  .tw-match-card[data-brand="SPEED"] .tw-match-score-marker {
-    min-width:105px;
+    font-size:clamp(25px,7vw,36px);
   }
 
   .tw-match-card__footer {
-    min-height:35px;
-    padding:7px 11px;
+    min-height:32px;
+    padding:7px 10px;
     font-size:7px;
   }
 
   .tw-match-details summary {
-    min-height:34px;
+    min-height:35px;
     font-size:8px;
   }
 
@@ -733,7 +788,7 @@
 }
 
 /* ==========================================================
-   REDUCIR ANIMACIONES
+   ACCESIBILIDAD
    ========================================================== */
 
 @media(prefers-reduced-motion:reduce) {
