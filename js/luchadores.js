@@ -498,7 +498,7 @@ alteregos:[{ name: "", from: "", to: "", image: "" }]
 
 {id: "RVD", name: "Rob Van Dam", nickname: "", finisher:"Five star frog splash",
 attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Alumni", timeline:[
-{from: "", to: null, image: ""}], 
+{from: "01/01/2023", to: null, image: "images/wrestlers/RVD.webp"}], 
 alteregos:[{ name: "", from: "", to: "", image: "" }]
 },
 
