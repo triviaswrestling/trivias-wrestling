@@ -1,91 +1,142 @@
 
 /* ==========================================================
-   TRIVIAS WRESTLING — MATCH CARD UNIVERSAL
-   1 vs 1 / TAG / TRIPLE / FATAL 4 / 5 / 6 WAY
+   TRIVIAS WRESTLING — UNIVERSAL MATCH CARD
+   PC 16:9 | MOBILE 4:5
+   RAW / SMACKDOWN / NXT / SPEED / PLE / AAA / AEW / TNA
    ========================================================== */
 
-import { wrestlers } from "../luchadores.js";
-import { teams } from "../equipos.js";
-import { players } from "../../data/jugadores.js";
+import { wrestlers } from "../js/luchadores.js";
+import { teams } from "../js/equipos.js";
+import { players } from "../data/jugadores.js";
 
-const esc = v => String(v ?? "").replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+/* ==========================================================
+   UTILIDADES
+   ========================================================== */
+
+const arr = value => Array.isArray(value) ? value : [];
+
+const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
 }[c]));
 
-const norm = v => String(v ?? "")
+const norm = value => String(value ?? "")
   .normalize("NFD")
   .replace(/[\u0300-\u036f]/g,"")
   .toLowerCase()
   .replace(/[^a-z0-9]/g,"");
 
-const arr = v => Array.isArray(v) ? v : [];
+const cssUrl = value => {
+  if (!value) return "";
+  return `url("${String(value).replace(/["\\\n\r]/g,"")}")`;
+};
 
 /* ==========================================================
-   IDENTIDAD DE MARCAS Y MARCADORES
+   IDENTIDAD VISUAL UNIVERSAL
+
+   MISMA COMPOSICIÓN PARA TODAS LAS MARCAS.
+   SOLO CAMBIAN COLORES, LOGO Y FONDO.
+
+   Completá los logos cuando tengas los WEBP.
    ========================================================== */
 
-const MARKER_THEMES = {
+const BRAND_THEMES = {
+
   RAW: {
     accent:"#d62828",
-    ink:"#fff",
-    background:"#160909",
-    border:"#d62828",
+    secondary:"#ffffff",
+    gray:"#a9aaad",
+    dark:"#111111",
+    logo:"",
     label:"RAW"
   },
+
   SMACKDOWN: {
-    accent:"#3989db",
-    ink:"#fff",
-    background:"#071321",
-    border:"#3989db",
+    accent:"#287bd1",
+    secondary:"#ffffff",
+    gray:"#a9aaad",
+    dark:"#10151e",
+    logo:"",
     label:"SMACKDOWN"
   },
+
   NXT: {
     accent:"#e5c66f",
-    ink:"#fff",
-    background:"#17140b",
-    border:"#e5c66f",
+    secondary:"#ffffff",
+    gray:"#a9aaad",
+    dark:"#111111",
+    logo:"",
     label:"NXT"
   },
-  AAA: {
-    accent:"#d9b65c",
-    ink:"#fff",
-    background:"#17130a",
-    border:"#d9b65c",
-    label:"AAA"
-  },
+
   SPEED: {
     accent:"#25c9b5",
-    ink:"#fff",
-    background:"#073a35",
-    border:"#25c9b5",
+    secondary:"#ffffff",
+    gray:"#a9aaad",
+    dark:"#071b1a",
+    logo:"",
     label:"SPEED"
   },
+
+  AAA: {
+    accent:"#d9b65c",
+    secondary:"#ffffff",
+    gray:"#a9aaad",
+    dark:"#15110a",
+    logo:"",
+    label:"AAA"
+  },
+
+  AEW: {
+    accent:"#eeeeee",
+    secondary:"#ffffff",
+    gray:"#a9aaad",
+    dark:"#111111",
+    logo:"",
+    label:"AEW"
+  },
+
+  TNA: {
+    accent:"#d7d7d7",
+    secondary:"#ffffff",
+    gray:"#a9aaad",
+    dark:"#111111",
+    logo:"",
+    label:"TNA"
+  },
+
   PLE: {
     accent:"#e5c66f",
-    ink:"#fff",
-    background:"#111",
-    border:"#e5c66f",
+    secondary:"#ffffff",
+    gray:"#a9aaad",
+    dark:"#111111",
+    logo:"",
     label:"PLE"
   },
+
   DEFAULT: {
-    accent:"#c7cbd1",
-    ink:"#fff",
-    background:"#111318",
-    border:"#8c929c",
+    accent:"#d0d0d0",
+    secondary:"#ffffff",
+    gray:"#a9aaad",
+    dark:"#111111",
+    logo:"",
     label:"EVENT"
   }
 };
 
 /* ==========================================================
-   FONDOS WEBP POR ÉPOCA
+   FONDOS POR ÉPOCAS
 
-   ACÁ PONÉS TUS IMÁGENES.
-
-   backgroundDesktop = PC 16:9
-   backgroundMobile  = MOBILE 4:5
+   PC: backgroundDesktop
+   MOBILE: backgroundMobile
 
    Fechas DD/MM/YYYY.
-   to:null = hasta la actualidad.
+   to:null = sin fecha final.
+
+   También podés colocar el logo específico de esa época.
    ========================================================== */
 
 const BRAND_ERAS = {
@@ -98,29 +149,36 @@ const BRAND_ERAS = {
       backgroundDesktop:"",
       backgroundMobile:"",
 
+      logo:"",
       positionDesktop:"center center",
-      positionMobile:"center center",
-
-      marker:"RAW"
+      positionMobile:"center center"
     }
 
-    // Agregar los siguientes períodos de RAW acá.
+    // Agregar aquí las siguientes épocas de RAW.
   ],
 
   SMACKDOWN: [
-    // Agregar períodos de SmackDown acá.
+    // Agregar épocas de SmackDown.
   ],
 
   NXT: [
-    // Agregar períodos de NXT acá.
-  ],
-
-  AAA: [
-    // Agregar períodos de AAA acá.
+    // Agregar épocas de NXT.
   ],
 
   SPEED: [
-    // Agregar períodos de Speed acá.
+    // Agregar épocas de Speed.
+  ],
+
+  AAA: [
+    // Agregar épocas de AAA.
+  ],
+
+  AEW: [
+    // Agregar épocas de AEW.
+  ],
+
+  TNA: [
+    // Agregar épocas de TNA.
   ]
 };
 
@@ -129,14 +187,14 @@ const BRAND_ERAS = {
    ========================================================== */
 
 function dateValue(value) {
-  if(!value) return 0;
+  if (!value) return 0;
 
   const raw = String(value).trim();
   let d,m,y;
 
-  if(/^\d{2}\/\d{2}\/\d{4}$/.test(raw)) {
+  if (/^\d{2}\/\d{2}\/\d{4}$/.test(raw)) {
     [d,m,y] = raw.split("/").map(Number);
-  } else if(/^\d{4}-\d{2}-\d{2}$/.test(raw)) {
+  } else if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) {
     [y,m,d] = raw.split("-").map(Number);
   } else {
     const parsed = new Date(raw);
@@ -145,29 +203,29 @@ function dateValue(value) {
 
   const date = new Date(Date.UTC(y,m-1,d));
 
-  return date.getUTCFullYear()===y &&
-    date.getUTCMonth()===m-1 &&
-    date.getUTCDate()===d
-    ? date.getTime()
-    : 0;
+  return date.getUTCFullYear() === y &&
+    date.getUTCMonth() === m-1 &&
+    date.getUTCDate() === d
+      ? date.getTime()
+      : 0;
 }
 
 function formatDate(value) {
-  if(!value) return "FECHA NO REGISTRADA";
+  if (!value) return "FECHA NO REGISTRADA";
 
   const raw = String(value).trim();
   let date;
 
-  if(/^\d{2}\/\d{2}\/\d{4}$/.test(raw)) {
+  if (/^\d{2}\/\d{2}\/\d{4}$/.test(raw)) {
     const [d,m,y] = raw.split("/").map(Number);
     date = new Date(Date.UTC(y,m-1,d));
-  } else if(/^\d{4}-\d{2}-\d{2}$/.test(raw)) {
+  } else if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) {
     date = new Date(`${raw}T00:00:00Z`);
   } else {
     date = new Date(raw);
   }
 
-  if(Number.isNaN(date.getTime())) return raw;
+  if (Number.isNaN(date.getTime())) return raw;
 
   return new Intl.DateTimeFormat("es-AR",{
     day:"2-digit",
@@ -178,65 +236,69 @@ function formatDate(value) {
 }
 
 /* ==========================================================
-   IDENTIDAD VISUAL POR EVENTO Y ÉPOCA
+   IDENTIDAD DEL COMBATE
    ========================================================== */
 
-function identityFor(event={}) {
-  const brand = String(
+function identityFor(event = {}) {
+
+  const rawBrand = String(
     event.brand || event.promotion || "DEFAULT"
   ).toUpperCase();
 
   const isPLE =
-    String(event.category || "").toLowerCase()==="ple" ||
-    String(event.type || "").toUpperCase()==="PLE" ||
-    event.isPLE===true;
+    String(event.category || "").toLowerCase() === "ple" ||
+    String(event.type || "").toUpperCase() === "PLE" ||
+    event.isPLE === true;
 
-  const eventMarker = event.markerTheme || event.marker || "";
+  const brand = isPLE ? "PLE" : rawBrand;
 
-  const eventBackground =
-    event.cardBackground || event.background || "";
-
-  if(isPLE) {
-    return {
-      brand:"PLE",
-      marker:MARKER_THEMES[eventMarker] || MARKER_THEMES.PLE,
-      desktop:eventBackground,
-      mobile:event.cardBackgroundMobile ||
-        event.backgroundMobile || eventBackground,
-      positionDesktop:event.backgroundPositionDesktop || "center center",
-      positionMobile:event.backgroundPositionMobile || "center center"
-    };
-  }
+  const theme = BRAND_THEMES[brand] || BRAND_THEMES.DEFAULT;
 
   const date = dateValue(event.date);
   const eras = arr(BRAND_ERAS[brand]);
 
-  const era = eras.find(item=>{
+  const era = eras.find(item => {
     const from = dateValue(item.from);
-    const to = item.to==null ? Infinity : dateValue(item.to);
+    const to = item.to == null ? Infinity : dateValue(item.to);
 
-    return date && from && date>=from && date<=to;
+    return date && from && date >= from && date <= to;
   });
 
-  const markerKey = eventMarker || era?.marker || brand;
+  const desktop =
+    event.cardBackground ||
+    event.background ||
+    era?.backgroundDesktop ||
+    "";
+
+  const mobile =
+    event.cardBackgroundMobile ||
+    event.backgroundMobile ||
+    era?.backgroundMobile ||
+    desktop;
+
+  const logo =
+    event.cardLogo ||
+    event.showLogo ||
+    era?.logo ||
+    theme.logo ||
+    "";
 
   return {
     brand,
-    marker:MARKER_THEMES[markerKey] || MARKER_THEMES.DEFAULT,
+    theme,
+    desktop,
+    mobile,
+    logo,
 
-    desktop:eventBackground || era?.backgroundDesktop || "",
+    positionDesktop:
+      event.backgroundPositionDesktop ||
+      era?.positionDesktop ||
+      "center center",
 
-    mobile:event.cardBackgroundMobile ||
-      event.backgroundMobile ||
-      era?.backgroundMobile ||
-      eventBackground ||
-      era?.backgroundDesktop || "",
-
-    positionDesktop:event.backgroundPositionDesktop ||
-      era?.positionDesktop || "center center",
-
-    positionMobile:event.backgroundPositionMobile ||
-      era?.positionMobile || "center center"
+    positionMobile:
+      event.backgroundPositionMobile ||
+      era?.positionMobile ||
+      "center center"
   };
 }
 
@@ -246,15 +308,16 @@ function identityFor(event={}) {
 
 export function normalizeMatchData(raw) {
 
-  if(Array.isArray(raw)) {
+  if (Array.isArray(raw)) {
+
     const metadata =
-      raw[4] && typeof raw[4]==="object" ? raw[4] : {};
+      raw[4] && typeof raw[4] === "object"
+        ? raw[4]
+        : {};
 
     return {
       ...metadata,
 
-      // IMPORTANTE: respetar el tipo de la metadata.
-      // Antes siempre convertía todo en SINGLES.
       type:metadata.type || metadata.format || "SINGLES",
 
       participants:[
@@ -272,9 +335,10 @@ export function normalizeMatchData(raw) {
     };
   }
 
-  const match = raw && typeof raw==="object" ? raw : {};
+  const match = raw && typeof raw === "object" ? raw : {};
 
-  if(Array.isArray(match.team1) || Array.isArray(match.team2)) {
+  if (Array.isArray(match.team1) || Array.isArray(match.team2)) {
+
     const team1 = arr(match.team1);
     const team2 = arr(match.team2);
 
@@ -283,15 +347,15 @@ export function normalizeMatchData(raw) {
       type:match.type || "TAG TEAM",
 
       participants:[
-        ...team1.map(item=>({
-          name:typeof item==="string" ? item : item.name,
-          wrestlerId:typeof item==="object" ? item.id : undefined,
+        ...team1.map(item => ({
+          name:typeof item === "string" ? item : item.name,
+          wrestlerId:typeof item === "object" ? item.id : undefined,
           side:"side-a"
         })),
 
-        ...team2.map(item=>({
-          name:typeof item==="string" ? item : item.name,
-          wrestlerId:typeof item==="object" ? item.id : undefined,
+        ...team2.map(item => ({
+          name:typeof item === "string" ? item : item.name,
+          wrestlerId:typeof item === "object" ? item.id : undefined,
           side:"side-b"
         }))
       ],
@@ -300,7 +364,8 @@ export function normalizeMatchData(raw) {
     };
   }
 
-  if(match.wrestler1 || match.wrestler2) {
+  if (match.wrestler1 || match.wrestler2) {
+
     return {
       ...match,
 
@@ -325,8 +390,9 @@ export function normalizeMatchData(raw) {
   return {
     ...match,
 
-    participants:arr(match.participants).map((item,index)=>{
-      if(typeof item==="string") {
+    participants:arr(match.participants).map((item,index) => {
+
+      if (typeof item === "string") {
         return {
           name:item,
           score:arr(match.scores)[index]
@@ -342,7 +408,7 @@ export function normalizeMatchData(raw) {
 }
 
 /* ==========================================================
-   INFERIR FORMATO
+   TIPOS DE COMBATE
    ========================================================== */
 
 const TYPE_LABELS = {
@@ -363,46 +429,47 @@ const TYPE_LABELS = {
   unknown:"MATCH"
 };
 
-export function inferMatchType(raw={},event={}) {
+export function inferMatchType(raw = {},event = {}) {
+
   const match = normalizeMatchData(raw);
   const participants = arr(match.participants);
-
   const count = participants.length;
 
   const explicit = norm(match.type);
-  const text = norm([
+
+  const description = norm([
     match.type,
     match.format,
     match.stipulation,
     match.match
   ].filter(Boolean).join(" "));
 
-  if(text.includes("royalrumble")) return "royal-rumble";
-  if(text.includes("battleroyal")) return "battle-royal";
+  if (description.includes("royalrumble")) return "royal-rumble";
+  if (description.includes("battleroyal")) return "battle-royal";
 
-  if(text.includes("eliminationchamber") && count>=10)
+  if (description.includes("eliminationchamber") && count >= 10)
     return "tag-team-chamber";
 
-  if(text.includes("eliminationchamber"))
+  if (description.includes("eliminationchamber"))
     return "elimination-chamber";
 
-  if(text.includes("ladder"))
-    return count>2 ? "multi-ladder" : "ladder";
+  if (description.includes("ladder"))
+    return count > 2 ? "multi-ladder" : "ladder";
 
-  if(
+  if (
     explicit.includes("tag") ||
     explicit.includes("team") ||
     explicit.includes("trios")
   ) return "team";
 
-  if(count===2) return "singles";
-  if(count===3) return "triple-threat";
-  if(count===4) return "fatal-four-way";
-  if(count===5) return "five-way";
-  if(count===6) return "six-way";
-  if(count===7) return "seven-way";
+  if (count === 2) return "singles";
+  if (count === 3) return "triple-threat";
+  if (count === 4) return "fatal-four-way";
+  if (count === 5) return "five-way";
+  if (count === 6) return "six-way";
+  if (count === 7) return "seven-way";
 
-  return count>7 ? "multi-way" : "unknown";
+  return count > 7 ? "multi-way" : "unknown";
 }
 
 /* ==========================================================
@@ -410,40 +477,45 @@ export function inferMatchType(raw={},event={}) {
    ========================================================== */
 
 function findWrestler(id,name) {
+
   const keys = [norm(id),norm(name)].filter(Boolean);
 
-  return wrestlers.find(w=>[
-    w.id,w.name,w.nickname
-  ].map(norm).some(key=>keys.includes(key))) || null;
+  return wrestlers.find(w => [
+    w.id,
+    w.name,
+    w.nickname
+  ].map(norm).some(key => keys.includes(key))) || null;
 }
 
 function findPlayer(id) {
-  const key = norm(id);
-  if(!key) return null;
 
-  return players.find(p=>
-    [p.id,p.name].some(v=>norm(v)===key)
+  const key = norm(id);
+  if (!key) return null;
+
+  return players.find(p =>
+    [p.id,p.name].some(value => norm(value) === key)
   ) || null;
 }
 
 function currentRender(wrestler) {
-  if(!wrestler) return "images/renders/Vacante.webp";
+
+  if (!wrestler) return "images/renders/Vacante.webp";
 
   const timeline = arr(wrestler.timeline);
 
-  const current = [...timeline].reverse().find(x=>
-    x && x.to==null && x.image
+  const current = [...timeline].reverse().find(item =>
+    item && item.to == null && item.image
   );
 
-  const latest = [...timeline].reverse().find(x=>
-    x && x.image
+  const latest = [...timeline].reverse().find(item =>
+    item && item.image
   );
 
-  const alteregos = arr(wrestler.alteregos);
-
-  const alternate =
-    [...alteregos].reverse().find(x=>x && x.to==null && x.image) ||
-    [...alteregos].reverse().find(x=>x && x.image);
+  const alternate = [...arr(wrestler.alteregos)].reverse().find(item =>
+    item && item.to == null && item.image
+  ) || [...arr(wrestler.alteregos)].reverse().find(item =>
+    item && item.image
+  );
 
   return current?.image ||
     latest?.image ||
@@ -452,12 +524,13 @@ function currentRender(wrestler) {
 }
 
 function getTeamName(id) {
-  const key = norm(id);
-  if(!key) return "";
 
-  return teams.find(t=>
-    norm(t.name)===key ||
-    arr(t.id).some(x=>norm(x)===key)
+  const key = norm(id);
+  if (!key) return "";
+
+  return teams.find(team =>
+    norm(team.name) === key ||
+    norm(team.id) === key
   )?.name || "";
 }
 
@@ -466,6 +539,7 @@ function getTeamName(id) {
    ========================================================== */
 
 function participantMarkup(participant,index,total) {
+
   const wrestler = findWrestler(
     participant.wrestlerId,
     participant.name
@@ -482,7 +556,8 @@ function participantMarkup(participant,index,total) {
   const player = findPlayer(participant.interpreterId);
 
   return `
-    <article class="tw-match-person"
+    <article
+      class="tw-match-person"
       style="--person-index:${index};--person-total:${total}">
 
       <div class="tw-match-person__portrait">
@@ -502,57 +577,57 @@ function participantMarkup(participant,index,total) {
           ${esc(player.name)}
         </span>
       ` : ""}
+
     </article>`;
 }
 
 /* ==========================================================
-   DETECTAR BANDOS REALES
+   EQUIPOS
 
-   NUNCA usar side-a / side-b automáticos como equipos
-   en combates individuales.
-
-   Solo hay dos bandos cuando el combate es TAG TEAM
-   y los participantes tienen agrupaciones explícitas,
-   o cuando se indica TAG TEAM y se pueden dividir.
+   SOLO TAG TEAM.
+   Nunca mostrar EQUIPO 1 / EQUIPO 2 en singles.
    ========================================================== */
 
 function getSides(participants,type) {
 
-  if(type!=="team") return [];
+  if (type !== "team") return [];
 
   const groups = new Map();
 
-  participants.forEach((p,index)=>{
-    const key = p.side || p.teamId;
+  participants.forEach((participant,index) => {
 
-    if(!key) return;
+    const key = participant.side || participant.teamId;
 
-    if(!groups.has(key)) groups.set(key,[]);
+    if (!key) return;
+
+    if (!groups.has(key)) groups.set(key,[]);
 
     groups.get(key).push({
-      participant:p,
+      participant,
       index
     });
   });
 
-  if(groups.size===2) {
-    return [...groups.entries()].map(([key,members],i)=>({
+  if (groups.size === 2) {
+
+    return [...groups.entries()].map(([key,members],index) => ({
       key,
-      label:getTeamName(key) || `EQUIPO ${i+1}`,
+      label:getTeamName(key) || `EQUIPO ${index+1}`,
       members
     }));
   }
 
-  if(groups.size>2) return [];
+  if (groups.size > 2) return [];
 
-  if(participants.length>=2) {
-    const half = Math.ceil(participants.length/2);
+  if (participants.length >= 2) {
+
+    const half = Math.ceil(participants.length / 2);
 
     return [
       {
         key:"side-a",
         label:"EQUIPO 1",
-        members:participants.slice(0,half).map((p,i)=>({
+        members:participants.slice(0,half).map((p,i) => ({
           participant:p,
           index:i
         }))
@@ -560,7 +635,7 @@ function getSides(participants,type) {
       {
         key:"side-b",
         label:"EQUIPO 2",
-        members:participants.slice(half).map((p,i)=>({
+        members:participants.slice(half).map((p,i) => ({
           participant:p,
           index:i+half
         }))
@@ -577,45 +652,69 @@ function getSides(participants,type) {
 
 function scoreMarkup(match,type,participants) {
 
-  if(
-    type==="battle-royal" ||
-    type==="royal-rumble"
+  if (
+    type === "battle-royal" ||
+    type === "royal-rumble"
   ) return "";
 
   let scores = null;
 
-  if(Array.isArray(match.scores)) {
+  if (Array.isArray(match.scores)) {
     scores = match.scores;
-  } else if(Array.isArray(match.sideScores)) {
+  } else if (Array.isArray(match.sideScores)) {
     scores = match.sideScores;
-  } else if(
-    match.score1!==undefined ||
-    match.score2!==undefined
+  } else if (
+    match.score1 !== undefined ||
+    match.score2 !== undefined
   ) {
     scores = [match.score1,match.score2];
-  } else if(
-    participants.some(p=>p.score!==undefined && p.score!==null)
+  } else if (
+    participants.some(p => p.score !== undefined && p.score !== null)
   ) {
-    scores = participants.map(p=>p.score);
+    scores = participants.map(p => p.score);
   }
 
-  if(!scores || !scores.length || scores.every(v=>v==null))
+  if (!scores || !scores.length || scores.every(v => v == null))
     return "";
 
   return `
     <div class="tw-match-score-marker">
-      <span class="tw-match-score-marker__label">
-        RESULTADO
-      </span>
-      <strong>${esc(scores.map(v=>v ?? "—").join(" – "))}</strong>
+      <span class="tw-match-score-marker__label">RESULTADO</span>
+      <strong>${esc(scores.map(v => v ?? "—").join(" - "))}</strong>
     </div>`;
+}
+
+/* ==========================================================
+   LOGO DE MARCA
+   ========================================================== */
+
+function logoMarkup(identity) {
+
+  if (identity.logo) {
+    return `
+      <img
+        class="tw-match-brand-logo"
+        src="${esc(identity.logo)}"
+        alt="${esc(identity.theme.label)}"
+        loading="lazy"
+        onerror="this.style.display='none';this.nextElementSibling.hidden=false">
+
+      <span class="tw-match-brand-fallback" hidden>
+        ${esc(identity.theme.label)}
+      </span>`;
+  }
+
+  return `
+    <span class="tw-match-brand-fallback">
+      ${esc(identity.theme.label)}
+    </span>`;
 }
 
 /* ==========================================================
    RENDER PRINCIPAL
    ========================================================== */
 
-export function renderMatchCard(rawMatch,event={}) {
+export function renderMatchCard(rawMatch,event = {}) {
 
   const match = normalizeMatchData(rawMatch);
   const participants = arr(match.participants);
@@ -623,29 +722,38 @@ export function renderMatchCard(rawMatch,event={}) {
   const type = inferMatchType(match,event);
   const label = TYPE_LABELS[type] || "MATCH";
 
-  const sides = getSides(participants,type);
-  const identity = identityFor(event);
-  const marker = identity.marker;
+  const identity = identityFor({
+    ...event,
+    date:match.date || event.date
+  });
 
-  const isTwoSided = type==="team" && sides.length===2;
-  const isSingles = type==="singles";
+  const theme = identity.theme;
+
+  const sides = getSides(participants,type);
+
+  const isTeam = type === "team" && sides.length === 2;
+  const isSingles = type === "singles";
+
+  const hasVS = isSingles || isTeam;
+
+  const isMulti = participants.length >= 3;
 
   const backgroundStyle = [
     identity.desktop
-      ? `--mc-bg-desktop:url("${esc(identity.desktop)}")`
+      ? `--mc-bg-desktop:${cssUrl(identity.desktop)}`
       : "",
 
     identity.mobile
-      ? `--mc-bg-mobile:url("${esc(identity.mobile)}")`
+      ? `--mc-bg-mobile:${cssUrl(identity.mobile)}`
       : "",
 
     `--mc-bg-position-desktop:${identity.positionDesktop}`,
     `--mc-bg-position-mobile:${identity.positionMobile}`,
 
-    `--mc-accent:${marker.accent}`,
-    `--mc-marker-bg:${marker.background}`,
-    `--mc-marker-border:${marker.border}`,
-    `--mc-marker-ink:${marker.ink}`
+    `--mc-accent:${theme.accent}`,
+    `--mc-secondary:${theme.secondary}`,
+    `--mc-gray:${theme.gray}`,
+    `--mc-dark:${theme.dark}`
   ].filter(Boolean).join(";");
 
   const championship =
@@ -658,20 +766,22 @@ export function renderMatchCard(rawMatch,event={}) {
     match.match ||
     "";
 
-  const participantsMarkup = participants.map((p,i)=>
+  const people = participants.map((p,i) =>
     participantMarkup(p,i,participants.length)
   ).join("");
 
-  const teamLabels = isTwoSided
-    ? sides.map((side,i)=>`
-        <span class="tw-match-team-label"
-          style="--team-index:${i}">
+  const teamLabels = isTeam
+    ? sides.map((side,index) => `
+        <span
+          class="tw-match-team-label"
+          style="--team-index:${index}">
           ${esc(side.label)}
         </span>
       `).join("")
     : "";
 
-  const details = participants.map(p=>{
+  const details = participants.map(p => {
+
     const wrestler = findWrestler(
       p.wrestlerId,
       p.name
@@ -688,25 +798,31 @@ export function renderMatchCard(rawMatch,event={}) {
 
   return `
     <article
-      class="tw-match-card is-${type}"
-      data-match-type="${type}"
+      class="
+        tw-match-card
+        is-${type}
+        ${isMulti ? "is-multi-participant" : ""}
+        ${isTeam ? "is-tag-team" : ""}
+      "
+      data-match-type="${esc(type)}"
       data-brand="${esc(identity.brand)}"
-      data-marker="${esc(marker.label)}"
       data-participant-count="${participants.length}"
       style="${backgroundStyle}">
 
       <header class="tw-match-card__header">
-        <div>
+
+        <div class="tw-match-card__heading">
           <span class="tw-match-card__eyebrow">
             ${esc(match.position || label)}
           </span>
 
           <span class="tw-match-card__format">
-            ${esc(TYPE_LABELS[type] || label)}
+            ${esc(label)}
           </span>
         </div>
 
         <time>${esc(formatDate(match.date || event.date))}</time>
+
       </header>
 
       ${championship ? `
@@ -719,29 +835,37 @@ export function renderMatchCard(rawMatch,event={}) {
 
         <div class="tw-match-card__participants">
           ${teamLabels}
-          ${participantsMarkup}
+          ${people}
         </div>
 
-        ${isSingles || isTwoSided ? `
+        ${hasVS ? `
           <span class="tw-match-card__versus">VS</span>
         ` : ""}
 
-        ${scoreMarkup(match,type,participants)}
+        <div class="tw-match-brand-panel">
+          <div class="tw-match-brand-logo-wrap">
+            ${logoMarkup(identity)}
+          </div>
+
+          ${scoreMarkup(match,type,participants)}
+        </div>
 
       </div>
 
       <footer class="tw-match-card__footer">
         <span>${esc(event.name || event.title || "EVENTO")}</span>
-        ${stipulation ? `<span>${esc(stipulation)}</span>` : ""}
+        <span>${esc(stipulation || identity.theme.label)}</span>
       </footer>
 
       <details class="tw-match-details">
+
         <summary>
           <span>DETALLES DEL COMBATE</span>
           <span class="tw-match-details__arrow">⌄</span>
         </summary>
 
         <div class="tw-match-details__content">
+
           <p><strong>Formato:</strong> ${esc(label)}</p>
           <p><strong>Participantes:</strong> ${participants.length}</p>
 
@@ -754,9 +878,22 @@ export function renderMatchCard(rawMatch,event={}) {
           ` : ""}
 
           <h5>PARTICIPANTES</h5>
+
           <ul>${details}</ul>
+
         </div>
+
       </details>
 
     </article>`;
 }
+
+/* ==========================================================
+   COMPATIBILIDAD
+   ========================================================== */
+
+window.TriviasMatchCard = {
+  renderMatchCard,
+  normalizeMatchData,
+  inferMatchType
+};
