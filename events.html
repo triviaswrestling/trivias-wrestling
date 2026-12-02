@@ -1,50 +1,163 @@
 
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-events-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-    <meta name="theme-color" content="#05070b">
-    <meta name="description" content="Shows semanales, especiales y eventos históricos de MI WRESTLING 2.0.">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="Catálogo de eventos y shows de Trivias Wrestling.">
+  <title>Eventos & Shows | Trivias Wrestling</title>
 
-    <title>Eventos | MI WRESTLING 2.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-    <!-- FUENTES GLOBALES -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,800;1,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/mi-wrestling.css">
+  <link rel="stylesheet" href="css/pages/events.css">
 
-    <!-- ARQUITECTURA VISUAL GLOBAL -->
-    <link rel="stylesheet" href="css/base/style.css">
-    <link rel="stylesheet" href="css/base/wwe-2k26-theme.css">
-    <link rel="stylesheet" href="css/mi-wrestling.css">
-
-    <!-- ESTILOS PROPIOS DE EVENTOS -->
-    <link rel="stylesheet" href="css/pages/events.css">
+  <script src="js/mi-wrestling.js" defer></script>
+  <script src="js/sound-effects.js" defer></script>
+  <script type="module" src="js/pages/events.js"></script>
 </head>
 
 <body data-page="events">
 
-    <!-- EL CONTENIDO LO CONSTRUYE events.js -->
-    <main class="site-main" data-page-content data-events-catalog>
-        <section class="page-hero">
-            <div class="eyebrow">MI WRESTLING 2.0 / EVENT ARCHIVE</div>
-            <h1>EVENTOS</h1>
-            <p class="lead">Cargando archivo de eventos...</p>
-        </section>
-    </main>
+  <main class="site-main tw-events-page" data-page-content>
 
-    <footer class="footer">
-        MI WRESTLING 2.0 · EVENT ARCHIVE
+    <header class="tw-events-header">
+      <div class="tw-events-heading">
+        <p class="tw-events-kicker">
+          TRIVIAS WRESTLING <span>/</span> EVENT ARCHIVE
+        </p>
+        <h1>EVENTS <span>&amp; SHOWS</span></h1>
+        <p class="tw-events-subtitle">
+          EL ARCHIVO COMPLETO DEL WRESTLING
+        </p>
+      </div>
+
+      <button
+        class="tw-events-theme"
+        type="button"
+        data-events-theme-toggle
+        aria-label="Cambiar a modo claro"
+        title="Cambiar modo de color"
+      >
+        <span data-events-theme-icon aria-hidden="true">☼</span>
+        <span data-events-theme-label>CLARO</span>
+      </button>
+    </header>
+
+    <section class="tw-events-catalog" aria-label="Catálogo de eventos">
+
+      <div class="tw-events-catalog-heading">
+        <div>
+          <p class="tw-events-overline">EXPLORAR ARCHIVO</p>
+          <h2>CATÁLOGO</h2>
+        </div>
+        <span class="tw-events-catalog-index">01 / 07</span>
+      </div>
+
+      <nav class="tw-events-filters" aria-label="Filtrar por categoría">
+
+        <button class="tw-events-filter is-active"
+          type="button" data-event-filter="ple"
+          aria-pressed="true">
+          <span class="tw-filter-number">01</span>
+          <span class="tw-filter-name">PLE</span>
+          <span class="tw-filter-arrow" aria-hidden="true">↗</span>
+        </button>
+
+        <button class="tw-events-filter"
+          type="button" data-event-filter="weekly"
+          aria-pressed="false">
+          <span class="tw-filter-number">02</span>
+          <span class="tw-filter-name">RAW / SMACKDOWN</span>
+          <span class="tw-filter-arrow" aria-hidden="true">↗</span>
+        </button>
+
+        <button class="tw-events-filter"
+          type="button" data-event-filter="nxt"
+          aria-pressed="false">
+          <span class="tw-filter-number">03</span>
+          <span class="tw-filter-name">NXT</span>
+          <span class="tw-filter-arrow" aria-hidden="true">↗</span>
+        </button>
+
+        <button class="tw-events-filter"
+          type="button" data-event-filter="specials"
+          aria-pressed="false">
+          <span class="tw-filter-number">04</span>
+          <span class="tw-filter-name">ESPECIALES</span>
+          <span class="tw-filter-arrow" aria-hidden="true">↗</span>
+        </button>
+
+        <button class="tw-events-filter"
+          type="button" data-event-filter="live"
+          aria-pressed="false">
+          <span class="tw-filter-number">05</span>
+          <span class="tw-filter-name">LIVE EVENTS</span>
+          <span class="tw-filter-arrow" aria-hidden="true">↗</span>
+        </button>
+
+        <button class="tw-events-filter"
+          type="button" data-event-filter="aaa"
+          aria-pressed="false">
+          <span class="tw-filter-number">06</span>
+          <span class="tw-filter-name">AAA</span>
+          <span class="tw-filter-arrow" aria-hidden="true">↗</span>
+        </button>
+
+        <button class="tw-events-filter"
+          type="button" data-event-filter="aew"
+          aria-pressed="false">
+          <span class="tw-filter-number">07</span>
+          <span class="tw-filter-name">AEW</span>
+          <span class="tw-filter-arrow" aria-hidden="true">↗</span>
+        </button>
+
+      </nav>
+    </section>
+
+    <section class="tw-events-results" aria-live="polite">
+
+      <header class="tw-events-results-header">
+        <div>
+          <p class="tw-events-overline" data-events-category-kicker>
+            WWE / PREMIUM LIVE EVENTS
+          </p>
+          <h2 data-events-category-title>PLE</h2>
+        </div>
+
+        <div class="tw-events-results-count">
+          <span data-events-total>—</span>
+          <small>EVENTOS</small>
+        </div>
+      </header>
+
+      <div class="tw-events-content" data-events-content>
+        <div class="tw-events-loading">
+          <span class="tw-loading-mark"></span>
+          <p>CARGANDO ARCHIVO DE EVENTOS...</p>
+        </div>
+      </div>
+
+      <p class="tw-events-empty" data-events-empty hidden>
+        NO HAY EVENTOS DISPONIBLES EN ESTA CATEGORÍA.
+      </p>
+
+    </section>
+
+    <footer class="tw-events-page-footer">
+      <span>TRIVIAS WRESTLING</span>
+      <span>EVENT ARCHIVE</span>
+      <span>EST. 2023</span>
     </footer>
 
-    <!-- SISTEMA GLOBAL -->
-    <script src="js/mi-wrestling.js" defer></script>
-    <script src="js/sound-effects.js" defer></script>
-    <script src="js/theme-rotation.js" defer></script>
+  </main>
 
-    <!-- LÓGICA EXCLUSIVA DE EVENTOS -->
-    <script src="js/pages/events.js" defer></script>
+  <footer class="footer">
+    TRIVIAS WRESTLING · EVENTS &amp; SHOWS
+  </footer>
 
 </body>
 </html>
