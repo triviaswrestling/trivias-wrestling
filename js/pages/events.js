@@ -1,484 +1,253 @@
 
-/* ==========================================================
-   TRIVIAS WRESTLING — EVENTS
-   Lector universal de eventos y shows
-   Fuentes: weekly / events / outsiders
-   ========================================================== */
-
 import { renderMatchCard } from "../components/match-card.js";
 
 const root = document.querySelector(".tw-events-page");
-const content = document.querySelector("[data-events-content]");
-
-if (root && content) {
-  const $ = (selector, parent = root) => parent.querySelector(selector);
-
-  const esc = value => String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  })[char]);
-
-  const normalize = value => String(value ?? "")
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-z0-9]/g, "");
-
-  const sources = [
-    { path: "data/events/PLE.json", key: "ple", brand: "WWE", type: "PLE" },
-    { path: "data/events/lives.json", key: "live", brand: "WWE", type: "LIVE EVENT" },
-    { path: "data/events/speciales.json", key: "specials", brand: "WWE", type: "ESPECIAL" },
-    { path: "data/events/takeovers.json", key: "takeovers", brand: "NXT", type: "TAKEOVER" },
-
-    { path: "data/weekly/raw.json", key: "weekly", brand: "RAW", type: "WEEKLY SHOW" },
-    { path: "data/weekly/smackdown.json", key: "weekly", brand: "SMACKDOWN", type: "WEEKLY SHOW" },
-    { path: "data/weekly/nxt.json", key: "nxt", brand: "NXT", type: "WEEKLY SHOW" },
-    { path: "data/weekly/AAA.json", key: "aaa", brand: "AAA", type: "WEEKLY SHOW" },
-    { path: "data/weekly/speed.json", key: "speed", brand: "SPEED", type: "WEEKLY SHOW" },
-
-    { path: "data/outsiders/AEW.json", key: "aew", brand: "AEW", type: "EVENT" },
-    { path: "data/outsiders/TNA.json", key: "tna", brand: "TNA", type: "EVENT" }
-  ];
-
-  let events = [];
-  let activeFilter = "ple";
-
-  /* --------------------------------------------------------
-     FECHAS DD/MM/YYYY
-     -------------------------------------------------------- */
-
-  function parseDate(value) {
-    if (!value) return null;
-
-    const raw = String(value).trim();
-    let day, month, year;
-
-    if (/^\d{2}\/\d{2}\/\d{4}$/.test(raw)) {
-      [day, month, year] = raw.split("/").map(Number);
-    } else if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) {
-      [year, month, day] = raw.split("-").map(Number);
-    } else {
-      const parsed = new Date(raw);
-      return Number.isNaN(parsed.getTime()) ? null : parsed;
-    }
-
-    const date = new Date(Date.UTC(year, month - 1, day));
-
-    if (
-      date.getUTCFullYear() !== year ||
-      date.getUTCMonth() !== month - 1 ||
-      date.getUTCDate() !== day
-    ) return null;
-
-    return date;
-  }
-
-  function dateLabel(value) {
-    const date = parseDate(value);
-
-    if (!date) return value || "FECHA PENDIENTE";
-
-    return new Intl.DateTimeFormat("es-AR", {
-      day: "2-digit",
-      month: "long",
-      year: "numeric",
-      timeZone: "UTC"
-    }).format(date).toUpperCase();
-  }
-
-  function dateNumber(value) {
-    return parseDate(value)?.getTime() || 0;
-  }
-
-  /* --------------------------------------------------------
-     LECTURA DE JSON
-     -------------------------------------------------------- */
-
-  async function fetchJSON(path) {
-    const response = await fetch(path, {
-      headers: { Accept: "application/json" }
-    });
-
-    if (!response.ok) {
-      throw new Error(`${path}: HTTP ${response.status}`);
-    }
-
-    const text = await response.text();
-
-    // Un archivo vacío se considera una fuente sin registros.
-    if (!text.trim()) return {};
-
-    try {
-      return JSON.parse(text);
-    } catch (error) {
-      console.warn(`[Events] JSON inválido: ${path}`, error);
-      return {};
-    }
-  }
-
-  function recordsFrom(data, source) {
-    if (!data || typeof data !== "object") return [];
-
-    // Formato de shows semanales:
-    // { "shows": { "raw-13": {...} } }
-    if (data.shows && typeof data.shows === "object") {
-      return Object.entries(data.shows).map(([id, item]) => ({
-        ...item,
-        id
-      }));
-    }
-
-    // Formato alternativo con array de eventos.
-    if (Array.isArray(data.events)) {
-      return data.events.map((item, index) => ({
-        ...item,
-        id: item.id || `${source.key}-${index + 1}`
-      }));
-    }
-
-    // Formato PLE:
-    // { "clash-in-italy-2026": {...} }
-    if (!Array.isArray(data)) {
-      const reserved = ["year", "season", "metadata", "config"];
-
-      return Object.entries(data)
-        .filter(([key, item]) =>
-          !reserved.includes(key) &&
-          item &&
-          typeof item === "object" &&
-          !Array.isArray(item)
-        )
-        .map(([id, item]) => ({
-          ...item,
-          id: item.id || id
-        }));
-    }
-
-    return data.map((item, index) => ({
-      ...item,
-      id: item.id || `${source.key}-${index + 1}`
-    }));
-  }
-
-  /* --------------------------------------------------------
-     NORMALIZACIÓN DE EVENTOS
-     -------------------------------------------------------- */
-
-  function normalizeEvent(item, source) {
-    const isWeekly = ["RAW", "SMACKDOWN", "NXT", "AAA", "SPEED"]
-      .includes(source.brand);
-
-    return {
-      ...item,
-      id: String(item.id || ""),
-      name: item.name || item.title || item.id || "EVENTO SIN NOMBRE",
-      date: item.date || item.startDate || "",
-      image: item.image || item.logo || "",
-      brand: item.brand || item.promotion || source.brand,
-      type: item.type || source.type,
-      category: source.key,
-      source: source.path,
-      road: item.road || "",
-      matches: Array.isArray(item.matches) ? item.matches : [],
-      isWeekly
-    };
-  }
-
-  /* --------------------------------------------------------
-     CARGAR TODAS LAS FUENTES
-     -------------------------------------------------------- */
-
-  async function loadEvents() {
-    const results = await Promise.all(
-      sources.map(async source => {
-        try {
-          const data = await fetchJSON(source.path);
-
-          return recordsFrom(data, source)
-            .map(item => normalizeEvent(item, source));
-        } catch (error) {
-          console.warn(`[Events] No se pudo cargar ${source.path}`, error);
-          return [];
-        }
-      })
-    );
-
-    const unique = new Map();
-
-    results.flat().forEach(event => {
-      if (!event.id) return;
-
-      // Evita duplicar un mismo registro.
-      const key = `${event.source}:${event.id}`;
-      unique.set(key, event);
-    });
-
-    events = [...unique.values()].sort((a, b) =>
-      dateNumber(b.date) - dateNumber(a.date)
-    );
-  }
-
-  /* --------------------------------------------------------
-     FILTROS
-     -------------------------------------------------------- */
-
-  function matchesFilter(event, filter) {
-    switch (filter) {
-      case "weekly":
-        return ["RAW", "SMACKDOWN"].includes(event.brand);
-
-      case "specials":
-        return event.category === "specials";
-
-      case "live":
-        return event.category === "live";
-
-      default:
-        return event.category === filter;
-    }
-  }
-
-  function filteredEvents() {
-    return events.filter(event =>
-      matchesFilter(event, activeFilter)
-    );
-  }
-
-  function filterTitle(filter) {
-    const titles = {
-      ple: "PLE",
-      weekly: "RAW / SMACKDOWN",
-      nxt: "NXT",
-      specials: "ESPECIALES",
-      live: "LIVE EVENTS",
-      aaa: "AAA",
-      aew: "AEW",
-      tna: "TNA",
-      speed: "SPEED",
-      takeovers: "NXT TAKEOVERS"
-    };
-
-    return titles[filter] || filter.toUpperCase();
-  }
-
-  function filterKicker(filter) {
-    if (filter === "ple") return "WWE / PREMIUM LIVE EVENTS";
-    if (filter === "weekly") return "WWE / WEEKLY SHOWS";
-    if (filter === "aew" || filter === "tna") return "OUTSIDER PROMOTIONS";
-    if (filter === "aaa") return "LUCHA LIBRE";
-    return "TRIVIAS WRESTLING / EVENT ARCHIVE";
-  }
-
-  /* --------------------------------------------------------
-     TARJETA DE EVENTO
-     -------------------------------------------------------- */
-
-  function eventMarkup(event) {
-    const matches = event.matches || [];
-
-    const image = event.image
-      ? `<img src="${esc(event.image)}" alt="${esc(event.name)}" loading="lazy" onerror="this.hidden=true">`
-      : "";
-
-    const matchMarkup = matches.length
-      ? matches.map(match => renderMatchCard(match, event)).join("")
-      : `
-        <div class="tw-events-empty-matches">
-          <strong>CARTELERA PENDIENTE</strong>
-          <p>Este evento todavía no tiene combates registrados.</p>
-        </div>
-      `;
-
-    return `
-      <details class="tw-event-entry" data-event-id="${esc(event.id)}">
-        <summary class="tw-event-entry__summary">
-          <span class="tw-event-entry__image">
-            ${image || `<span class="tw-event-entry__placeholder">${esc(event.name)}</span>`}
-          </span>
-
-          <span class="tw-event-entry__identity">
-            <span class="tw-event-entry__eyebrow">
-              ${esc(event.brand)} · ${esc(event.type)}
-              ${event.road ? ` · ${esc(event.road)}` : ""}
-            </span>
-
-            <strong>${esc(event.name)}</strong>
-
-            <span class="tw-event-entry__date">
-              ${esc(dateLabel(event.date))}
-            </span>
-          </span>
-
-          <span class="tw-event-entry__meta">
-            <span>${matches.length} COMBATES</span>
-            <span class="tw-event-entry__arrow">⌄</span>
-          </span>
-        </summary>
-
-        <div class="tw-event-entry__content">
-          <div class="tw-event-entry__information">
-            <div>
-              <span>EVENTO</span>
-              <strong>${esc(event.name)}</strong>
-            </div>
-
-            <div>
-              <span>FECHA</span>
-              <strong>${esc(dateLabel(event.date))}</strong>
-            </div>
-
-            <div>
-              <span>MARCA</span>
-              <strong>${esc(event.brand)}</strong>
-            </div>
-
-            <div>
-              <span>ROAD</span>
-              <strong>${esc(event.road || "—")}</strong>
-            </div>
-          </div>
-
-          <section class="tw-event-matches">
-            <header class="tw-event-matches__heading">
-              <div>
-                <span>CARD ARCHIVE</span>
-                <h3>MATCH CARD</h3>
-              </div>
-              <span>${matches.length} COMBATES</span>
-            </header>
-
-            ${matchMarkup}
-          </section>
-        </div>
-      </details>
-    `;
-  }
-
-  /* --------------------------------------------------------
-     RENDER DEL CATÁLOGO
-     -------------------------------------------------------- */
-
-  function render() {
-    const selected = filteredEvents();
-
-    const kicker = $("[data-events-category-kicker]");
-    const title = $("[data-events-category-title]");
-    const total = $("[data-events-total]");
-    const empty = $("[data-events-empty]");
-
-    if (kicker) kicker.textContent = filterKicker(activeFilter);
-    if (title) title.textContent = filterTitle(activeFilter);
-    if (total) total.textContent = selected.length;
-
-    if (empty) empty.hidden = selected.length > 0;
-
-    content.innerHTML = selected.length
-      ? `<div class="tw-events-list">${selected.map(eventMarkup).join("")}</div>`
-      : "";
-
-    root.querySelectorAll("[data-event-filter]").forEach(button => {
-      const active = button.dataset.eventFilter === activeFilter;
-
-      button.classList.toggle("is-active", active);
-      button.setAttribute("aria-pressed", String(active));
-    });
-  }
-
-  /* --------------------------------------------------------
-     TEMA
-     -------------------------------------------------------- */
-
-  function applyTheme(theme) {
-    const next = theme === "light" ? "light" : "dark";
-
-    document.documentElement.dataset.eventsTheme = next;
-
-    try {
-      localStorage.setItem("tw-events-theme", next);
-    } catch (_) {}
-
-    const dark = next === "dark";
-    const icon = $("[data-events-theme-icon]");
-    const label = $("[data-events-theme-label]");
-
-    if (icon) icon.textContent = dark ? "☼" : "☾";
-    if (label) label.textContent = dark ? "CLARO" : "OSCURO";
-
-    const button = $("[data-events-theme-toggle]");
-
-    if (button) {
-      button.setAttribute(
-        "aria-label",
-        dark ? "Cambiar a modo claro" : "Cambiar a modo oscuro"
-      );
-    }
-  }
-
-  function initTheme() {
-    let saved = "dark";
-
-    try {
-      saved = localStorage.getItem("tw-events-theme") || "dark";
-    } catch (_) {}
-
-    applyTheme(saved);
-  }
-
-  /* --------------------------------------------------------
-     INTERACCIONES
-     -------------------------------------------------------- */
-
-  root.addEventListener("click", event => {
-    const filterButton = event.target.closest("[data-event-filter]");
-
-    if (filterButton) {
-      activeFilter = filterButton.dataset.eventFilter;
-      render();
-      return;
-    }
-
-    if (event.target.closest("[data-events-theme-toggle]")) {
-      const current = document.documentElement.dataset.eventsTheme;
-      applyTheme(current === "dark" ? "light" : "dark");
-    }
-  });
-
-  /* --------------------------------------------------------
-     INICIO
-     -------------------------------------------------------- */
-
-  async function init() {
-    initTheme();
-
-    content.innerHTML = `
-      <div class="tw-events-loading">
-        <span class="tw-loading-mark"></span>
-        <p>CARGANDO ARCHIVO DE EVENTOS...</p>
-      </div>
-    `;
-
-    try {
-      await loadEvents();
-
-      console.info(
-        `[Trivias Wrestling] ${events.length} eventos cargados desde ${sources.length} JSON.`
-      );
-
-      render();
-    } catch (error) {
-      console.error("[Events]", error);
-
-      content.innerHTML = `
-        <div class="tw-events-error">
-          <strong>NO SE PUDO CARGAR EVENTS</strong>
-          <p>${esc(error.message || error)}</p>
-        </div>
-      `;
-    }
-  }
-
-  init();
+if (!root) throw new Error("Events: no se encontró el contenedor.");
+
+const $ = (s,p=root) => p.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm = v => String(v ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+
+const SOURCES = [
+{path:"data/events/PLE.json",key:"ple",brand:"WWE",type:"PLE"},
+{path:"data/events/lives.json",key:"live",brand:"WWE",type:"LIVE EVENT"},
+{path:"data/events/speciales.json",key:"specials",brand:"WWE",type:"ESPECIAL"},
+{path:"data/events/takeovers.json",key:"takeovers",brand:"NXT",type:"TAKEOVER"},
+{path:"data/weekly/raw.json",key:"weekly",brand:"RAW",type:"WEEKLY SHOW"},
+{path:"data/weekly/smackdown.json",key:"weekly",brand:"SMACKDOWN",type:"WEEKLY SHOW"},
+{path:"data/weekly/nxt.json",key:"nxt",brand:"NXT",type:"WEEKLY SHOW"},
+{path:"data/weekly/AAA.json",key:"aaa",brand:"AAA",type:"WEEKLY SHOW"},
+{path:"data/weekly/speed.json",key:"speed",brand:"SPEED",type:"WEEKLY SHOW"},
+{path:"data/outsiders/AEW.json",key:"aew",brand:"AEW",type:"EVENT"},
+{path:"data/outsiders/TNA.json",key:"tna",brand:"TNA",type:"EVENT"}
+];
+
+const TITLES = {
+ple:"PLE",weekly:"RAW / SMACKDOWN",nxt:"NXT",specials:"ESPECIALES",
+live:"LIVE EVENTS",aaa:"AAA",aew:"AEW",speed:"SPEED",
+takeovers:"NXT TAKEOVERS",tna:"TNA"
+};
+
+const catalog = $("[data-catalog-view]");
+const searchPanel = $("[data-search-panel]");
+const detailPanel = $("[data-detail-panel]");
+const results = $("[data-events-content]");
+const detail = $("[data-event-detail-content]");
+const search = $("[data-event-search]");
+const year = $("[data-event-year]");
+const saga = $("[data-event-saga]");
+
+let events = [];
+let category = "ple";
+let currentTheme = "dark";
+
+function parseDate(value) {
+if(!value) return null;
+const raw=String(value).trim();
+let d,m,y;
+if(/^\d{2}\/\d{2}\/\d{4}$/.test(raw)) [d,m,y]=raw.split("/").map(Number);
+else if(/^\d{4}-\d{2}-\d{2}$/.test(raw)) [y,m,d]=raw.split("-").map(Number);
+else {const date=new Date(raw);return isNaN(date)?null:date;}
+const date=new Date(Date.UTC(y,m-1,d));
+return date.getUTCFullYear()===y&&date.getUTCMonth()===m-1&&date.getUTCDate()===d?date:null;
 }
+
+function dateNumber(v){return parseDate(v)?.getTime()||0;}
+function getYear(e){return parseDate(e.date)?.getUTCFullYear().toString()||"";}
+function dateLabel(v){
+const d=parseDate(v);
+return d?new Intl.DateTimeFormat("es-AR",{day:"2-digit",month:"long",year:"numeric",timeZone:"UTC"}).format(d).toUpperCase():v||"FECHA PENDIENTE";
+}
+
+function recordsFrom(data,source){
+if(!data||typeof data!=="object") return [];
+if(data.shows&&typeof data.shows==="object")
+return Object.entries(data.shows).map(([id,item])=>({...item,id:item.id||id}));
+if(Array.isArray(data.events))
+return data.events.map((item,i)=>({...item,id:item.id||`${source.key}-${i+1}`}));
+if(Array.isArray(data))
+return data.map((item,i)=>({...item,id:item.id||`${source.key}-${i+1}`}));
+return Object.entries(data)
+.filter(([key,item])=>!["year","season","metadata","config"].includes(key)&&item&&typeof item==="object"&&!Array.isArray(item))
+.map(([id,item])=>({...item,id:item.id||id}));
+}
+
+async function loadSource(source){
+try{
+const response=await fetch(source.path,{headers:{Accept:"application/json"}});
+if(!response.ok) throw new Error(`${source.path}: HTTP ${response.status}`);
+const data=await response.json();
+return recordsFrom(data,source).map(item=>({
+...item,
+id:String(item.id||""),
+name:item.name||item.title||item.id||"EVENTO SIN NOMBRE",
+date:item.date||item.startDate||"",
+image:item.image||item.logo||"",
+brand:item.brand||item.promotion||source.brand,
+type:item.type||source.type,
+category:source.key,
+source:source.path,
+road:item.road||"",
+saga:item.saga||item.series||item.road||"",
+matches:Array.isArray(item.matches)?item.matches:[]
+}));
+}catch(error){
+console.warn("[Events]",error);
+return [];
+}
+}
+
+async function loadEvents(){
+const loaded=await Promise.all(SOURCES.map(loadSource));
+const unique=new Map();
+loaded.flat().forEach(e=>{if(e.id)unique.set(`${e.source}:${e.id}`,e);});
+events=[...unique.values()].sort((a,b)=>dateNumber(b.date)-dateNumber(a.date));
+}
+
+function categoryEvents(){
+return events.filter(e=>{
+if(category==="weekly") return ["RAW","SMACKDOWN"].includes(String(e.brand).toUpperCase());
+return e.category===category;
+});
+}
+
+function populateFilters(){
+const list=categoryEvents();
+const years=[...new Set(list.map(getYear).filter(Boolean))].sort((a,b)=>Number(b)-Number(a));
+const sagas=[...new Set(list.map(e=>e.saga).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"es"));
+year.innerHTML='<option value="all">TODOS</option>'+years.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join("");
+saga.innerHTML='<option value="all">TODAS</option>'+sagas.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join("");
+search.value="";
+}
+
+function filteredEvents(){
+const q=norm(search.value);
+return categoryEvents().filter(e=>{
+const text=norm([e.name,e.brand,e.road,e.saga,e.type,e.date,e.id].join(" "));
+return (!q||text.includes(q))&&(year.value==="all"||getYear(e)===year.value)&&(saga.value==="all"||e.saga===saga.value);
+});
+}
+
+function eventCard(e,index){
+const image=e.image?`<img src="${esc(e.image)}" alt="${esc(e.name)}" loading="lazy" onerror="this.remove()">`:"";
+return `
+<button class="tw-event-result-card" type="button" data-open-event="${esc(e.id)}" data-source="${esc(e.source)}">
+<span class="tw-result-image">${image}<span>${esc(e.brand)}</span></span>
+<span class="tw-result-info">
+<small>${esc(e.brand)} · ${esc(e.type)}</small>
+<strong>${esc(e.name)}</strong>
+<time>${esc(dateLabel(e.date))}</time>
+</span>
+<span class="tw-result-meta"><small>${e.matches.length} COMBATES</small><b>↗</b></span>
+</button>`;
+}
+
+function renderResults(){
+const list=filteredEvents();
+$("[data-events-total]").textContent=`${list.length} EVENTOS`;
+results.innerHTML=list.length?list.map(eventCard).join(""):'<div class="tw-no-results">NO SE ENCONTRARON EVENTOS.</div>';
+}
+
+function openSearch(next){
+category=next;
+$("[data-search-title]").textContent=TITLES[next]||next.toUpperCase();
+populateFilters();
+renderResults();
+catalog.classList.add("is-hidden");
+searchPanel.classList.add("is-active");
+searchPanel.setAttribute("aria-hidden","false");
+detailPanel.classList.remove("is-active");
+window.scrollTo(0,0);
+setTimeout(()=>search.focus({preventScroll:true}),420);
+}
+
+function backCatalog(){
+searchPanel.classList.remove("is-active");
+detailPanel.classList.remove("is-active");
+catalog.classList.remove("is-hidden");
+searchPanel.setAttribute("aria-hidden","true");
+detailPanel.setAttribute("aria-hidden","true");
+window.scrollTo(0,0);
+}
+
+function openEvent(e){
+const image=e.image?`<img src="${esc(e.image)}" alt="${esc(e.name)}" onerror="this.remove()">`:"";
+const cards=e.matches.length
+?e.matches.map((m,i)=>renderMatchCard(m,{...e,name:e.name,date:m.date||e.date,position:m.position||`COMBATE ${i+1}`})).join("")
+:'<div class="tw-no-results">CARTELERA PENDIENTE</div>';
+
+detail.innerHTML=`
+<section class="tw-event-hero">
+<div class="tw-hero-image">${image}<span>${esc(e.brand)}</span></div>
+<div class="tw-hero-copy">
+<p class="tw-events-overline">${esc(e.brand)} · ${esc(e.type)} ${e.road?"· "+esc(e.road):""}</p>
+<h1>${esc(e.name)}</h1>
+<time>${esc(dateLabel(e.date))}</time>
+<p>${e.matches.length} COMBATES</p>
+</div>
+</section>
+<section class="tw-event-information">
+<div><small>EVENTO</small><strong>${esc(e.name)}</strong></div>
+<div><small>FECHA</small><strong>${esc(dateLabel(e.date))}</strong></div>
+<div><small>MARCA</small><strong>${esc(e.brand)}</strong></div>
+<div><small>ROAD / SAGA</small><strong>${esc(e.road||e.saga||"—")}</strong></div>
+</section>
+<section class="tw-event-match-section">
+<header><div><small>CARD ARCHIVE</small><h2>MATCH CARD</h2></div><span>${e.matches.length} COMBATES</span></header>
+<div class="tw-event-matches">${cards}</div>
+<p class="tw-scroll-hint">← DESLIZÁ PARA VER TODOS LOS COMBATES →</p>
+</section>
+<section class="tw-event-timelines">
+<small>EVENT HISTORY</small><h2>CRONOLOGÍAS</h2>
+<div class="tw-timeline-content">La conexión de los linajes se incorporará usando los registros reales de campeonatos y luchadores.</div>
+</section>`;
+$("[data-detail-counter]").textContent=`${String(categoryEvents().indexOf(e)+1).padStart(2,"0")} / EVENT`;
+searchPanel.classList.remove("is-active");
+detailPanel.classList.add("is-active");
+detailPanel.setAttribute("aria-hidden","false");
+searchPanel.setAttribute("aria-hidden","true");
+window.scrollTo(0,0);
+}
+
+function applyTheme(theme){
+currentTheme=theme==="light"?"light":"dark";
+document.documentElement.dataset.eventsTheme=currentTheme;
+try{localStorage.setItem("tw-events-theme",currentTheme);}catch(_){}
+const dark=currentTheme==="dark";
+$("[data-events-theme-icon]").textContent=dark?"☼":"☾";
+$("[data-events-theme-label]").textContent=dark?"CLARO":"OSCURO";
+}
+
+root.addEventListener("click",event=>{
+const filter=event.target.closest("[data-event-filter]");
+if(filter){openSearch(filter.dataset.eventFilter);return;}
+if(event.target.closest("[data-back-catalog]")){backCatalog();return;}
+if(event.target.closest("[data-back-search]")){
+detailPanel.classList.remove("is-active");
+searchPanel.classList.add("is-active");
+detailPanel.setAttribute("aria-hidden","true");
+searchPanel.setAttribute("aria-hidden","false");
+return;
+}
+const button=event.target.closest("[data-open-event]");
+if(button){
+const found=events.find(e=>e.id===button.dataset.openEvent&&e.source===button.dataset.source);
+if(found)openEvent(found);
+return;
+}
+if(event.target.closest("[data-events-theme-toggle]"))
+applyTheme(currentTheme==="dark"?"light":"dark");
+});
+
+search.addEventListener("input",renderResults);
+year.addEventListener("change",renderResults);
+saga.addEventListener("change",renderResults);
+
+try{applyTheme(localStorage.getItem("tw-events-theme")||"dark");}
+catch(_){applyTheme("dark");}
+
+results.innerHTML='<div class="tw-no-results">CARGANDO ARCHIVO...</div>';
+loadEvents().then(()=>{
+console.info(`[Events] ${events.length} eventos cargados.`);
+renderResults();
+});
