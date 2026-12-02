@@ -119,10 +119,10 @@ const BRAND_ERAS = {
   RAW: [
     {
       from:"01/01/2023",
-      to:"07/06/2023",
+      to:"07/06/2025",
 
-      backgroundDesktop:"",
-      backgroundMobile:"",
+      backgroundDesktop:"images/RAW_Netflix.jpg",
+      backgroundMobile:"images/RAW_Netflix.jpg",
 
       overlayDesktop:"",
       overlayMobile:"",
