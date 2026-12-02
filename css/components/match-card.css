@@ -903,3 +903,201 @@
     font-size: clamp(38px, 10vw, 52px);
   }
 }
+
+/* ==========================================
+   TRIVIAS WRESTLING — MATCH CARD FINAL
+   ========================================== */
+
+/* LIENZO */
+.tw-match-card__visual {
+  background-color: #090909;
+  background-image:
+    var(--mc-bg-desktop, none);
+  background-position: var(--mc-bg-position-desktop, center);
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+/* CABECERA */
+.tw-match-card__header {
+  z-index: 16;
+}
+
+.tw-match-card__championship {
+  top: 13%;
+  z-index: 16;
+  max-width: 92%;
+  width: max-content;
+  font-size: clamp(20px, 2.7vw, 35px);
+  line-height: 1.05;
+  padding: 6px 14px;
+}
+
+/* RENDERS */
+.tw-match-card__participants {
+  top: 22%;
+  bottom: 0;
+  z-index: 6;
+  overflow: visible;
+}
+
+.tw-match-person {
+  overflow: visible;
+}
+
+.tw-match-person__portrait {
+  overflow: visible;
+}
+
+.tw-match-person__portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  border-radius: 10px 10px 0 0;
+  filter:
+    drop-shadow(0 5px 5px #000b)
+    drop-shadow(0 0 3px #ffffff20);
+}
+
+/* NOMBRES */
+.tw-match-person__name {
+  z-index: 11;
+  bottom: 3%;
+  width: 100%;
+  font-size: clamp(21px, 2.7vw, 34px);
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 3px 7px #000;
+}
+
+/* OVERLAY PERSONALIZADO */
+.tw-match-overlay {
+  position: absolute;
+  z-index: 9;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.tw-match-overlay img {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+
+/* LOGO */
+.tw-match-brand-panel {
+  z-index: 12;
+  height: 27%;
+}
+
+.tw-match-brand-logo-wrap {
+  top: 3%;
+  height: 59%;
+}
+
+.tw-match-brand-logo {
+  max-width: 80%;
+  object-fit: contain;
+}
+
+/* MARCADOR */
+.tw-match-score-marker {
+  z-index: 14;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 39%;
+}
+
+.tw-match-score-marker strong {
+  font-size: clamp(40px, 5vw, 65px);
+  font-weight: 900;
+  letter-spacing: .08em;
+  line-height: .9;
+}
+
+/* ==========================================
+   MOBILE — 4:5
+   ========================================== */
+
+@media (max-width: 700px) {
+
+  .tw-match-card__visual {
+    aspect-ratio: 4 / 5;
+    background-image: var(
+      --mc-bg-mobile,
+      var(--mc-bg-desktop, none)
+    );
+    background-position:
+      var(--mc-bg-position-mobile, center);
+    background-size: cover;
+    background-repeat: no-repeat;
+  }
+
+  .tw-match-card__header {
+    padding: 4%;
+  }
+
+  .tw-match-card__eyebrow {
+    font-size: clamp(27px, 7vw, 39px);
+  }
+
+  .tw-match-card__championship {
+    top: 16%;
+    max-width: 94%;
+    font-size: clamp(18px, 4.8vw, 27px);
+    line-height: 1.05;
+  }
+
+  .tw-match-card__participants {
+    top: 22%;
+    bottom: 0;
+  }
+
+  /* ONE ON ONE */
+  .tw-match-card.is-singles .tw-match-person {
+    width: 64%;
+    height: 100%;
+  }
+
+  .tw-match-card.is-singles .tw-match-person:first-child {
+    left: 32%;
+  }
+
+  .tw-match-card.is-singles .tw-match-person:last-child {
+    left: 68%;
+  }
+
+  .tw-match-card.is-singles .tw-match-person__name {
+    bottom: 3%;
+    font-size: clamp(19px, 5vw, 28px);
+  }
+
+  /* LOGO Y RESULTADO */
+  .tw-match-brand-panel {
+    height: 27%;
+  }
+
+  .tw-match-brand-logo-wrap {
+    top: 3%;
+    height: 59%;
+  }
+
+  .tw-match-brand-logo {
+    max-width: 85%;
+  }
+
+  .tw-match-score-marker {
+    height: 39%;
+  }
+
+  .tw-match-score-marker strong {
+    font-size: clamp(40px, 10vw, 55px);
+  }
+}
