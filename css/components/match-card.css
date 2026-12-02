@@ -1,13 +1,12 @@
 
 /* ==========================================================
    TRIVIAS WRESTLING — UNIVERSAL MATCH CARD
-   PC 16:9 | MOBILE 4:5
+   DESKTOP 16:9 | MOBILE 4:5
    ========================================================== */
 
 .tw-match-card {
   --mc-accent:#d62828;
-  --mc-secondary:#fff;
-  --mc-gray:#aaa;
+  --mc-gray:#a9aaad;
   --mc-dark:#111;
 
   position:relative;
@@ -19,10 +18,9 @@
   min-width:0;
   overflow:hidden;
 
-  border:1px solid var(--mc-accent);
-  background:#090909;
   color:#fff;
-
+  background:#090909;
+  border:1px solid var(--mc-accent);
   box-shadow:0 10px 28px #0007;
 }
 
@@ -41,38 +39,32 @@
   background-color:var(--mc-dark);
 
   background-image:
-    linear-gradient(
-      180deg,
-      #0002 0%,
-      transparent 45%,
-      #0002 100%
-    ),
-    var(
-      --mc-bg-desktop,
-      radial-gradient(ellipse at center,#343434,#090909 75%)
-    );
+    linear-gradient(180deg,#0002,transparent 55%,#0002),
+    var(--mc-bg-desktop,radial-gradient(ellipse,#343434,#090909 75%));
 
-  background-position:var(--mc-bg-position-desktop,center);
+  background-position:
+    center,
+    var(--mc-bg-position-desktop,center);
+
   background-size:cover;
   background-repeat:no-repeat;
 }
 
-/* Profundidad general */
+/* Sombra ambiental */
 
 .tw-match-card__visual::before {
   content:"";
   position:absolute;
   z-index:2;
   inset:0;
-
   pointer-events:none;
 
   background:linear-gradient(
     180deg,
-    #0005 0%,
-    transparent 28%,
-    transparent 65%,
-    #0005 100%
+    #0006 0%,
+    transparent 25%,
+    transparent 67%,
+    #0004 100%
   );
 }
 
@@ -83,7 +75,6 @@
 .tw-match-card__header {
   position:absolute;
   z-index:20;
-
   top:0;
   left:0;
   right:0;
@@ -95,8 +86,8 @@
 
   padding:3% 4%;
 
-  pointer-events:none;
   text-transform:uppercase;
+  pointer-events:none;
 }
 
 .tw-match-card__heading {
@@ -138,7 +129,7 @@
 
 .tw-match-card__championship {
   position:absolute;
-  z-index:19;
+  z-index:20;
 
   top:16%;
   left:50%;
@@ -162,20 +153,20 @@
 }
 
 /* ==========================================================
-   PARTICIPANTES
+   RENDERS
    ========================================================== */
 
 .tw-match-card__participants {
   position:absolute;
   z-index:5;
-
   inset:0;
+
   overflow:hidden;
+  pointer-events:none;
 }
 
 .tw-match-person {
   position:absolute;
-
   top:0;
   bottom:0;
 
@@ -193,11 +184,7 @@
   display:flex;
   align-items:flex-end;
   justify-content:center;
-
-  pointer-events:none;
 }
-
-/* Contenedor del render */
 
 .tw-match-person__portrait {
   position:absolute;
@@ -212,31 +199,26 @@
   -webkit-mask-image:linear-gradient(
     to bottom,
     #000 0%,
-    #000 84%,
+    #000 86%,
     transparent 100%
   );
 
   mask-image:linear-gradient(
     to bottom,
     #000 0%,
-    #000 84%,
+    #000 86%,
     transparent 100%
   );
 }
 
-/*
-  IMPORTANTE:
-  No utilizar object-fit:cover.
-  El render mantiene todo su ancho original.
-  El recorte es vertical.
-*/
+/* Renders originales 3:4 */
 
 .tw-match-person__portrait img {
   display:block;
 
   width:100%;
-  height:auto;
-  max-height:100%;
+  height:100%;
+  max-width:none;
 
   object-fit:contain;
   object-position:center bottom;
@@ -245,7 +227,7 @@
     drop-shadow(0 3px 5px #000b)
     drop-shadow(0 0 7px #0005);
 
-  border-radius:7px 7px 0 0;
+  border-radius:8px 8px 0 0;
 }
 
 /* ==========================================================
@@ -254,7 +236,6 @@
 
 .tw-match-card.is-singles .tw-match-person {
   width:58%;
-  height:100%;
 }
 
 .tw-match-card.is-singles .tw-match-person:first-child {
@@ -274,7 +255,7 @@
   z-index:8;
 
   left:50%;
-  bottom:25%;
+  bottom:23%;
 
   width:100%;
   max-width:100%;
@@ -293,12 +274,13 @@
     0 2px 4px #000,
     0 0 8px #000;
 
-  overflow-wrap:anywhere;
-  word-break:normal;
+  white-space:normal;
+  overflow-wrap:break-word;
 }
 
 /* ==========================================================
    MULTI-PERSON
+   TRIPLE / FATAL 4 / FIVE / SIX
    SIN VS
    ========================================================== */
 
@@ -306,15 +288,12 @@
   width:calc(
     100% / var(--person-total) * 1.2
   );
-  height:100%;
 }
 
 .tw-match-card.is-multi-participant .tw-match-person__name {
-  bottom:25%;
+  bottom:23%;
   font-size:clamp(9px,1.4vw,17px);
 }
-
-/* Cinco, seis y más */
 
 .tw-match-card.is-five-way .tw-match-person,
 .tw-match-card.is-six-way .tw-match-person,
@@ -351,7 +330,6 @@
 
   min-width:65px;
   min-height:46px;
-
   padding:6px 14px;
 
   border:1px solid var(--mc-accent);
@@ -367,6 +345,7 @@
 
 /* ==========================================================
    EQUIPOS
+   SOLO NOMBRE REAL DEL EQUIPO
    ========================================================== */
 
 .tw-match-team-label {
@@ -398,81 +377,13 @@
 }
 
 /* ==========================================================
-   PANEL GRIS
-   ========================================================== */
-
-.tw-match-brand-panel {
-  position:absolute;
-  z-index:9;
-
-  left:0;
-  right:0;
-  bottom:0;
-
-  height:25%;
-
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-
-  background:linear-gradient(
-    180deg,
-    color-mix(in srgb,var(--mc-gray) 85%,transparent),
-    color-mix(in srgb,var(--mc-gray) 94%,transparent)
-  );
-
-  border-top:1px solid #ffffff70;
-}
-
-/* ==========================================================
-   LOGO
-   ========================================================== */
-
-.tw-match-brand-logo-wrap {
-  display:flex;
-  align-items:center;
-  justify-content:center;
-
-  width:100%;
-  height:100%;
-
-  padding:2% 8%;
-}
-
-.tw-match-brand-logo {
-  display:block;
-
-  width:auto;
-  max-width:75%;
-  height:100%;
-
-  object-fit:contain;
-  object-position:center;
-}
-
-.tw-match-brand-fallback {
-  display:grid;
-  place-items:center;
-
-  color:#fff;
-
-  font:900 clamp(25px,4vw,55px)/.9
-    "Barlow Condensed",Impact,sans-serif;
-
-  letter-spacing:.04em;
-  text-shadow:0 2px 4px #0008;
-}
-
-/* ==========================================================
-   OVERLAY WEBP
-   TU CAPA TRANSPARENTE
+   OVERLAY TRANSPARENTE
+   CAPA COMPLETA 16:9 / 4:5
    ========================================================== */
 
 .tw-match-overlay {
   position:absolute;
-  z-index:13;
-
+  z-index:10;
   inset:0;
 
   display:block;
@@ -495,13 +406,89 @@
 }
 
 /* ==========================================================
+   PANEL DE MARCA
+   TRANSPARENTE: EL GRIS LO PONE TU OVERLAY
+   ========================================================== */
+
+.tw-match-brand-panel {
+  position:absolute;
+  z-index:15;
+
+  left:0;
+  right:0;
+  bottom:0;
+
+  height:25%;
+
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+
+  background:transparent;
+  border:0;
+
+  pointer-events:none;
+}
+
+/* ==========================================================
+   LOGO
+   ========================================================== */
+
+.tw-match-brand-logo-wrap {
+  position:absolute;
+
+  top:0;
+  left:0;
+  right:0;
+
+  width:100%;
+  height:67%;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  padding:2% 8%;
+}
+
+.tw-match-brand-logo {
+  display:block;
+
+  width:auto;
+  max-width:75%;
+  height:100%;
+
+  object-fit:contain;
+  object-position:center;
+
+  filter:drop-shadow(0 2px 4px #0007);
+}
+
+.tw-match-brand-fallback {
+  display:grid;
+  place-items:center;
+
+  width:100%;
+  height:100%;
+
+  color:#fff;
+
+  font:900 clamp(25px,4vw,55px)/.9
+    "Barlow Condensed",Impact,sans-serif;
+
+  letter-spacing:.04em;
+  text-shadow:0 2px 4px #0008;
+}
+
+/* ==========================================================
    RESULTADO
-   SOBRE LA ZONA TONIGHT / NETFLIX
+   POSICIÓN TONIGHT / NETFLIX
    ========================================================== */
 
 .tw-match-score-marker {
   position:absolute;
-  z-index:16;
+  z-index:17;
 
   left:0;
   right:0;
@@ -512,13 +499,12 @@
   justify-content:center;
 
   width:100%;
-  height:9%;
+  height:27%;
 
   padding:0 5%;
 
   background:transparent;
   border:0;
-  box-shadow:none;
 
   color:#fff;
   text-align:center;
@@ -705,16 +691,19 @@
         --mc-bg-mobile,
         var(
           --mc-bg-desktop,
-          radial-gradient(ellipse at center,#343434,#090909 75%)
+          radial-gradient(ellipse,#343434,#090909 75%)
         )
       );
 
-    background-position:var(--mc-bg-position-mobile,center);
+    background-position:
+      center,
+      var(--mc-bg-position-mobile,center);
+
     background-size:cover;
   }
 
   .tw-match-card__header {
-    padding:4% 4%;
+    padding:4%;
   }
 
   .tw-match-card__heading {
@@ -733,13 +722,13 @@
   .tw-match-card__championship {
     top:15%;
     font-size:12px;
+    max-width:90%;
   }
 
-  /* Dos renders sin recorte horizontal. */
+  /* ONE ON ONE */
 
   .tw-match-card.is-singles .tw-match-person {
     width:61%;
-    height:100%;
   }
 
   .tw-match-card.is-singles .tw-match-person:first-child {
@@ -750,16 +739,8 @@
     left:73%;
   }
 
-  .tw-match-person__portrait img {
-    width:100%;
-    height:auto;
-    max-height:100%;
-    object-fit:contain;
-    object-position:center bottom;
-  }
-
   .tw-match-card.is-singles .tw-match-person__name {
-    bottom:25%;
+    bottom:23%;
     font-size:clamp(14px,4vw,22px);
   }
 
@@ -772,7 +753,7 @@
     font-size:25px;
   }
 
-  /* Triple Threat y Fatal 4-Way. */
+  /* TRIPLE THREAT / FATAL 4-WAY */
 
   .tw-match-card.is-multi-participant .tw-match-person {
     width:calc(
@@ -782,11 +763,11 @@
 
   .tw-match-card.is-triple-threat .tw-match-person__name,
   .tw-match-card.is-fatal-four-way .tw-match-person__name {
-    bottom:25%;
+    bottom:23%;
     font-size:clamp(10px,2.9vw,15px);
   }
 
-  /* Cinco, seis y siete. */
+  /* CINCO / SEIS / SIETE */
 
   .tw-match-card.is-five-way .tw-match-person,
   .tw-match-card.is-six-way .tw-match-person,
@@ -801,7 +782,7 @@
   .tw-match-card.is-six-way .tw-match-person__name,
   .tw-match-card.is-seven-way .tw-match-person__name,
   .tw-match-card.is-multi-way .tw-match-person__name {
-    bottom:25%;
+    bottom:23%;
     font-size:clamp(8px,2.1vw,12px);
   }
 
@@ -816,6 +797,7 @@
   }
 
   .tw-match-brand-logo-wrap {
+    height:67%;
     padding:2% 7%;
   }
 
@@ -829,7 +811,7 @@
 
   .tw-match-score-marker {
     bottom:3%;
-    height:9%;
+    height:27%;
   }
 
   .tw-match-score-marker strong {
