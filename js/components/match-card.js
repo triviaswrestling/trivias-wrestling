@@ -148,10 +148,10 @@ const BRAND_ERAS = {
       backgroundDesktop:"images/RAW_Netflix.jpg",
       backgroundMobile:"images/RAW_Netflix.jpg",
 
-      overlayDesktop:"images/RAW_Netflix.jpg",
-      overlayMobile:"images/RAW_Netflix.jpg",
+      overlayDesktop:"",
+      overlayMobile:"",
 
-      logo:"images/RAW_Netflix.jpg",
+      logo:"",
 
       positionDesktop:"center center",
       positionMobile:"center center"
