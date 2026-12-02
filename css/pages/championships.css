@@ -1,3 +1,210 @@
+/* =========================================================================
+   TRIVIAS WRESTLING — CHAMPIONSHIPS
+   Lenguaje visual alineado con TEAMS: tarjetas plateadas, marcos rectos,
+   botones cuadrados y ficha fullscreen que entra desde la derecha.
+   ========================================================================= */
+
+body[data-page="championships"] {
+  --champ-bg:#090909;
+  --champ-text:#f3f3f3;
+  --champ-muted:#a7a7a7;
+  --champ-line:#3a3a3a;
+  --champ-card:#d8d8d8;
+  --champ-card-footer:#dedede;
+  --champ-card-ink:#101010;
+  --champ-control:#171717;
+  --champ-control-line:#666;
+  background:var(--champ-bg);
+  color:var(--champ-text);
+  transition:background-color .2s ease,color .2s ease;
+}
+html[data-championships-theme="light"] body[data-page="championships"] {
+  --champ-bg:#f4f4f4;
+  --champ-text:#151515;
+  --champ-muted:#666;
+  --champ-line:#c9c9c9;
+  --champ-control:#fff;
+  --champ-control-line:#aaa;
+  color-scheme:light;
+}
+.tw-championships-page,.tw-championships-page *,.tw-champ-detail,.tw-champ-detail * { box-sizing:border-box; }
+body[data-page="championships"] { -webkit-tap-highlight-color:transparent; }
+body[data-page="championships"] .site-main { width:min(calc(100% - 56px),1180px); padding:34px 0 76px; }
+.tw-championships-header { display:flex; align-items:flex-end; justify-content:space-between; gap:24px; margin:0 0 30px; }
+.tw-championships-kicker { margin:0 0 8px; color:var(--champ-muted); font:800 10px/1.2 Inter,sans-serif; letter-spacing:1.5px; }
+.tw-championships-kicker span { padding:0 7px; color:#999; }
+.tw-championships-heading h1 { margin:0; color:var(--champ-text); font:900 clamp(38px,5.8vw,68px)/.9 "Barlow Condensed",Impact,sans-serif; letter-spacing:-.7px; }
+.tw-championships-heading h1 span { font-style:italic; }
+.tw-championships-subtitle { margin:9px 0 0; color:var(--champ-muted); font:700 10px/1.3 Inter,sans-serif; letter-spacing:1.7px; }
+
+.tw-theme-toggle,.tw-detail-theme {
+  display:inline-flex; align-items:center; justify-content:center; gap:9px; min-width:105px; min-height:38px;
+  padding:0 12px; border:1px solid var(--champ-control-line); border-radius:0; background:var(--champ-control);
+  color:var(--champ-text); font:800 9px Inter,sans-serif; letter-spacing:.9px; cursor:pointer;
+}
+.tw-theme-icon { font-size:17px; line-height:1; }
+
+.tw-championships-tools { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin:0 0 18px; padding:13px 0; border-top:1px solid var(--champ-line); border-bottom:1px solid var(--champ-line); }
+.tw-championships-search-wrap { display:flex; align-items:center; gap:9px; width:min(100%,260px); min-height:38px; padding:0 11px; border:1px solid var(--champ-control-line); background:var(--champ-control); color:var(--champ-muted); }
+.tw-search-symbol { font-size:22px; line-height:1; transform:rotate(-20deg); }
+.tw-championships-search-wrap input { width:100%; min-width:0; border:0; outline:0; background:transparent; color:var(--champ-text); font:700 10px Inter,sans-serif; letter-spacing:.8px; }
+.tw-championships-search-wrap input::placeholder { color:var(--champ-muted); opacity:1; }
+.tw-champ-status-filters,.tw-champ-category-filters { display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:7px; }
+.tw-champ-status-filters button,.tw-champ-category-filters button {
+  min-height:34px; padding:0 12px; border:1px solid var(--champ-control-line); border-radius:0;
+  background:var(--champ-control); color:var(--champ-text); font:800 9px Inter,sans-serif; letter-spacing:.55px; cursor:pointer;
+}
+.tw-champ-status-filters button:hover,.tw-champ-category-filters button:hover,
+.tw-champ-status-filters button.is-active,.tw-champ-category-filters button.is-active {
+  background:#d7d7d7; border-color:#aaa; color:#111;
+}
+.tw-championships-count { min-height:12px; margin:0 0 18px; color:var(--champ-muted); font:700 9px Inter,sans-serif; letter-spacing:1px; }
+
+.tw-championships-featured { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:30px; margin:0 0 48px; }
+.tw-championships-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); column-gap:34px; row-gap:38px; align-items:start; }
+.tw-champ-card {
+  display:flex; flex-direction:column; min-width:0; padding:0; overflow:hidden; border:1px solid #bcbcbc;
+  border-radius:0; background:var(--champ-card); color:var(--champ-card-ink); text-align:left;
+  box-shadow:0 5px 8px rgba(0,0,0,.18); cursor:pointer; transition:transform .16s ease,box-shadow .16s ease;
+}
+.tw-champ-card:hover,.tw-champ-card:focus-visible { transform:translateY(-2px); box-shadow:0 8px 13px rgba(0,0,0,.24); outline:none; }
+.tw-champ-card__visual { position:relative; display:grid; place-items:center; width:100%; aspect-ratio:1/1; overflow:hidden; padding:12px; background:var(--champ-card); }
+.tw-champ-card__visual::before { content:""; position:absolute; inset:0; opacity:.28; background:repeating-linear-gradient(135deg,transparent 0 34px,rgba(255,255,255,.32) 35px 37px,transparent 38px 68px); pointer-events:none; }
+.tw-champ-card__image { position:relative; z-index:1; display:block; width:100%; height:100%; object-fit:contain; }
+.tw-champ-card__image.is-broken { visibility:hidden; }
+.tw-champ-card__fallback { position:relative; z-index:1; padding:10px; color:#222; font:900 clamp(25px,5vw,48px)/.95 "Barlow Condensed",Impact,sans-serif; text-align:center; text-transform:uppercase; }
+.tw-champ-card__footer { display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:62px; padding:7px 9px 7px 13px; background:var(--champ-card-footer); color:var(--champ-card-ink); }
+.tw-champ-card__caption { display:block; min-width:0; }
+.tw-champ-card__name { display:block; overflow:hidden; font:italic 900 18px/.98 "Barlow Condensed",Impact,sans-serif; text-overflow:ellipsis; text-transform:uppercase; white-space:nowrap; }
+.tw-champ-card__meta { display:block; overflow:hidden; margin-top:5px; color:#555; font:700 7px/1.25 Inter,sans-serif; letter-spacing:.25px; text-overflow:ellipsis; white-space:nowrap; }
+.tw-champ-card__arrow { display:grid; place-items:center; width:35px; height:35px; flex:0 0 35px; border:1px solid #858585; border-radius:5px; background:#f4f4f4; color:#171717; font:500 25px/1 Arial,sans-serif; }
+.tw-champ-card--featured .tw-champ-card__visual { aspect-ratio:4/2.75; padding:18px 26px; }
+.tw-champ-card--featured .tw-champ-card__footer { min-height:68px; padding-left:17px; }
+.tw-champ-card--featured .tw-champ-card__name { font-size:clamp(20px,2.4vw,29px); }
+.tw-champ-card--featured .tw-champ-card__arrow { width:39px; height:39px; flex-basis:39px; }
+.tw-championships-loading,.tw-championships-empty { grid-column:1/-1; margin:18px 0; color:var(--champ-muted); font:800 12px Inter,sans-serif; letter-spacing:1px; text-align:center; }
+.tw-championships-empty { text-align:center; }
+[hidden] { display:none !important; }
+
+/* Ficha fullscreen con el mismo desplazamiento lateral de Teams. */
+.tw-champ-detail { position:fixed; z-index:2500; inset:0; overflow:hidden; visibility:hidden; pointer-events:none; background:var(--champ-bg); color:var(--champ-text); transform:translateX(100%); transition:transform .38s cubic-bezier(.22,.75,.2,1),visibility .38s; }
+.tw-champ-detail.is-open { visibility:visible; pointer-events:auto; transform:translateX(0); }
+.tw-champ-detail-panel { display:flex; flex-direction:column; width:100%; height:100%; outline:none; background:var(--champ-bg); }
+.tw-detail-header { display:flex; align-items:center; justify-content:space-between; gap:18px; min-height:64px; padding:10px clamp(16px,4vw,54px); border-bottom:1px solid var(--champ-line); background:var(--champ-bg); }
+.tw-detail-back { display:inline-flex; align-items:center; gap:10px; border:0; background:transparent; color:var(--champ-text); font:900 12px Inter,sans-serif; letter-spacing:.7px; cursor:pointer; }
+.tw-detail-back span { font:400 32px/.7 Arial,sans-serif; }
+.tw-detail-header-tools { display:flex; align-items:center; gap:16px; }
+.tw-detail-brand { color:var(--champ-muted); font:800 9px Inter,sans-serif; letter-spacing:1px; }
+.tw-detail-theme { min-width:36px; width:36px; height:36px; padding:0; font-size:17px; }
+.tw-detail-scroll { flex:1; min-height:0; overflow:auto; overscroll-behavior:contain; padding:0 clamp(16px,4vw,54px) 60px; }
+.tw-detail-hero { display:grid; grid-template-columns:minmax(0,1fr) minmax(180px,300px); align-items:center; gap:28px; padding:36px 0 34px; border-bottom:1px solid var(--champ-line); }
+.tw-detail-kicker { margin:0 0 9px; color:var(--champ-muted); font:900 10px Inter,sans-serif; letter-spacing:1.6px; }
+.tw-detail-identity h2 { margin:0 0 14px; font:italic 900 clamp(38px,7vw,76px)/.9 "Barlow Condensed",Impact,sans-serif; text-transform:uppercase; }
+.tw-detail-meta { display:flex; flex-wrap:wrap; gap:9px 20px; color:var(--champ-muted); font:800 10px Inter,sans-serif; letter-spacing:.6px; text-transform:uppercase; }
+.tw-detail-belt { display:grid; place-items:center; min-height:155px; }
+.tw-detail-belt img { display:block; width:100%; max-height:210px; object-fit:contain; }
+.tw-detail-section { padding:30px 0 34px; border-bottom:1px solid var(--champ-line); }
+.tw-section-heading { margin:0 0 18px; }
+.tw-section-heading p { margin:0 0 4px; color:var(--champ-muted); font:800 9px Inter,sans-serif; letter-spacing:1.5px; }
+.tw-section-heading h3 { margin:0; font:900 30px/.95 "Barlow Condensed",Impact,sans-serif; text-transform:uppercase; }
+.tw-history-heading { display:flex; align-items:flex-end; justify-content:space-between; gap:15px; }
+.tw-history-heading>span { color:var(--champ-muted); font:800 9px Inter,sans-serif; letter-spacing:1px; }
+
+.tw-current-champion { display:flex; align-items:center; gap:20px; min-height:120px; padding:18px; border:1px solid var(--champ-line); background:var(--champ-control); }
+.tw-current-champion img { width:95px; height:105px; object-fit:contain; }
+.tw-current-champion-info { display:flex; flex-direction:column; gap:6px; }
+.tw-current-champion-info span { color:var(--champ-muted); font:800 9px Inter,sans-serif; letter-spacing:1px; }
+.tw-current-champion-info strong { color:var(--champ-text); font:800 29px/1 "Barlow Condensed",Impact,sans-serif; text-transform:uppercase; }
+
+.tw-champ-design-timeline { display:flex; flex-direction:column; gap:12px; }
+.tw-champ-design-item { display:grid; grid-template-columns:150px minmax(0,1fr); align-items:center; gap:20px; padding:15px; border:1px solid var(--champ-line); background:var(--champ-control); }
+.tw-champ-design-image { display:grid; place-items:center; height:100px; }
+.tw-champ-design-image img { width:100%; height:100%; object-fit:contain; }
+.tw-champ-design-info strong { display:block; margin-bottom:6px; color:var(--champ-text); font:800 21px "Barlow Condensed",Impact,sans-serif; text-transform:uppercase; }
+.tw-champ-design-info span { color:var(--champ-muted); font:600 10px/1.6 Inter,sans-serif; }
+
+.tw-champ-reigns { display:flex; flex-direction:column; gap:12px; }
+.tw-reign-ticket { display:grid; grid-template-columns:minmax(190px,32%) minmax(0,1fr); min-height:170px; overflow:hidden; border:1px solid var(--champ-line); background:var(--champ-control); }
+.tw-reign-ticket__image { display:grid; place-items:center; min-width:0; padding:14px; background:rgba(130,130,130,.08); border-right:1px dashed var(--champ-control-line); }
+.tw-reign-ticket__image img { display:block; width:100%; height:145px; object-fit:contain; }
+.tw-reign-ticket__no-image { color:var(--champ-muted); font:900 23px "Barlow Condensed",Impact,sans-serif; text-align:center; text-transform:uppercase; }
+.tw-reign-ticket__content { display:flex; flex-direction:column; justify-content:center; min-width:0; padding:20px 24px; }
+.tw-reign-ticket__top { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px; }
+.tw-reign-number { color:#c4a34e; font:900 21px "Barlow Condensed",Impact,sans-serif; letter-spacing:1px; }
+.tw-reign-days { color:var(--champ-muted); font:800 9px Inter,sans-serif; letter-spacing:.5px; text-align:right; }
+.tw-reign-champion { margin:0; color:var(--champ-text); font:900 clamp(24px,3vw,34px)/1 "Barlow Condensed",Impact,sans-serif; text-transform:uppercase; }
+.tw-reign-interpreter { margin:5px 0 13px; color:var(--champ-muted); font:600 10px Inter,sans-serif; }
+.tw-reign-details { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 18px; padding-top:12px; border-top:1px solid var(--champ-line); }
+.tw-reign-detail { display:flex; flex-direction:column; gap:4px; min-width:0; }
+.tw-reign-detail span { color:var(--champ-muted); font:800 8px Inter,sans-serif; letter-spacing:1px; }
+.tw-reign-detail strong { overflow-wrap:anywhere; color:var(--champ-text); font:700 10px/1.4 Inter,sans-serif; }
+.tw-reign-expand { display:none; }
+.tw-empty-note { max-width:760px; margin:0; padding:15px 17px; border-left:3px solid #888; background:var(--champ-control); color:var(--champ-muted); font:500 12px/1.6 Inter,sans-serif; }
+body.tw-champ-detail-open { overflow:hidden; }
+.tw-champ-detail-open .site-main,.tw-champ-detail-open .footer { visibility:hidden; }
+
+@media (max-width:900px) {
+  body[data-page="championships"] .site-main { width:min(calc(100% - 38px),760px); }
+  .tw-championships-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:28px 22px; }
+}
+@media (max-width:650px) {
+  body[data-page="championships"] .site-main { width:calc(100% - 28px); padding-top:25px; }
+  .tw-championships-header { align-items:flex-start; gap:10px; }
+  .tw-championships-heading h1 { font-size:clamp(37px,11vw,54px); }
+  .tw-championships-kicker { font-size:8px; letter-spacing:1px; }
+  .tw-theme-toggle { min-width:42px; min-height:36px; padding:0 8px; gap:5px; }
+  .tw-theme-toggle [data-theme-label] { display:none; }
+  .tw-championships-tools { align-items:stretch; flex-direction:column; }
+  .tw-championships-search-wrap { width:100%; }
+  .tw-champ-status-filters,.tw-champ-category-filters { justify-content:flex-start; }
+  .tw-championships-featured { gap:12px; margin-bottom:30px; }
+  .tw-champ-card--featured .tw-champ-card__visual { aspect-ratio:1/1; padding:8px; }
+  .tw-champ-card--featured .tw-champ-card__footer { min-height:54px; padding:5px 5px 5px 8px; }
+  .tw-champ-card--featured .tw-champ-card__name { font-size:15px; }
+  .tw-champ-card--featured .tw-champ-card__arrow { width:29px; height:29px; flex-basis:29px; font-size:19px; }
+  .tw-championships-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px 14px; }
+  .tw-champ-card__visual { padding:8px; }
+  .tw-champ-card__footer { min-height:54px; padding:5px 5px 5px 8px; }
+  .tw-champ-card__name { font-size:15px; }
+  .tw-champ-card__meta { font-size:6px; }
+  .tw-champ-card__arrow { width:29px; height:29px; flex-basis:29px; font-size:19px; }
+  .tw-detail-header { min-height:56px; padding:8px 13px; }
+  .tw-detail-back { gap:5px; font-size:10px; }
+  .tw-detail-brand { display:none; }
+  .tw-detail-scroll { padding:0 14px 40px; }
+  .tw-detail-hero { grid-template-columns:1fr; gap:14px; padding:25px 0; }
+  .tw-detail-identity h2 { font-size:48px; }
+  .tw-detail-belt { min-height:100px; max-height:155px; }
+  .tw-detail-belt img { max-height:145px; }
+  .tw-detail-section { padding:24px 0; }
+  .tw-section-heading h3 { font-size:26px; }
+  .tw-current-champion { gap:12px; min-height:95px; padding:12px; }
+  .tw-current-champion img { width:72px; height:80px; }
+  .tw-current-champion-info strong { font-size:24px; }
+  .tw-champ-design-item { grid-template-columns:100px minmax(0,1fr); gap:12px; padding:10px; }
+  .tw-champ-design-image { height:75px; }
+  .tw-champ-design-info strong { font-size:18px; }
+  .tw-champ-design-info span { font-size:9px; }
+  .tw-reign-ticket { display:flex; flex-direction:column; min-height:0; }
+  .tw-reign-ticket__image { min-height:145px; padding:12px; border-right:0; border-bottom:1px dashed var(--champ-control-line); }
+  .tw-reign-ticket__image img { height:125px; }
+  .tw-reign-ticket__content { padding:14px; }
+  .tw-reign-ticket__top { margin-bottom:8px; }
+  .tw-reign-number { font-size:19px; }
+  .tw-reign-champion { font-size:28px; }
+  .tw-reign-interpreter { margin-bottom:10px; }
+  .tw-reign-details { display:none; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; padding-top:13px; }
+  .tw-reign-ticket.is-expanded .tw-reign-details { display:grid; }
+  .tw-reign-expand { display:flex; align-items:center; justify-content:space-between; width:100%; margin-top:13px; padding:11px 0 0; color:var(--champ-text); background:transparent; border:0; border-top:1px solid var(--champ-line); font:800 9px Inter,sans-serif; letter-spacing:1px; cursor:pointer; }
+  .tw-reign-expand span:last-child { font-size:15px; transition:transform .2s; }
+  .tw-reign-ticket.is-expanded .tw-reign-expand span:last-child { transform:rotate(180deg); }
+  .tw-history-heading { align-items:flex-start; }
+  .tw-history-heading>span { padding-top:4px; font-size:8px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .tw-champ-card,.tw-champ-detail,.tw-reign-expand span:last-child { transition:none !important; }
+}
+
 /* ==========================================================
    TRIVIAS WRESTLING
    REIGN COLLECTION — DESKTOP / MOBILE
