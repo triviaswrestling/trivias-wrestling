@@ -1,9 +1,5 @@
-
-{
-  "id": "undisputed-wwe-championship",
-  "name": "Undisputed WWE Championship",
+{ "id": "undisputed-wwe-championship", "name": "Undisputed WWE Championship",
   "status": "Activo",
-
   "timeline": [
     {
       "name": "",
@@ -306,13 +302,13 @@
     },
     {
       "reignNumber": 1,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
+      "champion": "Bryan Danielson",
+      "startDate": "01/01/2023",
+      "endDate": "02/02/2023",
       "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
+      "image": "images/rvd.webp",
+      "description": "lalarila",
+      "notes": "lalarila"
     }
   ]
 }
