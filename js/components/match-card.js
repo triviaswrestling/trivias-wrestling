@@ -35,7 +35,7 @@ const cssUrl = v => v
   : "";
 
 /* ==========================================================
-   IDENTIDAD DE MARCAS
+   IDENTIDAD VISUAL
    ========================================================== */
 
 const BRAND_THEMES = {
@@ -98,12 +98,21 @@ const BRAND_THEMES = {
 /* ==========================================================
    FONDOS, LOGOS Y OVERLAYS POR ÉPOCA
 
-   WEBP:
-   PC: 16:9
-   MOBILE: 4:5
+   ACÁ PONÉS TUS WEBP.
 
-   LOGO: PNG/WEBP transparente, proporción recomendada 3:1.
-   OVERLAY: PNG/WEBP transparente, lienzo completo.
+   PC:
+   backgroundDesktop = 16:9
+   overlayDesktop = 16:9
+
+   MOBILE:
+   backgroundMobile = 4:5
+   overlayMobile = 4:5
+
+   LOGO:
+   PNG/WEBP TRANSPARENTE, RECOMENDADO 3:1.
+
+   IMPORTANTE:
+   No hace falta completar todas las marcas ahora.
    ========================================================== */
 
 const BRAND_ERAS = {
@@ -112,11 +121,11 @@ const BRAND_ERAS = {
       from:"01/01/2023",
       to:"07/06/2023",
 
-      backgroundDesktop:"images/match-cards/raw/raw-2023-desktop.webp",
-      backgroundMobile:"images/match-cards/raw/raw-2023-mobile.webp",
+      backgroundDesktop:"",
+      backgroundMobile:"",
 
-      overlayDesktop:"images/match-cards/raw/raw-overlay-desktop.webp",
-      overlayMobile:"images/match-cards/raw/raw-overlay-mobile.webp",
+      overlayDesktop:"",
+      overlayMobile:"",
 
       logo:"images/match-cards/logos/raw.webp",
 
@@ -195,7 +204,7 @@ function formatDate(value) {
 }
 
 /* ==========================================================
-   IDENTIDAD VISUAL DEL SHOW
+   IDENTIDAD DEL SHOW
    ========================================================== */
 
 function identityFor(event={}) {
@@ -227,26 +236,29 @@ function identityFor(event={}) {
     era?.backgroundMobile ||
     desktop;
 
+  const overlayDesktop=
+    event.cardOverlayDesktop ||
+    era?.overlayDesktop ||
+    "";
+
+  const overlayMobile=
+    event.cardOverlayMobile ||
+    era?.overlayMobile ||
+    overlayDesktop;
+
   return {
     brand,
     theme,
     desktop,
     mobile,
-
-    overlayDesktop:
-      event.cardOverlayDesktop ||
-      era?.overlayDesktop || "",
-
-    overlayMobile:
-      event.cardOverlayMobile ||
-      era?.overlayMobile ||
-      event.cardOverlayDesktop ||
-      era?.overlayDesktop || "",
+    overlayDesktop,
+    overlayMobile,
 
     logo:
       event.cardLogo ||
       event.showLogo ||
-      era?.logo || "",
+      era?.logo ||
+      "",
 
     positionDesktop:
       event.backgroundPositionDesktop ||
@@ -261,13 +273,15 @@ function identityFor(event={}) {
 }
 
 /* ==========================================================
-   NORMALIZACIÓN DE COMBATES
+   NORMALIZACIÓN
    ========================================================== */
 
 export function normalizeMatchData(raw) {
   if(Array.isArray(raw)) {
     const metadata=
       raw[4] && typeof raw[4]==="object" ? raw[4] : {};
+
+    /* DOS BANDOS / TAG TEAM */
 
     if(Array.isArray(raw[0]) && Array.isArray(raw[1])) {
       return {
@@ -286,6 +300,8 @@ export function normalizeMatchData(raw) {
         sideScores:[raw[2],raw[3]]
       };
     }
+
+    /* INDIVIDUAL */
 
     return {
       ...metadata,
@@ -360,7 +376,7 @@ export function normalizeMatchData(raw) {
 }
 
 /* ==========================================================
-   TIPOS DE COMBATE
+   TIPOS
    ========================================================== */
 
 const TYPE_LABELS={
@@ -392,8 +408,11 @@ export function inferMatchType(raw={}) {
     match.match
   ].filter(Boolean).join(" "));
 
-  if(description.includes("royalrumble")) return "royal-rumble";
-  if(description.includes("battleroyal")) return "battle-royal";
+  if(description.includes("royalrumble"))
+    return "royal-rumble";
+
+  if(description.includes("battleroyal"))
+    return "battle-royal";
 
   if(description.includes("eliminationchamber"))
     return count>=10?"tag-team-chamber":"elimination-chamber";
@@ -418,7 +437,7 @@ export function inferMatchType(raw={}) {
 }
 
 /* ==========================================================
-   BÚSQUEDA DE LUCHADORES
+   LUCHADORES
    ========================================================== */
 
 function findWrestler(id,name) {
@@ -489,7 +508,7 @@ function findPlayerByWrestler(wrestler,date,interpreterId) {
 }
 
 /* ==========================================================
-   ENLACES
+   LINKS
    ========================================================== */
 
 function profileLink(type,id,label,className="") {
@@ -503,7 +522,8 @@ function profileLink(type,id,label,className="") {
 }
 
 /* ==========================================================
-   EQUIPOS Y STABLES — ID COMBINADO
+   EQUIPOS / STABLES
+   ID COMBINADO DE SUS INTEGRANTES
    ========================================================== */
 
 function teamByMembers(members) {
@@ -539,6 +559,7 @@ function getSides(participants,type) {
 
   participants.forEach((participant,index)=>{
     const key=participant.side||participant.teamId;
+
     if(!key) return;
 
     if(!groups.has(key)) groups.set(key,[]);
@@ -579,6 +600,7 @@ function getSides(participants,type) {
 
 /* ==========================================================
    PARTICIPANTES
+   RENDER 3:4 SIN DEFORMACIÓN
    ========================================================== */
 
 function participantMarkup(participant,index,total,date) {
@@ -601,10 +623,11 @@ function participantMarkup(participant,index,total,date) {
       style="--person-index:${index};--person-total:${total}">
 
       <div class="tw-match-person__portrait">
-        <img src="${esc(image)}"
+        <img
+          src="${esc(image)}"
           alt="${esc(name)}"
           loading="lazy"
-          onerror="this.onerror=null;this.src='${CONFIG.fallbackImage}'">
+          onerror="this.onerror=null;this.src='${esc(CONFIG.fallbackImage)}'">
       </div>
 
       <div class="tw-match-person__name">
@@ -618,8 +641,10 @@ function participantMarkup(participant,index,total,date) {
    ========================================================== */
 
 function scoreMarkup(match,type,participants) {
-  if(type==="battle-royal"||type==="royal-rumble")
-    return "";
+  if(
+    type==="battle-royal" ||
+    type==="royal-rumble"
+  ) return "";
 
   let scores=null;
 
@@ -642,21 +667,29 @@ function scoreMarkup(match,type,participants) {
 }
 
 /* ==========================================================
-   LOGO Y OVERLAY
+   LOGO DEL SHOW
    ========================================================== */
 
 function logoMarkup(identity) {
   if(identity.logo) {
-    return `<img class="tw-match-brand-logo"
-      src="${esc(identity.logo)}"
-      alt="${esc(identity.theme.label)}"
-      loading="lazy">`;
+    return `
+      <img
+        class="tw-match-brand-logo"
+        src="${esc(identity.logo)}"
+        alt="${esc(identity.theme.label)}"
+        loading="lazy"
+        onerror="this.style.display='none'">`;
   }
 
-  return `<span class="tw-match-brand-fallback">
-    ${esc(identity.theme.label)}
-  </span>`;
+  return `
+    <span class="tw-match-brand-fallback">
+      ${esc(identity.theme.label)}
+    </span>`;
 }
+
+/* ==========================================================
+   OVERLAY PERSONALIZADO
+   ========================================================== */
 
 function overlayMarkup(identity) {
   if(!identity.overlayDesktop&&!identity.overlayMobile)
@@ -668,13 +701,15 @@ function overlayMarkup(identity) {
         ?`<source media="(max-width:700px)"
           srcset="${esc(identity.overlayMobile)}">`
         :""}
-      <img src="${esc(identity.overlayDesktop||identity.overlayMobile)}"
-        alt="" aria-hidden="true">
+      <img
+        src="${esc(identity.overlayDesktop||identity.overlayMobile)}"
+        alt=""
+        aria-hidden="true">
     </picture>`;
 }
 
 /* ==========================================================
-   DETALLES Y VÍNCULOS HISTÓRICOS
+   DETALLES Y VÍNCULOS
    ========================================================== */
 
 function participantDetails(participant,date) {
@@ -737,13 +772,13 @@ export function renderMatchCard(rawMatch,event={}) {
 
   const sides=getSides(participants,type);
   const isTeam=type==="team"&&sides.length===2;
-  const isSingles=type==="singles";
-  const hasVS=isSingles||isTeam;
   const isMulti=participants.length>=3;
 
   const backgroundStyle=[
-    identity.desktop?`--mc-bg-desktop:${cssUrl(identity.desktop)}`:"",
-    identity.mobile?`--mc-bg-mobile:${cssUrl(identity.mobile)}`:"",
+    identity.desktop
+      ?`--mc-bg-desktop:${cssUrl(identity.desktop)}`:"",
+    identity.mobile
+      ?`--mc-bg-mobile:${cssUrl(identity.mobile)}`:"",
     `--mc-bg-position-desktop:${identity.positionDesktop}`,
     `--mc-bg-position-mobile:${identity.positionMobile}`,
     `--mc-accent:${identity.theme.accent}`,
@@ -791,6 +826,8 @@ export function renderMatchCard(rawMatch,event={}) {
 
       <div class="tw-match-card__visual">
 
+        <!-- TÍTULO: DEBAJO DE LOS RENDERS -->
+
         <header class="tw-match-card__header">
           <div class="tw-match-card__heading">
             <span class="tw-match-card__eyebrow">
@@ -808,22 +845,27 @@ export function renderMatchCard(rawMatch,event={}) {
             ${esc(championship)}
           </div>`:""}
 
+        <!-- LUCHADORES -->
+
         <div class="tw-match-card__participants">
           ${people}
           ${teamLabels}
         </div>
 
-        ${hasVS?`
-          <span class="tw-match-card__versus">VS</span>
-        `:""}
+        <!-- OVERLAY DEL USUARIO -->
 
         ${overlayMarkup(identity)}
 
+        <!-- LOGO Y RESULTADO -->
+
         <div class="tw-match-brand-panel">
+
           <div class="tw-match-brand-logo-wrap">
             ${logoMarkup(identity)}
           </div>
+
           ${scoreMarkup(match,type,participants)}
+
         </div>
 
       </div>
@@ -840,6 +882,7 @@ export function renderMatchCard(rawMatch,event={}) {
         </summary>
 
         <div class="tw-match-details__content">
+
           <p><strong>Formato:</strong> ${esc(label)}</p>
           <p><strong>Fecha:</strong> ${esc(formatDate(date))}</p>
           <p><strong>Participantes:</strong> ${participants.length}</p>
@@ -853,11 +896,14 @@ export function renderMatchCard(rawMatch,event={}) {
           `:""}
 
           <h5>PARTICIPANTES Y JUGADORES</h5>
+
           <ul class="tw-match-details__list">
             ${details}
           </ul>
+
         </div>
       </details>
+
     </article>`;
 }
 
