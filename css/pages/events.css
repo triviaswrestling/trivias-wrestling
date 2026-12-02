@@ -1,843 +1,796 @@
-/* ==========================================================
-   MI WRESTLING 2.0 — EVENTOS
-   WWE 2K26 / NETWORK STYLE
-   ========================================================== */
+
+/* ==========================================================================
+   TRIVIAS WRESTLING — EVENTS & SHOWS
+   Catálogo por categorías · Modo claro/oscuro · PC + Mobile
+   Identidad visual basada en TEAMS.
+   ========================================================================== */
 
 body[data-page="events"] {
-    --ev-bg: #07080b;
-    --ev-panel: #111318;
-    --ev-border: #30333b;
-    --ev-text: #f4f4f6;
-    --ev-muted: #a3a6ae;
-    --ev-accent: #d8dbe1;
-    --ev-secondary: #737985;
-    --ev-angle: 15px;
-    color: var(--ev-text);
-    background-color: var(--ev-bg);
-    font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
-    -webkit-tap-highlight-color: transparent;
+  --ev-bg: #090909;
+  --ev-panel: #121212;
+  --ev-panel-2: #191919;
+  --ev-card: #d9d9d9;
+  --ev-card-footer: #e5e5e5;
+  --ev-card-text: #111;
+  --ev-text: #f2f2f2;
+  --ev-muted: #a2a2a2;
+  --ev-line: #383838;
+  --ev-control: #171717;
+  --ev-control-line: #626262;
+  --ev-metal: #c7c7c7;
+  --ev-accent: #d7d7d7;
+
+  background: var(--ev-bg);
+  color: var(--ev-text);
+  font-family: Inter, sans-serif;
+  transition: background-color .22s ease, color .22s ease;
 }
 
-body[data-page="events"] *,
-body[data-page="events"] *::before,
-body[data-page="events"] *::after {
-    box-sizing: border-box;
+html[data-events-theme="light"] body[data-page="events"] {
+  --ev-bg: #f2f2f2;
+  --ev-panel: #fff;
+  --ev-panel-2: #e9e9e9;
+  --ev-card: #d5d5d5;
+  --ev-card-footer: #e4e4e4;
+  --ev-card-text: #111;
+  --ev-text: #171717;
+  --ev-muted: #686868;
+  --ev-line: #c7c7c7;
+  --ev-control: #fff;
+  --ev-control-line: #aaa;
+  --ev-metal: #777;
+  --ev-accent: #555;
+  color-scheme: light;
 }
 
-body[data-page="events"] a {
-    -webkit-tap-highlight-color: transparent;
+.tw-events-page,
+.tw-events-page * {
+  box-sizing: border-box;
 }
 
-/* ==========================================================
-   HERO PRINCIPAL
-   ========================================================== */
-
-body[data-page="events"] .mw-events-hero {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    padding: clamp(28px, 6vw, 64px) 16px;
-    background:
-        linear-gradient(115deg, #08090c 8%, #191c23 54%, #08090c 100%);
-    border-bottom: 3px solid #282b32;
+body[data-page="events"] .site-main.tw-events-page {
+  width: min(calc(100% - 64px), 1320px);
+  margin-inline: auto;
+  padding: 38px 0 70px;
 }
 
-body[data-page="events"] .mw-events-hero::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset: 0;
-    pointer-events: none;
-    background:
-        linear-gradient(115deg, transparent 30%, rgba(255,255,255,.055) 48%, transparent 65%),
-        repeating-linear-gradient(120deg, transparent 0 65px, rgba(255,255,255,.025) 66px 68px, transparent 69px 120px);
+body[data-page="events"] button {
+  font-family: inherit;
+  -webkit-tap-highlight-color: transparent;
 }
 
-body[data-page="events"] .mw-events-hero .eyebrow,
-body[data-page="events"] .mw-event-kicker {
-    display: block;
-    margin-bottom: 7px;
-    color: var(--ev-accent);
-    font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
-    font-size: .78rem;
-    font-weight: 800;
-    letter-spacing: .2em;
-    text-transform: uppercase;
+.tw-events-page button:focus-visible {
+  outline: 2px solid var(--ev-text);
+  outline-offset: 4px;
 }
 
-body[data-page="events"] .mw-events-hero h1 {
-    margin: 0;
-    color: #f7f7f8;
-    font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
-    font-size: clamp(3rem, 12vw, 6.4rem);
-    font-weight: 800;
-    line-height: .84;
-    letter-spacing: -.035em;
-    text-transform: uppercase;
-    text-shadow: 2px 2px 0 #555861, 4px 5px 0 #090a0d;
+/* ==========================================================================
+   HEADER
+   ========================================================================== */
+
+.tw-events-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  margin-bottom: 38px;
 }
 
-body[data-page="events"] .mw-events-hero .lead {
-    max-width: 620px;
-    margin: 14px 0 0;
-    color: #c1c3ca;
-    font-size: 1rem;
-    line-height: 1.45;
+.tw-events-kicker {
+  margin: 0 0 12px;
+  color: var(--ev-muted);
+  font: 800 11px/1.2 Inter, sans-serif;
+  letter-spacing: 2px;
 }
 
-/* ==========================================================
-   SECCIONES Y ENCABEZADOS
-   ========================================================== */
-
-body[data-page="events"] .mw-event-category-section,
-body[data-page="events"] .mw-event-section {
-    width: min(1240px, 100%);
-    margin: 0 auto;
-    padding: 18px 12px;
+.tw-events-kicker span {
+  padding: 0 8px;
+  color: var(--ev-metal);
 }
 
-body[data-page="events"] .mw-event-section-heading {
-    display: flex;
-    align-items: end;
-    justify-content: space-between;
-    gap: 12px;
-    margin: 0 0 13px;
-    padding: 0 0 9px;
-    border-bottom: 3px solid #24262c;
+.tw-events-heading h1 {
+  margin: 0;
+  color: var(--ev-text);
+  font: 900 clamp(58px, 7vw, 94px)/.84
+    "Barlow Condensed", Impact, sans-serif;
+  letter-spacing: -1.5px;
+  text-transform: uppercase;
 }
 
-body[data-page="events"] .mw-event-section-heading h2 {
-    margin: 0;
-    color: #f1f1f3;
-    font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
-    font-size: clamp(1.6rem, 5vw, 2.5rem);
-    font-weight: 800;
-    line-height: .95;
-    letter-spacing: -.025em;
-    text-transform: uppercase;
+.tw-events-heading h1 span {
+  font-style: italic;
 }
 
-body[data-page="events"] .mw-event-section-heading > span {
-    color: #a6a8b0;
-    font-size: .8rem;
-    font-weight: 700;
-    text-align: right;
-    text-transform: uppercase;
+.tw-events-subtitle {
+  margin: 13px 0 0;
+  color: var(--ev-muted);
+  font: 700 11px/1.4 Inter, sans-serif;
+  letter-spacing: 2px;
 }
 
-/* ==========================================================
-   TARJETAS DE CATEGORÍAS
-   ========================================================== */
-
-body[data-page="events"] .mw-event-category-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
+.tw-events-theme {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 122px;
+  min-height: 43px;
+  padding: 0 15px;
+  border: 1px solid var(--ev-control-line);
+  border-radius: 0;
+  background: var(--ev-control);
+  color: var(--ev-text);
+  font: 800 10px Inter, sans-serif;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease;
 }
 
-body[data-page="events"] .mw-event-category-card {
-    --ev-accent: #d8dbe1;
-    --ev-secondary: #737985;
-
-    position: relative;
-    isolation: isolate;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    gap: 8px;
-    min-width: 0;
-    min-height: 190px;
-    overflow: hidden;
-    padding: 14px 12px;
-    color: #fff;
-    text-decoration: none;
-    background:
-        linear-gradient(145deg, color-mix(in srgb, var(--ev-accent) 18%, #111318), #08090c 76%);
-    border: 1px solid color-mix(in srgb, var(--ev-accent) 55%, #22252b);
-    clip-path: polygon(0 0, calc(100% - var(--ev-angle)) 0, 100% var(--ev-angle), 100% 100%, var(--ev-angle) 100%, 0 calc(100% - var(--ev-angle)));
-    transform: translateY(0) scale(1);
-    transition: transform .24s ease, filter .3s ease, border-color .3s ease;
-    touch-action: manipulation;
+.tw-events-theme:hover {
+  border-color: var(--ev-text);
 }
 
-/* Fondo de portada configurable desde el JS */
-
-body[data-page="events"] .mw-event-category-card::before {
-    content: "";
-    position: absolute;
-    z-index: -2;
-    inset: 0;
-    background-image:
-        linear-gradient(0deg, rgba(4,5,8,.97) 0%, rgba(4,5,8,.73) 43%, rgba(4,5,8,.18) 100%),
-        var(--category-image, none);
-    background-size: cover;
-    background-position: center;
-    opacity: .98;
-    pointer-events: none;
+.tw-events-theme [data-events-theme-icon] {
+  font-size: 19px;
+  line-height: 1;
 }
 
-/* Diagonal metálica de fondo */
+/* ==========================================================================
+   CATÁLOGO / FILTROS PRINCIPALES
+   ========================================================================== */
 
-body[data-page="events"] .mw-event-category-card::after {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    top: -50%;
-    right: -38%;
-    width: 62%;
-    height: 200%;
-    transform: rotate(28deg);
-    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--ev-accent) 13%, transparent), transparent);
-    pointer-events: none;
+.tw-events-catalog {
+  margin-bottom: 43px;
+  padding: 22px 0 25px;
+  border-top: 1px solid var(--ev-line);
+  border-bottom: 1px solid var(--ev-line);
 }
 
-/* Textos */
-
-body[data-page="events"] .mw-event-category-card__eyebrow {
-    color: var(--ev-accent);
-    font-size: .7rem;
-    font-weight: 800;
-    letter-spacing: .12em;
-    line-height: 1.1;
-    text-transform: uppercase;
-    overflow-wrap: anywhere;
+.tw-events-catalog-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 19px;
 }
 
-body[data-page="events"] .mw-event-category-card > strong {
-    display: block;
-    color: #fff;
-    font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
-    font-size: clamp(1.45rem, 5vw, 2.25rem);
-    font-weight: 800;
-    line-height: .9;
-    letter-spacing: -.025em;
-    text-transform: uppercase;
-    overflow-wrap: anywhere;
-    text-shadow: 1px 2px 4px #000;
+.tw-events-overline {
+  margin: 0 0 5px;
+  color: var(--ev-muted);
+  font: 800 10px/1.3 Inter, sans-serif;
+  letter-spacing: 1.8px;
 }
 
-body[data-page="events"] .mw-event-category-card__subtitle {
-    color: #d0d1d6;
-    font-size: .83rem;
-    line-height: 1.2;
-    overflow-wrap: anywhere;
+.tw-events-catalog-heading h2,
+.tw-events-results-header h2 {
+  margin: 0;
+  color: var(--ev-text);
+  font: 900 38px/.9 "Barlow Condensed", Impact, sans-serif;
+  text-transform: uppercase;
 }
 
-body[data-page="events"] .mw-event-category-card__footer {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 5px;
-    margin-top: 3px;
-    padding-top: 8px;
-    color: #e6e7eb;
-    font-size: .7rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    border-top: 1px solid rgba(255,255,255,.2);
+.tw-events-catalog-index {
+  color: var(--ev-muted);
+  font: 800 11px Inter, sans-serif;
+  letter-spacing: 1.5px;
+  font-variant-numeric: tabular-nums;
 }
 
-
-/* ==========================================================
-   CHROMA — DESTELLO POR ENCIMA DEL CONTENIDO
-   ========================================================== */
-
-@keyframes mw-event-chroma {
-    0% {
-        opacity: 0;
-        transform: translateX(-140%) skewX(-18deg);
-    }
-
-    18% {
-        opacity: .45;
-    }
-
-    48% {
-        opacity: .9;
-    }
-
-    75% {
-        opacity: .5;
-    }
-
-    100% {
-        opacity: 0;
-        transform: translateX(220%) skewX(-18deg);
-    }
+.tw-events-filters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
 }
 
-/* Tarjeta levantada durante la animación o selección */
-body[data-page="events"] .mw-event-category-card.is-animating,
-body[data-page="events"] .mw-event-category-card.is-selected {
-    z-index: 20;
-    transform: translateY(-5px) scale(1.015);
-    filter: brightness(1.12);
-    border-color: var(--ev-accent);
+.tw-events-filter {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  min-height: 74px;
+  overflow: hidden;
+  padding: 13px 15px;
+  border: 1px solid var(--ev-control-line);
+  border-radius: 0;
+  background: var(--ev-control);
+  color: var(--ev-text);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background .2s ease,
+    color .2s ease,
+    border-color .2s ease,
+    transform .2s ease;
 }
 
-/* Capa del destello */
-body[data-page="events"] .mw-event-category-card__flash {
-    position: absolute;
-    z-index: 10;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    width: 70%;
-    pointer-events: none;
+.tw-events-filter::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: transparent;
+  content: "";
+  transition: background .2s ease;
+}
+
+.tw-events-filter:hover {
+  border-color: var(--ev-text);
+  transform: translateY(-2px);
+}
+
+.tw-events-filter.is-active {
+  border-color: #aaa;
+  background: #d9d9d9;
+  color: #111;
+}
+
+.tw-events-filter.is-active::before {
+  background: #555;
+}
+
+.tw-filter-number {
+  align-self: flex-start;
+  color: var(--ev-muted);
+  font: 800 10px Inter, sans-serif;
+  letter-spacing: .8px;
+}
+
+.tw-events-filter.is-active .tw-filter-number {
+  color: #555;
+}
+
+.tw-filter-name {
+  flex: 1;
+  min-width: 0;
+  font: 900 clamp(16px, 1.65vw, 23px)/.95
+    "Barlow Condensed", Impact, sans-serif;
+  letter-spacing: .3px;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.tw-filter-arrow {
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  flex: 0 0 29px;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  font: 500 19px/1 Arial, sans-serif;
+  opacity: .8;
+  transition: transform .2s ease;
+}
+
+.tw-events-filter:hover .tw-filter-arrow,
+.tw-events-filter.is-active .tw-filter-arrow {
+  transform: translate(2px, -2px);
+}
+
+/* Identidad visual discreta por categoría */
+
+.tw-events-filter[data-event-filter="ple"] {
+  --category-tone: #d5b96d;
+}
+
+.tw-events-filter[data-event-filter="weekly"] {
+  --category-tone: #c5c5c5;
+}
+
+.tw-events-filter[data-event-filter="nxt"] {
+  --category-tone: #b6b6b6;
+}
+
+.tw-events-filter[data-event-filter="specials"] {
+  --category-tone: #aaa0bd;
+}
+
+.tw-events-filter[data-event-filter="live"] {
+  --category-tone: #aaa;
+}
+
+.tw-events-filter[data-event-filter="aaa"] {
+  --category-tone: #86b28d;
+}
+
+.tw-events-filter[data-event-filter="aew"] {
+  --category-tone: #ddd;
+}
+
+.tw-events-filter.is-active::before {
+  background: var(--category-tone, #777);
+}
+
+/* ==========================================================================
+   RESULTADOS DE CATEGORÍA
+   ========================================================================== */
+
+.tw-events-results {
+  min-height: 300px;
+}
+
+.tw-events-results-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 22px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid var(--ev-line);
+}
+
+.tw-events-results-header h2 {
+  font-size: clamp(42px, 5vw, 62px);
+}
+
+.tw-events-results-count {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  color: var(--ev-text);
+  font: 900 23px "Barlow Condensed", Impact, sans-serif;
+}
+
+.tw-events-results-count small {
+  color: var(--ev-muted);
+  font: 800 9px Inter, sans-serif;
+  letter-spacing: 1px;
+}
+
+.tw-events-content {
+  min-width: 0;
+  min-height: 180px;
+}
+
+.tw-events-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  min-height: 190px;
+  border: 1px solid var(--ev-line);
+  background: var(--ev-panel);
+  color: var(--ev-muted);
+  font: 800 11px Inter, sans-serif;
+  letter-spacing: 1.2px;
+}
+
+.tw-loading-mark {
+  width: 17px;
+  height: 17px;
+  border: 2px solid var(--ev-line);
+  border-top-color: var(--ev-text);
+  border-radius: 50%;
+  animation: tw-events-spin .8s linear infinite;
+}
+
+@keyframes tw-events-spin {
+  to { transform: rotate(360deg); }
+}
+
+.tw-events-empty {
+  margin: 20px 0;
+  padding: 24px;
+  border: 1px solid var(--ev-line);
+  background: var(--ev-panel);
+  color: var(--ev-muted);
+  font: 800 12px Inter, sans-serif;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+.tw-events-empty[hidden] {
+  display: none;
+}
+
+/* ==========================================================================
+   ESTRUCTURAS QUE INSERTARÁ EL MOTOR DE EVENTOS
+   Temporadas, divisiones y barras desplegables.
+   ========================================================================== */
+
+.tw-event-season,
+.tw-events-season,
+.tw-event-disclosure,
+.mw-event-disclosure {
+  margin-bottom: 13px;
+  overflow: hidden;
+  border: 1px solid var(--ev-line);
+  border-left: 4px solid var(--ev-metal);
+  background: var(--ev-panel);
+}
+
+.tw-event-season > summary,
+.tw-events-season > summary,
+.tw-event-disclosure__toggle,
+.mw-event-disclosure__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  width: 100%;
+  min-height: 58px;
+  padding: 13px 17px;
+  border: 0;
+  background: transparent;
+  color: var(--ev-text);
+  font: 900 22px/1 "Barlow Condensed", Impact, sans-serif;
+  text-align: left;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.tw-event-season > summary::-webkit-details-marker,
+.tw-events-season > summary::-webkit-details-marker {
+  display: none;
+}
+
+.tw-event-season > summary::after,
+.tw-events-season > summary::after,
+.tw-event-disclosure__toggle::after,
+.mw-event-disclosure__toggle::after {
+  content: "+";
+  color: var(--ev-muted);
+  font: 400 26px/1 Arial, sans-serif;
+  transition: transform .22s ease;
+}
+
+.tw-event-season[open] > summary::after,
+.tw-events-season[open] > summary::after,
+.tw-event-disclosure.is-open .tw-event-disclosure__toggle::after,
+.mw-event-disclosure.is-open .mw-event-disclosure__toggle::after {
+  transform: rotate(45deg);
+}
+
+.tw-event-season__content,
+.tw-events-season__content,
+.tw-event-disclosure__content,
+.mw-event-disclosure__content {
+  padding: 12px 15px 17px;
+  border-top: 1px solid var(--ev-line);
+  animation: tw-events-reveal .24s ease both;
+}
+
+@keyframes tw-events-reveal {
+  from {
     opacity: 0;
-
-    background: linear-gradient(
-        90deg,
-        transparent,
-        color-mix(in srgb, var(--ev-accent) 25%, transparent) 22%,
-        rgba(255, 255, 255, .92) 48%,
-        color-mix(in srgb, var(--ev-secondary) 40%, transparent) 68%,
-        transparent
-    );
-
-    transform: translateX(-140%) skewX(-18deg);
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-/* Ejecutar el destello */
-body[data-page="events"] .mw-event-category-card.is-animating
-.mw-event-category-card__flash {
-    animation: mw-event-chroma 1.45s cubic-bezier(.2, .65, .25, 1) both;
+/* Filtro de años */
+
+.tw-event-year-filter,
+.mw-event-year-filter {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 17px;
+  padding: 14px;
+  border: 1px solid var(--ev-line);
+  background: var(--ev-panel);
 }
 
-/* ==========================================================
-   IDENTIDAD DE MARCAS — CATEGORÍAS
-   ========================================================== */
-
-/* WEEKLY — RAW + SMACKDOWN */
-
-body[data-page="events"] .theme-weekly {
-    --ev-accent: #f1f2f4;
-    --ev-secondary: #377de3;
-    background: linear-gradient(112deg, rgba(229,9,20,.4) 0 47%, rgba(8,91,205,.42) 53% 100%), #08090c;
-    border-color: #777b84;
+.tw-event-year-filter label,
+.mw-event-year-filter label {
+  color: var(--ev-muted);
+  font: 800 10px Inter, sans-serif;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
 }
 
-/* RAW — ROJO / NEGRO */
-
-body[data-page="events"] .theme-raw {
-    --ev-accent: #ff2635;
-    --ev-secondary: #a8000a;
-    background: linear-gradient(135deg, rgba(229,9,20,.4), #09090c 72%);
-    border-color: #a91c25;
+.tw-event-year-buttons,
+.mw-event-year-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
 }
 
-/* SMACKDOWN — AZUL / NEGRO */
-
-body[data-page="events"] .theme-smackdown {
-    --ev-accent: #3294ff;
-    --ev-secondary: #0748aa;
-    background: linear-gradient(135deg, rgba(0,84,190,.48), #080a10 74%);
-    border-color: #1768be;
+.tw-event-year-button,
+.mw-event-year-button {
+  min-width: 66px;
+  min-height: 38px;
+  padding: 7px 12px;
+  border: 1px solid var(--ev-control-line);
+  border-radius: 0;
+  background: var(--ev-control);
+  color: var(--ev-text);
+  font: 800 12px Inter, sans-serif;
+  cursor: pointer;
+  transition: background .18s ease, color .18s ease;
 }
 
-/* PLE — ORO / NEGRO */
-
-body[data-page="events"] .theme-ple {
-    --ev-accent: #e9c66f;
-    --ev-secondary: #997027;
-    background: linear-gradient(135deg, rgba(173,126,34,.48), #0a0907 74%);
-    border-color: #9d7b39;
+.tw-event-year-button.is-active,
+.mw-event-year-button.is-active {
+  border-color: #aaa;
+  background: #d7d7d7;
+  color: #111;
 }
 
-/* NXT — ACERO / NEGRO */
-
-body[data-page="events"] .theme-nxt {
-    --ev-accent: #d9dce2;
-    --ev-secondary: #858b96;
-    background: linear-gradient(135deg, rgba(160,168,182,.34), #08090c 75%);
-    border-color: #737985;
-}
-
-/* SPEED — CIAN / VERDE FLUORESCENTE */
-
-body[data-page="events"] .theme-speed {
-    --ev-accent: #55fff0;
-    --ev-secondary: #c0ff2d;
-    background: linear-gradient(125deg, rgba(13,202,190,.28), #070a0d 58%, rgba(160,255,30,.2));
-    border-color: #44d8c9;
-}
-
-/* AAA — VERDE / NEGRO */
-
-body[data-page="events"] .theme-aaa {
-    --ev-accent: #61ed86;
-    --ev-secondary: #168d46;
-    background: linear-gradient(135deg, rgba(15,137,64,.4), #070b08 75%);
-    border-color: #21864b;
-}
-
-/* AEW — BLANCO / NEGRO */
-
-body[data-page="events"] .theme-aew {
-    --ev-accent: #f1f1f2;
-    --ev-secondary: #858b96;
-    background: linear-gradient(135deg, rgba(180,186,197,.25), #08090c 75%);
-    border-color: #777b84;
-}
-
-/* ESPECIALES */
-
-body[data-page="events"] .theme-specials {
-    --ev-accent: #b7a0ff;
-    --ev-secondary: #5c52c7;
-    background: linear-gradient(135deg, rgba(88,72,181,.32), #09090e 75%);
-    border-color: #6255bb;
-}
-
-/* TNA */
-
-body[data-page="events"] .theme-tna {
-    --ev-accent: #ffcb57;
-    --ev-secondary: #d77a22;
-    background: linear-gradient(135deg, rgba(196,104,26,.32), #09090c 75%);
-    border-color: #a56b31;
-}
-
-/* ==========================================================
-   HERO INTERNO DE CATEGORÍA
-   ========================================================== */
-
-body[data-page="events"] .mw-event-category-hero {
-    --ev-accent: #d9dce2;
-    --ev-secondary: #858b96;
-
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    margin: 0 12px 16px;
-    padding: 24px 16px;
-    background: linear-gradient(115deg, color-mix(in srgb, var(--ev-secondary) 18%, #101216), #08090c 75%);
-    border-left: 4px solid var(--ev-accent);
-    border-bottom: 2px solid #292c33;
-}
-
-body[data-page="events"] .mw-event-category-hero::after {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    top: -80%;
-    right: -15%;
-    width: 45%;
-    height: 250%;
-    transform: rotate(25deg);
-    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--ev-accent) 12%, transparent), transparent);
-    pointer-events: none;
-}
-
-body[data-page="events"] .mw-event-category-hero > span {
-    color: var(--ev-accent);
-    font-size: .78rem;
-    font-weight: 800;
-    letter-spacing: .16em;
-    text-transform: uppercase;
-}
-
-body[data-page="events"] .mw-event-category-hero h1 {
-    margin: 7px 0;
-    color: #f6f6f7;
-    font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
-    font-size: clamp(2.6rem, 10vw, 4.8rem);
-    font-weight: 800;
-    line-height: .86;
-    letter-spacing: -.035em;
-    text-transform: uppercase;
-    overflow-wrap: anywhere;
-    text-shadow: 2px 2px 0 #444750, 3px 4px 0 #090a0d;
-}
-
-body[data-page="events"] .mw-event-category-hero p {
-    max-width: 650px;
-    margin: 10px 0 0;
-    color: #c2c4cb;
-    font-size: .98rem;
-    line-height: 1.4;
-}
-
-body[data-page="events"] .mw-event-category-hero.theme-weekly { --ev-accent: #f1f2f4; --ev-secondary: #377de3; }
-body[data-page="events"] .mw-event-category-hero.theme-raw { --ev-accent: #ff2635; --ev-secondary: #a8000a; }
-body[data-page="events"] .mw-event-category-hero.theme-smackdown { --ev-accent: #3294ff; --ev-secondary: #0748aa; }
-body[data-page="events"] .mw-event-category-hero.theme-ple { --ev-accent: #e9c66f; --ev-secondary: #997027; }
-body[data-page="events"] .mw-event-category-hero.theme-nxt { --ev-accent: #d9dce2; --ev-secondary: #858b96; }
-body[data-page="events"] .mw-event-category-hero.theme-speed { --ev-accent: #55fff0; --ev-secondary: #c0ff2d; }
-body[data-page="events"] .mw-event-category-hero.theme-aaa { --ev-accent: #61ed86; --ev-secondary: #168d46; }
-body[data-page="events"] .mw-event-category-hero.theme-aew { --ev-accent: #f1f1f2; --ev-secondary: #858b96; }
-body[data-page="events"] .mw-event-category-hero.theme-specials { --ev-accent: #b7a0ff; --ev-secondary: #5c52c7; }
-body[data-page="events"] .mw-event-category-hero.theme-tna { --ev-accent: #ffcb57; --ev-secondary: #d77a22; }
-
-/* ==========================================================
-   BOTÓN VOLVER
-   ========================================================== */
-
-body[data-page="events"] .mw-event-back {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    margin: 12px;
-    padding: 8px 11px;
-    color: #c4c6cc;
-    font-size: .82rem;
-    font-weight: 800;
-    letter-spacing: .06em;
-    text-decoration: none;
-    text-transform: uppercase;
-    background: #111318;
-    border-left: 3px solid #626772;
-}
-
-body[data-page="events"] .mw-event-back:active {
-    color: #fff;
-    background: #20232a;
-}
-
-/* ==========================================================
-   FILTRO DE AÑOS — BOTONES
-   El JS deberá generar .mw-event-year-buttons y
-   .mw-event-year-button con .is-active en el año elegido.
-   ========================================================== */
-
-body[data-page="events"] .mw-event-year-filter {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 9px;
-    margin-bottom: 14px;
-    padding: 11px;
-    background: #101216;
-    border: 1px solid #292c33;
-}
-
-body[data-page="events"] .mw-event-year-filter label {
-    color: #b8bbc3;
-    font-size: .76rem;
-    font-weight: 800;
-    letter-spacing: .12em;
-    text-transform: uppercase;
-}
-
-body[data-page="events"] .mw-event-year-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-}
-
-body[data-page="events"] .mw-event-year-button {
-    min-width: 58px;
-    padding: 8px 12px;
-    color: #bfc2ca;
-    font: inherit;
-    font-size: .9rem;
-    font-weight: 800;
-    background: #191c22;
-    border: 1px solid #383c45;
-    border-radius: 0;
-    cursor: pointer;
-    transition: color .18s ease, background .18s ease, border-color .18s ease, transform .18s ease;
-}
-
-body[data-page="events"] .mw-event-year-button.is-active {
-    color: #08090c;
-    background: var(--ev-accent);
-    border-color: var(--ev-accent);
-    box-shadow: inset 0 -3px 0 rgba(0,0,0,.22);
-}
-
-body[data-page="events"] .mw-event-year-button:active {
-    transform: scale(.96);
-}
-
-/* ==========================================================
-   BARRAS DESPLEGABLES — WEEKLY / DIVISIONES
-   El JS deberá alternar aria-expanded y .is-open.
-   ========================================================== */
-
-body[data-page="events"] .mw-event-disclosure {
-    margin-bottom: 10px;
-    background: #111318;
-    border: 1px solid #30333b;
-    border-left: 4px solid var(--ev-accent);
-}
-
-body[data-page="events"] .mw-event-disclosure__toggle {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    width: 100%;
-    padding: 13px 14px;
-    color: #f2f2f4;
-    font: inherit;
-    font-size: 1.15rem;
-    font-weight: 800;
-    text-align: left;
-    text-transform: uppercase;
-    background: transparent;
-    border: 0;
-    cursor: pointer;
-}
-
-body[data-page="events"] .mw-event-disclosure__toggle::after {
-    content: "+";
-    color: var(--ev-accent);
-    font-size: 1.5rem;
-    line-height: 1;
-}
-
-body[data-page="events"] .mw-event-disclosure.is-open .mw-event-disclosure__toggle::after {
-    content: "−";
-}
-
-body[data-page="events"] .mw-event-disclosure__content {
-    display: none;
-    padding: 0 10px 10px;
-}
-
-body[data-page="events"] .mw-event-disclosure.is-open .mw-event-disclosure__content {
-    display: block;
-}
-
-/* ==========================================================
+/* ==========================================================================
    TARJETAS DE EVENTOS
-   ========================================================== */
+   ========================================================================== */
 
-body[data-page="events"] .mw-event-grid {
-    display: grid;
+.tw-event-grid,
+.mw-event-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.tw-event-card,
+.mw-event-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  min-height: 155px;
+  overflow: hidden;
+  padding: 17px;
+  border: 1px solid var(--ev-line);
+  border-bottom: 3px solid #858585;
+  background:
+    linear-gradient(145deg, var(--ev-panel-2), var(--ev-panel) 75%);
+  color: var(--ev-text);
+  text-decoration: none;
+  transition: transform .2s ease, border-color .2s ease;
+}
+
+.tw-event-card:hover,
+.mw-event-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--ev-metal);
+}
+
+.tw-event-card__date,
+.mw-event-card__date {
+  color: var(--ev-muted);
+  font: 800 10px Inter, sans-serif;
+  letter-spacing: 1px;
+}
+
+.tw-event-card__name,
+.mw-event-card__name {
+  margin: 16px 0 8px;
+  color: var(--ev-text);
+  font: 900 clamp(22px, 2.3vw, 31px)/.95
+    "Barlow Condensed", Impact, sans-serif;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.tw-event-card__meta,
+.mw-event-card__meta {
+  color: var(--ev-muted);
+  font: 600 11px/1.4 Inter, sans-serif;
+}
+
+/* ==========================================================================
+   PIE DE PÁGINA
+   ========================================================================== */
+
+.tw-events-page-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 65px;
+  padding: 14px 0;
+  border-top: 1px solid var(--ev-line);
+  color: var(--ev-muted);
+  font: 800 9px Inter, sans-serif;
+  letter-spacing: 1.4px;
+}
+
+body[data-page="events"] .footer {
+  border-top: 1px solid var(--ev-line);
+  background: var(--ev-bg);
+  color: var(--ev-muted);
+}
+
+/* ==========================================================================
+   RESPONSIVE — PC / MOBILE
+   No se reduce artificialmente el tamaño de la interfaz.
+   ========================================================================== */
+
+@media (min-width: 1500px) {
+  body[data-page="events"] .site-main.tw-events-page {
+    width: min(calc(100% - 100px), 1440px);
+  }
+
+  .tw-events-filter {
+    min-height: 84px;
+    padding-inline: 19px;
+  }
+
+  .tw-filter-name {
+    font-size: 25px;
+  }
+
+  .tw-event-grid,
+  .mw-event-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .tw-event-card,
+  .mw-event-card {
+    min-height: 175px;
+    padding: 20px;
+  }
+}
+
+@media (max-width: 1000px) {
+  body[data-page="events"] .site-main.tw-events-page {
+    width: min(calc(100% - 42px), 900px);
+  }
+
+  .tw-events-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tw-event-grid,
+  .mw-event-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  body[data-page="events"] .site-main.tw-events-page {
+    width: calc(100% - 28px);
+    padding: 25px 0 48px;
+  }
+
+  .tw-events-header {
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .tw-events-kicker {
+    margin-bottom: 9px;
+    font-size: 8px;
+    letter-spacing: 1.1px;
+  }
+
+  .tw-events-heading h1 {
+    font-size: clamp(43px, 12vw, 61px);
+    letter-spacing: -.7px;
+  }
+
+  .tw-events-subtitle {
+    margin-top: 9px;
+    font-size: 8px;
+    letter-spacing: 1.1px;
+  }
+
+  .tw-events-theme {
+    min-width: 40px;
+    min-height: 38px;
+    padding: 0 9px;
+  }
+
+  .tw-events-theme [data-events-theme-label] {
+    display: none;
+  }
+
+  .tw-events-catalog {
+    margin-bottom: 30px;
+    padding: 18px 0 20px;
+  }
+
+  .tw-events-catalog-heading {
+    margin-bottom: 14px;
+  }
+
+  .tw-events-catalog-heading h2 {
+    font-size: 32px;
+  }
+
+  .tw-events-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .tw-events-filter {
+    min-height: 62px;
+    gap: 7px;
+    padding: 10px 9px;
+  }
+
+  .tw-filter-number {
+    font-size: 8px;
+  }
+
+  .tw-filter-name {
+    font-size: clamp(14px, 4vw, 18px);
+  }
+
+  .tw-filter-arrow {
+    width: 25px;
+    height: 25px;
+    flex-basis: 25px;
+    font-size: 16px;
+  }
+
+  .tw-events-results-header {
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+  }
+
+  .tw-events-results-header h2 {
+    font-size: 43px;
+  }
+
+  .tw-events-results-count {
+    gap: 5px;
+    font-size: 20px;
+  }
+
+  .tw-events-results-count small {
+    font-size: 8px;
+  }
+
+  .tw-event-grid,
+  .mw-event-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 9px;
-}
+  }
 
-body[data-page="events"] .mw-event-card {
-    --ev-accent: #d9dce2;
-    --ev-secondary: #858b96;
+  .tw-event-card,
+  .mw-event-card {
+    min-height: 135px;
+    padding: 11px;
+  }
 
-    position: relative;
-    isolation: isolate;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-    min-width: 0;
-    min-height: 150px;
-    overflow: hidden;
-    padding: 12px 11px;
-    color: #fff;
-    text-decoration: none;
-    background: linear-gradient(145deg, color-mix(in srgb, var(--ev-secondary) 20%, #15171d), #090a0d 80%);
-    border: 1px solid color-mix(in srgb, var(--ev-accent) 42%, #292c33);
-    border-bottom: 3px solid var(--ev-secondary);
-    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
-    transition: transform .2s ease, filter .25s ease, border-color .25s ease;
-}
+  .tw-event-card__name,
+  .mw-event-card__name {
+    font-size: 21px;
+  }
 
-body[data-page="events"] .mw-event-card::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset: 0;
-    background: linear-gradient(0deg, rgba(0,0,0,.62), transparent 70%);
-    pointer-events: none;
-}
+  .tw-event-season > summary,
+  .tw-events-season > summary,
+  .tw-event-disclosure__toggle,
+  .mw-event-disclosure__toggle {
+    min-height: 52px;
+    padding: 11px 12px;
+    font-size: 20px;
+  }
 
-body[data-page="events"] .mw-event-card__meta {
-    color: var(--ev-accent);
-    font-size: .72rem;
-    font-weight: 800;
-    letter-spacing: .1em;
-    text-transform: uppercase;
-}
+  .tw-event-season__content,
+  .tw-events-season__content,
+  .tw-event-disclosure__content,
+  .mw-event-disclosure__content {
+    padding: 10px;
+  }
 
-body[data-page="events"] .mw-event-card > strong {
-    color: #f8f8fa;
-    font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
-    font-size: clamp(1.15rem, 4vw, 1.65rem);
-    font-weight: 800;
-    line-height: .98;
-    letter-spacing: -.015em;
-    text-transform: uppercase;
-    overflow-wrap: anywhere;
-}
-
-body[data-page="events"] .mw-event-card > span:not(.mw-event-card__meta):not(.mw-event-card__open) {
-    color: #c1c4cb;
-    font-size: .84rem;
-    line-height: 1.3;
-}
-
-body[data-page="events"] .mw-event-card__open {
-    margin-top: auto;
-    padding-top: 6px;
-    color: var(--ev-accent);
-    font-size: .76rem;
-    font-weight: 800;
-    letter-spacing: .06em;
-    text-transform: uppercase;
-}
-
-body[data-page="events"] .mw-event-card:active {
-    transform: scale(.975);
-    filter: brightness(1.12);
-}
-
-@media (hover: hover) {
-    body[data-page="events"] .mw-event-card:hover {
-        transform: translateY(-2px);
-        filter: brightness(1.08);
-    }
-}
-
-/* Colores internos de las tarjetas de eventos */
-
-body[data-page="events"] .mw-event-card.theme-weekly { --ev-accent: #f1f2f4; --ev-secondary: #377de3; background: linear-gradient(120deg, rgba(229,9,20,.3), #101116 48%, rgba(8,91,205,.34)); }
-body[data-page="events"] .mw-event-card.theme-raw { --ev-accent: #ff2635; --ev-secondary: #a8000a; background: linear-gradient(140deg, rgba(229,9,20,.4), #0b0b0e 78%); }
-body[data-page="events"] .mw-event-card.theme-smackdown { --ev-accent: #3294ff; --ev-secondary: #0748aa; background: linear-gradient(140deg, rgba(0,84,190,.42), #080a10 78%); }
-body[data-page="events"] .mw-event-card.theme-ple { --ev-accent: #e9c66f; --ev-secondary: #997027; background: linear-gradient(140deg, rgba(173,126,34,.42), #0b0906 78%); }
-body[data-page="events"] .mw-event-card.theme-nxt { --ev-accent: #d9dce2; --ev-secondary: #858b96; background: linear-gradient(140deg, rgba(160,168,182,.3), #090a0d 78%); }
-body[data-page="events"] .mw-event-card.theme-speed { --ev-accent: #55fff0; --ev-secondary: #c0ff2d; background: linear-gradient(125deg, rgba(13,202,190,.28), #070a0d 60%, rgba(160,255,30,.18)); }
-body[data-page="events"] .mw-event-card.theme-aaa { --ev-accent: #61ed86; --ev-secondary: #168d46; background: linear-gradient(140deg, rgba(15,137,64,.38), #070b08 78%); }
-body[data-page="events"] .mw-event-card.theme-aew { --ev-accent: #f1f1f2; --ev-secondary: #858b96; background: linear-gradient(140deg, rgba(180,186,197,.22), #08090c 78%); }
-body[data-page="events"] .mw-event-card.theme-specials { --ev-accent: #b7a0ff; --ev-secondary: #5c52c7; background: linear-gradient(140deg, rgba(88,72,181,.3), #09090e 78%); }
-body[data-page="events"] .mw-event-card.theme-tna { --ev-accent: #ffcb57; --ev-secondary: #d77a22; background: linear-gradient(140deg, rgba(196,104,26,.32), #09090c 78%); }
-
-/* ==========================================================
-   ESTADOS VACÍOS / ERRORES
-   ========================================================== */
-
-body[data-page="events"] .mw-event-empty {
-    grid-column: 1 / -1;
-    padding: 20px 15px;
-    background: #111318;
-    border: 1px solid #30333b;
-    border-left: 4px solid var(--ev-accent);
-}
-
-body[data-page="events"] .mw-event-empty h1,
-body[data-page="events"] .mw-event-empty h2,
-body[data-page="events"] .mw-event-empty h3 {
-    margin: 0 0 8px;
-    color: #f1f1f3;
-    font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
-    font-size: 1.7rem;
-    font-weight: 800;
-    line-height: 1;
-    text-transform: uppercase;
-}
-
-body[data-page="events"] .mw-event-empty p {
-    margin: 0;
-    color: #b7bac2;
-    font-size: .95rem;
-    line-height: 1.45;
-}
-
-/* ==========================================================
-   RESPONSIVE
-   ========================================================== */
-
-@media (max-width: 360px) {
-    body[data-page="events"] .mw-event-category-grid,
-    body[data-page="events"] .mw-event-grid {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    body[data-page="events"] .mw-event-category-card {
-        min-height: 165px;
-    }
-}
-
-@media (min-width: 700px) {
-    body[data-page="events"] .mw-event-category-section,
-    body[data-page="events"] .mw-event-section {
-        padding: 24px 20px;
-    }
-
-    body[data-page="events"] .mw-event-category-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 14px;
-    }
-
-    body[data-page="events"] .mw-event-category-card {
-        min-height: 225px;
-        padding: 19px;
-    }
-
-    body[data-page="events"] .mw-event-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 12px;
-    }
-
-    body[data-page="events"] .mw-event-category-hero {
-        margin-inline: 20px;
-        padding: 32px 24px;
-    }
-}
-
-@media (min-width: 1050px) {
-    body[data-page="events"] .mw-event-category-grid,
-    body[data-page="events"] .mw-event-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-}
-
-
-
-/* ==========================================================
-   MI WRESTLING — TRANSICIONES DE PANEL TIPO PS5
-   ========================================================== */
-.mw-events-panel {
-    position: relative;
-    will-change: transform, opacity;
-}
-
-.mw-events-panel.mw-panel-leave-left {
-    animation: mwPanelLeaveLeft .16s ease-in both;
-    pointer-events: none;
-}
-
-.mw-events-panel.mw-panel-leave-right {
-    animation: mwPanelLeaveRight .16s ease-in both;
-    pointer-events: none;
-}
-
-.mw-events-panel.mw-panel-enter-right {
-    animation: mwPanelEnterRight .3s cubic-bezier(.2,.75,.25,1) both;
-}
-
-.mw-events-panel.mw-panel-enter-left {
-    animation: mwPanelEnterLeft .3s cubic-bezier(.2,.75,.25,1) both;
-}
-
-@keyframes mwPanelLeaveLeft {
-    to { opacity: 0; transform: translateX(-7%); }
-}
-
-@keyframes mwPanelLeaveRight {
-    to { opacity: 0; transform: translateX(7%); }
-}
-
-@keyframes mwPanelEnterRight {
-    from { opacity: 0; transform: translateX(9%); }
-    to { opacity: 1; transform: translateX(0); }
-}
-
-@keyframes mwPanelEnterLeft {
-    from { opacity: 0; transform: translateX(-9%); }
-    to { opacity: 1; transform: translateX(0); }
+  .tw-events-page-footer {
+    flex-wrap: wrap;
+    margin-top: 42px;
+    font-size: 8px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .mw-events-panel.mw-panel-leave-left,
-    .mw-events-panel.mw-panel-leave-right,
-    .mw-events-panel.mw-panel-enter-right,
-    .mw-events-panel.mw-panel-enter-left {
-        animation-duration: .01ms;
-    }
+  body[data-page="events"],
+  .tw-events-filter,
+  .tw-filter-arrow,
+  .tw-event-card,
+  .mw-event-card,
+  .tw-event-season__content,
+  .tw-events-season__content,
+  .tw-event-disclosure__content,
+  .mw-event-disclosure__content {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .tw-loading-mark {
+    animation-duration: 2s;
+  }
 }
-
-
-
-
