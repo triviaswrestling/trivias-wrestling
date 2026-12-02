@@ -145,13 +145,13 @@ const BRAND_ERAS = {
       from:"01/01/2023",
       to:"07/06/2023",
 
-      backgroundDesktop:"",
-      backgroundMobile:"",
+      backgroundDesktop:"images/RAW_Netflix.jpg",
+      backgroundMobile:"images/RAW_Netflix.jpg",
 
-      overlayDesktop:"",
-      overlayMobile:"",
+      overlayDesktop:"images/RAW_Netflix.jpg",
+      overlayMobile:"images/RAW_Netflix.jpg",
 
-      logo:"",
+      logo:"images/RAW_Netflix.jpg",
 
       positionDesktop:"center center",
       positionMobile:"center center"
