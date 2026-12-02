@@ -1,12 +1,8 @@
 { "id": "undisputed-wwe-championship", "name": "Undisputed WWE Championship",
   "status": "Activo",
   "timeline": [
-    {
-      "name": "",
-      "from": "",
-      "to": null,
-      "image": ""
-    }
+    { "name": "WWE Championship", "from": "01/01/2023",  "to": "03/03/2023","image": "perro.webp"},
+    { "name": "Undisputed WWE Championship", "from": "04/03/2023",  "to": null,"image": "gato.webp"}
   ],
 
   "reigns": [
