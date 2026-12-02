@@ -510,12 +510,12 @@ alteregos:[{ name: "", from: "", to: "", image: "" }]
 
 {id: "Roman Reigns", name: "Roman Reigns", nickname: "Tribal Chief", finisher:"Spear",
 attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Alumni", timeline:[
-{from: "", to: null, image: ""}], 
-alteregos:[{ name: "", from: "", to: "", image: "" }]
+{from: "01/01/2023", to: null, image: "images/wrestlers/RVD.webp"}], 
+alteregos:[{ name: "", from: "", to: "", image: "images/wrestlers/RVD.webp" }]
 },
 
 {id: "Sami Zayn", name: "Sami Zayn", nickname: "", finisher:"Helluva Kick",
-attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Alumni", timeline:[
+attributes: {power: 0,charisma:0, micro:0}, stable: "", brand:"Alumni", timeline:[
 {from: "", to: null, image: ""}], 
 alteregos:[{ name: "", from: "", to: "", image: "" }]
 },
