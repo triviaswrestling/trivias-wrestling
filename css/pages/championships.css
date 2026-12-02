@@ -558,3 +558,83 @@ body.tw-champ-detail-open { overflow:hidden; }
     transition: none !important;
   }
 }
+
+/* ==========================================================
+   REINADOS — BOLETO DESKTOP CON TIPOGRAFÍA GRANDE
+   No modifica la versión móvil.
+   ========================================================== */
+
+@media (min-width: 651px) {
+  .tw-reign-ticket {
+    grid-template-columns: minmax(240px, 32%) minmax(0, 1fr);
+    min-height: 270px;
+  }
+
+  .tw-reign-ticket__image img {
+    min-height: 270px;
+  }
+
+  .tw-reign-ticket__content {
+    padding: 28px clamp(24px, 3vw, 44px);
+  }
+
+  .tw-reign-ticket__top {
+    margin-bottom: 16px;
+  }
+
+  .tw-reign-number {
+    font-size: 30px;
+    letter-spacing: 1.5px;
+  }
+
+  .tw-reign-days {
+    font-size: 13px;
+  }
+
+  .tw-reign-champion {
+    font-size: clamp(42px, 4vw, 58px);
+    line-height: .98;
+  }
+
+  .tw-reign-interpreter {
+    margin: 9px 0 14px;
+    font-size: 15px;
+  }
+
+  .tw-reign-event-link {
+    gap: 13px;
+    margin: 4px 0 18px;
+    padding: 11px 0;
+  }
+
+  .tw-reign-event-link__eyebrow {
+    font-size: 11px;
+  }
+
+  .tw-reign-event-link__name {
+    font-size: 25px;
+  }
+
+  .tw-reign-event-link__arrow {
+    font-size: 20px;
+  }
+
+  .tw-reign-details {
+    gap: 16px 26px;
+    padding-top: 17px;
+  }
+
+  .tw-reign-detail {
+    gap: 6px;
+  }
+
+  .tw-reign-detail span {
+    font-size: 11px;
+    letter-spacing: 1.2px;
+  }
+
+  .tw-reign-detail strong {
+    font-size: 15px;
+    line-height: 1.45;
+  }
+}
