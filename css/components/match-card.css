@@ -17,8 +17,8 @@
 
   width:100%;
   min-width:0;
-
   overflow:hidden;
+
   border:1px solid var(--mc-accent);
   background:#090909;
   color:#fff;
@@ -27,7 +27,7 @@
 }
 
 /* ==========================================================
-   LIENZO PRINCIPAL
+   LIENZO
    ========================================================== */
 
 .tw-match-card__visual {
@@ -38,7 +38,6 @@
   aspect-ratio:16/9;
 
   overflow:hidden;
-
   background-color:var(--mc-dark);
 
   background-image:
@@ -58,12 +57,12 @@
   background-repeat:no-repeat;
 }
 
-/* Sombra muy suave para integrar los renders. */
+/* Profundidad general */
 
 .tw-match-card__visual::before {
   content:"";
   position:absolute;
-  z-index:1;
+  z-index:2;
   inset:0;
 
   pointer-events:none;
@@ -72,8 +71,8 @@
     180deg,
     #0005 0%,
     transparent 28%,
-    transparent 58%,
-    #0004 100%
+    transparent 65%,
+    #0005 100%
   );
 }
 
@@ -83,7 +82,7 @@
 
 .tw-match-card__header {
   position:absolute;
-  z-index:15;
+  z-index:20;
 
   top:0;
   left:0;
@@ -139,11 +138,10 @@
 
 .tw-match-card__championship {
   position:absolute;
-  z-index:14;
+  z-index:19;
 
   top:16%;
   left:50%;
-
   transform:translateX(-50%);
 
   width:max-content;
@@ -169,7 +167,7 @@
 
 .tw-match-card__participants {
   position:absolute;
-  z-index:3;
+  z-index:5;
 
   inset:0;
   overflow:hidden;
@@ -199,13 +197,10 @@
   pointer-events:none;
 }
 
-/* Render 3:4.
-   Recorte vertical de cabeza a pecho/cintura.
-   Sin deformar proporciones. */
+/* Contenedor del render */
 
 .tw-match-person__portrait {
   position:absolute;
-
   inset:0;
 
   display:flex;
@@ -217,37 +212,48 @@
   -webkit-mask-image:linear-gradient(
     to bottom,
     #000 0%,
-    #000 82%,
+    #000 84%,
     transparent 100%
   );
 
   mask-image:linear-gradient(
     to bottom,
     #000 0%,
-    #000 82%,
+    #000 84%,
     transparent 100%
   );
 }
+
+/*
+  IMPORTANTE:
+  No utilizar object-fit:cover.
+  El render mantiene todo su ancho original.
+  El recorte es vertical.
+*/
 
 .tw-match-person__portrait img {
   display:block;
 
   width:100%;
-  height:100%;
+  height:auto;
+  max-height:100%;
 
-  object-fit:cover;
-  object-position:center 12%;
+  object-fit:contain;
+  object-position:center bottom;
 
-  filter:drop-shadow(0 3px 9px #0009);
+  filter:
+    drop-shadow(0 3px 5px #000b)
+    drop-shadow(0 0 7px #0005);
+
+  border-radius:7px 7px 0 0;
 }
 
 /* ==========================================================
-   1 VS 1
-   DOS LUCHADORES EN EXTREMOS OPUESTOS
+   ONE ON ONE
    ========================================================== */
 
 .tw-match-card.is-singles .tw-match-person {
-  width:57%;
+  width:58%;
   height:100%;
 }
 
@@ -265,12 +271,13 @@
 
 .tw-match-person__name {
   position:absolute;
-  z-index:6;
+  z-index:8;
 
   left:50%;
-  bottom:26%;
+  bottom:25%;
 
   width:100%;
+  max-width:100%;
 
   transform:translateX(-50%);
 
@@ -282,20 +289,17 @@
     "Barlow Condensed",Impact,sans-serif;
 
   text-align:center;
-  text-shadow:0 2px 5px #000;
+  text-shadow:
+    0 2px 4px #000,
+    0 0 8px #000;
 
   overflow-wrap:anywhere;
-}
-
-.tw-match-person__interpreter {
-  display:none;
+  word-break:normal;
 }
 
 /* ==========================================================
-   MULTI-PERSON MATCHES
-   3, 4, 5, 6 PARTICIPANTES
-
-   No VS. No EQUIPO 1 / EQUIPO 2.
+   MULTI-PERSON
+   SIN VS
    ========================================================== */
 
 .tw-match-card.is-multi-participant .tw-match-person {
@@ -306,18 +310,18 @@
 }
 
 .tw-match-card.is-multi-participant .tw-match-person__name {
-  bottom:26%;
+  bottom:25%;
   font-size:clamp(9px,1.4vw,17px);
 }
 
-/* Cinco o seis luchadores. */
+/* Cinco, seis y más */
 
 .tw-match-card.is-five-way .tw-match-person,
 .tw-match-card.is-six-way .tw-match-person,
 .tw-match-card.is-seven-way .tw-match-person,
 .tw-match-card.is-multi-way .tw-match-person {
   width:calc(
-    100% / var(--person-total) * 1.35
+    100% / var(--person-total) * 1.3
   );
 }
 
@@ -330,12 +334,12 @@
 
 /* ==========================================================
    VS
-   SOLO 1 VS 1 Y TAG TEAM
+   SOLO DOS BANDOS
    ========================================================== */
 
 .tw-match-card__versus {
   position:absolute;
-  z-index:10;
+  z-index:14;
 
   top:47%;
   left:50%;
@@ -362,13 +366,12 @@
 }
 
 /* ==========================================================
-   ETIQUETAS DE EQUIPOS
-   SOLO TAG TEAM
+   EQUIPOS
    ========================================================== */
 
 .tw-match-team-label {
   position:absolute;
-  z-index:11;
+  z-index:12;
 
   top:29%;
 
@@ -389,14 +392,18 @@
   white-space:nowrap;
 }
 
+.tw-match-team-label a {
+  color:inherit;
+  text-decoration:none;
+}
+
 /* ==========================================================
    PANEL GRIS
-   FRANJA LIMPIA DETRÁS DEL LOGO
    ========================================================== */
 
 .tw-match-brand-panel {
   position:absolute;
-  z-index:12;
+  z-index:9;
 
   left:0;
   right:0;
@@ -419,7 +426,7 @@
 }
 
 /* ==========================================================
-   LOGO DEL SHOW
+   LOGO
    ========================================================== */
 
 .tw-match-brand-logo-wrap {
@@ -428,7 +435,7 @@
   justify-content:center;
 
   width:100%;
-  height:67%;
+  height:100%;
 
   padding:2% 8%;
 }
@@ -458,23 +465,56 @@
 }
 
 /* ==========================================================
+   OVERLAY WEBP
+   TU CAPA TRANSPARENTE
+   ========================================================== */
+
+.tw-match-overlay {
+  position:absolute;
+  z-index:13;
+
+  inset:0;
+
+  display:block;
+  width:100%;
+  height:100%;
+
+  pointer-events:none;
+}
+
+.tw-match-overlay img {
+  display:block;
+
+  width:100%;
+  height:100%;
+
+  object-fit:fill;
+  object-position:center;
+
+  pointer-events:none;
+}
+
+/* ==========================================================
    RESULTADO
-   DEBAJO DEL LOGO
-   ÚNICO MARCADOR
+   SOBRE LA ZONA TONIGHT / NETFLIX
    ========================================================== */
 
 .tw-match-score-marker {
-  position:relative;
-  z-index:14;
+  position:absolute;
+  z-index:16;
+
+  left:0;
+  right:0;
+  bottom:3%;
 
   display:flex;
   align-items:center;
   justify-content:center;
 
   width:100%;
-  height:33%;
+  height:9%;
 
-  padding:1% 5%;
+  padding:0 5%;
 
   background:transparent;
   border:0;
@@ -482,10 +522,6 @@
 
   color:#fff;
   text-align:center;
-}
-
-.tw-match-score-marker__label {
-  display:none;
 }
 
 .tw-match-score-marker strong {
@@ -518,7 +554,6 @@
   padding:8px 13px;
 
   background:#101216;
-
   border-top:1px solid #ffffff25;
 
   color:#c4c8ce;
@@ -541,7 +576,7 @@
 }
 
 /* ==========================================================
-   DETALLES DESPLEGABLES
+   DETALLES
    ========================================================== */
 
 .tw-match-details {
@@ -563,7 +598,6 @@
   padding:9px 15px;
 
   color:#dce0e6;
-
   cursor:pointer;
 
   font:800 9px Inter,sans-serif;
@@ -586,13 +620,12 @@
 }
 
 .tw-match-details__content {
-  max-height:220px;
+  max-height:300px;
   overflow:auto;
 
   padding:12px 15px;
 
   border-top:1px solid #ffffff20;
-
   color:#c4cad3;
 
   font:10px/1.6 Inter,sans-serif;
@@ -610,19 +643,51 @@
   font:900 10px Inter,sans-serif;
 }
 
-.tw-match-details__content ul {
+.tw-match-details__list {
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:5px 15px;
+  gap:8px;
 
   margin:0;
-  padding-left:17px;
+  padding:0;
+  list-style:none;
 }
 
-.tw-match-details__content li span {
+.tw-match-details__person {
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+
+  padding:9px;
+
+  background:#15171b;
+  border:1px solid #ffffff20;
+}
+
+.tw-detail-label {
   display:block;
-  color:#9299a3;
-  font-size:8px;
+
+  color:#89919b;
+
+  font:800 8px Inter,sans-serif;
+  letter-spacing:.12em;
+}
+
+.tw-profile-link {
+  color:#fff;
+  text-decoration:none;
+  font-weight:800;
+}
+
+.tw-profile-link:hover {
+  color:var(--mc-accent);
+  text-decoration:underline;
+}
+
+.tw-unassigned {
+  color:#888;
+  font-size:9px;
+  font-weight:800;
 }
 
 /* ==========================================================
@@ -670,7 +735,7 @@
     font-size:12px;
   }
 
-  /* Dos renders 3:4, extremos opuestos. */
+  /* Dos renders sin recorte horizontal. */
 
   .tw-match-card.is-singles .tw-match-person {
     width:61%;
@@ -686,12 +751,16 @@
   }
 
   .tw-match-person__portrait img {
-    object-position:center 10%;
+    width:100%;
+    height:auto;
+    max-height:100%;
+    object-fit:contain;
+    object-position:center bottom;
   }
 
   .tw-match-card.is-singles .tw-match-person__name {
-    bottom:27%;
-    font-size:clamp(15px,4.4vw,23px);
+    bottom:25%;
+    font-size:clamp(14px,4vw,22px);
   }
 
   .tw-match-card__versus {
@@ -703,7 +772,7 @@
     font-size:25px;
   }
 
-  /* Tres y cuatro participantes. */
+  /* Triple Threat y Fatal 4-Way. */
 
   .tw-match-card.is-multi-participant .tw-match-person {
     width:calc(
@@ -713,11 +782,11 @@
 
   .tw-match-card.is-triple-threat .tw-match-person__name,
   .tw-match-card.is-fatal-four-way .tw-match-person__name {
-    bottom:26%;
+    bottom:25%;
     font-size:clamp(10px,2.9vw,15px);
   }
 
-  /* Cinco y seis participantes. */
+  /* Cinco, seis y siete. */
 
   .tw-match-card.is-five-way .tw-match-person,
   .tw-match-card.is-six-way .tw-match-person,
@@ -732,7 +801,7 @@
   .tw-match-card.is-six-way .tw-match-person__name,
   .tw-match-card.is-seven-way .tw-match-person__name,
   .tw-match-card.is-multi-way .tw-match-person__name {
-    bottom:26%;
+    bottom:25%;
     font-size:clamp(8px,2.1vw,12px);
   }
 
@@ -742,14 +811,11 @@
     font-size:8px;
   }
 
-  /* Franja gris y logo. */
-
   .tw-match-brand-panel {
     height:25%;
   }
 
   .tw-match-brand-logo-wrap {
-    height:67%;
     padding:2% 7%;
   }
 
@@ -761,10 +827,9 @@
     font-size:clamp(28px,8vw,45px);
   }
 
-  /* Resultado exactamente debajo del logo. */
-
   .tw-match-score-marker {
-    height:33%;
+    bottom:3%;
+    height:9%;
   }
 
   .tw-match-score-marker strong {
@@ -782,7 +847,7 @@
     font-size:8px;
   }
 
-  .tw-match-details__content ul {
+  .tw-match-details__list {
     grid-template-columns:1fr;
   }
 }
