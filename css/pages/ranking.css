@@ -1,36 +1,660 @@
-/* MI WRESTLING 2.0 — POWER RANKING / NU METAL
-   Carbón, acero gastado, rojo de amplificador y verde ácido. Sin azul/celeste. */
-body[data-page="ranking"]{--pr-red:#e3263e;--pr-acid:#b6ff3b;--pr-metal:#b9b9b9;background:#080808;color:#eee;font-family:Inter,Arial,sans-serif}
-body[data-page="ranking"] .page-hero{position:relative;overflow:hidden;padding:clamp(26px,5vw,64px) clamp(16px,4vw,42px);background:linear-gradient(115deg,#171717 0%,#080808 55%,#211014 100%);border-bottom:2px solid var(--pr-red)}
-body[data-page="ranking"] .page-hero:after{content:"";position:absolute;right:-5%;top:0;width:40%;height:100%;background:repeating-linear-gradient(135deg,transparent 0 17px,rgba(227,38,62,.12) 18px 20px);pointer-events:none}
-body[data-page="ranking"] .eyebrow{color:var(--pr-acid);font:800 12px Inter,sans-serif;letter-spacing:.2em}
-body[data-page="ranking"] .page-hero h1{font:900 clamp(38px,8vw,78px)/.92 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;letter-spacing:.015em;margin:12px 0;color:#f4f4f4;text-shadow:3px 3px 0 #4a1119}
-body[data-page="ranking"] .lead{color:#aaa;max-width:700px}
-.pr-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(130px,.45fr);gap:9px 12px;padding:16px clamp(12px,3vw,28px);background:#111;border-bottom:1px solid #333}
-.pr-controls label{align-self:end;font-size:10px;letter-spacing:.15em;color:#aaa;font-weight:800}
-.pr-controls input,.pr-controls select{width:100%;min-width:0;box-sizing:border-box;background:#080808;color:#eee;border:1px solid #444;border-left:3px solid var(--pr-red);padding:12px;border-radius:2px;font:600 14px Inter,sans-serif}
-.pr-method{grid-column:1/-1;display:grid;gap:4px;border-left:3px solid var(--pr-acid);padding:10px 12px;background:linear-gradient(90deg,#1a2011,#101010);font-size:12px;color:#ddd}
-.pr-method b{color:var(--pr-acid);font:900 15px "Barlow Condensed",sans-serif;letter-spacing:.12em}
-.pr-method small,.pr-footnote{color:#888;line-height:1.5}
-.pr-board{padding:0 clamp(8px,2vw,20px) 28px}
-.pr-board-head,.pr-row{display:grid;grid-template-columns:46px minmax(130px,1.8fr) minmax(74px,.7fr) 48px minmax(68px,.7fr) minmax(68px,.7fr);align-items:center;gap:9px}
-.pr-board-head{padding:12px 8px;color:#888;font-size:9px;font-weight:800;letter-spacing:.1em;border-bottom:1px solid #444}
-.pr-row{min-height:72px;padding:8px;border-bottom:1px solid #292929;text-decoration:none;color:#eee;background:linear-gradient(90deg,rgba(255,255,255,.025),transparent);transition:background .15s,border-color .15s}
-.pr-row:hover,.pr-row:focus-visible{background:linear-gradient(90deg,rgba(227,38,62,.16),rgba(182,255,59,.035));border-bottom-color:var(--pr-red);outline:none}
-.pr-position{font:900 22px "Barlow Condensed",Impact,sans-serif;color:#888}
-.pr-row:nth-child(1) .pr-position,.pr-row:nth-child(2) .pr-position,.pr-row:nth-child(3) .pr-position{color:var(--pr-acid)}
-.pr-star{display:flex;align-items:center;gap:10px;min-width:0}
-.pr-star img{width:43px;height:54px;object-fit:cover;object-position:top;border:1px solid #444;background:#171717}
-.pr-star span{min-width:0;display:grid;gap:4px}
-.pr-star b{font:800 clamp(14px,2vw,18px)/1.05 "Barlow Condensed",Impact,sans-serif;overflow-wrap:anywhere;text-transform:uppercase}
-.pr-star small,.pr-avg small,.pr-record small{display:block;color:#888;font-size:9px;letter-spacing:.04em;margin-top:3px}
-.pr-power b{font:900 20px "Barlow Condensed",Impact,sans-serif;color:var(--pr-acid)}
-.pr-power i,.pr-superstar-attribute i{display:block;height:4px;background:#333;margin-top:5px;overflow:hidden}
-.pr-power u,.pr-superstar-attribute u{display:block;height:100%;background:linear-gradient(90deg,var(--pr-red),var(--pr-acid));text-decoration:none}
-.pr-ovr{font:800 18px "Barlow Condensed",Impact,sans-serif;color:#ddd}
-.pr-avg,.pr-record{font-size:13px;font-weight:700}
-.pr-avg small,.pr-record small{font-weight:500}
-.pr-row.is-inactive .pr-star img{filter:grayscale(.8);opacity:.7}
-.pr-footnote{font-size:11px;padding:14px 4px}
-.pr-empty{padding:30px;text-align:center;color:#aaa}
-@media(max-width:620px){.pr-controls{grid-template-columns:1fr}.pr-controls label{margin-top:5px}.pr-method{grid-column:auto}.pr-board-head,.pr-row{grid-template-columns:32px minmax(0,1fr) 55px 36px;gap:7px}.pr-board-head span:nth-child(5),.pr-board-head span:nth-child(6),.pr-row .pr-avg,.pr-row .pr-record{display:none}.pr-star img{width:38px;height:49px}.pr-star{gap:7px}.pr-star small{font-size:8px}.pr-position{font-size:19px}.pr-power b{font-size:18px}.pr-board-head{font-size:8px}}
+
+/* ============================================================
+   TRIVIAS WRESTLING — POWER RANKINGS
+   Identidad visual basada en TEAMS & STABLES
+   ============================================================ */
+
+body[data-page="ranking"] {
+  --rk-bg: #090909;
+  --rk-text: #f3f3f3;
+  --rk-muted: #a7a7a7;
+  --rk-line: #3a3a3a;
+  --rk-card: #171717;
+  --rk-control: #171717;
+  --rk-control-line: #666;
+
+  background: var(--rk-bg) !important;
+  color: var(--rk-text);
+  font-family: Inter, sans-serif;
+  transition: background-color .2s ease, color .2s ease;
+}
+
+html[data-ranking-theme="light"] body[data-page="ranking"] {
+  --rk-bg: #f4f4f4;
+  --rk-text: #151515;
+  --rk-muted: #666;
+  --rk-line: #c9c9c9;
+  --rk-card: #fff;
+  --rk-control: #fff;
+  --rk-control-line: #aaa;
+
+  color-scheme: light;
+}
+
+body[data-page="ranking"] *,
+body[data-page="ranking"] *::before,
+body[data-page="ranking"] *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body[data-page="ranking"] .site-main {
+  width: min(calc(100% - 56px), 1180px);
+  padding: 34px 0 76px;
+}
+
+/* ------------------------------------------------------------
+   CABECERA — MISMO LENGUAJE QUE TEAMS
+------------------------------------------------------------ */
+
+.tw-ranking-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 0 0 30px;
+}
+
+.tw-ranking-kicker {
+  margin: 0 0 8px;
+  color: var(--rk-muted);
+  font: 800 10px/1.2 Inter, sans-serif;
+  letter-spacing: 1.5px;
+}
+
+.tw-ranking-kicker span {
+  padding: 0 7px;
+  color: #999;
+}
+
+.tw-ranking-heading h1 {
+  margin: 0;
+  color: var(--rk-text);
+  font: 900 clamp(38px, 5.8vw, 68px)/.9
+    "Barlow Condensed", Impact, sans-serif;
+  letter-spacing: -.7px;
+}
+
+.tw-ranking-heading h1 span {
+  font-style: italic;
+}
+
+.tw-ranking-subtitle {
+  margin: 9px 0 0;
+  color: var(--rk-muted);
+  font: 700 10px/1.3 Inter, sans-serif;
+  letter-spacing: 1.7px;
+}
+
+.tw-ranking-theme {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-width: 105px;
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--rk-control-line);
+  border-radius: 0;
+  background: var(--rk-control);
+  color: var(--rk-text);
+  font: 800 9px Inter, sans-serif;
+  letter-spacing: .9px;
+  cursor: pointer;
+}
+
+.tw-ranking-theme span:first-child {
+  font-size: 17px;
+}
+
+/* ------------------------------------------------------------
+   MOTOR DE RANKING
+------------------------------------------------------------ */
+
+.tw-ranking-engine {
+  min-width: 0;
+  width: 100%;
+}
+
+/* Cabecera generada por ranking.js */
+
+body[data-page="ranking"] .page-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 18px 0 23px !important;
+  margin: 0 0 16px;
+  border: 0 !important;
+  border-bottom: 1px solid var(--rk-line) !important;
+  background: transparent !important;
+}
+
+body[data-page="ranking"] .page-hero::after {
+  display: none !important;
+}
+
+body[data-page="ranking"] .eyebrow {
+  color: var(--rk-muted) !important;
+  font: 800 9px Inter, sans-serif !important;
+  letter-spacing: 1.5px;
+}
+
+body[data-page="ranking"] .page-hero h1 {
+  margin: 7px 0 !important;
+  color: var(--rk-text) !important;
+  font: 900 clamp(32px, 5vw, 48px)/.95
+    "Barlow Condensed", Impact, sans-serif !important;
+  text-shadow: none !important;
+}
+
+body[data-page="ranking"] .lead {
+  color: var(--rk-muted) !important;
+  font: 500 11px/1.5 Inter, sans-serif !important;
+}
+
+/* ------------------------------------------------------------
+   NAVEGACIÓN ACTUAL / HISTÓRICO / MARCA
+------------------------------------------------------------ */
+
+body[data-page="ranking"] .rk-tabs,
+body[data-page="ranking"] .rk-subcontrols {
+  display: flex !important;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 13px 0 !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--rk-line) !important;
+  background: transparent !important;
+}
+
+body[data-page="ranking"] .rk-tab,
+body[data-page="ranking"] .rk-select {
+  min-height: 35px;
+  padding: 0 14px !important;
+  border: 1px solid var(--rk-control-line) !important;
+  border-radius: 0 !important;
+  background: var(--rk-control) !important;
+  color: var(--rk-text) !important;
+  font: 800 9px Inter, sans-serif !important;
+  letter-spacing: .7px;
+  cursor: pointer;
+}
+
+body[data-page="ranking"] .rk-tab:hover,
+body[data-page="ranking"] .rk-tab.active {
+  background: #d7d7d7 !important;
+  border-color: #aaa !important;
+  color: #111 !important;
+}
+
+body[data-page="ranking"] .rk-subcontrols label {
+  color: var(--rk-muted);
+  font: 800 9px Inter, sans-serif;
+  letter-spacing: .8px;
+}
+
+body[data-page="ranking"] .rk-info {
+  padding: 12px 0 !important;
+  color: var(--rk-muted) !important;
+  font: 500 10px/1.6 Inter, sans-serif !important;
+}
+
+/* ------------------------------------------------------------
+   TORRES — SCROLL HORIZONTAL
+------------------------------------------------------------ */
+
+body[data-page="ranking"] .rk-carousel {
+  display: flex !important;
+  align-items: stretch;
+  gap: 20px !important;
+  width: 100%;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  padding: 8px 2px 22px !important;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 2px;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #777 transparent;
+}
+
+body[data-page="ranking"] .rk-carousel::-webkit-scrollbar {
+  height: 5px;
+}
+
+body[data-page="ranking"] .rk-carousel::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+body[data-page="ranking"] .rk-carousel::-webkit-scrollbar-thumb {
+  background: #777;
+}
+
+/* Cada torre */
+
+body[data-page="ranking"] .rk-tower {
+  --tower-color: #c5c5c5;
+  --tower-glow: rgba(255,255,255,.08);
+
+  position: relative;
+  display: flex;
+  flex: 0 0 min(86vw, 390px);
+  flex-direction: column;
+  min-width: 0;
+  max-width: 390px;
+  overflow: hidden;
+  scroll-snap-align: start;
+
+  border: 1px solid var(--rk-line) !important;
+  border-top: 3px solid var(--tower-color) !important;
+  border-radius: 0 !important;
+
+  background: var(--rk-card) !important;
+  color: var(--rk-text);
+  box-shadow: 0 5px 12px rgba(0,0,0,.14);
+  transition: border-color .2s ease;
+}
+
+/* Colores propios de cada marca/torre */
+
+body[data-page="ranking"] .rk-tower:nth-child(1) {
+  --tower-color: #e3263e;
+  --tower-glow: rgba(227,38,62,.16);
+}
+
+body[data-page="ranking"] .rk-tower:nth-child(2) {
+  --tower-color: #3989e8;
+  --tower-glow: rgba(57,137,232,.16);
+}
+
+body[data-page="ranking"] .rk-tower:nth-child(3) {
+  --tower-color: #e5c66f;
+  --tower-glow: rgba(229,198,111,.16);
+}
+
+body[data-page="ranking"] .rk-tower:nth-child(4) {
+  --tower-color: #e9a64b;
+  --tower-glow: rgba(233,166,75,.16);
+}
+
+body[data-page="ranking"] .rk-tower:nth-child(5) {
+  --tower-color: #b9b9b9;
+  --tower-glow: rgba(185,185,185,.12);
+}
+
+/* Encabezado de torre */
+
+body[data-page="ranking"] .rk-tower-head {
+  padding: 13px 15px !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--rk-line) !important;
+  border-left: 4px solid var(--tower-color) !important;
+  background: linear-gradient(
+    110deg,
+    var(--tower-glow),
+    transparent 85%
+  ) !important;
+}
+
+body[data-page="ranking"] .rk-tower-head small {
+  color: var(--rk-muted) !important;
+  font: 800 9px Inter, sans-serif !important;
+  letter-spacing: 1.5px;
+}
+
+body[data-page="ranking"] .rk-tower-head h2 {
+  margin: 5px 0 0 !important;
+  color: var(--rk-text) !important;
+  font: 900 29px/.95 "Barlow Condensed", Impact, sans-serif !important;
+}
+
+/* ------------------------------------------------------------
+   PRIMER PUESTO — DESTACADO
+------------------------------------------------------------ */
+
+body[data-page="ranking"] .rk-leader {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 230px !important;
+  overflow: hidden;
+  border-bottom: 2px solid var(--tower-color);
+  background:
+    linear-gradient(
+      0deg,
+      #080808 0%,
+      rgba(0,0,0,.4) 70%,
+      var(--tower-glow) 100%
+    ) !important;
+}
+
+body[data-page="ranking"] .rk-leader img {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  height: 100% !important;
+  max-width: 72% !important;
+  object-fit: contain;
+  object-position: bottom right;
+}
+
+body[data-page="ranking"] .rk-leader-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    #080808 0%,
+    rgba(8,8,8,.92) 35%,
+    transparent 100%
+  ) !important;
+}
+
+body[data-page="ranking"] .rk-leader-info {
+  position: relative;
+  z-index: 2;
+  width: 76%;
+  padding: 18px 14px !important;
+  text-shadow: 0 2px 5px #000;
+}
+
+body[data-page="ranking"] .rk-number-one {
+  color: var(--tower-color) !important;
+  font: 900 11px Inter, sans-serif !important;
+  letter-spacing: 1.6px;
+}
+
+body[data-page="ranking"] .rk-leader-info h3 {
+  margin: 9px 0 !important;
+  color: #fff !important;
+  font: 900 34px/.95 "Barlow Condensed", Impact, sans-serif !important;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+body[data-page="ranking"] .rk-leader-info b {
+  color: var(--tower-color) !important;
+  font: 900 25px "Barlow Condensed", Impact, sans-serif !important;
+}
+
+body[data-page="ranking"] .rk-leader-info small {
+  display: block;
+  margin-top: 5px;
+  color: #bbb !important;
+  font: 600 9px/1.4 Inter, sans-serif !important;
+}
+
+/* ------------------------------------------------------------
+   CLASIFICACIÓN — FILAS
+------------------------------------------------------------ */
+
+body[data-page="ranking"] .rk-row {
+  display: grid;
+  grid-template-columns: 32px minmax(0,1fr) auto 42px;
+  align-items: center;
+  gap: 8px;
+
+  min-height: 58px;
+  padding: 9px 12px !important;
+
+  border: 0 !important;
+  border-top: 1px solid var(--rk-line) !important;
+  border-radius: 0 !important;
+
+  background: transparent !important;
+  color: var(--rk-text);
+  opacity: 0;
+  transform: translateX(18px);
+  transition:
+    opacity .3s ease,
+    transform .3s ease,
+    background-color .2s ease;
+}
+
+body[data-page="ranking"] .rk-row.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+body[data-page="ranking"] .rk-row:hover {
+  background: var(--tower-glow) !important;
+}
+
+body[data-page="ranking"] .rk-pos {
+  color: var(--tower-color) !important;
+  font: 900 21px "Barlow Condensed", Impact, sans-serif !important;
+}
+
+body[data-page="ranking"] .rk-row-name {
+  min-width: 0;
+  color: var(--rk-text) !important;
+  font: 800 15px "Barlow Condensed", Impact, sans-serif !important;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+body[data-page="ranking"] .rk-row small {
+  display: block;
+  margin-top: 3px;
+  color: var(--rk-muted) !important;
+  font: 600 8px Inter, sans-serif !important;
+}
+
+body[data-page="ranking"] .rk-points {
+  color: var(--tower-color) !important;
+  font: 900 20px "Barlow Condensed", Impact, sans-serif !important;
+  text-align: right;
+}
+
+body[data-page="ranking"] .rk-row img {
+  width: 38px !important;
+  height: 43px !important;
+  object-fit: contain;
+  object-position: center;
+  border: 1px solid var(--rk-line);
+  background: var(--rk-card);
+}
+
+/* ------------------------------------------------------------
+   BOTÓN VER CLASIFICACIÓN COMPLETA
+------------------------------------------------------------ */
+
+body[data-page="ranking"] .rk-more {
+  display: block;
+  width: calc(100% - 24px);
+  min-height: 39px;
+  margin: 12px !important;
+  padding: 10px !important;
+
+  border: 1px solid var(--rk-control-line) !important;
+  border-radius: 0 !important;
+
+  background: var(--rk-control) !important;
+  color: var(--rk-text) !important;
+
+  font: 800 9px Inter, sans-serif !important;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: background .2s ease;
+}
+
+body[data-page="ranking"] .rk-more:hover {
+  border-color: var(--tower-color) !important;
+  background: var(--tower-glow) !important;
+}
+
+body[data-page="ranking"] .rk-hidden {
+  display: none !important;
+}
+
+body[data-page="ranking"] .rk-empty {
+  padding: 25px 15px !important;
+  color: var(--rk-muted) !important;
+  font: 700 10px/1.5 Inter, sans-serif !important;
+  text-align: center;
+}
+
+/* ------------------------------------------------------------
+   MODO CLARO
+------------------------------------------------------------ */
+
+html[data-ranking-theme="light"] body[data-page="ranking"] .rk-tabs,
+html[data-ranking-theme="light"] body[data-page="ranking"] .rk-subcontrols {
+  background: transparent !important;
+}
+
+html[data-ranking-theme="light"] body[data-page="ranking"] .rk-tower {
+  background: #fff !important;
+  box-shadow: 0 4px 10px rgba(0,0,0,.07);
+}
+
+html[data-ranking-theme="light"] body[data-page="ranking"] .rk-tower-head {
+  background: linear-gradient(
+    110deg,
+    var(--tower-glow),
+    #fff 90%
+  ) !important;
+}
+
+html[data-ranking-theme="light"] body[data-page="ranking"] .rk-leader {
+  background: linear-gradient(
+    0deg,
+    #171717,
+    #292929
+  ) !important;
+}
+
+html[data-ranking-theme="light"] body[data-page="ranking"] .rk-row-name {
+  color: #171717 !important;
+}
+
+html[data-ranking-theme="light"] body[data-page="ranking"] .rk-row:hover {
+  background: var(--tower-glow) !important;
+}
+
+html[data-ranking-theme="light"] body[data-page="ranking"] .rk-more {
+  background: #fff !important;
+  color: #171717 !important;
+}
+
+/* ------------------------------------------------------------
+   RESPONSIVE — PC Y MÓVIL
+------------------------------------------------------------ */
+
+@media (min-width: 900px) {
+  body[data-page="ranking"] .rk-tower {
+    flex-basis: min(31vw, 390px);
+  }
+
+  body[data-page="ranking"] .rk-leader {
+    min-height: 250px !important;
+  }
+}
+
+@media (max-width: 900px) {
+  body[data-page="ranking"] .site-main {
+    width: min(calc(100% - 38px), 760px);
+  }
+}
+
+@media (max-width: 650px) {
+  body[data-page="ranking"] .site-main {
+    width: calc(100% - 28px);
+    padding-top: 25px;
+  }
+
+  .tw-ranking-header {
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .tw-ranking-heading h1 {
+    font-size: clamp(37px, 11vw, 54px);
+  }
+
+  .tw-ranking-kicker {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .tw-ranking-theme {
+    min-width: 42px;
+    min-height: 36px;
+    padding: 0 8px;
+    gap: 5px;
+  }
+
+  .tw-ranking-theme [data-ranking-theme-label] {
+    display: none;
+  }
+
+  body[data-page="ranking"] .rk-carousel {
+    gap: 13px !important;
+    padding-bottom: 17px !important;
+  }
+
+  body[data-page="ranking"] .rk-tower {
+    flex-basis: 86vw;
+  }
+
+  body[data-page="ranking"] .rk-leader {
+    min-height: 205px !important;
+  }
+
+  body[data-page="ranking"] .rk-leader-info h3 {
+    font-size: 29px !important;
+  }
+
+  body[data-page="ranking"] .rk-tabs {
+    gap: 6px;
+  }
+
+  body[data-page="ranking"] .rk-tab {
+    flex: 1;
+    padding: 0 9px !important;
+    font-size: 8px !important;
+  }
+
+  body[data-page="ranking"] .rk-subcontrols {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  body[data-page="ranking"] .rk-select {
+    width: 100%;
+  }
+}
+
+/* ------------------------------------------------------------
+   ACCESIBILIDAD
+------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="ranking"] *,
+  body[data-page="ranking"] *::before,
+  body[data-page="ranking"] *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+/* Histórico global: acero */
+body[data-page="ranking"]:has(.rk-tab[data-mode="history"].active)
+.rk-tower:nth-child(1) {
+  --tower-color: #b9b9b9;
+}
+
+/* Marca histórica: color según la fuente elegida */
+body[data-page="ranking"]:has(#rk-source option[value="raw"]:checked)
+.rk-tower:nth-child(1) { --tower-color: #e3263e; }
+
+body[data-page="ranking"]:has(#rk-source option[value="smackdown"]:checked)
+.rk-tower:nth-child(1) { --tower-color: #3989e8; }
+
+body[data-page="ranking"]:has(#rk-source option[value="nxt"]:checked)
+.rk-tower:nth-child(1) { --tower-color: #e5c66f; }
+
+body[data-page="ranking"]:has(#rk-source option[value="aaa"]:checked)
+.rk-tower:nth-child(1) { --tower-color: #e9a64b; }
+
+body[data-page="ranking"]:has(.rk-tab[data-mode="brand"].active)
+.rk-tower:nth-child(2) { --tower-color: #b9b9b9; }
