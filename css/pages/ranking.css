@@ -658,3 +658,28 @@ body[data-page="ranking"]:has(#rk-source option[value="aaa"]:checked)
 
 body[data-page="ranking"]:has(.rk-tab[data-mode="brand"].active)
 .rk-tower:nth-child(2) { --tower-color: #b9b9b9; }
+/* EXPANSIÓN REAL DE LAS CLASIFICACIONES */
+
+body[data-page="ranking"] .rk-extra {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+}
+
+body[data-page="ranking"] .rk-extra.rk-hidden {
+  display: none !important;
+}
+
+body[data-page="ranking"] .rk-extra .rk-row {
+  opacity: 1;
+  transform: none;
+}
+
+body[data-page="ranking"] .rk-tower {
+  height: fit-content;
+}
+
+body[data-page="ranking"] .rk-row.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
