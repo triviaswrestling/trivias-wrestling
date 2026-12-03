@@ -20,6 +20,7 @@ const DRAW = 1;
 const RUMBLE = 10;
 const MAIN_MONTHS = 6;
 const TIE_MONTHS = 12;
+const VISIBLE_POSITIONS = 8;
 
 const SOURCES = [
   {id:"raw", name:"RAW", path:"data/weekly/raw.json"},
@@ -95,10 +96,7 @@ function resultPoints(match, scoreA, scoreB, eventName) {
   }
 
   if (isRumble(match, eventName)) {
-    const winner = normalize(
-      match?.winner || match?.winnerId || match?.winningWrestler
-    );
-    if (winner) return [0, 0];
+    return [0, 0];
   }
 
   const a = Number(scoreA);
@@ -106,6 +104,7 @@ function resultPoints(match, scoreA, scoreB, eventName) {
 
   if (!Number.isFinite(a) || !Number.isFinite(b)) return [0, 0];
   if (a === b) return [DRAW, DRAW];
+
   return a > b ? [WIN, 0] : [0, WIN];
 }
 
@@ -134,6 +133,7 @@ try {
 }
 
 const rosterMap = new Map();
+
 wrestlers.forEach(w => {
   rosterMap.set(normalize(w.id), w.id);
   rosterMap.set(normalize(w.name), w.id);
@@ -185,12 +185,14 @@ const collectiveStats = new Map();
 function getIndividual(id) {
   if (!individualStats.has(id)) {
     const w = wrestlerById.get(normalize(id));
+
     individualStats.set(id, createStat(
       id,
       w?.name || id,
       w?.timeline?.find(t => t.image)?.image || ""
     ));
   }
+
   return individualStats.get(id);
 }
 
@@ -199,14 +201,17 @@ function teamMembersAt(team, date) {
     const timeline = team.timeline.find(t => {
       const from = parseDate(t.from);
       const to = parseDate(t.to);
+
       return (!from || !date || date >= from) &&
         (!to || !date || date <= to);
     });
+
     if (timeline?.members?.length) {
       return timeline.members.map(m => cleanName(m.id));
     }
   }
-  return (team.id || []).map(cleanName);
+
+  return (Array.isArray(team.id) ? team.id : []).map(cleanName);
 }
 
 function findTeam(members, date) {
@@ -217,12 +222,14 @@ function findTeam(members, date) {
   return teams.find(team => {
     const actual = teamMembersAt(team, date)
       .map(normalize).sort().join("|");
+
     return actual === wanted;
   }) || null;
 }
 
 function getCollective(team) {
   const key = normalize(team.name);
+
   if (!collectiveStats.has(key)) {
     collectiveStats.set(key, createStat(
       key,
@@ -230,6 +237,7 @@ function getCollective(team) {
       team.image || ""
     ));
   }
+
   return collectiveStats.get(key);
 }
 
@@ -243,7 +251,10 @@ function addResult(stat, points, date) {
 
   if (date) {
     stat.dates.push(date);
-    if (date >= monthsAgo(MAIN_MONTHS)) stat.recentPoints += points;
+
+    if (date >= monthsAgo(MAIN_MONTHS)) {
+      stat.recentPoints += points;
+    }
   }
 }
 
@@ -256,9 +267,6 @@ function extractMatches(data) {
 
   if (!data || typeof data !== "object") return result;
 
-  // Formato RAW:
-  // { shows: { "raw-13": {date, matches:[]} } }
-
   if (data.shows && typeof data.shows === "object") {
     Object.entries(data.shows).forEach(([eventId, event]) => {
       (event.matches || []).forEach(match => {
@@ -270,11 +278,9 @@ function extractMatches(data) {
         });
       });
     });
+
     return result;
   }
-
-  // Formato PLE / eventos:
-  // { "event-id": {date, name, matches:[]} }
 
   Object.entries(data).forEach(([eventId, event]) => {
     if (!event || typeof event !== "object") return;
@@ -301,6 +307,7 @@ function processIndividual(names, points, date) {
   names.forEach((name, index) => {
     const id = getRosterId(name, rosterMap);
     const stat = getIndividual(id);
+
     addResult(stat, points[index] || 0, date);
   });
 }
@@ -326,7 +333,7 @@ function processMatch(entry) {
   const date = entry.date;
   const eventName = entry.eventName;
 
-  // FORMATO ARRAY:
+  // FORMATO ARRAY
   // ["Bryan Danielson","John Cena",4,0]
 
   if (Array.isArray(match)) {
@@ -334,8 +341,13 @@ function processMatch(entry) {
 
     const a = cleanName(match[0]);
     const b = cleanName(match[1]);
-    const scores = [match[2], match[3]];
-    const points = resultPoints({}, scores[0], scores[1], eventName);
+
+    const points = resultPoints(
+      {},
+      match[2],
+      match[3],
+      eventName
+    );
 
     processIndividual([a, b], points, date);
     return;
@@ -344,6 +356,7 @@ function processMatch(entry) {
   if (!match || typeof match !== "object") return;
 
   // FATAL 4-WAY / MULTI-PERSON
+
   if (Array.isArray(match.participants)) {
     const participants = match.participants.map(cleanName);
     const scores = (match.scores || []).map(Number);
@@ -361,13 +374,19 @@ function processMatch(entry) {
 
       processIndividual(participants, points, date);
     }
+
     return;
   }
 
   // TAG TEAM / TRIOS / MULTI-TAG
+
   if (Array.isArray(match.team1) && Array.isArray(match.team2)) {
-    const scores = [match.score1, match.score2];
-    const points = resultPoints(match, scores[0], scores[1], eventName);
+    const points = resultPoints(
+      match,
+      match.score1,
+      match.score2,
+      eventName
+    );
 
     processIndividual(
       [...match.team1, ...match.team2],
@@ -383,9 +402,11 @@ function processMatch(entry) {
   }
 
   // SINGLES
+
   if (match.wrestler1 && match.wrestler2) {
     const a = cleanName(match.wrestler1);
     const b = cleanName(match.wrestler2);
+
     let points = resultPoints(
       match,
       match.score1,
@@ -393,11 +414,11 @@ function processMatch(entry) {
       eventName
     );
 
-    // Royal Rumble: ganador +10.
     if (isRumble(match, eventName)) {
       const winner = normalize(
         match.winner || match.winnerId || match.winningWrestler
       );
+
       if (winner) {
         points = [
           normalize(a) === winner ? RUMBLE : 0,
@@ -411,13 +432,18 @@ function processMatch(entry) {
   }
 
   // OTROS FORMATOS CON WINNER / LOSER
+
   const winner = match.winner || match.winnerId;
   const loser = match.loser || match.loserId;
 
   if (winner) {
     const winPoints = isRumble(match, eventName) ? RUMBLE : WIN;
+
     processIndividual([winner], [winPoints], date);
-    if (loser) processIndividual([loser], [0], date);
+
+    if (loser) {
+      processIndividual([loser], [0], date);
+    }
   }
 }
 
@@ -427,6 +453,7 @@ function processMatch(entry) {
 
 loadedSources.forEach(source => {
   if (!source.data) return;
+
   extractMatches(source.data).forEach(processMatch);
 });
 
@@ -436,10 +463,12 @@ loadedSources.forEach(source => {
 
 function getBrand(w) {
   const brand = normalize(w?.brand);
+
   if (brand === "smackdown") return "Smackdown";
   if (brand === "raw") return "RAW";
   if (brand === "nxt") return "NXT";
   if (brand === "aaa") return "AAA";
+
   return null;
 }
 
@@ -465,38 +494,38 @@ function getAllCollective() {
   return [...collectiveStats.values()];
 }
 
-function getYearStat(stat, year) {
-  const copy = {...stat, points:0, wins:0, draws:0, losses:0, matches:0};
-
-  // Los datos se guardan por combate; reconstruimos el año
-  // en el procesador anual de abajo.
-  return copy;
-}
-
 /* ------------------------------------------------------------
    ESTADÍSTICAS POR AÑO
 ------------------------------------------------------------ */
 
 const yearlyIndividuals = new Map();
-const yearlyCollectives = new Map();
 
 function yearBucket(map, year) {
   if (!map.has(year)) map.set(year, new Map());
   return map.get(year);
 }
 
-// Volver a procesar fuentes para conservar cada edición anual.
 function buildYearly() {
   loadedSources.forEach(source => {
     if (!source.data) return;
 
     extractMatches(source.data).forEach(entry => {
       if (!entry.date) return;
+
       const year = entry.date.getFullYear();
       const bucket = yearBucket(yearlyIndividuals, year);
 
       function addYear(id, name, points) {
-        if (!bucket.has(id)) bucket.set(id, createStat(id, name));
+        if (!bucket.has(id)) {
+          const wrestler = wrestlerById.get(normalize(id));
+
+          bucket.set(id, createStat(
+            id,
+            wrestler?.name || name,
+            wrestler?.timeline?.find(t => t.image)?.image || ""
+          ));
+        }
+
         addResult(bucket.get(id), points, entry.date);
       }
 
@@ -504,6 +533,7 @@ function buildYearly() {
 
       if (Array.isArray(m)) {
         const pts = resultPoints({}, m[2], m[3], entry.eventName);
+
         addYear(getRosterId(m[0], rosterMap), m[0], pts[0]);
         addYear(getRosterId(m[1], rosterMap), m[1], pts[1]);
         return;
@@ -512,33 +542,60 @@ function buildYearly() {
       if (Array.isArray(m?.participants)) {
         const names = m.participants;
         const scores = (m.scores || []).map(Number);
+
         if (names.length !== scores.length || !scores.length) return;
+
         const high = Math.max(...scores);
         const low = Math.min(...scores);
         const tied = scores.filter(s => s === high).length;
+
         names.forEach((name, i) => {
           const pts = high === low ? DRAW :
             scores[i] === high ? (tied > 1 ? DRAW : WIN) : 0;
+
           addYear(getRosterId(name, rosterMap), name, pts);
         });
+
         return;
       }
 
       if (Array.isArray(m?.team1) && Array.isArray(m?.team2)) {
         const pts = resultPoints(m, m.score1, m.score2, entry.eventName);
-        [...m.team1].forEach(n => addYear(getRosterId(n, rosterMap), n, pts[0]));
-        [...m.team2].forEach(n => addYear(getRosterId(n, rosterMap), n, pts[1]));
+
+        m.team1.forEach(n => {
+          addYear(getRosterId(n, rosterMap), n, pts[0]);
+        });
+
+        m.team2.forEach(n => {
+          addYear(getRosterId(n, rosterMap), n, pts[1]);
+        });
+
         return;
       }
 
       if (m?.wrestler1 && m?.wrestler2) {
-        const pts = resultPoints(m, m.score1, m.score2, entry.eventName);
+        let pts = resultPoints(m, m.score1, m.score2, entry.eventName);
+
+        if (isRumble(m, entry.eventName)) {
+          const winner = normalize(
+            m.winner || m.winnerId || m.winningWrestler
+          );
+
+          if (winner) {
+            pts = [
+              normalize(m.wrestler1) === winner ? RUMBLE : 0,
+              normalize(m.wrestler2) === winner ? RUMBLE : 0
+            ];
+          }
+        }
+
         addYear(getRosterId(m.wrestler1, rosterMap), m.wrestler1, pts[0]);
         addYear(getRosterId(m.wrestler2, rosterMap), m.wrestler2, pts[1]);
       }
     });
   });
 }
+
 buildYearly();
 
 /* ------------------------------------------------------------
@@ -546,6 +603,7 @@ buildYearly();
 ------------------------------------------------------------ */
 
 const style = document.createElement("style");
+
 style.textContent = `
 body[data-page="ranking"]{background:#080808;color:#eee}
 .rk-tabs,.rk-subcontrols{display:flex;gap:8px;flex-wrap:wrap;padding:14px 16px;background:#101010;border-bottom:1px solid #333}
@@ -554,7 +612,7 @@ body[data-page="ranking"]{background:#080808;color:#eee}
 .rk-select{max-width:100%;min-width:180px}
 .rk-info{padding:12px 16px;color:#999;font-size:11px;line-height:1.5}
 .rk-carousel{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px;scrollbar-width:thin}
-.rk-tower{flex:0 0 min(86vw,390px);max-width:390px;scroll-snap-align:start;background:#111;border:1px solid #393939;min-width:0;overflow:hidden}
+.rk-tower{flex:0 0 min(86vw,390px);max-width:390px;scroll-snap-align:start;background:#111;border:1px solid #393939;min-width:0;overflow:hidden;height:fit-content}
 .rk-tower-head{padding:12px 14px;background:linear-gradient(110deg,#252525,#101010);border-bottom:2px solid #b9a56b}
 .rk-tower-head small{color:#aaa;font-size:9px;letter-spacing:.2em;font-weight:800}
 .rk-tower-head h2{font:900 25px "Barlow Condensed",sans-serif;margin:3px 0;text-transform:uppercase}
@@ -576,13 +634,16 @@ body[data-page="ranking"]{background:#080808;color:#eee}
 .rk-row img{width:38px;height:43px;object-fit:contain;object-position:center;background:#191919}
 .rk-more{display:block;width:calc(100% - 24px);margin:12px;padding:11px;background:#202020;color:#ddd;border:1px solid #555;font:800 10px Inter,sans-serif;letter-spacing:.12em;cursor:pointer}
 .rk-more:hover{background:#333}
-.rk-hidden{display:none}
+.rk-hidden{display:none!important}
+.rk-extra{display:block;width:100%;overflow:hidden}
+.rk-extra .rk-row{opacity:1;transform:none}
 .rk-empty{padding:24px;color:#888;text-align:center;font-size:12px}
 .rk-carousel::-webkit-scrollbar{height:5px}
 .rk-carousel::-webkit-scrollbar-thumb{background:#555}
 @media(min-width:900px){.rk-tower{flex-basis:min(31vw,390px)}}
 @media(max-width:520px){.rk-tower{flex-basis:86vw}.rk-leader{min-height:205px}.rk-leader-info h3{font-size:28px}}
 `;
+
 document.head.appendChild(style);
 
 /* ------------------------------------------------------------
@@ -616,39 +677,66 @@ let mode = "current";
 let selectedYear = now.getFullYear();
 let selectedSource = SOURCES[0].id;
 
-function makeRow(stat, position, expanded = false) {
-  const image = stat.image
+/* ------------------------------------------------------------
+   FILAS
+------------------------------------------------------------ */
+
+function makeRow(stat, position) {
+  const empty = stat._placeholder === true;
+
+  const image = !empty && stat.image
     ? `<img src="${esc(stat.image)}" alt="" loading="lazy">`
     : `<span></span>`;
 
   return `
-    <div class="rk-row ${expanded ? "rk-hidden" : ""}">
+    <div class="rk-row">
       <span class="rk-pos">#${position}</span>
-      <span class="rk-row-name">${esc(stat.name)}
-        <small>${stat.wins}V · ${stat.draws}E · ${stat.losses}D</small>
+      <span class="rk-row-name">
+        ${empty ? "SIN CLASIFICAR" : esc(stat.name)}
+        <small>${empty ? "SIN RESULTADOS REGISTRADOS" :
+          `${stat.wins}V · ${stat.draws}E · ${stat.losses}D`}</small>
       </span>
-      <span class="rk-points">${stat.points}</span>
+      <span class="rk-points">${empty ? "—" : stat.points}</span>
       ${image}
     </div>`;
 }
 
-function makeTower(title, subtitle, stats, type = "individual") {
-  const sorted = stats.slice().sort((a,b) => rankSort(a,b, mode === "current" ? "current" : "history"));
-  const top = sorted[0];
+/* ------------------------------------------------------------
+   TORRES
+------------------------------------------------------------ */
 
-  if (!top) {
-    return `<article class="rk-tower">
-      <header class="rk-tower-head"><small>${esc(subtitle)}</small><h2>${esc(title)}</h2></header>
-      <p class="rk-empty">Todavía no hay resultados cargados.</p>
-    </article>`;
+function makeTower(title, subtitle, stats, type = "individual") {
+  const sorted = stats
+    .slice()
+    .sort((a,b) => rankSort(
+      a,
+      b,
+      mode === "current" ? "current" : "history"
+    ));
+
+  // Completar visualmente hasta ocho puestos.
+  // No se inventan participantes ni resultados.
+  while (sorted.length < VISIBLE_POSITIONS) {
+    sorted.push({
+      id:`empty-${sorted.length}`,
+      name:"SIN CLASIFICAR",
+      points:0,
+      wins:0,
+      draws:0,
+      losses:0,
+      matches:0,
+      image:"",
+      _placeholder:true
+    });
   }
 
-  const leaderImage = top.image
+  const top = sorted[0];
+  const firstRows = sorted.slice(1, VISIBLE_POSITIONS);
+  const extraRows = sorted.slice(VISIBLE_POSITIONS);
+
+  const leaderImage = !top._placeholder && top.image
     ? `<img src="${esc(top.image)}" alt="" loading="lazy">`
     : "";
-
-  const firstRows = sorted.slice(1, 8);
-  const extraRows = sorted.slice(8);
 
   return `
   <article class="rk-tower">
@@ -662,9 +750,12 @@ function makeTower(title, subtitle, stats, type = "individual") {
       <div class="rk-leader-shade"></div>
       <div class="rk-leader-info">
         <span class="rk-number-one">#1 / RANKING LEADER</span>
-        <h3>${esc(top.name)}</h3>
-        <b>${top.points} PTS</b>
-        <small>${top.wins} victorias · ${top.draws} empates · ${top.losses} derrotas</small>
+        <h3>${top._placeholder ? "SIN CLASIFICAR" : esc(top.name)}</h3>
+        <b>${top._placeholder ? "—" : `${top.points} PTS`}</b>
+        <small>${top._placeholder
+          ? "SIN RESULTADOS REGISTRADOS"
+          : `${top.wins} victorias · ${top.draws} empates · ${top.losses} derrotas`}
+        </small>
       </div>
     </div>
 
@@ -672,26 +763,47 @@ function makeTower(title, subtitle, stats, type = "individual") {
 
     ${extraRows.length ? `
       <div class="rk-extra rk-hidden">
-        ${extraRows.map((s,i) => makeRow(s,i+9,true)).join("")}
+        ${extraRows.map((s,i) => makeRow(s,i+VISIBLE_POSITIONS+1)).join("")}
       </div>
-      <button class="rk-more" type="button">VER CLASIFICACIÓN COMPLETA (${sorted.length})</button>
+      <button class="rk-more" type="button">
+        VER CLASIFICACIÓN COMPLETA (${sorted.length})
+      </button>
     ` : ""}
   </article>`;
 }
 
+/* ------------------------------------------------------------
+   RENDERIZAR TORRES Y EXPANDIR
+------------------------------------------------------------ */
+
 function renderTowers(towers) {
   carousel.innerHTML = towers.length
-    ? towers.map(t => makeTower(t.title,t.subtitle,t.stats,t.type)).join("")
+    ? towers.map(t =>
+        makeTower(t.title,t.subtitle,t.stats,t.type)
+      ).join("")
     : `<p class="rk-empty">No hay datos suficientes para esta clasificación.</p>`;
 
   carousel.querySelectorAll(".rk-more").forEach(button => {
     button.addEventListener("click", () => {
-      const extra = button.previousElementSibling;
+      const tower = button.closest(".rk-tower");
+      const extra = tower?.querySelector(".rk-extra");
+
+      if (!extra) return;
+
       const opening = extra.classList.contains("rk-hidden");
+
       extra.classList.toggle("rk-hidden", !opening);
-      button.textContent = opening ? "OCULTAR CLASIFICACIÓN" :
-        `VER CLASIFICACIÓN COMPLETA`;
-      if (opening) observeRows(extra);
+
+      if (opening) {
+        extra.querySelectorAll(".rk-row").forEach(row => {
+          row.classList.add("visible");
+        });
+
+        button.textContent = "OCULTAR CLASIFICACIÓN";
+      } else {
+        button.textContent =
+          `VER CLASIFICACIÓN COMPLETA (${tower.querySelectorAll(".rk-row").length + 1})`;
+      }
     });
   });
 
@@ -699,22 +811,9 @@ function renderTowers(towers) {
 }
 
 function observeRows(container) {
-  const rows = [...container.querySelectorAll(".rk-row:not(.visible)")];
-
-  if (!("IntersectionObserver" in window)) {
-    rows.forEach(row => row.classList.add("visible"));
-    return;
-  }
-
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add("visible");
-      observer.unobserve(entry.target);
-    });
-  }, {root:carousel, threshold:0.08});
-
-  rows.forEach(row => observer.observe(row));
+  container.querySelectorAll(".rk-row").forEach(row => {
+    row.classList.add("visible");
+  });
 }
 
 /* ------------------------------------------------------------
@@ -731,8 +830,7 @@ function currentStats(stats) {
 
     return {
       ...stat,
-      points:recent.reduce((sum) => sum + 1, 0) === -1 ? 0 :
-        stat.points,
+      points:stat.recentPoints,
       recentPoints:stat.recentPoints,
       tiePoints
     };
@@ -763,7 +861,11 @@ function renderCurrent() {
   towers.push({
     title:"TEAMS & STABLES",
     subtitle:"ACTUAL / CLASIFICACIÓN COLECTIVA",
-    stats:collective.map(s => ({...s, points:s.recentPoints}))
+    stats:collective.map(s => ({
+      ...s,
+      points:s.recentPoints,
+      tiePoints:s.points
+    }))
   });
 
   info.textContent =
@@ -780,7 +882,6 @@ function renderHistory() {
   const bucket = yearlyIndividuals.get(Number(selectedYear));
   const stats = bucket ? [...bucket.values()] : [];
 
-  const collective = [];
   const towers = [{
     title:"HISTÓRICO GLOBAL",
     subtitle:`TODAS LAS MARCAS / ${selectedYear}`,
@@ -802,14 +903,28 @@ function sourceStats(source) {
   const localTeams = new Map();
 
   function add(id, name, points) {
-    if (!local.has(id)) local.set(id, createStat(id,name));
+    if (!local.has(id)) {
+      const wrestler = wrestlerById.get(normalize(id));
+
+      local.set(id, createStat(
+        id,
+        wrestler?.name || name,
+        wrestler?.timeline?.find(t => t.image)?.image || ""
+      ));
+    }
+
     addResult(local.get(id),points,null);
   }
 
   function addTeam(team, points) {
     if (!team) return;
+
     const key = normalize(team.name);
-    if (!localTeams.has(key)) localTeams.set(key,createStat(key,team.name,team.image));
+
+    if (!localTeams.has(key)) {
+      localTeams.set(key,createStat(key,team.name,team.image));
+    }
+
     addResult(localTeams.get(key),points,null);
   }
 
@@ -818,6 +933,7 @@ function sourceStats(source) {
 
     if (Array.isArray(m)) {
       const pts = resultPoints({},m[2],m[3],entry.eventName);
+
       add(getRosterId(m[0],rosterMap),m[0],pts[0]);
       add(getRosterId(m[1],rosterMap),m[1],pts[1]);
       return;
@@ -826,7 +942,9 @@ function sourceStats(source) {
     if (Array.isArray(m?.participants)) {
       const names = m.participants;
       const scores = (m.scores || []).map(Number);
+
       if (names.length !== scores.length || !scores.length) return;
+
       const high = Math.max(...scores);
       const low = Math.min(...scores);
       const tied = scores.filter(s => s === high).length;
@@ -834,22 +952,41 @@ function sourceStats(source) {
       names.forEach((name,i) => {
         const pts = high === low ? DRAW :
           scores[i] === high ? (tied > 1 ? DRAW : WIN) : 0;
+
         add(getRosterId(name,rosterMap),name,pts);
       });
+
       return;
     }
 
     if (Array.isArray(m?.team1) && Array.isArray(m?.team2)) {
       const pts = resultPoints(m,m.score1,m.score2,entry.eventName);
-      [...m.team1].forEach(n => add(getRosterId(n,rosterMap),n,pts[0]));
-      [...m.team2].forEach(n => add(getRosterId(n,rosterMap),n,pts[1]));
+
+      m.team1.forEach(n => add(getRosterId(n,rosterMap),n,pts[0]));
+      m.team2.forEach(n => add(getRosterId(n,rosterMap),n,pts[1]));
+
       addTeam(findTeam(m.team1,entry.date),pts[0]);
       addTeam(findTeam(m.team2,entry.date),pts[1]);
+
       return;
     }
 
     if (m?.wrestler1 && m?.wrestler2) {
-      const pts = resultPoints(m,m.score1,m.score2,entry.eventName);
+      let pts = resultPoints(m,m.score1,m.score2,entry.eventName);
+
+      if (isRumble(m,entry.eventName)) {
+        const winner = normalize(
+          m.winner || m.winnerId || m.winningWrestler
+        );
+
+        if (winner) {
+          pts = [
+            normalize(m.wrestler1) === winner ? RUMBLE : 0,
+            normalize(m.wrestler2) === winner ? RUMBLE : 0
+          ];
+        }
+      }
+
       add(getRosterId(m.wrestler1,rosterMap),m.wrestler1,pts[0]);
       add(getRosterId(m.wrestler2,rosterMap),m.wrestler2,pts[1]);
     }
@@ -863,7 +1000,10 @@ function sourceStats(source) {
 
 function renderBrand() {
   const source = loadedSources.find(s => s.id === selectedSource);
-  const data = source ? sourceStats(source) : {individual:[],collective:[]};
+
+  const data = source
+    ? sourceStats(source)
+    : {individual:[],collective:[]};
 
   const towers = [{
     title:source?.name || "MARCA",
@@ -875,7 +1015,9 @@ function renderBrand() {
     stats:data.collective
   }];
 
-  info.textContent = `Clasificación exclusiva de ${source?.name || selectedSource}. Solo se contabilizan los combates registrados en su JSON.`;
+  info.textContent =
+    `Clasificación exclusiva de ${source?.name || selectedSource}. Solo se contabilizan los combates registrados en su JSON.`;
+
   renderTowers(towers);
 }
 
@@ -888,13 +1030,21 @@ function renderControls() {
 
   if (mode === "history") {
     const years = [...yearlyIndividuals.keys()].sort((a,b) => b-a);
-    if (!years.includes(Number(selectedYear))) selectedYear = years[0] || now.getFullYear();
+
+    if (!years.includes(Number(selectedYear))) {
+      selectedYear = years[0] || now.getFullYear();
+    }
 
     controls.innerHTML = `
       <label>EDICIÓN HISTÓRICA</label>
       <select class="rk-select" id="rk-year">
-        ${years.map(y => `<option value="${y}" ${y === Number(selectedYear) ? "selected" : ""}>${y}</option>`).join("")}
+        ${years.map(y => `
+          <option value="${y}" ${y === Number(selectedYear) ? "selected" : ""}>
+            ${y}
+          </option>
+        `).join("")}
       </select>`;
+
     $("#rk-year").addEventListener("change",e => {
       selectedYear = Number(e.target.value);
       renderHistory();
@@ -905,8 +1055,13 @@ function renderControls() {
     controls.innerHTML = `
       <label>SELECCIONAR FUENTE</label>
       <select class="rk-select" id="rk-source">
-        ${loadedSources.map(s => `<option value="${esc(s.id)}" ${s.id === selectedSource ? "selected" : ""}>${esc(s.name)}</option>`).join("")}
+        ${loadedSources.map(s => `
+          <option value="${esc(s.id)}" ${s.id === selectedSource ? "selected" : ""}>
+            ${esc(s.name)}
+          </option>
+        `).join("")}
       </select>`;
+
     $("#rk-source").addEventListener("change",e => {
       selectedSource = e.target.value;
       renderBrand();
@@ -916,7 +1071,11 @@ function renderControls() {
 
 function setMode(next) {
   mode = next;
-  tabs.forEach(tab => tab.classList.toggle("active",tab.dataset.mode === mode));
+
+  tabs.forEach(tab => {
+    tab.classList.toggle("active",tab.dataset.mode === mode);
+  });
+
   renderControls();
 
   if (mode === "current") renderCurrent();
