@@ -1,20 +1,88 @@
-<!doctype html>
-<html lang="es">
+
+<!DOCTYPE html>
+<html lang="es" data-ranking-theme="dark">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<meta name="theme-color" content="#090909">
-<meta name="description" content="Power Ranking de MI WRESTLING: overall, actividad y rendimiento reciente.">
-<title>Power Ranking | MI WRESTLING 2.0</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/mi-wrestling.css">
-<link rel="stylesheet" href="css/pages/ranking.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="Power Ranking de Trivias Wrestling: clasificación de poder individual y colectiva.">
+
+  <title>Rankings | Trivias Wrestling</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/mi-wrestling.css">
+  <link rel="stylesheet" href="css/pages/ranking.css">
+
+  <script src="js/mi-wrestling.js" defer></script>
+  <script src="js/sound-effects.js" defer></script>
+  <script src="js/pages/ranking.js" defer></script>
 </head>
+
 <body data-page="ranking">
-<main class="site-main" data-page-content><section class="page-hero"><div class="eyebrow">MI WRESTLING 2.0</div><h1>POWER RANKING</h1><p class="lead">Calculando rendimiento del roster…</p></section></main>
-<footer class="footer">MI WRESTLING 2.0 · ARCHIVO DE WRESTLING</footer>
-<script src="js/mi-wrestling.js" defer></script>
-<script src="js/pages/ranking.js" defer></script>
-</body></html>
+
+  <main class="site-main tw-ranking-page">
+
+    <header class="tw-ranking-header">
+
+      <div class="tw-ranking-heading">
+        <p class="tw-ranking-kicker">
+          TRIVIAS WRESTLING <span>/</span> POWER INDEX
+        </p>
+
+        <h1>POWER <span>RANKINGS</span></h1>
+
+        <p class="tw-ranking-subtitle">
+          ESCALA DE PODER · RENDIMIENTO · JERARQUÍA
+        </p>
+      </div>
+
+      <button
+        class="tw-ranking-theme"
+        type="button"
+        data-ranking-theme-toggle
+        aria-label="Cambiar modo de color"
+      >
+        <span data-ranking-theme-icon>☼</span>
+        <span data-ranking-theme-label>CLARO</span>
+      </button>
+
+    </header>
+
+    <!-- El motor ranking.js genera aquí toda la clasificación -->
+    <section
+      class="tw-ranking-engine"
+      data-page-content
+      aria-live="polite"
+    >
+      <p class="tw-ranking-loading">CALCULANDO POWER RANKINGS...</p>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    TRIVIAS WRESTLING · POWER RANKINGS
+  </footer>
+
+  <script>
+    (() => {
+      const html = document.documentElement;
+      const button = document.querySelector("[data-ranking-theme-toggle]");
+      const icon = document.querySelector("[data-ranking-theme-icon]");
+      const label = document.querySelector("[data-ranking-theme-label]");
+
+      button.addEventListener("click", () => {
+        const light = html.dataset.rankingTheme !== "light";
+
+        html.dataset.rankingTheme = light ? "light" : "dark";
+        icon.textContent = light ? "☾" : "☼";
+        label.textContent = light ? "OSCURO" : "CLARO";
+      });
+    })();
+  </script>
+
+</body>
+</html>
