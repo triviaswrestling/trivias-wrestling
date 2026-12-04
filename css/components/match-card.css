@@ -738,3 +738,26 @@
     transition: none;
   }
 }
+/* MULTI-WAY: una placa por cada lado */
+
+.tw-match-nameplates.is-multi {
+  display: grid;
+  grid-template-columns: repeat(var(--side-count), minmax(0, 1fr));
+  gap: 4px;
+  align-items: end;
+}
+
+.tw-match-nameplates.is-multi .tw-match-nameplate {
+  min-width: 0;
+  padding: 7px 4px;
+  text-align: center;
+  font-size: clamp(12px, 1.8vw, 23px);
+  clip-path: none;
+}
+
+.tw-match-nameplates.is-multi .tw-match-nameplate-score {
+  grid-column: 1 / -1;
+  min-width: 0;
+  padding: 5px;
+  font-size: clamp(17px, 2.5vw, 29px);
+}
