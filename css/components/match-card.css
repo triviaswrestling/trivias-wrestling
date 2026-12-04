@@ -764,12 +764,12 @@
 
 
 /* ==========================================================
-   ROYAL RUMBLE — WINNER + 29 PARTICIPANTS
+   ROYAL RUMBLE — GANADOR + 29 PARTICIPANTES
    ========================================================== */
 
 .tw-match-card.is-royal-rumble .tw-match-card__participants {
   inset: 0;
-  z-index: 7;
+  z-index: 11;
   overflow: hidden;
 }
 
@@ -871,8 +871,6 @@
   object-position: center bottom;
   filter: drop-shadow(0 2px 4px #000);
 }
-
-/* ROYAL RUMBLE MOBILE */
 
 @media (max-width: 700px) {
   .tw-match-card.is-royal-rumble .tw-rumble-winner {
