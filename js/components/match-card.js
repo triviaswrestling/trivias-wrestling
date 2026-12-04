@@ -1,4 +1,3 @@
-
 /* ==========================================================
    TRIVIAS WRESTLING — MATCH CARD
    PC 16:9 | MOBILE 4:5
@@ -115,7 +114,6 @@ const BRAND_ERAS = {
       overlayIncludesLogo: true
     }
   ],
-
   SMACKDOWN: [],
   NXT: [],
   SPEED: [],
@@ -236,33 +234,27 @@ function identityFor(event = {}) {
     mobile,
     overlayDesktop,
     overlayMobile,
-
     logo:
       event.cardLogo ||
       event.showLogo ||
       era?.logo ||
       "",
-
     overlayIncludesLogo:
       event.overlayIncludesLogo ??
       era?.overlayIncludesLogo ??
       false,
-
     positionDesktop:
       event.backgroundPositionDesktop ||
       era?.positionDesktop ||
       "center center",
-
     positionMobile:
       event.backgroundPositionMobile ||
       era?.positionMobile ||
       "center center",
-
     sizeDesktop:
       event.backgroundSizeDesktop ||
       era?.sizeDesktop ||
       "cover",
-
     sizeMobile:
       event.backgroundSizeMobile ||
       era?.sizeMobile ||
@@ -329,7 +321,6 @@ export function normalizeMatchData(raw) {
 
   const match = raw && typeof raw === "object" ? raw : {};
 
-  // FORMATO NUEVO: sideA, sideB, sideC...
   const hasExplicitSides = SIDE_KEYS.some(key =>
     Array.isArray(match[key])
   );
@@ -353,7 +344,6 @@ export function normalizeMatchData(raw) {
     };
   }
 
-  // FORMATO ALTERNATIVO: team1 / team2
   if (Array.isArray(match.team1) || Array.isArray(match.team2)) {
     return {
       ...match,
@@ -366,7 +356,6 @@ export function normalizeMatchData(raw) {
     };
   }
 
-  // FORMATO ANTIGUO: wrestler1 / wrestler2
   if (match.wrestler1 || match.wrestler2) {
     return {
       ...match,
@@ -383,7 +372,6 @@ export function normalizeMatchData(raw) {
     };
   }
 
-  // FORMATO ANTIGUO: participants[]
   return {
     ...match,
     participants: arr(match.participants).map((item, index) => {
@@ -439,7 +427,6 @@ function getSides(match) {
     });
   }
 
-  // Compatibilidad con participantes que ya tienen side.
   const groups = new Map();
 
   participants.forEach((participant, index) => {
@@ -468,7 +455,6 @@ function getSides(match) {
     });
   }
 
-  // Singles antiguo.
   if (participants.length === 2) {
     return participants.map((participant, index) => ({
       key: index === 0 ? "A" : "B",
@@ -478,8 +464,6 @@ function getSides(match) {
     }));
   }
 
-  // Multi-way antiguo: un participante por lado.
-  // No se aplica esta regla a Tag Team ni Handicap.
   const type = norm(match.type || match.format);
 
   if (
@@ -495,7 +479,6 @@ function getSides(match) {
     }));
   }
 
-  // En formatos de equipos antiguos no se inventa una división.
   return [];
 }
 
@@ -535,7 +518,6 @@ export function inferMatchType(raw = {}) {
     match.match
   ].filter(Boolean).join(" "));
 
-  // Estipulaciones especiales.
   if (description.includes("royalrumble")) return "royal-rumble";
   if (description.includes("battleroyal")) return "battle-royal";
 
@@ -549,8 +531,6 @@ export function inferMatchType(raw = {}) {
     return participants.length > 2 ? "multi-ladder" : "ladder";
   }
 
-  // La cantidad de lados tiene prioridad sobre la cantidad
-  // total de participantes.
   if (sides.length >= 3) {
     const labels = {
       3: "triple-threat",
@@ -583,7 +563,6 @@ export function inferMatchType(raw = {}) {
     return "team";
   }
 
-  // Compatibilidad con los combates antiguos sin lados.
   if (participants.length === 2) return "singles";
   if (participants.length === 3) return "triple-threat";
   if (participants.length === 4) return "fatal-four-way";
@@ -751,6 +730,94 @@ function participantMarkup(participant, index, total, date) {
 }
 
 /* ==========================================================
+   ROYAL RUMBLE — GANADOR + 29 PARTICIPANTES
+   ========================================================== */
+
+function royalRumbleMarkup(match, participants, date) {
+  const rawWinner = match.winner;
+  const winnerName = typeof rawWinner === "object"
+    ? normalizePerson(rawWinner).name
+    : String(rawWinner ?? "");
+
+  const winnerId = typeof rawWinner === "object"
+    ? rawWinner.wrestlerId || rawWinner.id || ""
+    : "";
+
+  const winnerIndex = participants.findIndex(participant =>
+    norm(participant.name) === norm(winnerName) ||
+    (winnerId && norm(participant.wrestlerId) === norm(winnerId))
+  );
+
+  const winnerParticipant = winnerIndex >= 0
+    ? participants[winnerIndex]
+    : null;
+
+  const winner = findWrestler(
+    winnerParticipant?.wrestlerId || winnerId,
+    winnerParticipant?.name || winnerName
+  );
+
+  const winnerDisplayName = winner?.name ||
+    winnerParticipant?.name ||
+    winnerName ||
+    "WINNER";
+
+  const winnerImage = historicalRender(winner, date);
+
+  const remaining = participants.filter((participant, index) =>
+    index !== winnerIndex
+  );
+
+  const rows = [
+    remaining.slice(0, 9),
+    remaining.slice(9, 19),
+    remaining.slice(19)
+  ];
+
+  return `
+    <div class="tw-rumble-winner">
+      <img
+        src="${esc(winnerImage)}"
+        alt="${esc(winnerDisplayName)}"
+        loading="lazy"
+        onerror="this.onerror=null;this.src='${esc(CONFIG.fallbackImage)}'">
+
+      <span>WINNER</span>
+      <strong>${esc(winnerDisplayName)}</strong>
+    </div>
+
+    <div class="tw-rumble-participants">
+      ${rows.map((row, rowIndex) => `
+        <div class="tw-rumble-row ${rowIndex === 0 ? "tw-rumble-row--top" : ""}">
+          ${row.map(participant => {
+            const wrestler = findWrestler(
+              participant.wrestlerId,
+              participant.name
+            );
+
+            const name = wrestler?.name ||
+              participant.name ||
+              "SUPERSTAR";
+
+            const image = historicalRender(wrestler, date);
+
+            return `
+              <div class="tw-rumble-person" title="${esc(name)}">
+                <img
+                  src="${esc(image)}"
+                  alt="${esc(name)}"
+                  loading="lazy"
+                  onerror="this.onerror=null;this.src='${esc(CONFIG.fallbackImage)}'">
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `).join("")}
+    </div>
+  `;
+}
+
+/* ==========================================================
    MARCADORES
    ========================================================== */
 
@@ -802,7 +869,6 @@ function nameplatesMarkup(match, participants, type, sides) {
       </div>`
     : "";
 
-  // Triple Threat, Fatal 4-Way y demás formatos con tres o más lados.
   if (sides.length >= 3) {
     return `
       <div class="tw-match-nameplates is-multi"
@@ -819,7 +885,6 @@ function nameplatesMarkup(match, participants, type, sides) {
     `;
   }
 
-  // Tag Team y Handicap: una placa por equipo/lado.
   if (
     sides.length === 2 &&
     (type === "team" || type === "handicap")
@@ -839,7 +904,6 @@ function nameplatesMarkup(match, participants, type, sides) {
     `;
   }
 
-  // Singles.
   const names = participants.slice(0, 2).map(participant => {
     const wrestler = findWrestler(
       participant.wrestlerId,
@@ -974,9 +1038,12 @@ export function renderMatchCard(rawMatch, event = {}) {
     type === "handicap" &&
     sides.length === 2;
 
+  const isRumble = type === "royal-rumble";
+
   const isMulti =
     participants.length >= 3 &&
-    !isTeam;
+    !isTeam &&
+    !isRumble;
 
   const backgroundStyle = [
     `--mc-bg-desktop:${cssUrl(identity.desktop)}`,
@@ -999,14 +1066,16 @@ export function renderMatchCard(rawMatch, event = {}) {
     match.match ||
     "";
 
-  const people = participants.map((participant, index) =>
-    participantMarkup(
-      participant,
-      index,
-      participants.length,
-      date
-    )
-  ).join("");
+  const people = isRumble
+    ? royalRumbleMarkup(match, participants, date)
+    : participants.map((participant, index) =>
+        participantMarkup(
+          participant,
+          index,
+          participants.length,
+          date
+        )
+      ).join("");
 
   const teamLabels = isTeam ? sides.map((side, index) => `
     ${side.team ? `
@@ -1040,6 +1109,7 @@ export function renderMatchCard(rawMatch, event = {}) {
       ${isMulti ? "is-multi-participant" : ""}
       ${isTeam ? "is-tag-team" : ""}
       ${isHandicap ? "is-handicap" : ""}
+      ${isRumble ? "is-royal-rumble" : ""}
     "
       data-match-type="${esc(type)}"
       data-brand="${esc(identity.brand)}"
