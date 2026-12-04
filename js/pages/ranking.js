@@ -11,13 +11,8 @@ const root = document.querySelector("[data-page-content]");
 if (!root) return;
 
 const $ = (s, p = root) => p.querySelector(s);
-
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
+  "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
 }[c]));
 
 const WIN = 3;
@@ -26,6 +21,11 @@ const RUMBLE = 10;
 const MAIN_MONTHS = 6;
 const TIE_MONTHS = 12;
 const VISIBLE_POSITIONS = 8;
+
+const SIDE_KEYS = [
+  "sideA", "sideB", "sideC", "sideD",
+  "sideE", "sideF", "sideG", "sideH"
+];
 
 const SOURCES = [
   {id:"raw", name:"RAW", path:"data/weekly/raw.json"},
@@ -53,17 +53,14 @@ function parseDate(value) {
   if (value instanceof Date) return value;
 
   const s = String(value).trim();
-
   let m = s.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
 
   if (m) return new Date(+m[3], +m[2]-1, +m[1]);
 
   m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
-
   if (m) return new Date(+m[1], +m[2]-1, +m[3]);
 
   const d = new Date(s);
-
   return Number.isNaN(d.getTime()) ? null : d;
 }
 
@@ -81,10 +78,6 @@ function normalize(value) {
   return cleanName(value).toLocaleLowerCase("es");
 }
 
-function isDraw(a, b) {
-  return Number(a) === Number(b);
-}
-
 function isRumble(match, eventName) {
   const text = normalize([
     match?.type,
@@ -100,22 +93,16 @@ function isRumble(match, eventName) {
 function resultPoints(match, scoreA, scoreB, eventName) {
   if (
     match?.noContest ||
-    normalize(match?.result) === "no contest"
-  ) {
-    return [0, 0];
-  }
+    normalize(match?.result) === "no contest" ||
+    normalize(match?.result) === "no contest match"
+  ) return [0, 0];
 
-  if (isRumble(match, eventName)) {
-    return [0, 0];
-  }
+  if (isRumble(match, eventName)) return [0, 0];
 
   const a = Number(scoreA);
   const b = Number(scoreB);
 
-  if (!Number.isFinite(a) || !Number.isFinite(b)) {
-    return [0, 0];
-  }
-
+  if (!Number.isFinite(a) || !Number.isFinite(b)) return [0, 0];
   if (a === b) return [DRAW, DRAW];
 
   return a > b ? [WIN, 0] : [0, WIN];
@@ -141,12 +128,8 @@ try {
 
   wrestlers = rosterModule.wrestlers || [];
   teams = teamsModule.teams || [];
-
 } catch (error) {
-  console.error(
-    "Ranking: error cargando roster/equipos",
-    error
-  );
+  console.error("Ranking: error cargando roster/equipos", error);
 }
 
 const rosterMap = new Map();
@@ -173,20 +156,14 @@ async function loadSource(source) {
       return {...source, data:null};
     }
 
-    const data = await response.json();
-
-    return {...source, data};
-
+    return {...source, data:await response.json()};
   } catch (error) {
     console.warn("Ranking: fuente no disponible:", source.path);
-
     return {...source, data:null};
   }
 }
 
-const loadedSources = await Promise.all(
-  SOURCES.map(loadSource)
-);
+const loadedSources = await Promise.all(SOURCES.map(loadSource));
 
 /* ------------------------------------------------------------
    ESTADÍSTICAS
@@ -194,9 +171,7 @@ const loadedSources = await Promise.all(
 
 function createStat(id, name, image = "") {
   return {
-    id,
-    name,
-    image,
+    id, name, image,
     points:0,
     recentPoints:0,
     wins:0,
@@ -214,14 +189,11 @@ function getIndividual(id) {
   if (!individualStats.has(id)) {
     const w = wrestlerById.get(normalize(id));
 
-    individualStats.set(
+    individualStats.set(id, createStat(
       id,
-      createStat(
-        id,
-        w?.name || id,
-        w?.timeline?.find(t => t.image)?.image || ""
-      )
-    );
+      w?.name || id,
+      w?.timeline?.find(t => t.image)?.image || ""
+    ));
   }
 
   return individualStats.get(id);
@@ -242,17 +214,13 @@ function teamMembersAt(team, date) {
     }
   }
 
-  return (Array.isArray(team.id) ? team.id : [])
-    .map(cleanName);
+  return (Array.isArray(team.id) ? team.id : []).map(cleanName);
 }
 
 function findTeam(members, date) {
   if (!members?.length) return null;
 
-  const wanted = members
-    .map(normalize)
-    .sort()
-    .join("|");
+  const wanted = members.map(normalize).sort().join("|");
 
   return teams.find(team => {
     const actual = teamMembersAt(team, date)
@@ -268,26 +236,25 @@ function getCollective(team) {
   const key = normalize(team.name);
 
   if (!collectiveStats.has(key)) {
-    collectiveStats.set(
+    collectiveStats.set(key, createStat(
       key,
-      createStat(
-        key,
-        team.name,
-        team.image || ""
-      )
-    );
+      team.name,
+      team.image || ""
+    ));
   }
 
   return collectiveStats.get(key);
 }
 
 function addResult(stat, points, date) {
-  stat.points += points;
+  const value = Number(points) || 0;
+
+  stat.points += value;
   stat.matches++;
 
-  if (points === WIN || points === RUMBLE) {
+  if (value === WIN || value === RUMBLE) {
     stat.wins++;
-  } else if (points === DRAW) {
+  } else if (value === DRAW) {
     stat.draws++;
   } else {
     stat.losses++;
@@ -297,25 +264,281 @@ function addResult(stat, points, date) {
     stat.dates.push(date);
 
     if (date >= monthsAgo(MAIN_MONTHS)) {
-      stat.recentPoints += points;
+      stat.recentPoints += value;
     }
   }
 }
 
 /* ------------------------------------------------------------
-   NORMALIZAR COMBATES
+   NORMALIZACIÓN UNIVERSAL DE LADOS
+------------------------------------------------------------ */
+
+function getMemberName(value) {
+  if (typeof value === "string") return cleanName(value);
+
+  if (value && typeof value === "object") {
+    return cleanName(
+      value.name ||
+      value.wrestler ||
+      value.id ||
+      value.title
+    );
+  }
+
+  return "";
+}
+
+function normalizeSideMembers(value) {
+  if (Array.isArray(value)) {
+    return value.map(getMemberName).filter(Boolean);
+  }
+
+  if (value && typeof value === "object") {
+    const members =
+      value.members ||
+      value.participants ||
+      value.wrestlers;
+
+    if (Array.isArray(members)) {
+      return members.map(getMemberName).filter(Boolean);
+    }
+
+    const name = getMemberName(value);
+    return name ? [name] : [];
+  }
+
+  const name = getMemberName(value);
+  return name ? [name] : [];
+}
+
+function getMatchSides(match) {
+  if (!match || typeof match !== "object") return [];
+
+  // NUEVO FORMATO: sideA, sideB, sideC...
+  const explicitSides = SIDE_KEYS
+    .map((key, index) => ({
+      key,
+      label:key.slice(4),
+      members:normalizeSideMembers(match[key]),
+      index
+    }))
+    .filter(side => side.members.length);
+
+  if (explicitSides.length) return explicitSides;
+
+  // FORMATO ANTERIOR: team1 / team2
+  if (
+    Array.isArray(match.team1) &&
+    Array.isArray(match.team2)
+  ) {
+    return [
+      {
+        key:"team1",
+        label:"A",
+        members:normalizeSideMembers(match.team1),
+        index:0
+      },
+      {
+        key:"team2",
+        label:"B",
+        members:normalizeSideMembers(match.team2),
+        index:1
+      }
+    ].filter(side => side.members.length);
+  }
+
+  // FORMATO PARTICIPANTS
+  if (Array.isArray(match.participants)) {
+    const grouped = new Map();
+
+    match.participants.forEach((participant, index) => {
+      const name = getMemberName(participant);
+      if (!name) return;
+
+      const rawSide = participant && typeof participant === "object"
+        ? cleanName(participant.side || participant.team || "")
+        : "";
+
+      if (rawSide) {
+        const key = rawSide
+          .replace(/^side[-_ ]?/i, "")
+          .toUpperCase();
+
+        if (!grouped.has(key)) grouped.set(key, []);
+        grouped.get(key).push(name);
+      } else {
+        grouped.set(`P${index}`, [name]);
+      }
+    });
+
+    return [...grouped.entries()].map(([key, members], index) => ({
+      key,
+      label:key.startsWith("P") ? String(index + 1) : key,
+      members,
+      index
+    }));
+  }
+
+  // FORMATO SINGLES
+  if (match.wrestler1 && match.wrestler2) {
+    return [
+      {
+        key:"wrestler1",
+        label:"A",
+        members:normalizeSideMembers(match.wrestler1),
+        index:0
+      },
+      {
+        key:"wrestler2",
+        label:"B",
+        members:normalizeSideMembers(match.wrestler2),
+        index:1
+      }
+    ].filter(side => side.members.length);
+  }
+
+  return [];
+}
+
+function getMatchScores(match, sideCount) {
+  if (Array.isArray(match.scores)) {
+    return match.scores.map(Number);
+  }
+
+  const scores = SIDE_KEYS.map((key, index) => {
+    const letter = key.slice(4);
+    const value = match[`score${letter}`];
+
+    if (value !== undefined) return Number(value);
+
+    if (index === 0 && match.score1 !== undefined) {
+      return Number(match.score1);
+    }
+
+    if (index === 1 && match.score2 !== undefined) {
+      return Number(match.score2);
+    }
+
+    return NaN;
+  });
+
+  return scores.slice(0, sideCount);
+}
+
+function getMatchSidePoints(match, sides, eventName) {
+  if (!sides.length) return null;
+
+  if (
+    match?.noContest ||
+    normalize(match?.result) === "no contest"
+  ) {
+    return sides.map(() => 0);
+  }
+
+  // ROYAL RUMBLE
+  if (isRumble(match, eventName)) {
+    const winner = normalize(
+      match.winner ||
+      match.winnerId ||
+      match.winningWrestler
+    );
+
+    if (!winner) return sides.map(() => 0);
+
+    return sides.map(side =>
+      side.members.some(name => normalize(name) === winner)
+        ? RUMBLE
+        : 0
+    );
+  }
+
+  const scores = getMatchScores(match, sides.length);
+
+  if (
+    scores.length !== sides.length ||
+    scores.some(score => !Number.isFinite(score))
+  ) return null;
+
+  const highest = Math.max(...scores);
+  const lowest = Math.min(...scores);
+  const tiedWinners = scores.filter(score => score === highest).length;
+
+  return scores.map(score => {
+    if (highest === lowest) return DRAW;
+    if (score === highest) return tiedWinners > 1 ? DRAW : WIN;
+    return 0;
+  });
+}
+
+/* ------------------------------------------------------------
+   CARGA DE RESULTADOS INDIVIDUALES Y COLECTIVOS
+------------------------------------------------------------ */
+
+function processIndividual(names, points, date) {
+  names.forEach((name, index) => {
+    const id = getRosterId(name, rosterMap);
+    addResult(getIndividual(id), points[index] ?? 0, date);
+  });
+}
+
+function processMatch(entry) {
+  const match = entry.match;
+  const date = entry.date;
+  const eventName = entry.eventName;
+
+  // FORMATO ANTIGUO:
+  // ["Bryan Danielson","John Cena",4,0]
+  if (Array.isArray(match)) {
+    if (match.length < 4) return;
+
+    const names = [cleanName(match[0]), cleanName(match[1])];
+    const points = resultPoints({}, match[2], match[3], eventName);
+
+    processIndividual(names, points, date);
+    return;
+  }
+
+  if (!match || typeof match !== "object") return;
+
+  const sides = getMatchSides(match);
+  if (!sides.length) return;
+
+  const points = getMatchSidePoints(match, sides, eventName);
+  if (!points) return;
+
+  sides.forEach((side, index) => {
+    const sidePoints = points[index] ?? 0;
+
+    // Todos los miembros reciben el resultado de su lado.
+    processIndividual(
+      side.members,
+      side.members.map(() => sidePoints),
+      date
+    );
+
+    // El resultado colectivo solo se registra si el equipo
+    // coincide con uno existente en equipos.js.
+    if (side.members.length > 1) {
+      const team = findTeam(side.members, date);
+
+      if (team) {
+        addResult(getCollective(team), sidePoints, date);
+      }
+    }
+  });
+}
+
+/* ------------------------------------------------------------
+   EXTRAER COMBATES DE LOS JSON
 ------------------------------------------------------------ */
 
 function extractMatches(data) {
   const result = [];
 
-  if (!data || typeof data !== "object") {
-    return result;
-  }
+  if (!data || typeof data !== "object") return result;
 
   // FORMATO WEEKLY:
   // { shows: { "raw-13": {date, matches:[]} } }
-
   if (data.shows && typeof data.shows === "object") {
     Object.entries(data.shows).forEach(([eventId, event]) => {
       (event.matches || []).forEach(match => {
@@ -333,7 +556,6 @@ function extractMatches(data) {
 
   // FORMATO EVENTOS:
   // { "event-id": {date, name, matches:[]} }
-
   Object.entries(data).forEach(([eventId, event]) => {
     if (!event || typeof event !== "object") return;
     if (!Array.isArray(event.matches)) return;
@@ -352,183 +574,11 @@ function extractMatches(data) {
 }
 
 /* ------------------------------------------------------------
-   PROCESAR RESULTADO INDIVIDUAL
------------------------------------------------------------- */
-
-function processIndividual(names, points, date) {
-  names.forEach((name, index) => {
-    const id = getRosterId(name, rosterMap);
-    const stat = getIndividual(id);
-
-    addResult(stat, points[index] || 0, date);
-  });
-}
-
-/* ------------------------------------------------------------
-   PROCESAR RESULTADO COLECTIVO
------------------------------------------------------------- */
-
-function processCollective(membersA, membersB, points, date) {
-  const teamA = findTeam(membersA, date);
-  const teamB = findTeam(membersB, date);
-
-  if (teamA) {
-    addResult(getCollective(teamA), points[0], date);
-  }
-
-  if (teamB) {
-    addResult(getCollective(teamB), points[1], date);
-  }
-}
-
-/* ------------------------------------------------------------
-   LEER CADA COMBATE
------------------------------------------------------------- */
-
-function processMatch(entry) {
-  const match = entry.match;
-  const date = entry.date;
-  const eventName = entry.eventName;
-
-  // FORMATO ARRAY:
-  // ["Bryan Danielson","John Cena",4,0]
-
-  if (Array.isArray(match)) {
-    if (match.length < 4) return;
-
-    const a = cleanName(match[0]);
-    const b = cleanName(match[1]);
-
-    const points = resultPoints(
-      {},
-      match[2],
-      match[3],
-      eventName
-    );
-
-    processIndividual([a, b], points, date);
-    return;
-  }
-
-  if (!match || typeof match !== "object") return;
-
-  // FATAL 4-WAY / MULTI-PERSON
-
-  if (Array.isArray(match.participants)) {
-    const participants = match.participants.map(cleanName);
-    const scores = (match.scores || []).map(Number);
-
-    if (
-      participants.length &&
-      scores.length === participants.length
-    ) {
-      const highest = Math.max(...scores);
-      const lowest = Math.min(...scores);
-      const tied = scores.filter(s => s === highest).length;
-
-      const points = scores.map(score => {
-        if (highest === lowest) return DRAW;
-        if (score === highest) return tied > 1 ? DRAW : WIN;
-        return 0;
-      });
-
-      processIndividual(participants, points, date);
-    }
-
-    return;
-  }
-
-  // TAG TEAM / TRIOS / MULTI-TAG
-
-  if (
-    Array.isArray(match.team1) &&
-    Array.isArray(match.team2)
-  ) {
-    const points = resultPoints(
-      match,
-      match.score1,
-      match.score2,
-      eventName
-    );
-
-    processIndividual(
-      [...match.team1, ...match.team2],
-      [
-        ...match.team1.map(() => points[0]),
-        ...match.team2.map(() => points[1])
-      ],
-      date
-    );
-
-    processCollective(
-      match.team1,
-      match.team2,
-      points,
-      date
-    );
-
-    return;
-  }
-
-  // SINGLES
-
-  if (match.wrestler1 && match.wrestler2) {
-    const a = cleanName(match.wrestler1);
-    const b = cleanName(match.wrestler2);
-
-    let points = resultPoints(
-      match,
-      match.score1,
-      match.score2,
-      eventName
-    );
-
-    // ROYAL RUMBLE: GANADOR +10
-
-    if (isRumble(match, eventName)) {
-      const winner = normalize(
-        match.winner ||
-        match.winnerId ||
-        match.winningWrestler
-      );
-
-      if (winner) {
-        points = [
-          normalize(a) === winner ? RUMBLE : 0,
-          normalize(b) === winner ? RUMBLE : 0
-        ];
-      }
-    }
-
-    processIndividual([a, b], points, date);
-    return;
-  }
-
-  // OTROS FORMATOS CON WINNER / LOSER
-
-  const winner = match.winner || match.winnerId;
-  const loser = match.loser || match.loserId;
-
-  if (winner) {
-    const winPoints = isRumble(match, eventName)
-      ? RUMBLE
-      : WIN;
-
-    processIndividual([winner], [winPoints], date);
-
-    if (loser) {
-      processIndividual([loser], [0], date);
-    }
-  }
-}
-
-/* ------------------------------------------------------------
    CALCULAR TODAS LAS FUENTES
 ------------------------------------------------------------ */
 
 loadedSources.forEach(source => {
   if (!source.data) return;
-
   extractMatches(source.data).forEach(processMatch);
 });
 
@@ -576,10 +626,7 @@ function getAllCollective() {
 const yearlyIndividuals = new Map();
 
 function yearBucket(map, year) {
-  if (!map.has(year)) {
-    map.set(year, new Map());
-  }
-
+  if (!map.has(year)) map.set(year, new Map());
   return map.get(year);
 }
 
@@ -592,130 +639,55 @@ function buildYearly() {
 
       const year = entry.date.getFullYear();
       const bucket = yearBucket(yearlyIndividuals, year);
+      const match = entry.match;
 
       function addYear(id, name, points) {
         if (!bucket.has(id)) {
           const wrestler = wrestlerById.get(normalize(id));
 
-          bucket.set(
+          bucket.set(id, createStat(
             id,
-            createStat(
-              id,
-              wrestler?.name || name,
-              wrestler?.timeline?.find(t => t.image)?.image || ""
-            )
-          );
+            wrestler?.name || name,
+            wrestler?.timeline?.find(t => t.image)?.image || ""
+          ));
         }
 
         addResult(bucket.get(id), points, entry.date);
       }
 
-      const m = entry.match;
+      // FORMATO ARRAY ANTIGUO
+      if (Array.isArray(match)) {
+        if (match.length < 4) return;
 
-      // ARRAY
-
-      if (Array.isArray(m)) {
-        const pts = resultPoints(
+        const points = resultPoints(
           {},
-          m[2],
-          m[3],
+          match[2],
+          match[3],
           entry.eventName
         );
 
-        addYear(getRosterId(m[0], rosterMap), m[0], pts[0]);
-        addYear(getRosterId(m[1], rosterMap), m[1], pts[1]);
-
+        addYear(getRosterId(match[0], rosterMap), match[0], points[0]);
+        addYear(getRosterId(match[1], rosterMap), match[1], points[1]);
         return;
       }
 
-      // MULTI-PERSON
+      if (!match || typeof match !== "object") return;
 
-      if (Array.isArray(m?.participants)) {
-        const names = m.participants;
-        const scores = (m.scores || []).map(Number);
+      const sides = getMatchSides(match);
+      if (!sides.length) return;
 
-        if (names.length !== scores.length || !scores.length) {
-          return;
-        }
+      const points = getMatchSidePoints(match, sides, entry.eventName);
+      if (!points) return;
 
-        const high = Math.max(...scores);
-        const low = Math.min(...scores);
-        const tied = scores.filter(s => s === high).length;
-
-        names.forEach((name, i) => {
-          const pts = high === low
-            ? DRAW
-            : scores[i] === high
-              ? (tied > 1 ? DRAW : WIN)
-              : 0;
-
-          addYear(getRosterId(name, rosterMap), name, pts);
-        });
-
-        return;
-      }
-
-      // EQUIPOS / TRIOS
-
-      if (
-        Array.isArray(m?.team1) &&
-        Array.isArray(m?.team2)
-      ) {
-        const pts = resultPoints(
-          m,
-          m.score1,
-          m.score2,
-          entry.eventName
-        );
-
-        m.team1.forEach(n => {
-          addYear(getRosterId(n, rosterMap), n, pts[0]);
-        });
-
-        m.team2.forEach(n => {
-          addYear(getRosterId(n, rosterMap), n, pts[1]);
-        });
-
-        return;
-      }
-
-      // INDIVIDUALES
-
-      if (m?.wrestler1 && m?.wrestler2) {
-        let pts = resultPoints(
-          m,
-          m.score1,
-          m.score2,
-          entry.eventName
-        );
-
-        if (isRumble(m, entry.eventName)) {
-          const winner = normalize(
-            m.winner ||
-            m.winnerId ||
-            m.winningWrestler
+      sides.forEach((side, index) => {
+        side.members.forEach(name => {
+          addYear(
+            getRosterId(name, rosterMap),
+            name,
+            points[index]
           );
-
-          if (winner) {
-            pts = [
-              normalize(m.wrestler1) === winner ? RUMBLE : 0,
-              normalize(m.wrestler2) === winner ? RUMBLE : 0
-            ];
-          }
-        }
-
-        addYear(
-          getRosterId(m.wrestler1, rosterMap),
-          m.wrestler1,
-          pts[0]
-        );
-
-        addYear(
-          getRosterId(m.wrestler2, rosterMap),
-          m.wrestler2,
-          pts[1]
-        );
-      }
+        });
+      });
     });
   });
 }
@@ -729,322 +701,130 @@ buildYearly();
 const style = document.createElement("style");
 
 style.textContent = `
-body[data-page="ranking"] {
-  background:#080808;
-  color:#eee;
+body[data-page="ranking"]{background:#080808;color:#eee}
+
+.rk-tabs,.rk-subcontrols{
+  display:flex;gap:8px;flex-wrap:wrap;padding:14px 16px;
+  background:#101010;border-bottom:1px solid #333
 }
-
-.rk-tabs,
-.rk-subcontrols {
-  display:flex;
-  gap:8px;
-  flex-wrap:wrap;
-  padding:14px 16px;
-  background:#101010;
-  border-bottom:1px solid #333;
+.rk-tab,.rk-select{
+  background:#171717;color:#bbb;border:1px solid #555;
+  padding:10px 17px;font:800 12px Inter,sans-serif;
+  letter-spacing:.1em;cursor:pointer
 }
+.rk-tab.active{background:#ddd;color:#111;border-color:#ddd}
+.rk-select{max-width:100%;min-width:180px}
+.rk-info{padding:12px 16px;color:#999;font-size:11px;line-height:1.5}
 
-.rk-tab,
-.rk-select {
-  background:#171717;
-  color:#bbb;
-  border:1px solid #555;
-  padding:10px 17px;
-  font:800 12px Inter,sans-serif;
-  letter-spacing:.1em;
-  cursor:pointer;
+.rk-carousel{
+  display:flex;flex-flow:row nowrap;align-items:flex-start;
+  gap:16px;width:100%;overflow-x:auto;overflow-y:hidden;
+  scroll-snap-type:x mandatory;padding:16px;
+  scrollbar-width:thin;-webkit-overflow-scrolling:touch
 }
-
-.rk-tab.active {
-  background:#ddd;
-  color:#111;
-  border-color:#ddd;
+.rk-tower{
+  flex:0 0 min(86vw,390px);width:min(86vw,390px);
+  max-width:390px;scroll-snap-align:start;background:#111;
+  border:1px solid #393939;min-width:0;overflow:hidden;
+  height:fit-content;border-top:3px solid var(--tower-color,#bfc3c8)
 }
-
-.rk-select {
-  max-width:100%;
-  min-width:180px;
+.rk-tower-head{
+  padding:12px 14px;background:linear-gradient(110deg,#252525,#101010);
+  border-bottom:2px solid var(--tower-color,#bfc3c8)
 }
-
-.rk-info {
-  padding:12px 16px;
-  color:#999;
-  font-size:11px;
-  line-height:1.5;
+.rk-tower-head small{
+  color:#aaa;font-size:9px;letter-spacing:.2em;font-weight:800
 }
-
-/* CARRUSEL HORIZONTAL */
-
-.rk-carousel {
-  display:flex;
-  flex-flow:row nowrap;
-  align-items:flex-start;
-  gap:16px;
-  width:100%;
-  overflow-x:auto;
-  overflow-y:hidden;
-  scroll-snap-type:x mandatory;
-  padding:16px;
-  scrollbar-width:thin;
-  -webkit-overflow-scrolling:touch;
-}
-
-.rk-tower {
-  flex:0 0 min(86vw,390px);
-  width:min(86vw,390px);
-  max-width:390px;
-  scroll-snap-align:start;
-  background:#111;
-  border:1px solid #393939;
-  min-width:0;
-  overflow:hidden;
-  height:fit-content;
-}
-
-.rk-tower-head {
-  padding:12px 14px;
-  background:linear-gradient(110deg,#252525,#101010);
-  border-bottom:2px solid #b9a56b;
-}
-
-.rk-tower-head small {
-  color:#aaa;
-  font-size:9px;
-  letter-spacing:.2em;
-  font-weight:800;
-}
-
-.rk-tower-head h2 {
+.rk-tower-head h2{
   font:900 25px "Barlow Condensed",sans-serif;
-  margin:3px 0;
-  text-transform:uppercase;
+  margin:3px 0;text-transform:uppercase
 }
-
-.rk-leader {
-  position:relative;
-  min-height:220px;
-  display:flex;
-  align-items:flex-end;
-  overflow:hidden;
-  background:linear-gradient(
-    0deg,
-    #080808 0%,
-    rgba(0,0,0,.3) 65%,
-    #222 100%
-  );
+.rk-leader{
+  position:relative;min-height:220px;display:flex;
+  align-items:flex-end;overflow:hidden;
+  background:linear-gradient(0deg,#080808 0%,rgba(0,0,0,.3) 65%,#222 100%)
 }
-
-.rk-leader img {
-  position:absolute;
-  right:0;
-  bottom:0;
-  height:100%;
-  max-width:72%;
-  object-fit:contain;
-  object-position:bottom right;
+.rk-leader img{
+  position:absolute;right:0;bottom:0;height:100%;
+  max-width:72%;object-fit:contain;object-position:bottom right
 }
-
-.rk-leader-shade {
-  position:absolute;
-  inset:0;
-  background:linear-gradient(
-    90deg,
-    #080808 0%,
-    rgba(8,8,8,.9) 35%,
-    transparent 100%
-  );
+.rk-leader-shade{
+  position:absolute;inset:0;
+  background:linear-gradient(90deg,#080808 0%,rgba(8,8,8,.9) 35%,transparent 100%)
 }
-
-.rk-leader-info {
-  position:relative;
-  z-index:1;
-  padding:18px 14px;
-  width:72%;
-  text-shadow:0 2px 5px #000;
+.rk-leader-info{
+  position:relative;z-index:1;padding:18px 14px;
+  width:72%;text-shadow:0 2px 5px #000
 }
-
-.rk-number-one {
+.rk-number-one{
   font:900 12px Inter,sans-serif;
-  color:#e5c66f;
-  letter-spacing:.2em;
+  color:var(--tower-color,#bfc3c8);letter-spacing:.2em
 }
-
-.rk-leader-info h3 {
+.rk-leader-info h3{
   font:900 32px/.95 "Barlow Condensed",sans-serif;
-  text-transform:uppercase;
-  margin:8px 0;
-  overflow-wrap:anywhere;
+  text-transform:uppercase;margin:8px 0;overflow-wrap:anywhere
 }
-
-.rk-leader-info b {
+.rk-leader-info b{
   font:900 24px "Barlow Condensed",sans-serif;
-  color:#e5c66f;
+  color:var(--tower-color,#bfc3c8)
 }
-
-.rk-leader-info small {
-  display:block;
-  color:#aaa;
-  font-size:10px;
-  margin-top:4px;
+.rk-leader-info small{
+  display:block;color:#aaa;font-size:10px;margin-top:4px
 }
-
-.rk-row {
-  display:grid;
-  grid-template-columns:32px minmax(0,1fr) auto 48px;
-  align-items:center;
-  gap:8px;
-  padding:9px 12px;
-  border-top:1px solid #292929;
-  min-height:57px;
-  opacity:0;
-  transform:translateX(22px);
-  transition:
-    opacity .35s ease,
-    transform .35s ease;
+.rk-row{
+  display:grid;grid-template-columns:32px minmax(0,1fr) auto 48px;
+  align-items:center;gap:8px;padding:9px 12px;
+  border-top:1px solid #292929;min-height:57px;
+  opacity:0;transform:translateX(22px);
+  transition:opacity .35s ease,transform .35s ease
 }
-
-.rk-row.visible {
-  opacity:1;
-  transform:translateX(0);
+.rk-row.visible{opacity:1;transform:translateX(0)}
+.rk-pos{
+  font:900 21px "Barlow Condensed",sans-serif;color:#888
 }
-
-.rk-pos {
-  font:900 21px "Barlow Condensed",sans-serif;
-  color:#888;
+.rk-row:nth-child(-n+3) .rk-pos{
+  color:var(--tower-color,#bfc3c8)
 }
-
-.rk-row:nth-child(-n+3) .rk-pos {
-  color:#e5c66f;
-}
-
-.rk-row-name {
+.rk-row-name{
   font:800 15px "Barlow Condensed",sans-serif;
-  text-transform:uppercase;
-  overflow-wrap:anywhere;
+  text-transform:uppercase;overflow-wrap:anywhere
 }
-
-.rk-row small {
-  display:block;
-  color:#888;
-  font-size:9px;
-  margin-top:3px;
+.rk-row small{
+  display:block;color:#888;font-size:9px;margin-top:3px
 }
-
-.rk-points {
+.rk-points{
   font:900 19px "Barlow Condensed",sans-serif;
-  color:#e5c66f;
-  text-align:right;
+  color:var(--tower-color,#bfc3c8);text-align:right
 }
-
-.rk-row img {
-  width:38px;
-  height:43px;
-  object-fit:contain;
-  object-position:center;
-  background:#191919;
+.rk-row img{
+  width:38px;height:43px;object-fit:contain;
+  object-position:center;background:#191919
 }
-
-/* EXPANSIÓN */
-
-.rk-more {
-  display:block;
-  width:calc(100% - 24px);
-  margin:12px;
-  padding:11px;
-  background:#202020;
-  color:#ddd;
-  border:1px solid #555;
-  font:800 10px Inter,sans-serif;
-  letter-spacing:.12em;
-  cursor:pointer;
+.rk-more{
+  display:block;width:calc(100% - 24px);margin:12px;
+  padding:11px;background:#202020;color:#ddd;
+  border:1px solid #555;font:800 10px Inter,sans-serif;
+  letter-spacing:.12em;cursor:pointer
 }
+.rk-more:hover{background:#333}
+.rk-hidden{display:none!important}
+.rk-extra{display:block;width:100%;overflow:hidden}
+.rk-extra .rk-row{opacity:1;transform:none}
+.rk-empty{padding:24px;color:#888;text-align:center;font-size:12px}
+.rk-carousel::-webkit-scrollbar{height:5px}
+.rk-carousel::-webkit-scrollbar-thumb{background:#555}
 
-.rk-more:hover {
-  background:#333;
+body[data-page="ranking"] .rk-tone-silver{--tower-color:#bfc3c8}
+body[data-page="ranking"] .rk-tone-gold{--tower-color:#e5c66f}
+body[data-page="ranking"] .rk-tone-green{--tower-color:#42a86b}
+
+@media(min-width:900px){
+  .rk-tower{flex-basis:min(31vw,390px)}
 }
-
-.rk-hidden {
-  display:none!important;
-}
-
-.rk-extra {
-  display:block;
-  width:100%;
-  overflow:hidden;
-}
-
-.rk-extra .rk-row {
-  opacity:1;
-  transform:none;
-}
-
-.rk-empty {
-  padding:24px;
-  color:#888;
-  text-align:center;
-  font-size:12px;
-}
-
-.rk-carousel::-webkit-scrollbar {
-  height:5px;
-}
-
-.rk-carousel::-webkit-scrollbar-thumb {
-  background:#555;
-}
-
-/* COLORES DE TORRES */
-
-body[data-page="ranking"] .rk-tower.rk-tone-silver {
-  --tower-color:#bfc3c8;
-}
-
-body[data-page="ranking"] .rk-tower.rk-tone-gold {
-  --tower-color:#e5c66f;
-}
-
-body[data-page="ranking"] .rk-tower.rk-tone-green {
-  --tower-color:#42a86b;
-}
-
-/* APLICACIÓN DEL COLOR */
-
-body[data-page="ranking"] .rk-tower {
-  border-top:3px solid var(--tower-color,#bfc3c8);
-}
-
-body[data-page="ranking"] .rk-tower .rk-tower-head {
-  border-bottom-color:var(--tower-color,#bfc3c8);
-}
-
-body[data-page="ranking"] .rk-tower .rk-number-one,
-body[data-page="ranking"] .rk-tower .rk-leader-info b,
-body[data-page="ranking"] .rk-tower .rk-points {
-  color:var(--tower-color,#bfc3c8);
-}
-
-body[data-page="ranking"] .rk-tower .rk-row:nth-child(-n+3) .rk-pos {
-  color:var(--tower-color,#bfc3c8);
-}
-
-@media(min-width:900px) {
-  .rk-tower {
-    flex-basis:min(31vw,390px);
-  }
-}
-
-@media(max-width:520px) {
-  .rk-tower {
-    flex-basis:86vw;
-  }
-
-  .rk-leader {
-    min-height:205px;
-  }
-
-  .rk-leader-info h3 {
-    font-size:28px;
-  }
+@media(max-width:520px){
+  .rk-tower{flex-basis:86vw}
+  .rk-leader{min-height:205px}
+  .rk-leader-info h3{font-size:28px}
 }
 `;
 
@@ -1064,23 +844,13 @@ root.innerHTML = `
 </section>
 
 <nav class="rk-tabs">
-  <button class="rk-tab active" data-mode="current">
-    ACTUAL
-  </button>
-
-  <button class="rk-tab" data-mode="history">
-    HISTÓRICO
-  </button>
-
-  <button class="rk-tab" data-mode="brand">
-    MARCA
-  </button>
+  <button class="rk-tab active" data-mode="current">ACTUAL</button>
+  <button class="rk-tab" data-mode="history">HISTÓRICO</button>
+  <button class="rk-tab" data-mode="brand">MARCA</button>
 </nav>
 
 <div class="rk-subcontrols" id="rk-subcontrols"></div>
-
 <p class="rk-info" id="rk-info"></p>
-
 <section class="rk-carousel" id="rk-carousel"></section>
 `;
 
@@ -1105,21 +875,15 @@ function makeRow(stat, position) {
   return `
     <div class="rk-row">
       <span class="rk-pos">#${position}</span>
-
       <span class="rk-row-name">
         ${empty ? "SIN CLASIFICAR" : esc(stat.name)}
-
         <small>
           ${empty
             ? "SIN RESULTADOS REGISTRADOS"
             : `${stat.wins}V · ${stat.draws}E · ${stat.losses}D`}
         </small>
       </span>
-
-      <span class="rk-points">
-        ${empty ? "—" : stat.points}
-      </span>
-
+      <span class="rk-points">${empty ? "—" : stat.points}</span>
       ${image}
     </div>`;
 }
@@ -1128,20 +892,10 @@ function makeRow(stat, position) {
    TORRES
 ------------------------------------------------------------ */
 
-function makeTower(
-  title,
-  subtitle,
-  stats,
-  type = "individual",
-  tone = "silver"
-) {
-  const sorted = stats
-    .slice()
-    .sort((a,b) => rankSort(
-      a,
-      b,
-      mode === "current" ? "current" : "history"
-    ));
+function makeTower(title, subtitle, stats, type = "individual", tone = "silver") {
+  const sorted = stats.slice().sort((a,b) =>
+    rankSort(a, b, mode === "current" ? "current" : "history")
+  );
 
   while (sorted.length < VISIBLE_POSITIONS) {
     sorted.push({
@@ -1167,7 +921,6 @@ function makeTower(
 
   return `
   <article class="rk-tower rk-tone-${esc(tone)}">
-
     <header class="rk-tower-head">
       <small>${esc(subtitle)}</small>
       <h2>${esc(title)}</h2>
@@ -1175,22 +928,11 @@ function makeTower(
 
     <div class="rk-leader">
       ${leaderImage}
-
       <div class="rk-leader-shade"></div>
-
       <div class="rk-leader-info">
-        <span class="rk-number-one">
-          #1 / RANKING LEADER
-        </span>
-
-        <h3>
-          ${top._placeholder ? "SIN CLASIFICAR" : esc(top.name)}
-        </h3>
-
-        <b>
-          ${top._placeholder ? "—" : `${top.points} PTS`}
-        </b>
-
+        <span class="rk-number-one">#1 / RANKING LEADER</span>
+        <h3>${top._placeholder ? "SIN CLASIFICAR" : esc(top.name)}</h3>
+        <b>${top._placeholder ? "—" : `${top.points} PTS`}</b>
         <small>
           ${top._placeholder
             ? "SIN RESULTADOS REGISTRADOS"
@@ -1207,12 +949,10 @@ function makeTower(
           makeRow(s,i+VISIBLE_POSITIONS+1)
         ).join("")}
       </div>
-
       <button class="rk-more" type="button">
         VER CLASIFICACIÓN COMPLETA (${sorted.length})
       </button>
     ` : ""}
-
   </article>`;
 }
 
@@ -1222,39 +962,30 @@ function makeTower(
 
 function renderTowers(towers) {
   carousel.innerHTML = towers.length
-    ? towers.map(t =>
-        makeTower(
-          t.title,
-          t.subtitle,
-          t.stats,
-          t.type,
-          t.tone || "silver"
-        )
-      ).join("")
-    : `
-      <p class="rk-empty">
-        No hay datos suficientes para esta clasificación.
-      </p>
-    `;
+    ? towers.map(t => makeTower(
+        t.title,
+        t.subtitle,
+        t.stats,
+        t.type,
+        t.tone || "silver"
+      )).join("")
+    : `<p class="rk-empty">No hay datos suficientes para esta clasificación.</p>`;
 
   carousel.querySelectorAll(".rk-more").forEach(button => {
     button.addEventListener("click", () => {
       const tower = button.closest(".rk-tower");
       const extra = tower?.querySelector(".rk-extra");
-
       if (!extra) return;
 
       const opening = extra.classList.contains("rk-hidden");
-
       extra.classList.toggle("rk-hidden", !opening);
 
       if (opening) {
-        extra.querySelectorAll(".rk-row").forEach(row => {
-          row.classList.add("visible");
-        });
+        extra.querySelectorAll(".rk-row").forEach(row =>
+          row.classList.add("visible")
+        );
 
         button.textContent = "OCULTAR CLASIFICACIÓN";
-
       } else {
         button.textContent =
           `VER CLASIFICACIÓN COMPLETA (${tower.querySelectorAll(".rk-row").length + 1})`;
@@ -1266,31 +997,14 @@ function renderTowers(towers) {
 }
 
 function observeRows(container) {
-  container.querySelectorAll(".rk-row").forEach(row => {
-    row.classList.add("visible");
-  });
+  container.querySelectorAll(".rk-row").forEach(row =>
+    row.classList.add("visible")
+  );
 }
 
 /* ------------------------------------------------------------
    ACTUAL
 ------------------------------------------------------------ */
-
-function currentStats(stats) {
-  const cutoff = monthsAgo(MAIN_MONTHS);
-  const tieCutoff = monthsAgo(TIE_MONTHS);
-
-  return stats.map(stat => {
-    const recent = stat.dates.filter(d => d >= cutoff);
-    const tiePoints = stat.dates.filter(d => d >= tieCutoff).length;
-
-    return {
-      ...stat,
-      points:stat.recentPoints,
-      recentPoints:stat.recentPoints,
-      tiePoints
-    };
-  });
-}
 
 function renderCurrent() {
   const individual = getAllIndividual();
@@ -1340,16 +1054,12 @@ function renderCurrent() {
 function renderHistory() {
   const towers = [];
 
-  // HISTÓRICO GLOBAL INDIVIDUAL
-
   towers.push({
     title:"HISTÓRICO GLOBAL",
     subtitle:"TODOS LOS AÑOS / INDIVIDUAL",
     stats:getAllIndividual(),
     tone:"silver"
   });
-
-  // HISTÓRICO GLOBAL COLECTIVO
 
   towers.push({
     title:"TEAMS & STABLES",
@@ -1358,10 +1068,7 @@ function renderHistory() {
     tone:"silver"
   });
 
-  // AÑOS DEL MÁS RECIENTE AL MÁS ANTIGUO
-
-  const years = [...yearlyIndividuals.keys()]
-    .sort((a,b) => b-a);
+  const years = [...yearlyIndividuals.keys()].sort((a,b) => b-a);
 
   years.forEach(year => {
     const bucket = yearlyIndividuals.get(year);
@@ -1403,7 +1110,7 @@ function sourceStats(sourceOrSources) {
       ));
     }
 
-    addResult(local.get(id),points,null);
+    addResult(local.get(id), points, null);
   }
 
   function addTeam(team, points) {
@@ -1412,116 +1119,55 @@ function sourceStats(sourceOrSources) {
     const key = normalize(team.name);
 
     if (!localTeams.has(key)) {
-      localTeams.set(key,createStat(
+      localTeams.set(key, createStat(
         key,
         team.name,
         team.image || ""
       ));
     }
 
-    addResult(localTeams.get(key),points,null);
+    addResult(localTeams.get(key), points, null);
   }
 
   sources.filter(source => source?.data).forEach(source => {
     extractMatches(source.data).forEach(entry => {
-      const m = entry.match;
+      const match = entry.match;
 
-      // FORMATO ARRAY
+      // FORMATO ARRAY ANTIGUO
+      if (Array.isArray(match)) {
+        if (match.length < 4) return;
 
-      if (Array.isArray(m)) {
-        const pts = resultPoints(
+        const points = resultPoints(
           {},
-          m[2],
-          m[3],
+          match[2],
+          match[3],
           entry.eventName
         );
 
-        add(getRosterId(m[0],rosterMap),m[0],pts[0]);
-        add(getRosterId(m[1],rosterMap),m[1],pts[1]);
-
+        add(getRosterId(match[0], rosterMap), match[0], points[0]);
+        add(getRosterId(match[1], rosterMap), match[1], points[1]);
         return;
       }
 
-      // MULTI-PERSON
+      if (!match || typeof match !== "object") return;
 
-      if (Array.isArray(m?.participants)) {
-        const names = m.participants;
-        const scores = (m.scores || []).map(Number);
+      const sides = getMatchSides(match);
+      if (!sides.length) return;
 
-        if (names.length !== scores.length || !scores.length) {
-          return;
+      const points = getMatchSidePoints(match, sides, entry.eventName);
+      if (!points) return;
+
+      sides.forEach((side, index) => {
+        const sidePoints = points[index];
+
+        side.members.forEach(name =>
+          add(getRosterId(name, rosterMap), name, sidePoints)
+        );
+
+        if (side.members.length > 1) {
+          addTeam(findTeam(side.members, entry.date), sidePoints);
         }
-
-        const high = Math.max(...scores);
-        const low = Math.min(...scores);
-        const tied = scores.filter(s => s === high).length;
-
-        names.forEach((name,i) => {
-          const pts = high === low
-            ? DRAW
-            : scores[i] === high
-              ? (tied > 1 ? DRAW : WIN)
-              : 0;
-
-          add(getRosterId(name,rosterMap),name,pts);
-        });
-
-        return;
-      }
-
-      // EQUIPOS / TRIOS
-
-      if (
-        Array.isArray(m?.team1) &&
-        Array.isArray(m?.team2)
-      ) {
-        const pts = resultPoints(
-          m,
-          m.score1,
-          m.score2,
-          entry.eventName
-        );
-
-        m.team1.forEach(n =>
-          add(getRosterId(n,rosterMap),n,pts[0])
-        );
-
-        m.team2.forEach(n =>
-          add(getRosterId(n,rosterMap),n,pts[1])
-        );
-
-        addTeam(findTeam(m.team1,entry.date),pts[0]);
-        addTeam(findTeam(m.team2,entry.date),pts[1]);
-
-        return;
-      }
-
-      // INDIVIDUALES
-
-      if (m?.wrestler1 && m?.wrestler2) {
-        let pts = resultPoints(
-          m,
-          m.score1,
-          m.score2,
-          entry.eventName
-        );
-
-        if (isRumble(m,entry.eventName)) {
-          const winner = normalize(
-            m.winner || m.winnerId || m.winningWrestler
-          );
-
-          if (winner) {
-            pts = [
-              normalize(m.wrestler1) === winner ? RUMBLE : 0,
-              normalize(m.wrestler2) === winner ? RUMBLE : 0
-            ];
-          }
-        }
-
-        add(getRosterId(m.wrestler1,rosterMap),m.wrestler1,pts[0]);
-        add(getRosterId(m.wrestler2,rosterMap),m.wrestler2,pts[1]);
-      }
+      });
     });
   });
 
@@ -1541,10 +1187,7 @@ function renderBrand() {
 
   const towers = [];
 
-  // PLE INDIVIDUAL
-
-  const ple = findSource("ple");
-  const pleData = sourceStats(ple);
+  const pleData = sourceStats(findSource("ple"));
 
   towers.push({
     title:"PLE",
@@ -1553,8 +1196,6 @@ function renderBrand() {
     tone:"gold"
   });
 
-  // EQUIPOS PLE
-
   towers.push({
     title:"EQUIPOS PLE",
     subtitle:"RANKING COLECTIVO / PLE",
@@ -1562,81 +1203,55 @@ function renderBrand() {
     tone:"gold"
   });
 
-  // RAW
-
-  const raw = findSource("raw");
-
   towers.push({
     title:"RAW",
     subtitle:"RANKING INDIVIDUAL / RAW",
-    stats:sourceStats(raw).individual,
+    stats:sourceStats(findSource("raw")).individual,
     tone:"silver"
   });
-
-  // SMACKDOWN
-
-  const smackdown = findSource("smackdown");
 
   towers.push({
     title:"SMACKDOWN",
     subtitle:"RANKING INDIVIDUAL / SMACKDOWN",
-    stats:sourceStats(smackdown).individual,
+    stats:sourceStats(findSource("smackdown")).individual,
     tone:"silver"
   });
-
-  // NXT + TAKEOVERS
-
-  const nxt = findSource("nxt");
-  const takeovers = findSource("takeovers");
 
   towers.push({
     title:"NXT",
     subtitle:"RANKING INDIVIDUAL / NXT + TAKEOVERS",
-    stats:sourceStats([nxt,takeovers]).individual,
+    stats:sourceStats([
+      findSource("nxt"),
+      findSource("takeovers")
+    ]).individual,
     tone:"silver"
   });
-
-  // AAA
-
-  const aaa = findSource("aaa");
 
   towers.push({
     title:"AAA",
     subtitle:"RANKING INDIVIDUAL / AAA",
-    stats:sourceStats(aaa).individual,
+    stats:sourceStats(findSource("aaa")).individual,
     tone:"green"
   });
-
-  // SPEED
-
-  const speed = findSource("speed");
 
   towers.push({
     title:"SPEED",
     subtitle:"RANKING INDIVIDUAL / SPEED",
-    stats:sourceStats(speed).individual,
+    stats:sourceStats(findSource("speed")).individual,
     tone:"silver"
   });
-
-  // ESPECIALES
-
-  const especiales = findSource("speciales");
 
   towers.push({
     title:"ESPECIALES",
     subtitle:"RANKING INDIVIDUAL / ESPECIALES",
-    stats:sourceStats(especiales).individual,
+    stats:sourceStats(findSource("speciales")).individual,
     tone:"silver"
   });
-
-  // LIVES
-
-  const lives = findSource("lives");
 
   towers.push({
     title:"LIVES",
     subtitle:"RANKING INDIVIDUAL / LIVES",
-    stats:sourceStats(lives).individual,
+    stats:sourceStats(findSource("lives")).individual,
     tone:"silver"
   });
 
@@ -1658,10 +1273,7 @@ function setMode(next) {
   mode = next;
 
   tabs.forEach(tab => {
-    tab.classList.toggle(
-      "active",
-      tab.dataset.mode === mode
-    );
+    tab.classList.toggle("active", tab.dataset.mode === mode);
   });
 
   renderControls();
@@ -1672,9 +1284,7 @@ function setMode(next) {
 }
 
 tabs.forEach(tab => {
-  tab.addEventListener("click",() => {
-    setMode(tab.dataset.mode);
-  });
+  tab.addEventListener("click", () => setMode(tab.dataset.mode));
 });
 
 setMode("current");
@@ -1682,9 +1292,7 @@ setMode("current");
 console.info("Trivias Wrestling Ranking listo.", {
   wrestlers:wrestlers.length,
   teams:teams.length,
-  sources:loadedSources
-    .filter(s => s.data)
-    .map(s => s.name)
+  sources:loadedSources.filter(s => s.data).map(s => s.name)
 });
 
 })();
