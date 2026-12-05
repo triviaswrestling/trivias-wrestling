@@ -1,1 +1,3 @@
-
+{
+  "takeover-1": {"name":"NXT TAKEOVER I","date":"07/06/2023","matches":[{"position":"OPENER","type":"SINGLES","sideA":["Jeff Hardy"],"sideB":["Randy Orton"],"scores":[5,0]},{"type":"SINGLES","sideA":["Eddie Guerrero"],"sideB":["Seth Rollins"],"scores":[5,0]},{"type":"SINGLES","sideA":["Karrion Kross"],"sideB":["Finn Balor"],"scores":[2,0]},{"type":"SINGLES","sideA":["Drew McIntyre"],"sideB":["Kevin Owens"],"scores":[0,5]},{"position":"MAIN EVENT","type":"SINGLES","championship":"NXT Championship","sideA":["Karrion Kross"],"sideB":["Kevin Owens"],"scores":[2,4]}]}
+}
