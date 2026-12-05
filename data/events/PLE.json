@@ -16,6 +16,12 @@
   {"type":"ROYAL RUMBLE","position":"MAIN EVENT","participants":["R-Truth","Adam Cole","Damian Priest","Claudio Castagnoli","Alberto Del Rio","LA Knight","Seth Rollins","Rob Van Dam","Ilja Dragunov","Johnny Gargano","AJ Styles","Drew McIntyre","CM Punk","Jeff Jarrett","Finn Balor","Chad Gable","Logan Paul","Jon Moxley","Randy Orton","Tommaso Ciampa","Bret Hart","Sheamus","MJF","Roman Reigns","Jey Uso","Pete Dunne","Kevin Owens","GUNTHER","Solo Sikoa","Bron Breakker"],"winner":"R-Truth"}]
   },
 
+  "money-in-the-bank-2023": {"name":"Money in the Bank 2023","date":"07/08/2023","road":"ROAD",
+  "image":"images/events/money-in-the-bank-2023.jpg",
+  "matches":[{"type":"TAG TEAM","position":"OPENER","championship":"World Tag Team Championship","sideA":["Bryan Danielson","Finn Balor"],"sideB":["Bray Wyatt","The Undertaker"],"scores":[5,0]},{"type":"SINGLES","championship":"World Heavyweight Championship","sideA":["Cody Rhodes"],"sideB":["Chris Jericho"],"scores":[6,4]},{"type":"SINGLES","championship":"Undisputed WWE Championship","sideA":["Adam Cole"],"sideB":["Kevin Owens"],"scores":[2,8]},
+  {"type":"LADDER","position":"MAIN EVENT","match":"MONEY IN THE BANK LADDER MATCH","participants":["Bryan Danielson","Karrion Kross","Randy Orton","Roman Reigns","Ricochet","Jon Moxley"],"scores":[6,0,0,0,0,1]}]
+  },
+
   "night-of-champions-2023": {"name": "Night of Champions 2023","date": "12/06/2023","road": "ROAD",
   "image": "images/events/night-of-champions-2023.jpg",
   "matches": [{"type":"SINGLES","position":"OPENER","sideA":["Cody Rhodes"],"sideB":["Rob Van Dam"],"scores":[3,1]},{"type":"SINGLES","sideA":["Johnny Gargano"],"sideB":["Roman Reigns"],"scores":[1,2]},{"type":"SINGLES","sideA":["Ricochet"],"sideB":["Bryan Danielson"],"scores":[1,3]},{"type":"SINGLES","sideA":["Adam Cole"],"sideB":["John Cena"],"scores":[3,2]},{"type":"SINGLES","championship":"World Heavyweight Championship","sideA":["Cody Rhodes"],"sideB":["Roman Reigns"],"scores":[4,0]},
@@ -26,7 +32,7 @@
   "image": "images/events/backlash-2023.jpg",
   "matches": [{"type":"SINGLES","position":"OPENER","sideA":["Ricochet"],"sideB":["AJ Styles"],"scores":[2,3]},{"type":"SINGLES","sideA":["Rob Van Dam"],"sideB":["Adam Cole"],"scores":[2,3]},{"type":"SINGLES","sideA":["Bryan Danielson"],"sideB":["AJ Styles"],"scores":[3,2]},{"type":"SINGLES","sideA":["Cody Rhodes"],"sideB":["Adam Cole"],"scores":[5,0]},
   {"type":"SINGLES","position":"MAIN EVENT","championship":"Undisputed WWE Championship","stipulation":"ONLY-ONE-SHOT MATCH","sideA":["Bryan Danielson"],"sideB":["Cody Rhodes"],"scores":[6,3]}]
-},
+  },
 
   "wrestlemania-i":{"name":"WrestleMania I","date":"10/04/2023","road":"ROAD",
   "image":"images/events/wrestlemania-i.jpg",
