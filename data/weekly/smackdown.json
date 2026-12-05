@@ -1,1 +1,6 @@
-
+{
+  "shows": {
+    "smackdown-160": {"date":"27/11/2026","matches":[{"position":"OPENER","type":"SINGLES","sideA":["Axiom"],"sideB":["Buddy Murphy"],"scores":[5,0]},{"type":"SINGLES","sideA":["Finn Balor"],"sideB":["Kyle O'Reilly"],"scores":[5,0]},{"type":"SINGLES","sideA":["LA Knight"],"sideB":["Randy Orton"],"scores":[0,5]},{"position":"MAIN EVENT","type":"SINGLES","sideA":["Christian"],"sideB":["Seth Rollins"],"scores":[3,1]}]},
+    "smackdown-1": {"date":"22/03/2023","matches":[{"position":"OPENER","type":"SINGLES","sideA":["The Rock"],"sideB":["John Cena"],"scores":[0,5]},{"position":"MAIN EVENT","type":"SINGLES","sideA":["Adam Cole"],"sideB":["RICOCHET"],"scores":[2,3]}]}
+  }
+}
