@@ -16,6 +16,12 @@
   {"type":"ROYAL RUMBLE","position":"MAIN EVENT","participants":["R-Truth","Adam Cole","Damian Priest","Claudio Castagnoli","Alberto Del Rio","LA Knight","Seth Rollins","Rob Van Dam","Ilja Dragunov","Johnny Gargano","AJ Styles","Drew McIntyre","CM Punk","Jeff Jarrett","Finn Balor","Chad Gable","Logan Paul","Jon Moxley","Randy Orton","Tommaso Ciampa","Bret Hart","Sheamus","MJF","Roman Reigns","Jey Uso","Pete Dunne","Kevin Owens","GUNTHER","Solo Sikoa","Bron Breakker"],"winner":"R-Truth"}]
   },
 
+  "night-of-champions-2023": {"name": "Night of Champions 2023","date": "12/06/2023","road": "ROAD",
+  "image": "images/events/night-of-champions-2023.jpg",
+  "matches": [{"type":"SINGLES","position":"OPENER","sideA":["Cody Rhodes"],"sideB":["Rob Van Dam"],"scores":[3,1]},{"type":"SINGLES","sideA":["Johnny Gargano"],"sideB":["Roman Reigns"],"scores":[1,2]},{"type":"SINGLES","sideA":["Ricochet"],"sideB":["Bryan Danielson"],"scores":[1,3]},{"type":"SINGLES","sideA":["Adam Cole"],"sideB":["John Cena"],"scores":[3,2]},{"type":"SINGLES","championship":"World Heavyweight Championship","sideA":["Cody Rhodes"],"sideB":["Roman Reigns"],"scores":[4,0]},
+  {"type":"SINGLES","position":"MAIN EVENT","championship":"Undisputed WWE Championship","sideA":["Bryan Danielson"],"sideB":["Adam Cole"],"scores":[3,5]}
+  ]},
+
   "backlash-2023": {"name": "Backlash 2023","date": "05/05/2023","road": "ROAD",
   "image": "images/events/backlash-2023.jpg",
   "matches": [{"type":"SINGLES","position":"OPENER","sideA":["Ricochet"],"sideB":["AJ Styles"],"scores":[2,3]},{"type":"SINGLES","sideA":["Rob Van Dam"],"sideB":["Adam Cole"],"scores":[2,3]},{"type":"SINGLES","sideA":["Bryan Danielson"],"sideB":["AJ Styles"],"scores":[3,2]},{"type":"SINGLES","sideA":["Cody Rhodes"],"sideB":["Adam Cole"],"scores":[5,0]},
