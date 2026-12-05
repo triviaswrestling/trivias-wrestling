@@ -9,18 +9,43 @@
   "matches": [{"type":"SINGLES","position":"OPENER","championship":"Undisputed WWE Championship","sideA":["Randy Orton"],"sideB":["Axiom"],"scores":[5,5]},{"type":"SINGLES","championship":"United States Championship","sideA":["Trick Williams"],"sideB":["Shawn Spears"],"scores":[3,3]},{"type":"TAG TEAM","championship":"WWE World Tag Team Championship","sideA":["Bryan Danielson","Jon Moxley"],"sideB":["Bron Breakker","Seth Rollins"],"scores":[3,2]},{"type":"SINGLES","championship":"Intercontinental Championship","sideA":["Kyle O'Reilly"],"sideB":["Rey Fenix"],"scores":[7,1]},{"type":"SINGLES","championship":"World Heavyweight Championship","sideA":["Swerve Strickland"],"sideB":["Jacob Fatu"],"scores":[0,10]},
   {"type":"SINGLES","match":"THREE STAGES OF HELL MATCH","position":"MAIN EVENT","sideA":["Bo Dallas"],"sideB":["Finn Balor"],"scores":[2,0]}
   ]},
-  
+
+    "money-in-the-bank-2024": {"name":"Money in the Bank 2024","date":"22/07/2024","road":"ROAD",
+  "image":"images/events/money-in-the-bank-2024.jpg",
+  "matches":[{"type":"TAG TEAM","position":"OPENER","championship":"World Tag Team Championship","sideA":["Bryan Danielson","Jon Moxley"],"sideB":["Jey Uso","Tama Tonga"],"scores":[4,1]},{"type":"SINGLES","championship":"United States Championship","sideA":["Randy Orton"],"sideB":["Jey Uso"],"scores":[9,0]},{"type":"SINGLES","championship":"Intercontinental Championship","sideA":["🇺🇲 Adam Cole"],"sideB":["Rob Van Dam"],"scores":[6,2]},{"type":"SINGLES","championship":"World Heavyweight Championship","sideA":["Bret Hart"],"sideB":["Jimmy Uso"],"scores":[5,3]},{"type":"SINGLES","championship":"Undisputed WWE Championship","sideA":["Pete Dunne"],"sideB":["Jeff Jarrett"],"scores":[4,6]},
+  {"type":"LADDER","position":"MAIN EVENT","match":"MONEY IN THE BANK LADDER MATCH","participants":["Bryan Danielson","MJF","Bron Breakker","Cody Rhodes","Finn Balor","Tommaso Ciampa"],"scores":[1,6,0,4,0,0]}]
+  },
+    "clash-at-the-castle-scotland-2024": {"name":"Clash at the Castle: Scotland 2024","date":"23/06/2024","road":"BOOK",
+  "image":"images/events/clash-at-the-castle-scotland-2024.jpg",
+  "matches":[{"type":"SINGLES","position":"OPENER","championship":"World Heavyweight Championship","sideA":["Bret Hart"],"sideB":["Rob Van Dam"],"scores":[6,2]},{"type":"SINGLES","championship":"United States Championship","sideA":["Randy Orton"],"sideB":["Alberto Del Rio"],"scores":[6,2]},{"type":"SINGLES","championship":"Intercontinental Championship","sideA":["🇺🇲 Adam Cole"],"sideB":["Finn Balor"],"scores":[9,1]},{"type":"TAG TEAM","championship":"World Tag Team Championship","sideA":["Bron Breakker","Tommaso Ciampa"],"sideB":["Bryan Danielson","Jon Moxley"],"scores":[1,4]},
+  {"type":"SINGLES","position":"MAIN EVENT","championship":"Undisputed WWE Championship","sideA":["Jeff Jarrett"],"sideB":["Pete Dunne"],"scores":[4,4]}]
+  },
+    "backlash-france-2024": {"name":"Backlash France 2024","date":"20/05/2024","road":"ROAD",
+  "image":"images/events/backlash-france-2024.jpg",
+  "matches":[{"type":"SINGLES","position":"OPENER","championship":"Intercontinental Championship","match":"DEATH MATCH","sideA":["MJF"],"sideB":["🇺🇲 Adam Cole"],"scores":[0,1]},{"type":"SINGLES","championship":"United States Championship","sideA":["Logan Paul"],"sideB":["Randy Orton"],"scores":[3,6]},{"type":"TAG TEAM","championship":"World Tag Team Championship","sideA":["Jey Uso","Tama Tonga"],"sideB":["Bron Breakker","Tommaso Ciampa"],"scores":[3,4]},{"type":"SINGLES","championship":"Undisputed WWE Championship","sideA":["Jeff Jarrett"],"sideB":["Pete Dunne"],"scores":[5,5]},
+  {"type":"SINGLES","position":"MAIN EVENT","championship":"World Heavyweight Championship","sideA":["Cody Rhodes"],"sideB":["Bret Hart"],"scores":[4,5]}]
+  },
+    "wrestlemania-ii": {"name":"WrestleMania II","date":"28/04/2024","road":"BOOK",
+  "image":"images/events/wrestlemania-ii.jpg",
+  "matches":[{"type":"SINGLES","position":"OPENER","championship":"NXT Championship","sideA":["Bret Hart"],"sideB":["Kevin Owens"],"scores":[10,0]},{"type":"SINGLES","championship":"World Heavyweight Championship","match":"NO HOLDS BARRED MATCH","sideA":["Cody Rhodes"],"sideB":["R-Truth"],"scores":[8,0]},{"type":"SINGLES","championship":"United States Championship","match":"STREET FIGHT MATCH","sideA":["Randy Orton"],"sideB":["Logan Paul"],"scores":[6,3]},{"type":"TAG TEAM","championship":"World Tag Team Championship","match":"UNDISPUTED ERA RULES MATCH","sideA":["Jey Uso","Bron Breakker"],"sideB":["Tommaso Ciampa","Johnny Gargano"],"scores":[7,2]},{"type":"BATTLE ROYAL","championship":"Intercontinental Championship","match":"ANDRE THE GIANT MEMORIAL BATTLE ROYAL","participants":["MJF","Claudio Castagnoli","Seth Rollins","Bray Wyatt","Rob Van Dam","🇺🇲 Adam Cole","The Sandman","Alberto Del Rio","Finn Balor","Rey Mysterio","AJ Styles","Tama Tonga"],"winner":"MJF"},
+  {"type":"SINGLES","position":"MAIN EVENT","championship":"Undisputed WWE Championship","sideA":["Bryan Danielson"],"sideB":["Jeff Jarrett"],"scores":[3,6]}]
+  },
+    "elimination-chamber-perth-2024": {"name":"Elimination Chamber: Perth 2024","date":"25/03/2024","road":"ROAD",
+  "image":"images/events/elimination-chamber-perth-2024.jpg",
+  "matches":[{"type":"SINGLES","position":"OPENER","championship":"Intercontinental Championship","sideA":["MJF"],"sideB":["Roman Reigns"],"scores":[7,1]},{"type":"SINGLES","championship":"United States Championship","sideA":["Randy Orton"],"sideB":["Bray Wyatt"],"scores":[7,3]},{"type":"ELIMINATION CHAMBER","match":"ELIMINATION CHAMBER MATCH","championship":"World Tag Team Championship","participants":["Jey Uso","AJ Styles","Finn Balor","Damian Priest","Bryan Danielson","Jon Moxley","Alberto Del Rio","Andrade","Tommaso Ciampa","Johnny Gargano","Drew McIntyre","Sheamus"],"winner":["Jey Uso","AJ Styles"]},
+  {"type":"ELIMINATION CHAMBER","position":"MAIN EVENT","match":"ELIMINATION CHAMBER MATCH","participants":["Jeff Jarrett","Logan Paul","Bret Hart","Rob Van Dam","🇺🇲 Adam Cole","Pete Dunne"],"winner":"Jeff Jarrett"}]
+  },
   "royal-rumble-2024": {"name": "ROYAL RUMBLE 2024: 1ST ANNIVERSARY","date": "25/02/2024","road": "BOOK",
   "image": "images/events/royal-rumble-2024.jpg",
   "matches": [{"type":"SINGLES","position":"OPENER","match":"EXTREME RULES","sideA":["Cody Rhodes"],"sideB":["MJF"],"scores":[4,1]},{"type":"TAG TEAM","championship":"WWE World Tag Team Championship","sideA":["Bryan Danielson","Jon Moxley"],"sideB":["Drew McIntyre","Sheamus"],"scores":[2,3]},{"type":"SINGLES","championship":"Undisputed WWE Championship","sideA":["Bryan Danielson"],"sideB":["Jon Moxley"],"scores":[7,1]},
   {"type":"ROYAL RUMBLE","position":"MAIN EVENT","participants":["R-Truth","Adam Cole","Damian Priest","Claudio Castagnoli","Alberto Del Rio","LA Knight","Seth Rollins","Rob Van Dam","Ilja Dragunov","Johnny Gargano","AJ Styles","Drew McIntyre","CM Punk","Jeff Jarrett","Finn Balor","Chad Gable","Logan Paul","Jon Moxley","Randy Orton","Tommaso Ciampa","Bret Hart","Sheamus","MJF","Roman Reigns","Jey Uso","Pete Dunne","Kevin Owens","GUNTHER","Solo Sikoa","Bron Breakker"],"winner":"R-Truth"}]
   },
-
     "tlc-2024": {"name":"TLC 2024","date":"22/01/2024","road":"ROAD",
   "image":"images/events/tlc-2024.jpg",
   "matches":[{"type":"SINGLES","position":"OPENER","championship":"World Heavyweight Championship","match":"TLC MATCH","sideA":["Cody Rhodes"],"sideB":["🇺🇲 Adam Cole"],"scores":[10,5]},{"type":"SINGLES","sideA":["Drew McIntyre"],"sideB":["Claudio Castagnoli"],"scores":[3,1]},{"type":"SINGLES","championship":"United States Championship","sideA":["Logan Paul"],"sideB":["Randy Orton"],"scores":[1,8]},{"type":"FATAL 4-WAY","championship":"Intercontinental Championship","sideA":["Dominik Mysterio"],"sideB":["Solo Sikoa"],"sideC":["GUNTHER"],"sideD":["MJF"],"scores":[1,2,1,6]},{"type":"LADDER","championship":"World Tag Team Championship","match":"LADDER MATCH","sideA":["Bryan Danielson","Jon Moxley"],"sideB":["Roman Reigns","Axiom"],"scores":[7,2]},
   {"type":"SINGLES","position":"MAIN EVENT","championship":"Undisputed WWE Championship","match":"TLC MATCH","sideA":["Jeff Jarrett"],"sideB":["Bryan Danielson"],"scores":[9,10]}]
   },
+  
     "survivor-series-wargames-2023": {"name":"Survivor Series: WarGames 2023","date":"17/12/2023","road":"BOOK",
   "image":"images/events/survivor-series-wargames-2023.jpg",
   "matches":[{"type":"SINGLES","position":"OPENER","championship":"NXT Championship","sideA":["Bret Hart"],"sideB":["Pete Dunne"],"scores":[5,4]},{"type":"TAG TEAM","championship":"World Tag Team Championship","sideA":["Bryan Danielson","Jon Moxley"],"sideB":["🇺🇲 Adam Cole","MJF"],"scores":[3,1]},{"type":"SINGLES","sideA":["Logan Paul"],"sideB":["Dominik Mysterio"],"scores":[7,3]},{"type":"TRIPLE THREAT","championship":"Undisputed WWE Championship","sideA":["Jeff Jarrett"],"sideB":["Bron Breakker"],"sideC":["Randy Orton"],"scores":[3,1,0]},
