@@ -1,5 +1,9 @@
 { 
+
   
+"crown-jewel-2026": {"name":"CROWN JEWEL 2026","date":"22/11/2026","road":"BOOK",
+"matches":[{"position":"OPENER","type":"SINGLES","championship":"Intercontinental Championship","sideA":["LA Knight"],"sideB":["Finn Balor"],"scores":[1,3]},{"type":"SINGLES","match":"NO HOLDS BARRED MATCH","sideA":["Kyle O'Reilly"],"sideB":["Randy Orton"],"scores":[2,3]},{"type":"TAG TEAM","match":"TAG TEAM MATCH","championship":"World Tag Team Championship","sideA":["Daniel Bryan","Jon Moxley"],"sideB":["Christian","Shawn Spears"],"scores":[1,4]},{"type":"TRIPLE THREAT","match":"ADVANTAGE MATCH","participants":[{"name":"Bret Hart","score":3},{"name":"Cody Rhodes","score":3},{"name":"Trick Williams","score":0}]},{"position":"MAIN EVENT","type":"SINGLES","championship":"Crown Jewel Championship","sideA":["Jacob Fatu"],"sideB":["Seth Rollins"],"scores":[1,6]}]},
+
 "money-in-the-bank-2026": {"name":"MONEY IN THE BANK 2026","date":"25/10/2026","road":"ROAD",
 "matches":[{"position":"OPENER","type":"SINGLES","championship":"United States Championship","sideA":["Cody Rhodes"],"sideB":["Axiom"],"scores":[7,2]},{"type":"SINGLES","championship":"Intercontinental Championship","sideA":["LA Knight"],"sideB":["Finn Balor"],"scores":[4,4]},{"type":"SINGLES","championship":"Undisputed WWE Championship","sideA":["Christian"],"sideB":["Seth Rollins"],"scores":[0,10]},{"type":"SINGLES","championship":"World Heavyweight Championship","sideA":["Bret Hart"],"sideB":["Jacob Fatu"],"scores":[3,4]},{"position":"MAIN EVENT","type":"LADDER","match":"MONEY IN THE BANK LADDER MATCH","participants":[{"name":"Kyle O'Reilly","score":6},{"name":"Randy Orton","score":4},{"name":"Charlie Dempsey","score":1},{"name":"Daniel Bryan","score":0},{"name":"Jon Moxley","score":0},{"name":"Trick Williams","score":0}]}]},
 
