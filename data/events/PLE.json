@@ -16,6 +16,40 @@
   {"type":"ROYAL RUMBLE","position":"MAIN EVENT","participants":["R-Truth","Adam Cole","Damian Priest","Claudio Castagnoli","Alberto Del Rio","LA Knight","Seth Rollins","Rob Van Dam","Ilja Dragunov","Johnny Gargano","AJ Styles","Drew McIntyre","CM Punk","Jeff Jarrett","Finn Balor","Chad Gable","Logan Paul","Jon Moxley","Randy Orton","Tommaso Ciampa","Bret Hart","Sheamus","MJF","Roman Reigns","Jey Uso","Pete Dunne","Kevin Owens","GUNTHER","Solo Sikoa","Bron Breakker"],"winner":"R-Truth"}]
   },
 
+    "tlc-2024": {"name":"TLC 2024","date":"22/01/2024","road":"ROAD",
+  "image":"images/events/tlc-2024.jpg",
+  "matches":[{"type":"SINGLES","position":"OPENER","championship":"World Heavyweight Championship","match":"TLC MATCH","sideA":["Cody Rhodes"],"sideB":["🇺🇲 Adam Cole"],"scores":[10,5]},{"type":"SINGLES","sideA":["Drew McIntyre"],"sideB":["Claudio Castagnoli"],"scores":[3,1]},{"type":"SINGLES","championship":"United States Championship","sideA":["Logan Paul"],"sideB":["Randy Orton"],"scores":[1,8]},{"type":"FATAL 4-WAY","championship":"Intercontinental Championship","sideA":["Dominik Mysterio"],"sideB":["Solo Sikoa"],"sideC":["GUNTHER"],"sideD":["MJF"],"scores":[1,2,1,6]},{"type":"LADDER","championship":"World Tag Team Championship","match":"LADDER MATCH","sideA":["Bryan Danielson","Jon Moxley"],"sideB":["Roman Reigns","Axiom"],"scores":[7,2]},
+  {"type":"SINGLES","position":"MAIN EVENT","championship":"Undisputed WWE Championship","match":"TLC MATCH","sideA":["Jeff Jarrett"],"sideB":["Bryan Danielson"],"scores":[9,10]}]
+  },
+    "survivor-series-wargames-2023": {"name":"Survivor Series: WarGames 2023","date":"17/12/2023","road":"BOOK",
+  "image":"images/events/survivor-series-wargames-2023.jpg",
+  "matches":[{"type":"SINGLES","position":"OPENER","championship":"NXT Championship","sideA":["Bret Hart"],"sideB":["Pete Dunne"],"scores":[5,4]},{"type":"TAG TEAM","championship":"World Tag Team Championship","sideA":["Bryan Danielson","Jon Moxley"],"sideB":["🇺🇲 Adam Cole","MJF"],"scores":[3,1]},{"type":"SINGLES","sideA":["Logan Paul"],"sideB":["Dominik Mysterio"],"scores":[7,3]},{"type":"TRIPLE THREAT","championship":"Undisputed WWE Championship","sideA":["Jeff Jarrett"],"sideB":["Bron Breakker"],"sideC":["Randy Orton"],"scores":[3,1,0]},
+  {"type":"TAG TEAM","position":"MAIN EVENT","match":"WARGAMES MATCH","sideA":["Cody Rhodes","Bryan Danielson","Jon Moxley","Claudio Castagnoli","Sheamus"],"sideB":["AJ Styles","Roman Reigns","GUNTHER","Sami Zayn","Solo Sikoa"],"scores":[1,0]}]
+  },
+  "crown-jewel-2023": {"name":"Crown Jewel 2023","date":"27/11/2023","road":"ROAD",
+  "image":"images/events/crown-jewel-2023.jpg",
+  "matches":[{"type":"TAG TEAM","position":"OPENER","championship":"World Tag Team Championship","sideA":["Bryan Danielson","Jon Moxley"],"sideB":["Pete Dunne","Tyler Bate"],"scores":[5,0]},{"type":"TRIPLE THREAT","championship":"United States Championship","sideA":["Kevin Owens"],"sideB":["Johnny Gargano"],"sideC":["Logan Paul"],"scores":[0,1,9]},{"type":"SINGLES","championship":"Intercontinental Championship","sideA":["Randy Orton"],"sideB":["Dominik Mysterio"],"scores":[0,10]},{"type":"SINGLES","championship":"Undisputed WWE Championship","sideA":["Bryan Danielson"],"sideB":["Jeff Jarrett"],"scores":[0,8]},
+  {"type":"SINGLES","position":"MAIN EVENT","championship":"World Heavyweight Championship","sideA":["Cody Rhodes"],"sideB":["🇺🇲 Adam Cole"],"scores":[7,3]}]
+  },
+
+  "fastlane-2023": {"name":"Fastlane 2023","date":"29/10/2023","road":"BOOK",
+  "image":"images/events/fastlane-2023.jpg",
+  "matches":[{"type":"SINGLES","position":"OPENER","championship":"NXT Championship","sideA":["Bret Hart"],"sideB":["Roman Reigns"],"scores":[5,3]},{"type":"TAG TEAM","sideA":["🇺🇲 Adam Cole","MJF"],"sideB":["Pete Dunne","Tyler Bate"],"scores":[0,5]},{"type":"SINGLES","championship":"Intercontinental Championship","sideA":["Chris Jericho"],"sideB":["Randy Orton"],"scores":[3,6]},{"type":"SINGLES","championship":"United States Championship","sideA":["Kevin Owens"],"sideB":["Johnny Gargano"],"scores":[4,4]},{"type":"SINGLES","championship":"World Heavyweight Championship","sideA":["Cody Rhodes"],"sideB":["GUNTHER"],"scores":[6,4]},
+  {"type":"SINGLES","position":"MAIN EVENT","championship":"Undisputed WWE Championship","sideA":["Jeff Jarrett"],"sideB":["Bryan Danielson"],"scores":[0,10]}]
+  },
+
+  "payback-2023": {"name":"Payback 2023","date":"02/10/2023","road":"ROAD",
+  "image":"images/events/payback-2023.jpg",
+  "matches":[{"type":"TAG TEAM","position":"OPENER","championship":"World Tag Team Championship","sideA":["Bryan Danielson","Jon Moxley"],"sideB":["Pete Dunne","Sheamus"],"scores":[3,1]},{"type":"SINGLES","championship":"World Heavyweight Championship","sideA":["Cody Rhodes"],"sideB":["GUNTHER"],"scores":[8,1]},{"type":"SINGLES","championship":"Intercontinental Championship","sideA":["Chris Jericho"],"sideB":["Dominik Mysterio"],"scores":[5,3]},
+  {"type":"SINGLES","position":"MAIN EVENT","championship":"Undisputed WWE Championship","sideA":["Bryan Danielson"],"sideB":["Jeff Jarrett"],"scores":[2,5]}]
+  },
+
+  "summerslam-2023": {"name":"SummerSlam 2023","date":"03/09/2023","road":"BOOK",
+  "image":"images/events/summerslam-2023.jpg",
+  "matches":[{"type":"SINGLES","position":"OPENER","championship":"NXT Championship","sideA":["Jeff Jarrett"],"sideB":["Karrion Kross"],"scores":[6,3]},{"type":"TRIPLE THREAT","championship":"Intercontinental Championship","sideA":["Chris Jericho"],"sideB":["AJ Styles"],"sideC":["GUNTHER"],"scores":[8,1,1]},{"type":"SINGLES","championship":"United States Championship","sideA":["Adam Cole"],"sideB":["Jon Moxley"],"scores":[5,3]},{"type":"SINGLES","championship":"World Heavyweight Championship","sideA":["Cody Rhodes"],"sideB":["Ricochet"],"scores":[6,1]},
+  {"type":"SINGLES","position":"MAIN EVENT","championship":"Undisputed WWE Championship","sideA":["Bryan Danielson"],"sideB":["Kevin Owens"],"scores":[6,4]}]
+  },
+
   "money-in-the-bank-2023": {"name":"Money in the Bank 2023","date":"07/08/2023","road":"ROAD",
   "image":"images/events/money-in-the-bank-2023.jpg",
   "matches":[{"type":"TAG TEAM","position":"OPENER","championship":"World Tag Team Championship","sideA":["Bryan Danielson","Finn Balor"],"sideB":["Bray Wyatt","The Undertaker"],"scores":[5,0]},{"type":"SINGLES","championship":"World Heavyweight Championship","sideA":["Cody Rhodes"],"sideB":["Chris Jericho"],"scores":[6,4]},{"type":"SINGLES","championship":"Undisputed WWE Championship","sideA":["Adam Cole"],"sideB":["Kevin Owens"],"scores":[2,8]},
