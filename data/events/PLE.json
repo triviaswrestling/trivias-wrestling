@@ -10,6 +10,44 @@
   {"type":"SINGLES","match":"THREE STAGES OF HELL MATCH","position":"MAIN EVENT","sideA":["Bo Dallas"],"sideB":["Finn Balor"],"scores":[2,0]}
   ]},
 
+  
+"wrestlepalooza-2025": {"name": "WRESTLEPALOOZA 2025","date": "26/10/2025","road": "BOOK","image": "images/events/wrestlepalooza-2025.jpg","matches": [
+{"position": "OPENER","type": "SINGLES","sideA": ["Chad Gable"],"sideB": ["Jacob Fatu"],"scores": [2,2]},
+{"type": "TAG TEAM","match": "TAG TEAM MATCH","championship": "World Tag Team Championship","sideA": ["Pete Dunne","Sheamus"],"sideB": ["Bron Breakker","Seth Rollins"],"scores": [1,3]},
+{"type": "SINGLES","match": "EXTREME RULES MATCH","championship": "United States Championship","sideA": ["Chris Benoit"],"sideB": ["Finn Balor"],"scores": [5,0],"winner": "Chris Benoit"},
+{"type": "SINGLES","match": "PITCH BLACK MATCH","sideA": ["Bret Hart"],"sideB": ["Kyle O'Reilly"],"scores": [7,0],"winner": "Bret Hart"},
+{"position": "MAIN EVENT","type": "SINGLES","match": "FALLS COUNT ANYWHERE MATCH","championship": "World Heavyweight Championship","sideA": ["Cody Rhodes"],"sideB": ["Jon Moxley"],"scores": [11,1],"winner": "Cody Rhodes"}
+]},
+"crown-jewel-2025": {"name": "CROWN JEWEL 2025","date": "22/11/2025","road": "BOOK","image": "images/events/crown-jewel-2025.jpg","matches": [
+{"position": "OPENER","type": "SINGLES","championship": "Speed Championship","sideA": ["Rey Mysterio"],"sideB": ["Jacob Fatu"],"scores": [1,4],"winner": "Jacob Fatu"},
+{"type": "SINGLES","sideA": ["Bron Breakker"],"sideB": ["Jey Uso"],"scores": [2,3],"winner": "Jey Uso"},
+{"type": "SINGLES","match": "PITCH BLACK MATCH","sideA": ["Chris Benoit"],"sideB": ["Kyle O'Reilly"],"scores": [0,6],"winner": "Kyle O'Reilly"},
+{"type": "SINGLES","match": "STRAP MATCH","sideA": ["Bret Hart"],"sideB": ["Seth Rollins"],"scores": [13,10],"winner": "Bret Hart"},
+{"position": "MAIN EVENT","type": "SINGLES","championship": "Crown Jewel Championship","sideA": ["Cody Rhodes"],"sideB": ["Randy Orton"],"scores": [3,6],"winner": "Randy Orton"}
+]},
+"survivor-series-wargames-2025": {"name": "SURVIVOR SERIES: WARGAMES 2025","date": "20/12/2025","road": "BOOK","image": "images/events/survivor-series-wargames-2025.jpg","matches": [
+{"position": "OPENER","type": "SINGLES","championship": "Speed Championship","sideA": ["Jacob Fatu"],"sideB": ["Rey Fenix"],"scores": [3,2],"winner": "Jacob Fatu"},
+{"type": "TAG TEAM","match": "TAG TEAM MATCH","sideA": ["Alberto Del Rio","Wade Barrett"],"sideB": ["Rey Mysterio","Batista"],"scores": [0,5],"winner": "Rey Mysterio"},
+{"type": "SINGLES","championship": "World Heavyweight Championship","sideA": ["Cody Rhodes"],"sideB": ["Sheamus"],"scores": [4,3],"winner": "Cody Rhodes"},
+{"type": "SINGLES","championship": "Undisputed WWE Championship","sideA": ["Randy Orton"],"sideB": ["Trick Williams"],"scores": [0,1],"winner": "Trick Williams"},
+{"position": "MAIN EVENT","type": "WAR GAMES","match": "WARGAMES MATCH","sideA": ["Bret Hart","Jey Uso","Christian","Chris Benoit"],"sideB": ["Bron Breakker","Kyle O'Reilly","Seth Rollins","Shawn Michaels"],"scores": [0,1],"winner": "Bron Breakker"}
+]},
+"saturday-nights-main-event-2026": {"name": "SATURDAY NIGHT'S MAIN EVENT 2026","date": "24/01/2026","road": "BOOK","image": "images/events/saturday-nights-main-event-2026.jpg","matches": [
+{"position": "OPENER","type": "SINGLES","championship": "NXT Championship","sideA": ["Timothy Thatcher"],"sideB": ["Jacob Fatu"],"scores": [1,3],"winner": "Jacob Fatu"},
+{"type": "TAG TEAM","match": "TAG TEAM MATCH","championship": "World Tag Team Championship","sideA": ["Bron Breakker","Seth Rollins"],"sideB": ["Rey Mysterio","Batista"],"scores": [3,0],"winner": "Bron Breakker"},
+{"type": "SINGLES","championship": "Intercontinental Championship","sideA": ["Kyle O'Reilly"],"sideB": ["Sheamus"],"scores": [4,5],"winner": "Sheamus"},
+{"type": "SINGLES","championship": "United States Championship","sideA": ["Bret Hart"],"sideB": ["Swerve Strickland"],"scores": [10,0],"winner": "Bret Hart"},
+{"type": "SINGLES","championship": "Undisputed WWE Championship","sideA": ["Trick Williams"],"sideB": ["Christian"],"scores": [1,9],"winner": "Christian"},
+{"position": "MAIN EVENT","type": "SINGLES","championship": "World Heavyweight Championship","sideA": ["Cody Rhodes"],"sideB": ["Seth Rollins"],"scores": [7,3],"winner": "Cody Rhodes"}
+]},
+"clash-in-paris-2025": {"name": "CLASH IN PARIS 2025","date": "18/10/2025","road": "ROAD","image": "images/events/clash-in-paris-2025.jpg","matches": [
+{"position": "OPENER","type": "SINGLES","championship": "Speed Championship","sideA": ["Rey Mysterio"],"sideB": ["Axiom"],"scores": [5,0],"winner": "Rey Mysterio"},
+{"type": "TAG TEAM","match": "TAG TEAM MATCH","sideA": ["Alberto Del Rio","Wade Barrett"],"sideB": ["Bron Breakker","Seth Rollins"],"scores": [0,1],"winner": "Bron Breakker"},
+{"type": "SINGLES","championship": "United States Championship","sideA": ["Chris Benoit"],"sideB": ["Finn Balor"],"scores": [5,5]},
+{"type": "SINGLES","championship": "Intercontinental Championship","sideA": ["Kyle O'Reilly"],"sideB": ["Pete Dunne"],"scores": [10,0],"winner": "Kyle O'Reilly"},
+{"type": "SINGLES","championship": "Undisputed WWE Championship","sideA": ["Randy Orton"],"sideB": ["Christian"],"scores": [6,3],"winner": "Randy Orton"},
+{"position": "MAIN EVENT","type": "SINGLES","championship": "World Heavyweight Championship","sideA": ["Cody Rhodes"],"sideB": ["Bret Hart"],"scores": [5,4],"winner": "Cody Rhodes"}
+]},
   "summerslam-2025": {"name":"SUMMERSLAM 2025","date":"20/09/2025","road":"BOOK",
   "image":"images/events/summerslam-2025.jpg",
   "matches":[{"type":"SINGLES","position":"OPENER","championship":"Speed Championship","sideA":["Karrion Kross"],"sideB":["Rey Mysterio"],"scores":[2,3]},{"type":"SINGLES","championship":"NXT Championship","sideA":["Trick Williams"],"sideB":["Timothy Thatcher"],"scores":[5,5]},{"type":"TAG TEAM FATAL FOUR WAY","match":"FATAL 4-WAY TAG TEAM MATCH","championship":"World Tag Team Championship","sideA":["Pete Dunne","Sheamus"],"sideB":["Rey Mysterio","Batista"],"sideC":["Bron Breakker","Seth Rollins"],"sideD":["AJ Styles","Finn Balor"],"scores":[8,0,0,2]},{"type":"SINGLES","championship":"Undisputed WWE Championship","sideA":["Randy Orton"],"sideB":["LA Knight"],"scores":[7,2]},{"type":"SINGLES","championship":"Intercontinental Championship","sideA":["Christian"],"sideB":["Kyle O'Reilly"],"scores":[2,7]},{"type":"SINGLES","championship":"United States Championship","sideA":["Chris Benoit"],"sideB":["Jey Uso"],"scores":[3,1]},{"type":"SINGLES","position":"MAIN EVENT","match":"FALLS COUNT ANYWHERE MATCH","championship":"World Heavyweight Championship","sideA":["Cody Rhodes"],"sideB":["Jacob Fatu"],"scores":[8,7]}]
