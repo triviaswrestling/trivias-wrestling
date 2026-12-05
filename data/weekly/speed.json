@@ -1,1 +1,7 @@
+{
+  "shows": {
+    "speed-51": {"date":"18/12/2025","matches":[{"position":"OPENER","type":"SINGLES","sideA":["Alberto Del Rio"],"sideB":["Rey Fenix"],"scores":[0,3]}]},
+    "speed-1": {"date":"08/08/2024","matches":[{"position":"OPENER","type":"SINGLES","sideA":["Bron Breakker"],"sideB":["Aleister"],"scores":[1,2]},{"position":"MAIN EVENT","type":"SINGLES","sideA":["Tommaso Ciampa"],"sideB":["CM Punk"],"scores":[2,1]}]}
+  }
+}
 
