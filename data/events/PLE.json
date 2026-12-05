@@ -10,6 +10,29 @@
   {"type":"SINGLES","match":"THREE STAGES OF HELL MATCH","position":"MAIN EVENT","sideA":["Bo Dallas"],"sideB":["Finn Balor"],"scores":[2,0]}
   ]},
 
+  "summerslam-2025": {"name":"SUMMERSLAM 2025","date":"20/09/2025","road":"BOOK",
+  "image":"images/events/summerslam-2025.jpg",
+  "matches":[{"type":"SINGLES","position":"OPENER","championship":"Speed Championship","sideA":["Karrion Kross"],"sideB":["Rey Mysterio"],"scores":[2,3]},{"type":"SINGLES","championship":"NXT Championship","sideA":["Trick Williams"],"sideB":["Timothy Thatcher"],"scores":[5,5]},{"type":"TAG TEAM FATAL FOUR WAY","match":"FATAL 4-WAY TAG TEAM MATCH","championship":"World Tag Team Championship","sideA":["Pete Dunne","Sheamus"],"sideB":["Rey Mysterio","Batista"],"sideC":["Bron Breakker","Seth Rollins"],"sideD":["AJ Styles","Finn Balor"],"scores":[8,0,0,2]},{"type":"SINGLES","championship":"Undisputed WWE Championship","sideA":["Randy Orton"],"sideB":["LA Knight"],"scores":[7,2]},{"type":"SINGLES","championship":"Intercontinental Championship","sideA":["Christian"],"sideB":["Kyle O'Reilly"],"scores":[2,7]},{"type":"SINGLES","championship":"United States Championship","sideA":["Chris Benoit"],"sideB":["Jey Uso"],"scores":[3,1]},{"type":"SINGLES","position":"MAIN EVENT","match":"FALLS COUNT ANYWHERE MATCH","championship":"World Heavyweight Championship","sideA":["Cody Rhodes"],"sideB":["Jacob Fatu"],"scores":[8,7]}]
+  },
+
+
+
+"money-in-the-bank-2025": {"name":"MONEY IN THE BANK 2025","date":"23/08/2025","road":"ROAD",
+  "image":"images/events/money-in-the-bank-2025.jpg",
+  "matches":[{"type":"SINGLES","position":"OPENER","championship":"Speed Championship","sideA":["Trick Williams"],"sideB":["Sheamus"],"scores":[3,1]},{"type":"SINGLES","championship":"World Heavyweight Championship","sideA":["Cody Rhodes"],"sideB":["Kyle O'Reilly"],"scores":[6,4]},{"type":"SINGLES","championship":"Intercontinental Championship","sideA":["Christian"],"sideB":["CM Punk"],"scores":[9,0]},{"type":"SINGLES","championship":"United States Championship","sideA":["Pete Dunne"],"sideB":["Chris Benoit"],"scores":[3,7]},{"type":"TAG TEAM","championship":"World Tag Team Championship","sideA":["Bret Hart","Kyle O'Reilly"],"sideB":["Edge","Christian"],"scores":[3,2]},{"type":"SINGLES","championship":"Undisputed WWE Championship","sideA":["Bret Hart"],"sideB":["Randy Orton"],"scores":[2,7]},{"type":"LADDER","position":"MAIN EVENT","match":"MONEY IN THE BANK LADDER MATCH","participants":["Adam Cole","Finn Balor","Jacob Fatu","Karrion Kross","LA Knight","Sheamus"],"scores":[6,0,0,1,3,2]}]
+  },
+
+
+  "night-of-champions-2025": {"name":"NIGHT OF CHAMPIONS 2025","date":"26/07/2025","road":"BOOK",
+  "image":"images/events/night-of-champions-2025.jpg",
+  "matches":[{"type":"SINGLES","position":"OPENER","championship":"Speed Championship","sideA":["Jacob Fatu"],"sideB":["Trick Williams"],"scores":[2,3]},{"type":"TAG TEAM","match":"TAG TEAM MATCH","sideA":["Cody Rhodes","Jon Moxley"],"sideB":["Edge","Christian"],"scores":[2,3]},{"type":"SINGLES","championship":"Intercontinental Championship","sideA":["Christian"],"sideB":["CM Punk"],"scores":[10,0]},{"type":"TRIPLE THREAT","championship":"United States Championship","sideA":["Tommaso Ciampa"],"sideB":["Finn Balor"],"sideC":["Pete Dunne"],"scores":[2,1,7]},{"type":"SINGLES","championship":"NXT Championship","sideA":["Ethan Page"],"sideB":["Seth Rollins"],"scores":[6,4]},{"type":"SINGLES","match":"2 OUT OF 3 FALLS MATCH","championship":"World Heavyweight Championship","sideA":["Cody Rhodes"],"sideB":["Jacob Fatu"],"scores":[2,0]},{"type":"SINGLES","position":"MAIN EVENT","championship":"Undisputed WWE Championship","sideA":["Bret Hart"],"sideB":["Karrion Kross"],"scores":[4,0]}]
+  },
+  
+"backlash-st-louis-2025": {"name":"BACKLASH: ST. LOUIS 2025","date":"28/06/2025","road":"ROAD",
+  "image":"images/events/backlash-st-louis-2025.jpg",
+  "matches":[{"type":"SINGLES","position":"OPENER","championship":"Speed Championship","sideA":["Jacob Fatu"],"sideB":["Trick Williams"],"scores":[3,2]},{"type":"TAG TEAM","championship":"World Tag Team Championship","sideA":["Bret Hart","Kyle O'Reilly"],"sideB":["Trick Williams","Karrion Kross"],"scores":[4,1]},{"type":"SINGLES","sideA":["Edge"],"sideB":["Finn Balor"],"scores":[2,2]},{"type":"SINGLES","championship":"Intercontinental Championship","sideA":["Christian"],"sideB":["Adam Cole"],"scores":[8,1]},{"type":"SINGLES","championship":"United States Championship","sideA":["Tommaso Ciampa"],"sideB":["Pete Dunne"],"scores":[5,5]},{"type":"SINGLES","championship":"World Heavyweight Championship","sideA":["Swerve Strickland"],"sideB":["Cody Rhodes"],"scores":[4,5]},{"type":"SINGLES","position":"MAIN EVENT","match":"TABLES MATCH","championship":"Undisputed WWE Championship","sideA":["Randy Orton"],"sideB":["Bret Hart"],"scores":[0,10]}]
+  },
+
   "wrestlemania-iii-sunday": {"name":"WRESTLEMANIA III SUNDAY","date":"08/06/2025","road":"BOOK",
   "image":"images/events/wrestlemania-iii-sunday.jpg",
   "matches":[{"type":"SINGLES","position":"OPENER","championship":"NXT Championship","sideA":["Ethan Page"],"sideB":["Karrion Kross"],"scores":[5,2]},{"type":"BATTLE ROYAL","match":"ANDRE THE GIANT MEMORIAL BATTLE ROYAL MATCH","participants":["Finn Balor","Seth Rollins","Sami Zayn","Alberto Del Rio","Kane","LA Knight","Rob Van Dam","Rey Mysterio","Joe Hendry","Edge","Batista","CM Punk"],"winner":"Finn Balor"},{"type":"SINGLES","match":"TRIBAL COMBAT MATCH","sideA":["Jacob Fatu"],"sideB":["Jey Uso"],"scores":[3,3]},{"type":"SINGLES","championship":"United States Championship","sideA":["Tommaso Ciampa"],"sideB":["Bron Breakker"],"scores":[5,4]},{"type":"SINGLES","match":"DEATH MATCH","sideA":["Cody Rhodes"],"sideB":["Jeff Jarrett"],"scores":[3,4]},{"type":"SINGLES","position":"MAIN EVENT","championship":"Undisputed WWE Championship","sideA":["Bret Hart"],"sideB":["Randy Orton"],"scores":[3,7]}]
