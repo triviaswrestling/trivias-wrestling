@@ -1,4 +1,4 @@
-{
+{ 
   "clash-in-italy-2026": {"name": "CLASH IN ITALY 2026","date": "21/06/2026","road": "ROAD",
   "image": "images/events/clash-in-italy-2026.webp",
   "matches": [{"type":"SINGLES","championship":"Intercontinental Championship","sideA":["Kyle O'Reilly"],"sideB":["Bryan Danielson"],"scores":[4,5]},{"type":"SINGLES","championship":"NXT Championship","sideA":["Bron Breakker"],"sideB":["Bo Dallas"],"scores":[3,7]},{"type":"SINGLES","championship":"World Heavyweight Championship","sideA":["Jacob Fatu"],"sideB":["Bret Hart"],"scores":[1,9]},{"type":"TAG TEAM","championship":"WWE World Tag Team Championship","sideA":["Bryan Danielson","Jon Moxley"],"sideB":["Leon Slater","Je'Von Evans"],"scores":[4,0]},{"type":"FATAL 4-WAY","championship":"Undisputed WWE Championship","sideA":["Randy Orton"],"sideB":["Axiom"],"sideC":["Christian Cage"],"sideD":["Seth Rollins"],"scores":[1,0,5,3]},{"type":"SINGLES","championship":"United States Championship","sideA":["Trick Williams"],"sideB":["Cody Rhodes"],"scores":[3,4]}
