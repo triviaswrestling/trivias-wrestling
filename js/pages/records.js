@@ -1,21 +1,42 @@
 
 /* =========================================================================
    TRIVIAS WRESTLING — RECORDS ARCHIVE
-   Catálogo general + estadísticas calculadas desde los registros reales.
+   Catálogo general + estadísticas + fichas integradas.
+   Fuentes: luchadores.js, jugadores.js, equipos.js y JSON de eventos.
    ========================================================================= */
 
 import { wrestlers } from "../luchadores.js";
 import { players } from "../../data/jugadores.js";
 import { teams } from "../equipos.js";
 
-const $ = (selector, root = document) => root.querySelector(selector);
-const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+/* =========================================================================
+   CONFIGURACIÓN
+   ========================================================================= */
+
+const $ = (selector, scope = document) => scope.querySelector(selector);
+const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
 
 const root = $("[data-records-root]");
-if (!root) throw new Error("[Records] No se encontró data-records-root.");
+const detail = $("[data-record-detail]");
+
+if (!root || !detail) {
+  throw new Error("[Records] No se encontró la estructura principal.");
+}
 
 const PAGE_SIZE = 24;
 const FALLBACK_IMAGE = "images/renders/Vacante.webp";
+
+const DATA_FILES = [
+  "data/weekly/raw.json",
+  "data/weekly/smackdown.json",
+  "data/weekly/nxt.json",
+  "data/weekly/speed.json",
+  "data/weekly/AAA.json",
+  "data/events/PLE.json",
+  "data/events/lives.json",
+  "data/events/speciales.json",
+  "data/events/takeovers.json"
+];
 
 const state = {
   category: "wrestlers",
@@ -26,21 +47,19 @@ const state = {
   letter: "all",
   sort: "name",
   page: 1,
-  records: [],
   filtered: []
 };
 
-const DATA_FILES = [
-  ["data/weekly/raw.json", "RAW"],
-  ["data/weekly/smackdown.json", "SMACKDOWN"],
-  ["data/weekly/nxt.json", "NXT"],
-  ["data/weekly/speed.json", "SPEED"],
-  ["data/weekly/AAA.json", "AAA"],
-  ["data/events/PLE.json", "PLE"],
-  ["data/events/lives.json", "LIVE"],
-  ["data/events/speciales.json", "SPECIAL"],
-  ["data/events/takeovers.json", "TAKEOVER"]
-];
+let wrestlerRecords = [];
+let playerRecords = [];
+let teamRecords = [];
+
+let lastFocusedElement = null;
+let activeTheme = "dark";
+
+/* =========================================================================
+   UTILIDADES
+   ========================================================================= */
 
 const normalize = value =>
   String(value ?? "")
@@ -49,7 +68,7 @@ const normalize = value =>
     .trim()
     .toLocaleLowerCase("es");
 
-const escapeHTML = value =>
+const safe = value =>
   String(value ?? "").replace(/[&<>"']/g, char => ({
     "&": "&amp;",
     "<": "&lt;",
@@ -61,16 +80,80 @@ const escapeHTML = value =>
 const number = value =>
   Number.isFinite(Number(value)) ? Number(value) : 0;
 
-function setText(selector, value) {
-  const element = $(selector, root);
-  if (element) element.textContent = value;
+function setText(selector, value, scope = root) {
+  const element = $(selector, scope);
+  if (element) element.textContent = value ?? "";
 }
 
-function currentImage(wrestler) {
-  const timeline = Array.isArray(wrestler?.timeline)
+function setHidden(selector, hidden, scope = root) {
+  const element = $(selector, scope);
+  if (element) element.hidden = hidden;
+}
+
+function unique(values) {
+  return [...new Set(values.filter(Boolean))];
+}
+
+function datePeriod(from, to) {
+  const start = from || "FECHA NO INDICADA";
+  const end = to == null ? "ACTUALIDAD" : (to || "FECHA NO INDICADA");
+  return `${start} — ${end}`;
+}
+
+function setImage(element, image, alt = "") {
+  if (!element) return;
+
+  element.onerror = () => {
+    element.onerror = null;
+    element.src = FALLBACK_IMAGE;
+  };
+
+  element.src = image || FALLBACK_IMAGE;
+  element.alt = alt;
+}
+
+/* =========================================================================
+   REFERENCIAS DE LUCHADORES
+   ========================================================================= */
+
+function findWrestler(value) {
+  const key = normalize(value);
+
+  return wrestlers.find(wrestler => {
+    if (normalize(wrestler.id) === key) return true;
+    if (normalize(wrestler.name) === key) return true;
+
+    return (wrestler.alteregos || []).some(alias =>
+      normalize(alias.name) === key && key
+    );
+  }) || null;
+}
+
+const wrestlerAliases = new Map();
+
+wrestlers.forEach(wrestler => {
+  [wrestler.id, wrestler.name].forEach(value => {
+    if (value) wrestlerAliases.set(normalize(value), wrestler.id);
+  });
+
+  (wrestler.alteregos || []).forEach(alias => {
+    if (alias.name) {
+      wrestlerAliases.set(normalize(alias.name), wrestler.id);
+    }
+  });
+});
+
+function canonicalWrestler(value) {
+  return wrestlerAliases.get(normalize(value)) || null;
+}
+
+function wrestlerImage(wrestler) {
+  if (!wrestler) return FALLBACK_IMAGE;
+
+  const timeline = Array.isArray(wrestler.timeline)
     ? wrestler.timeline : [];
 
-  const alteregos = Array.isArray(wrestler?.alteregos)
+  const alteregos = Array.isArray(wrestler.alteregos)
     ? wrestler.alteregos : [];
 
   const currentTimeline = [...timeline].reverse().find(item =>
@@ -81,52 +164,33 @@ function currentImage(wrestler) {
     item?.to == null && item.image
   );
 
-  const image =
-    currentTimeline?.image ||
+  return currentTimeline?.image ||
     currentAlterego?.image ||
     [...timeline].reverse().find(item => item?.image)?.image ||
-    [...alteregos].reverse().find(item => item?.image)?.image;
-
-  return image || FALLBACK_IMAGE;
+    [...alteregos].reverse().find(item => item?.image)?.image ||
+    FALLBACK_IMAGE;
 }
 
-function findWrestler(value) {
-  const key = normalize(value);
-
-  return wrestlers.find(wrestler =>
-    normalize(wrestler.id) === key ||
-    normalize(wrestler.name) === key ||
-    (wrestler.alteregos || []).some(alias =>
-      normalize(alias.name) === key && alias.name
-    )
-  );
+function teamIds(team) {
+  return Array.isArray(team?.id) ? team.id.filter(Boolean).map(String) : [];
 }
 
-function buildWrestlerAliases() {
-  const aliases = new Map();
+function teamTypeLabel(type) {
+  const value = normalize(type);
 
-  wrestlers.forEach(wrestler => {
-    [wrestler.id, wrestler.name].forEach(value => {
-      if (value) aliases.set(normalize(value), wrestler.id);
-    });
+  if (["tag", "team", "tag team", "pareja"].includes(value)) {
+    return "TAG TEAM";
+  }
 
-    (wrestler.alteregos || []).forEach(alias => {
-      if (alias.name) aliases.set(normalize(alias.name), wrestler.id);
-    });
-  });
+  if (["trio", "trios", "trio", "trío"].includes(value)) {
+    return "TRÍO";
+  }
 
-  return aliases;
-}
-
-const wrestlerAliases = buildWrestlerAliases();
-
-function canonicalWrestler(value) {
-  const key = normalize(value);
-  return wrestlerAliases.get(key) || null;
+  return "STABLE";
 }
 
 /* =========================================================================
-   CARGA DE HISTORIAL
+   CARGA DE HISTORIAL DE COMBATES
    ========================================================================= */
 
 async function loadJSON(path) {
@@ -137,12 +201,10 @@ async function loadJSON(path) {
       throw new Error(`${response.status} ${path}`);
     }
 
-    const text = await response.text();
-    if (!text.trim()) return {};
-
-    return JSON.parse(text);
+    const content = await response.text();
+    return content.trim() ? JSON.parse(content) : {};
   } catch (error) {
-    console.warn("[Records] Archivo omitido:", path, error);
+    console.warn("[Records] No se pudo cargar:", path, error);
     return {};
   }
 }
@@ -150,13 +212,14 @@ async function loadJSON(path) {
 function extractShows(data) {
   if (!data || typeof data !== "object") return [];
 
-  const shows = data.shows && typeof data.shows === "object"
+  const source = data.shows && typeof data.shows === "object"
     ? data.shows
     : data;
 
-  return Object.entries(shows)
+  return Object.entries(source)
     .filter(([, show]) =>
-      show && typeof show === "object" &&
+      show &&
+      typeof show === "object" &&
       Array.isArray(show.matches)
     )
     .map(([id, show]) => ({
@@ -177,10 +240,9 @@ function extractSides(match) {
   }
 
   if (!sides.length && Array.isArray(match?.participants)) {
-    const participants = match.participants.map(item => {
-      if (typeof item === "string") return item;
-      return item?.name || item?.id || "";
-    }).filter(Boolean);
+    const participants = match.participants.map(item =>
+      typeof item === "string" ? item : item?.name || item?.id || ""
+    ).filter(Boolean);
 
     if (participants.length) sides.push(participants);
   }
@@ -189,94 +251,9 @@ function extractSides(match) {
 }
 
 function extractParticipants(match) {
-  const sides = extractSides(match);
-  const names = sides.flat().filter(Boolean);
+  const names = extractSides(match).flat();
 
-  return [...new Set(names.map(canonicalWrestler).filter(Boolean))];
-}
-
-function getMatchResults(match, sides) {
-  const results = new Map();
-
-  const scores = Array.isArray(match.scores)
-    ? match.scores.map(number)
-    : [];
-
-  if (scores.length && sides.length) {
-    const highest = Math.max(...scores);
-    const lowest = Math.min(...scores);
-    const draw = scores.length === 2 && highest === lowest;
-
-    sides.forEach((side, index) => {
-      const score = scores[index];
-
-      let result = "unknown";
-
-      if (Number.isFinite(score)) {
-        if (draw) result = "draw";
-        else if (score === highest) result = "win";
-        else if (score === lowest) result = "loss";
-      }
-
-      side.forEach(name => {
-        const id = canonicalWrestler(name);
-        if (id) results.set(id, result);
-      });
-    });
-
-    return results;
-  }
-
-  if (Array.isArray(match.participants)) {
-    const entries = match.participants;
-
-    if (entries.some(item =>
-      item && typeof item === "object" &&
-      Number.isFinite(Number(item.score))
-    )) {
-      const scoresByParticipant = entries.map(item =>
-        number(item?.score)
-      );
-
-      const highest = Math.max(...scoresByParticipant);
-      const lowest = Math.min(...scoresByParticipant);
-      const draw = scoresByParticipant.length === 2 &&
-        highest === lowest;
-
-      entries.forEach((item, index) => {
-        const id = canonicalWrestler(
-          typeof item === "string" ? item : item?.name || item?.id
-        );
-
-        if (!id) return;
-
-        const score = scoresByParticipant[index];
-        results.set(id, draw ? "draw" :
-          score === highest ? "win" :
-          score === lowest ? "loss" : "unknown");
-      });
-
-      return results;
-    }
-  }
-
-  const winner = match.winner;
-
-  if (winner) {
-    const winners = new Set(
-      (Array.isArray(winner) ? winner : [winner])
-        .map(canonicalWrestler)
-        .filter(Boolean)
-    );
-
-    sides.flat().forEach(name => {
-      const id = canonicalWrestler(name);
-      if (!id) return;
-      results.set(id, winners.has(id) ? "win" : "loss");
-    });
-  }
-
-  return results;
+  return unique(names.map(canonicalWrestler));
 }
 
 function createStats() {
@@ -290,19 +267,98 @@ function createStats() {
   };
 }
 
-function registerMatch(match, show, statsMap) {
+function matchResults(match, sides) {
+  const results = new Map();
+
+  const scores = Array.isArray(match?.scores)
+    ? match.scores.map(Number)
+    : [];
+
+  if (scores.length && sides.length) {
+    const valid = scores.filter(Number.isFinite);
+
+    if (valid.length === scores.length) {
+      const highest = Math.max(...scores);
+      const lowest = Math.min(...scores);
+      const draw = scores.every(score => score === highest);
+
+      sides.forEach((side, index) => {
+        const score = scores[index];
+
+        const result = draw ? "draw" :
+          score === highest ? "win" :
+          score === lowest ? "loss" : "unknown";
+
+        side.forEach(name => {
+          const id = canonicalWrestler(name);
+          if (id) results.set(id, result);
+        });
+      });
+    }
+
+    return results;
+  }
+
+  if (Array.isArray(match?.participants)) {
+    const entries = match.participants;
+
+    if (entries.some(item =>
+      item && typeof item === "object" &&
+      Number.isFinite(Number(item.score))
+    )) {
+      const values = entries.map(item => Number(item.score));
+      const highest = Math.max(...values);
+      const lowest = Math.min(...values);
+      const draw = values.every(value => value === highest);
+
+      entries.forEach((item, index) => {
+        const id = canonicalWrestler(
+          typeof item === "string" ? item : item?.name || item?.id
+        );
+
+        if (!id) return;
+
+        results.set(id, draw ? "draw" :
+          values[index] === highest ? "win" :
+          values[index] === lowest ? "loss" : "unknown");
+      });
+
+      return results;
+    }
+  }
+
+  if (match?.winner) {
+    const winners = new Set(
+      (Array.isArray(match.winner) ? match.winner : [match.winner])
+        .map(canonicalWrestler)
+        .filter(Boolean)
+    );
+
+    sides.flat().forEach(name => {
+      const id = canonicalWrestler(name);
+      if (id) results.set(id, winners.has(id) ? "win" : "loss");
+    });
+  }
+
+  return results;
+}
+
+function registerMatch(match, statsMap) {
   const sides = extractSides(match);
   const participants = extractParticipants(match);
 
   if (!participants.length) return;
 
-  const results = getMatchResults(match, sides);
+  const results = matchResults(match, sides);
   const isTitleMatch = Boolean(match.championship);
 
   participants.forEach(id => {
-    if (!statsMap.has(id)) statsMap.set(id, createStats());
+    if (!statsMap.has(id)) {
+      statsMap.set(id, createStats());
+    }
 
     const stats = statsMap.get(id);
+
     stats.matches++;
     stats.appearances++;
 
@@ -317,19 +373,15 @@ function registerMatch(match, show, statsMap) {
 }
 
 async function loadMatchHistory() {
-  const loaded = await Promise.all(
-    DATA_FILES.map(([path, brand]) =>
-      loadJSON(path).then(data => ({ data, brand }))
-    )
-  );
+  const files = await Promise.all(DATA_FILES.map(loadJSON));
 
   const statsMap = new Map();
   let totalMatches = 0;
 
-  loaded.forEach(({ data, brand }) => {
+  files.forEach(data => {
     extractShows(data).forEach(show => {
       show.matches.forEach(match => {
-        registerMatch(match, { ...show, brand }, statsMap);
+        registerMatch(match, statsMap);
         totalMatches++;
       });
     });
@@ -339,18 +391,21 @@ async function loadMatchHistory() {
 }
 
 /* =========================================================================
-   ESTADÍSTICAS DE LUCHADORES Y JUGADORES
+   CREACIÓN DE REGISTROS
    ========================================================================= */
 
 function statsFor(id, statsMap) {
-  return { ...createStats(), ...(statsMap.get(id) || {}) };
+  return {
+    ...createStats(),
+    ...(statsMap.get(id) || {})
+  };
 }
 
 function winRate(stats) {
   const decided = stats.wins + stats.losses + stats.draws;
   if (!decided) return null;
 
-  return Math.round((stats.wins / decided) * 100);
+  return Math.round(stats.wins / decided * 100);
 }
 
 function makeWrestlerRecords(statsMap) {
@@ -358,9 +413,10 @@ function makeWrestlerRecords(statsMap) {
     const stats = statsFor(wrestler.id, statsMap);
 
     return {
+      kind: "wrestler",
       id: wrestler.id,
       name: wrestler.name || wrestler.id,
-      image: currentImage(wrestler),
+      image: wrestlerImage(wrestler),
       brand: wrestler.brand || "",
       status: normalize(wrestler.brand) === "alumni"
         ? "Alumni" : "Roster",
@@ -372,60 +428,67 @@ function makeWrestlerRecords(statsMap) {
       matches: stats.matches,
       titles: stats.titleMatches,
       winrate: winRate(stats),
-      url: `superstar.html?id=${encodeURIComponent(wrestler.id)}`
+      source: wrestler
     };
   });
 }
 
 function makePlayerRecords(statsMap) {
   return players.map(player => {
-    const linkedIds = (player.wrestlers || [])
-      .map(item => canonicalWrestler(item.id))
-      .filter(Boolean);
+    const linked = (player.wrestlers || []).map(item => {
+      const wrestler = findWrestler(item.id);
+
+      return {
+        wrestler,
+        id: wrestler?.id || item.id,
+        from: item.from || "",
+        to: item.to ?? null
+      };
+    });
 
     const combined = createStats();
 
-    linkedIds.forEach(id => {
-      const stats = statsFor(id, statsMap);
+    linked.forEach(item => {
+      if (!item.wrestler) return;
+
+      const stats = statsFor(item.wrestler.id, statsMap);
 
       Object.keys(combined).forEach(key => {
         combined[key] += stats[key];
       });
     });
 
-    const firstWrestler = findWrestler(
-      player.wrestlers?.[0]?.id
-    );
+    const firstWrestler = linked.find(item => item.wrestler)?.wrestler;
 
     return {
+      kind: "player",
       id: player.id,
       name: player.name || player.id,
-      image: firstWrestler ? currentImage(firstWrestler) : FALLBACK_IMAGE,
+      image: wrestlerImage(firstWrestler),
       country: player.country || "",
       status: player.status || "",
       brand: "",
       type: "Player",
-      linkedCount: linkedIds.length,
+      linkedCount: linked.length,
       stats: combined,
       wins: combined.wins,
       losses: combined.losses,
       matches: combined.matches,
       titles: combined.titleMatches,
       winrate: winRate(combined),
-      url: `persona.html?id=${encodeURIComponent(player.id)}`
+      source: player,
+      linked
     };
   });
 }
 
 function makeTeamRecords() {
   return teams.map(team => {
-    const ids = Array.isArray(team.id) ? team.id : [];
-
-    const members = ids
-      .map(id => findWrestler(id))
-      .filter(Boolean);
+    const ids = teamIds(team);
+    const members = ids.map(findWrestler).filter(Boolean);
 
     return {
+      kind: "team",
       id: ids.join("|"),
       name: team.name || "Equipo sin nombre",
       image: team.image || "",
@@ -433,19 +496,19 @@ function makeTeamRecords() {
       brand: "",
       type: team.type || "stable",
       members: ids.length,
-      memberNames: members.map(item => item.name),
+      memberNames: members.map(member => member.name),
       wins: null,
       losses: null,
       matches: null,
       titles: null,
       winrate: null,
-      url: "teams.html"
+      source: team
     };
   });
 }
 
 /* =========================================================================
-   CATEGORÍAS Y FILTROS
+   CONFIGURACIÓN DE CATEGORÍAS
    ========================================================================= */
 
 const categoryConfig = {
@@ -455,12 +518,14 @@ const categoryConfig = {
     description: "Roster, Alumni y estadísticas individuales.",
     resultTitle: "SUPERSTARS"
   },
+
   players: {
     title: "CATÁLOGO DE JUGADORES",
     kicker: "PLAYER DATABASE",
-    description: "Intérpretes y sus trayectorias dentro del universo.",
+    description: "Intérpretes, personajes y trayectoria.",
     resultTitle: "PLAYERS"
   },
+
   teams: {
     title: "CATÁLOGO DE AGRUPACIONES",
     kicker: "TEAMS & FACTIONS DATABASE",
@@ -475,16 +540,15 @@ function getCategoryRecords() {
   return wrestlerRecords;
 }
 
+/* =========================================================================
+   FILTROS
+   ========================================================================= */
+
 function getFilterValue(record, key) {
   if (key === "type") {
-    if (state.category === "teams") {
-      const value = normalize(record.type);
-      if (value === "tag") return "Tag Team";
-      if (value === "trio") return "Trío";
-      return "Stable";
-    }
-
-    return record.type || "";
+    return state.category === "teams"
+      ? teamTypeLabel(record.type)
+      : record.type || "";
   }
 
   if (key === "status") return record.status || "";
@@ -497,37 +561,37 @@ function renderFilterOptions() {
   ["type", "status", "brand"].forEach(key => {
     const container = $(`[data-filter-options="${key}"]`, root);
     const wrapper = $(`[data-filter-container="${key}"]`, root);
-    if (!container) return;
 
-    const records = getCategoryRecords();
+    if (!container || !wrapper) return;
 
-    const values = [...new Set(
-      records.map(record => getFilterValue(record, key))
+    const values = unique(
+      getCategoryRecords()
+        .map(record => getFilterValue(record, key))
         .filter(Boolean)
-    )].sort((a, b) => a.localeCompare(b, "es"));
+    ).sort((a, b) => a.localeCompare(b, "es"));
 
     if (!values.length) {
+      wrapper.hidden = true;
       container.innerHTML = "";
-      if (wrapper) wrapper.hidden = true;
       state[key] = "all";
       return;
     }
 
-    if (wrapper) wrapper.hidden = false;
+    wrapper.hidden = false;
 
-    const buttons = [
+    const options = [
       { value: "all", label: "TODOS" },
       ...values.map(value => ({ value, label: value }))
     ];
 
-    container.innerHTML = buttons.map(item => `
+    container.innerHTML = options.map(item => `
       <button
         class="tw-record-filter-button ${state[key] === item.value ? "is-active" : ""}"
         type="button"
         data-filter-key="${key}"
-        data-filter-value="${escapeHTML(item.value)}"
+        data-filter-value="${safe(item.value)}"
         aria-pressed="${state[key] === item.value}">
-        ${escapeHTML(item.label)}
+        ${safe(item.label)}
       </button>
     `).join("");
   });
@@ -543,7 +607,8 @@ function matchesFilters(record) {
     record.brand,
     record.status,
     record.country,
-    ...(record.memberNames || [])
+    ...(record.memberNames || []),
+    ...(record.linked || []).map(item => item.wrestler?.name || item.id)
   ].join(" "));
 
   if (query && !haystack.includes(query)) return false;
@@ -566,19 +631,17 @@ function matchesFilters(record) {
 }
 
 function sortRecords(records) {
-  const key = state.sort;
-
   return [...records].sort((a, b) => {
-    if (key === "name") {
+    if (state.sort === "name") {
       return a.name.localeCompare(b.name, "es");
     }
 
-    if (key === "winrate") {
+    if (state.sort === "winrate") {
       return number(b.winrate) - number(a.winrate) ||
         number(b.matches) - number(a.matches);
     }
 
-    return number(b[key]) - number(a[key]) ||
+    return number(b[state.sort]) - number(a[state.sort]) ||
       a.name.localeCompare(b.name, "es");
   });
 }
@@ -593,71 +656,64 @@ function updateFilteredRecords() {
 }
 
 /* =========================================================================
-   TARJETAS
+   TARJETAS DEL CATÁLOGO
    ========================================================================= */
 
-function statValue(value) {
-  return value == null ? "—" : String(value);
-}
-
-function cardMarkup(record) {
+function cardMarkup(record, index) {
   const image = record.image || FALLBACK_IMAGE;
-  const stats = record.stats;
 
-  let detail = "";
+  let details = "";
+  let metrics = "";
 
-  if (state.category === "wrestlers") {
-    detail = `
-      <span>${escapeHTML(record.brand || "MARCA NO INDICADA")}</span>
-      <span>${escapeHTML(record.status)}</span>
+  if (record.kind === "wrestler") {
+    details = `
+      <span>${safe(record.brand || "MARCA NO INDICADA")}</span>
+      <span>${safe(record.status)}</span>
     `;
-  } else if (state.category === "players") {
-    detail = `
-      <span>${escapeHTML(record.country || "PAÍS NO INDICADO")}</span>
-      <span>${record.linkedCount || 0} PERSONAJES</span>
+
+    metrics = `
+      <span><strong>${record.wins}</strong><small>VICTORIAS</small></span>
+      <span><strong>${record.matches}</strong><small>COMBATES</small></span>
+    `;
+  } else if (record.kind === "player") {
+    details = `
+      <span>${safe(record.country || "PAÍS NO INDICADO")}</span>
+      <span>${record.linkedCount} PERSONAJES</span>
+    `;
+
+    metrics = `
+      <span><strong>${record.linkedCount}</strong><small>PERSONAJES</small></span>
+      <span><strong>${record.matches}</strong><small>COMBATES</small></span>
     `;
   } else {
-    detail = `
-      <span>${escapeHTML(record.typeLabel || (
-        normalize(record.type) === "tag" ? "TAG TEAM" :
-        normalize(record.type) === "trio" ? "TRÍO" : "STABLE"
-      ))}</span>
+    details = `
+      <span>${safe(teamTypeLabel(record.type))}</span>
       <span>${record.members} INTEGRANTES</span>
+    `;
+
+    metrics = `
+      <span><strong>${record.members}</strong><small>INTEGRANTES</small></span>
+      <span><strong>${safe(record.status || "—")}</strong><small>ESTADO</small></span>
     `;
   }
 
-  const statMarkup = state.category === "teams"
-    ? `<span class="tw-record-card__metric">
-         <strong>${record.members}</strong>
-         <small>INTEGRANTES</small>
-       </span>`
-    : `
-      <span class="tw-record-card__metric">
-        <strong>${statValue(record.wins)}</strong>
-        <small>VICTORIAS</small>
-      </span>
-      <span class="tw-record-card__metric">
-        <strong>${statValue(record.matches)}</strong>
-        <small>COMBATES</small>
-      </span>
-    `;
-
-  const destination = state.category === "teams"
-    ? "teams.html"
-    : record.url;
-
   return `
-    <a class="tw-record-card" href="${escapeHTML(destination)}"
-      aria-label="Abrir ${escapeHTML(record.name)}">
+    <button
+      class="tw-record-card"
+      type="button"
+      data-record-index="${index}"
+      aria-label="Abrir ficha de ${safe(record.name)}">
 
       <span class="tw-record-card__visual">
-        <img src="${escapeHTML(image)}"
-          alt="${escapeHTML(record.name)}"
-          loading="lazy"
-          onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}'">
+        <img
+          src="${safe(image)}"
+          alt="${safe(record.name)}"
+          loading="lazy">
 
         <span class="tw-record-card__index">
-          ${escapeHTML(record.type || "RECORD")}
+          ${safe(record.kind === "team"
+            ? teamTypeLabel(record.type)
+            : record.kind.toUpperCase())}
         </span>
 
         <span class="tw-record-card__arrow" aria-hidden="true">↗</span>
@@ -665,14 +721,18 @@ function cardMarkup(record) {
 
       <span class="tw-record-card__content">
         <strong class="tw-record-card__name">
-          ${escapeHTML(record.name)}
+          ${safe(record.name)}
         </strong>
 
-        <span class="tw-record-card__details">${detail}</span>
+        <span class="tw-record-card__details">
+          ${details}
+        </span>
 
-        <span class="tw-record-card__stats">${statMarkup}</span>
+        <span class="tw-record-card__stats">
+          ${metrics}
+        </span>
       </span>
-    </a>
+    </button>
   `;
 }
 
@@ -691,45 +751,53 @@ function renderCards() {
   const start = (state.page - 1) * PAGE_SIZE;
   const visible = state.filtered.slice(start, start + PAGE_SIZE);
 
-  grid.innerHTML = visible.map(cardMarkup).join("");
+  grid.innerHTML = visible.map((record, index) =>
+    cardMarkup(record, start + index)
+  ).join("");
+
   grid.setAttribute("aria-busy", "false");
+
+  $$("img", grid).forEach(img => {
+    img.addEventListener("error", () => {
+      img.onerror = null;
+      img.src = FALLBACK_IMAGE;
+    }, { once: true });
+  });
 
   if (empty) empty.hidden = total !== 0;
   if (pagination) pagination.hidden = total <= PAGE_SIZE;
 
-  setText("[data-results-visible]", String(total));
+  setText("[data-results-visible]", total);
   setText("[data-directory-counter]", String(total).padStart(2, "0"));
   setText("[data-record-page]", `${state.page} / ${pages}`);
+  setText("[data-results-title]", categoryConfig[state.category].resultTitle);
 
   const previous = $("[data-record-prev]", root);
   const next = $("[data-record-next]", root);
 
   if (previous) previous.disabled = state.page <= 1;
   if (next) next.disabled = state.page >= pages;
-
-  setText("[data-results-title]",
-    categoryConfig[state.category].resultTitle);
 }
 
 /* =========================================================================
-   DESTACADOS Y CONTADORES
+   CONTADORES Y DESTACADOS
    ========================================================================= */
 
 function bestRecord(records, key) {
   return [...records]
-    .filter(record => Number.isFinite(Number(record[key])) &&
-      Number(record[key]) > 0)
+    .filter(record =>
+      Number.isFinite(Number(record[key])) &&
+      Number(record[key]) > 0
+    )
     .sort((a, b) => number(b[key]) - number(a[key]))[0] || null;
 }
 
 function renderHighlights() {
-  const records = wrestlerRecords;
-
   const highlights = {
-    wins: bestRecord(records, "wins"),
-    matches: bestRecord(records, "matches"),
-    titles: bestRecord(records, "titles"),
-    winrate: [...records]
+    wins: bestRecord(wrestlerRecords, "wins"),
+    matches: bestRecord(wrestlerRecords, "matches"),
+    titles: bestRecord(wrestlerRecords, "titles"),
+    winrate: [...wrestlerRecords]
       .filter(record => record.winrate !== null && record.matches > 0)
       .sort((a, b) =>
         number(b.winrate) - number(a.winrate) ||
@@ -775,13 +843,16 @@ function renderOverview(totalMatches) {
   setText("[data-total-teams]", teams.length);
   setText("[data-total-matches]", totalMatches);
 
-  setText("[data-category-count='wrestlers']", `${wrestlers.length} REGISTROS`);
-  setText("[data-category-count='players']", `${players.length} REGISTROS`);
-  setText("[data-category-count='teams']", `${teams.length} REGISTROS`);
+  setText("[data-category-count='wrestlers']",
+    `${wrestlers.length} REGISTROS`);
+  setText("[data-category-count='players']",
+    `${players.length} REGISTROS`);
+  setText("[data-category-count='teams']",
+    `${teams.length} REGISTROS`);
 }
 
 /* =========================================================================
-   INTERFAZ
+   CAMBIO DE CATEGORÍA E ÍNDICE
    ========================================================================= */
 
 function changeCategory(category) {
@@ -796,6 +867,7 @@ function changeCategory(category) {
 
   $$("[data-record-category]", root).forEach(button => {
     const active = button.dataset.recordCategory === category;
+
     button.classList.toggle("is-active", active);
     button.setAttribute("aria-pressed", String(active));
   });
@@ -841,11 +913,638 @@ function resetFilters() {
   updateFilteredRecords();
 }
 
+/* =========================================================================
+   FICHA — ELEMENTOS COMUNES
+   ========================================================================= */
+
+function setSectionVisible(name, visible) {
+  setHidden(`[data-detail-${name}-section]`, !visible, detail);
+}
+
+function setProfileIdentity({
+  image,
+  name,
+  kicker,
+  nickname = "",
+  type = "",
+  status = "",
+  brand = "",
+  id = ""
+}) {
+  setImage($("[data-detail-image]", detail), image, name);
+
+  setText("[data-detail-title]", name, detail);
+  setText("[data-detail-kicker]", kicker, detail);
+  setText("[data-detail-nickname]", nickname, detail);
+  setText("[data-detail-type]", type, detail);
+  setText("[data-detail-status]", status, detail);
+  setText("[data-detail-brand]", brand, detail);
+  setText("[data-detail-id]", id, detail);
+
+  setHidden("[data-detail-nickname]", !nickname, detail);
+  setHidden("[data-detail-brand]", !brand, detail);
+}
+
+function infoMarkup(label, value) {
+  if (value == null || value === "") return "";
+
+  return `
+    <div class="tw-record-info-item">
+      <span>${safe(label)}</span>
+      <strong>${safe(value)}</strong>
+    </div>
+  `;
+}
+
+function renderInfo(items) {
+  const container = $("[data-detail-info]", detail);
+  if (!container) return;
+
+  const html = items.map(([label, value]) =>
+    infoMarkup(label, value)
+  ).filter(Boolean).join("");
+
+  container.innerHTML = html ||
+    `<p class="tw-record-empty-note">No hay información adicional registrada.</p>`;
+
+  setSectionVisible("info", Boolean(html));
+}
+
+function renderStats(stats) {
+  const container = $("[data-detail-stats]", detail);
+  if (!container) return;
+
+  const values = [
+    ["COMBATES", stats.matches],
+    ["VICTORIAS", stats.wins],
+    ["DERROTAS", stats.losses],
+    ["EMPATES", stats.draws],
+    ["COMBATES TITULARES", stats.titleMatches],
+    ["VICTORIAS %", winRate(stats) == null ? "—" : `${winRate(stats)}%`]
+  ];
+
+  container.innerHTML = values.map(([label, value]) => `
+    <article class="tw-record-stat">
+      <span>${safe(label)}</span>
+      <strong>${safe(value)}</strong>
+    </article>
+  `).join("");
+
+  setSectionVisible("stats", true);
+}
+
+function renderAttributes(attributes) {
+  const container = $("[data-detail-attributes]", detail);
+  if (!container) return;
+
+  const definitions = [
+    ["POWER", "PODER"],
+    ["CHARISMA", "CARISMA"],
+    ["MICRO", "MICRÓFONO"]
+  ];
+
+  const values = definitions
+    .map(([key, label]) => ({
+      label,
+      value: attributes?.[key.toLowerCase()]
+    }))
+    .filter(item =>
+      item.value !== undefined &&
+      item.value !== null &&
+      item.value !== ""
+    );
+
+  container.innerHTML = values.length
+    ? values.map(item => `
+        <article class="tw-record-attribute">
+          <span>${safe(item.label)}</span>
+          <strong>${safe(item.value)}</strong>
+        </article>
+      `).join("")
+    : `<p class="tw-record-empty-note">Atributos todavía no registrados.</p>`;
+
+  setSectionVisible("attributes", true);
+}
+
+/* =========================================================================
+   FICHA — TRAYECTORIA Y ALTER EGOS
+   ========================================================================= */
+
+function renderTimeline(entries, emptyMessage = "No hay etapas registradas.") {
+  const container = $("[data-detail-timeline]", detail);
+  if (!container) return;
+
+  const valid = (entries || []).filter(Boolean);
+
+  if (!valid.length) {
+    container.innerHTML = `
+      <p class="tw-record-empty-note">${safe(emptyMessage)}</p>
+    `;
+    setSectionVisible("timeline", true);
+    return;
+  }
+
+  container.innerHTML = `
+    <div class="tw-record-timeline-list">
+      ${valid.map((entry, index) => `
+        <article class="tw-record-timeline-item">
+          <span class="tw-record-timeline-item__number">
+            ${String(index + 1).padStart(2, "0")}
+          </span>
+          <div>
+            <strong>${safe(entry.name || entry.label || "ETAPA")}</strong>
+            <span>${safe(datePeriod(entry.from, entry.to))}</span>
+            ${entry.description
+              ? `<p>${safe(entry.description)}</p>` : ""}
+          </div>
+        </article>
+      `).join("")}
+    </div>
+  `;
+
+  setSectionVisible("timeline", true);
+}
+
+function renderWrestlerHistory(wrestler) {
+  const timeline = (wrestler.timeline || []).map(item => ({
+    name: item.name || wrestler.name,
+    from: item.from,
+    to: item.to,
+    description: item.brand || ""
+  }));
+
+  const alteregos = (wrestler.alteregos || []).map(item => ({
+    name: item.name || "ALTER EGO",
+    from: item.from,
+    to: item.to,
+    description: "Personaje alternativo"
+  }));
+
+  renderTimeline(
+    [...timeline, ...alteregos],
+    "No hay trayectoria histórica registrada."
+  );
+}
+
+function renderCharacters(player) {
+  const container = $("[data-detail-characters]", detail);
+  if (!container) return;
+
+  const linked = player.linked || [];
+
+  if (!linked.length) {
+    container.innerHTML = `
+      <p class="tw-record-empty-note">No hay personajes vinculados.</p>
+    `;
+    setSectionVisible("characters", true);
+    return;
+  }
+
+  container.innerHTML = linked.map(item => {
+    const wrestler = item.wrestler;
+    const name = wrestler?.name || item.id;
+    const image = wrestlerImage(wrestler);
+
+    return `
+      <article class="tw-record-character">
+        <div class="tw-record-character__visual">
+          <img src="${safe(image)}" alt="${safe(name)}" loading="lazy">
+        </div>
+        <div class="tw-record-character__caption">
+          <strong>${safe(name)}</strong>
+          <span>${safe(datePeriod(item.from, item.to))}</span>
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  $$("img", container).forEach(img => {
+    img.addEventListener("error", () => {
+      img.onerror = null;
+      img.src = FALLBACK_IMAGE;
+    }, { once: true });
+  });
+
+  setSectionVisible("characters", true);
+}
+
+/* =========================================================================
+   FICHA — EQUIPOS Y STABLES
+   ========================================================================= */
+
+function teamMemberPeriods(team, wrestlerId) {
+  const periods = [];
+
+  (team.timeline || []).forEach(stage => {
+    (stage.members || []).forEach(member => {
+      if (normalize(member.id) === normalize(wrestlerId)) {
+        periods.push({
+          from: member.from || stage.from,
+          to: member.to ?? stage.to
+        });
+      }
+    });
+  });
+
+  if (!periods.length && (team.from || team.to)) {
+    periods.push({ from: team.from, to: team.to });
+  }
+
+  return periods;
+}
+
+function teamMemberIds(team) {
+  const collected = [];
+
+  (team.timeline || []).forEach(stage => {
+    (stage.members || []).forEach(member => {
+      const id = member.id || member.name;
+      if (id && !collected.some(item => normalize(item) === normalize(id))) {
+        collected.push(id);
+      }
+    });
+  });
+
+  return collected.length ? collected : teamIds(team);
+}
+
+function renderTeamMembers(team) {
+  const container = $("[data-detail-members]", detail);
+  if (!container) return;
+
+  const ids = teamMemberIds(team);
+
+  if (!ids.length) {
+    container.innerHTML = `
+      <p class="tw-record-empty-note">No hay integrantes registrados.</p>
+    `;
+    setSectionVisible("members", true);
+    return;
+  }
+
+  container.innerHTML = ids.map(id => {
+    const wrestler = findWrestler(id);
+    const name = wrestler?.name || id;
+    const image = wrestlerImage(wrestler);
+    const periods = teamMemberPeriods(team, id);
+
+    return `
+      <article class="tw-record-member">
+        <div class="tw-record-member__visual">
+          <img src="${safe(image)}" alt="${safe(name)}" loading="lazy">
+        </div>
+        <div class="tw-record-member__caption">
+          <strong>${safe(name)}</strong>
+          ${periods.length
+            ? periods.map(period => `
+                <span>${safe(datePeriod(period.from, period.to))}</span>
+              `).join("")
+            : `<span>PERÍODO NO INDICADO</span>`}
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  $$("img", container).forEach(img => {
+    img.addEventListener("error", () => {
+      img.onerror = null;
+      img.src = FALLBACK_IMAGE;
+    }, { once: true });
+  });
+
+  setSectionVisible("members", true);
+}
+
+function renderTeamTimeline(team) {
+  const entries = (team.timeline || []).map(stage => ({
+    name: team.name,
+    from: stage.from,
+    to: stage.to,
+    description: `${(stage.members || []).length} integrantes registrados`
+  }));
+
+  if (!entries.length && (team.from || team.to)) {
+    entries.push({
+      name: team.name,
+      from: team.from,
+      to: team.to
+    });
+  }
+
+  renderTimeline(entries, "No hay etapas de actividad registradas.");
+}
+
+/* =========================================================================
+   FICHA — HISTORIAL Y LOGROS
+   ========================================================================= */
+
+function renderMatches(source) {
+  const container = $("[data-detail-matches]", detail);
+  if (!container) return;
+
+  const matches = Array.isArray(source.matches) ? source.matches : [];
+
+  if (!matches.length) {
+    container.innerHTML = `
+      <p class="tw-record-empty-note">
+        El historial individual de combates todavía no está disponible
+        en esta ficha.
+      </p>
+    `;
+    setSectionVisible("matches", true);
+    return;
+  }
+
+  container.innerHTML = `
+    <div class="tw-record-match-list">
+      ${matches.map((match, index) => {
+        const values = Array.isArray(match)
+          ? {
+              date: match[0],
+              event: match[1],
+              description: match[2],
+              result: match[3]
+            }
+          : {
+              date: match.date,
+              event: match.event || match.name,
+              description: match.match || match.opponent || match.description,
+              result: match.result
+            };
+
+        return `
+          <article class="tw-record-match">
+            <span>${String(index + 1).padStart(2, "0")}</span>
+            <div>
+              <time>${safe(values.date || "FECHA NO INDICADA")}</time>
+              <strong>${safe(values.event || "COMBATE")}</strong>
+              <p>${safe(values.description || "")}</p>
+              ${values.result
+                ? `<small>${safe(values.result)}</small>` : ""}
+            </div>
+          </article>
+        `;
+      }).join("")}
+    </div>
+  `;
+
+  setSectionVisible("matches", true);
+}
+
+function renderAchievements(source) {
+  const container = $("[data-detail-achievements]", detail);
+  if (!container) return;
+
+  const achievements = Array.isArray(source.achievements)
+    ? source.achievements : [];
+
+  if (!achievements.length) {
+    container.innerHTML = `
+      <p class="tw-record-empty-note">
+        No hay logros individuales cargados en la base de datos.
+      </p>
+    `;
+    setSectionVisible("achievements", true);
+    return;
+  }
+
+  container.innerHTML = achievements.map(item => {
+    const title = typeof item === "string"
+      ? item
+      : item.title || item.name || "LOGRO";
+
+    const date = typeof item === "object" ? item.date : "";
+    const description = typeof item === "object"
+      ? item.description : "";
+
+    return `
+      <article class="tw-record-achievement">
+        <span>★</span>
+        <div>
+          <strong>${safe(title)}</strong>
+          ${date ? `<time>${safe(date)}</time>` : ""}
+          ${description ? `<p>${safe(description)}</p>` : ""}
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  setSectionVisible("achievements", true);
+}
+
+/* =========================================================================
+   APERTURA DE FICHAS POR CATEGORÍA
+   ========================================================================= */
+
+function resetDetailSections() {
+  [
+    "stats",
+    "info",
+    "attributes",
+    "characters",
+    "members",
+    "timeline",
+    "matches",
+    "achievements"
+  ].forEach(name => setSectionVisible(name, false));
+
+  [
+    "detail-stats",
+    "detail-info",
+    "detail-attributes",
+    "detail-characters",
+    "detail-members",
+    "detail-timeline",
+    "detail-matches",
+    "detail-achievements"
+  ].forEach(selector => {
+    const element = $(`[data-${selector}]`, detail);
+    if (element) element.innerHTML = "";
+  });
+}
+
+function openWrestler(record) {
+  const wrestler = record.source;
+
+  setProfileIdentity({
+    image: record.image,
+    name: record.name,
+    kicker: "SUPERSTAR PROFILE",
+    nickname: record.nickname,
+    type: "SUPERSTAR",
+    status: record.status,
+    brand: record.brand,
+    id: record.id
+  });
+
+  renderStats(record.stats);
+
+  renderInfo([
+    ["NOMBRE", wrestler.name],
+    ["APODO", wrestler.nickname],
+    ["MARCA", wrestler.brand],
+    ["STABLE", wrestler.stable],
+    ["FINISHER", wrestler.finisher]
+  ]);
+
+  renderAttributes(wrestler.attributes || {});
+  renderWrestlerHistory(wrestler);
+  renderMatches(wrestler);
+  renderAchievements(wrestler);
+}
+
+function openPlayer(record) {
+  const player = record.source;
+
+  setProfileIdentity({
+    image: record.image,
+    name: record.name,
+    kicker: "PLAYER PROFILE",
+    nickname: "",
+    type: "PLAYER",
+    status: record.status,
+    brand: "",
+    id: record.id
+  });
+
+  renderStats(record.stats);
+
+  renderInfo([
+    ["JUGADOR", player.name],
+    ["PAÍS", player.country],
+    ["ESTADO", player.status],
+    ["PERSONAJES VINCULADOS", record.linkedCount]
+  ]);
+
+  renderCharacters(record);
+
+  renderTimeline(
+    record.linked.map(item => ({
+      name: item.wrestler?.name || item.id,
+      from: item.from,
+      to: item.to
+    })),
+    "No hay trayectoria de personajes registrada."
+  );
+}
+
+function openTeam(record) {
+  const team = record.source;
+
+  setProfileIdentity({
+    image: record.image,
+    name: record.name,
+    kicker: "TEAM & FACTION PROFILE",
+    nickname: "",
+    type: teamTypeLabel(team.type),
+    status: team.status,
+    brand: "",
+    id: record.id
+  });
+
+  renderInfo([
+    ["AGRUPACIÓN", team.name],
+    ["TIPO", teamTypeLabel(team.type)],
+    ["ESTADO", team.status],
+    ["INTEGRANTES REGISTRADOS", record.members],
+    ["INICIO", team.from],
+    ["FINALIZACIÓN", team.to]
+  ]);
+
+  renderTeamMembers(team);
+  renderTeamTimeline(team);
+  renderMatches(team);
+  renderAchievements(team);
+}
+
+function openRecord(index) {
+  const record = state.filtered[index];
+  if (!record) return;
+
+  lastFocusedElement = document.activeElement;
+  resetDetailSections();
+
+  if (record.kind === "wrestler") openWrestler(record);
+  if (record.kind === "player") openPlayer(record);
+  if (record.kind === "team") openTeam(record);
+
+  detail.classList.add("is-open");
+  detail.setAttribute("aria-hidden", "false");
+  document.body.classList.add("tw-record-detail-open");
+
+  const scroll = $("[data-record-detail-scroll]", detail);
+  if (scroll) scroll.scrollTop = 0;
+
+  window.setTimeout(() => {
+    $("[role='dialog']", detail)?.focus({ preventScroll: true });
+  }, 350);
+}
+
+function closeRecord() {
+  if (!detail.classList.contains("is-open")) return;
+
+  detail.classList.remove("is-open");
+  detail.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("tw-record-detail-open");
+
+  if (lastFocusedElement?.focus) {
+    lastFocusedElement.focus();
+  }
+}
+
+/* =========================================================================
+   TEMA
+   ========================================================================= */
+
+function applyTheme(theme) {
+  activeTheme = theme === "light" ? "light" : "dark";
+
+  document.documentElement.dataset.recordsTheme = activeTheme;
+  document.body.dataset.recordsTheme = activeTheme;
+
+  const isDark = activeTheme === "dark";
+
+  $$("[data-records-theme-icon]", root).forEach(element => {
+    element.textContent = isDark ? "☼" : "☾";
+  });
+
+  $$("[data-records-theme-label]", root).forEach(element => {
+    element.textContent = isDark ? "CLARO" : "OSCURO";
+  });
+
+  const meta = $("meta[name='theme-color']");
+  if (meta) meta.content = isDark ? "#090909" : "#f4f4f4";
+
+  try {
+    localStorage.setItem("tw-records-theme", activeTheme);
+  } catch (_) {}
+}
+
+function initTheme() {
+  let saved = "dark";
+
+  try {
+    saved = localStorage.getItem("tw-records-theme") || "dark";
+  } catch (_) {}
+
+  applyTheme(saved);
+
+  $$("[data-records-theme-toggle]", document).forEach(button => {
+    button.addEventListener("click", () => {
+      applyTheme(activeTheme === "dark" ? "light" : "dark");
+    });
+  });
+}
+
+/* =========================================================================
+   EVENTOS
+   ========================================================================= */
+
 function bindEvents() {
   $$("[data-record-category]", root).forEach(button => {
-    button.addEventListener("click", () =>
-      changeCategory(button.dataset.recordCategory)
-    );
+    button.addEventListener("click", () => {
+      changeCategory(button.dataset.recordCategory);
+    });
   });
 
   const search = $("[data-record-search]", root);
@@ -857,9 +1556,17 @@ function bindEvents() {
 
   $("[data-record-search-clear]", root)?.addEventListener("click", () => {
     if (search) search.value = "";
+
     state.search = "";
     updateFilteredRecords();
     search?.focus();
+  });
+
+  const sort = $("[data-record-sort]", root);
+
+  sort?.addEventListener("change", () => {
+    state.sort = sort.value || "name";
+    updateFilteredRecords();
   });
 
   root.addEventListener("click", event => {
@@ -871,6 +1578,7 @@ function bindEvents() {
 
       $$(`[data-filter-key="${key}"]`, root).forEach(button => {
         const active = button === filter;
+
         button.classList.toggle("is-active", active);
         button.setAttribute("aria-pressed", String(active));
       });
@@ -888,6 +1596,13 @@ function bindEvents() {
       return;
     }
 
+    const card = event.target.closest("[data-record-index]");
+
+    if (card) {
+      openRecord(Number(card.dataset.recordIndex));
+      return;
+    }
+
     if (event.target.closest("[data-record-reset]")) {
       resetFilters();
       return;
@@ -900,7 +1615,8 @@ function bindEvents() {
     }
 
     if (event.target.closest("[data-record-next]")) {
-      const pages = Math.max(1,
+      const pages = Math.max(
+        1,
         Math.ceil(state.filtered.length / PAGE_SIZE)
       );
 
@@ -909,49 +1625,13 @@ function bindEvents() {
     }
   });
 
-  $("[data-record-sort]", root)?.addEventListener("change", event => {
-    state.sort = event.target.value || "name";
-    updateFilteredRecords();
+  $$("[data-record-detail-close]", detail).forEach(button => {
+    button.addEventListener("click", closeRecord);
   });
 
-  const themeButton = $("[data-records-theme-toggle]", root);
-
-  themeButton?.addEventListener("click", () => {
-    const current = document.documentElement.dataset.recordsTheme ||
-      document.body.dataset.recordsTheme || "dark";
-
-    const next = current === "dark" ? "light" : "dark";
-
-    document.documentElement.dataset.recordsTheme = next;
-    document.body.dataset.recordsTheme = next;
-
-    const icon = $("[data-records-theme-icon]", root);
-    const label = $("[data-records-theme-label]", root);
-    const meta = $("meta[name='theme-color']");
-
-    if (icon) icon.textContent = next === "dark" ? "☼" : "☾";
-    if (label) label.textContent = next === "dark" ? "CLARO" : "OSCURO";
-    if (meta) meta.content = next === "dark" ? "#090909" : "#f4f4f4";
-
-    try {
-      localStorage.setItem("tw-records-theme", next);
-    } catch (_) {}
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeRecord();
   });
-
-  let savedTheme = "dark";
-
-  try {
-    savedTheme = localStorage.getItem("tw-records-theme") || "dark";
-  } catch (_) {}
-
-  document.documentElement.dataset.recordsTheme = savedTheme;
-  document.body.dataset.recordsTheme = savedTheme;
-
-  const icon = $("[data-records-theme-icon]", root);
-  const label = $("[data-records-theme-label]", root);
-
-  if (icon) icon.textContent = savedTheme === "dark" ? "☼" : "☾";
-  if (label) label.textContent = savedTheme === "dark" ? "CLARO" : "OSCURO";
 
   document.addEventListener("gesturestart", event => {
     event.preventDefault();
@@ -966,10 +1646,6 @@ function bindEvents() {
    INICIALIZACIÓN
    ========================================================================= */
 
-let wrestlerRecords = [];
-let playerRecords = [];
-let teamRecords = [];
-
 async function init() {
   try {
     const { statsMap, totalMatches } = await loadMatchHistory();
@@ -980,8 +1656,9 @@ async function init() {
 
     renderOverview(totalMatches);
     renderHighlights();
-    bindEvents();
 
+    initTheme();
+    bindEvents();
     changeCategory("wrestlers");
 
     console.info("[Trivias Wrestling] Records Archive listo.", {
@@ -990,6 +1667,7 @@ async function init() {
       teams: teamRecords.length,
       matches: totalMatches
     });
+
   } catch (error) {
     console.error("[Records]", error);
 
@@ -999,7 +1677,7 @@ async function init() {
       grid.innerHTML = `
         <div class="tw-records-loading">
           <strong>ERROR AL CARGAR EL ARCHIVO</strong>
-          <small>REVISÁ LOS DATOS Y VOLVÉ A INTENTAR.</small>
+          <span>REVISÁ LOS DATOS Y VOLVÉ A INTENTAR.</span>
         </div>
       `;
 
