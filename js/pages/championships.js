@@ -12,12 +12,16 @@ const EVENTS_PATH = "data/events/events.json";
 const THEME_KEY = "tw-teams-theme";
 
 /* Agregá acá el nombre de cada JSON nuevo. */
+
 const CHAMPIONSHIP_FILES = [
-  "undisputed-wwe.json"
-  // "intercontinental.json",
-  // "world-heavyweight.json",
-  // "united-states.json"
+  "NXT-championship.json",
+  "USA-championship.json",
+  "World-tag-championship.json",
+  "intercontinental.json",
+  "undisputed-wwe.json",
+  "world-heavyweight.json"
 ];
+
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -242,6 +246,20 @@ function normalizeChampionship(data) {
     reigns,
     timeline
   };
+}
+
+
+function findChampionship(identifier) {
+  const key = normalize(identifier);
+  if (!key) return null;
+
+  return state.championships.find(item =>
+    [
+      item.id,
+      item.name,
+      ...(item.timeline || []).map(design => design.name)
+    ].some(name => normalize(name) === key)
+  ) || null;
 }
 
 async function readJSON(path) {
@@ -681,6 +699,13 @@ function bindImageFallback(root) {
 }
 
 function renderCatalog() {
+   const params = new URLSearchParams(location.search);
+const requested = params.get("id") || params.get("name");
+
+if (requested) {
+  const championship = findChampionship(requested);
+  if (championship) openDetail(championship.id);
+}
   const results = filteredChampionships();
   const featured = results.slice(0, 2);
   const regular = results.slice(2);
@@ -924,9 +949,9 @@ function renderReigns(championship) {
    ABRIR Y CERRAR FICHA
    ========================================================================= */
 
-function openDetail(id) {
-  const championship = state.championships.find(item => item.id === id);
-
+function openDetail(identifier) {
+  const championship = findChampionship(identifier);
+   
   if (!championship) return;
 
   const detail = $("[data-champ-detail]");
