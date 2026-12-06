@@ -1,54 +1,24 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-profile-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-    <meta name="theme-color" content="#05070b">
-    <meta name="description" content="Ficha individual de luchador de MI WRESTLING 2.0.">
-    <title>Superstar | MI WRESTLING 2.0</title>
-
-    <!-- Fuentes base -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,800;1,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <!-- Estilos -->
-    <link rel="stylesheet" href="css/mi-wrestling.css">
-    <link rel="stylesheet" href="css/pages/superstar.css">
-
-
-    
-    
-
-    <!-- Sistema global y sonidos -->
-    <script src="js/theme-rotation.js" defer></script>
-    <script src="js/mi-wrestling.js" defer></script>
-    <script src="js/sound-effects.js" defer></script>
-    <script src="js/wrestler.js" defer></script>
- 
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="Historial, estadísticas, campeonatos y rivalidades de cada superestrella de Trivias Wrestling.">
+  <title>Superstar | Trivias Wrestling</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/mi-wrestling.css">
+  <link rel="stylesheet" href="css/pages/superstar.css">
+  <script src="js/mi-wrestling.js" defer></script>
+  <script src="js/sound-effects.js" defer></script>
+  <script type="module" src="js/pages/superstar.js"></script>
 </head>
 <body data-page="superstar">
-    <main class="site-main mw-superstar-page" data-page-content>
-
-        <!-- Encabezado -->
-        <header class="mw-page-header superstar-hero">
-            <div class="superstar<script src="js/sound-effects.js" defer></script>-hero-content">
-                <div class="superstar-eyebrow">MI WRESTLING 2.0</div>
-                <h1 class="superstar-title">Superstar</h1>
-                <p class="superstar-description">Ficha individual de luchador.</p>
-            </div>
-        </header>
-
-        <!-- Ficha del luchador -->
-        <section id="superstar-profile" class="mw-superstar-profile" aria-label="Perfil del luchador" aria-live="polite">
-            <p class="mw-catalog-loading">CARGANDO FICHA…</p>
-        </section>
-    </main>
-
-    <!-- Modal -->
-    <div class="mw-modal-root" id="mw-modal-root"></div>
-
-    <!-- Pie de página -->
-    <footer class="footer">MI WRESTLING 2.0 · ARCHIVO DE WRESTLING</footer>
+  <main class="site-main tw-profile" data-profile-root>
+    <p class="tw-profile-loading">CARGANDO FICHA DE SUPERSTRELLA...</p>
+  </main>
+  <footer class="footer">TRIVIAS WRESTLING · SUPERSTAR DATABASE</footer>
 </body>
 </html>
