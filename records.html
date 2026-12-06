@@ -5,16 +5,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#090909">
-  <meta name="description" content="Centro estadístico de Trivias Wrestling. Récords, luchadores, jugadores, equipos y stables.">
+  <meta name="description" content="Trivias Wrestling Records. Enciclopedia estadística de luchadores, jugadores y agrupaciones.">
 
-  <title>Records Archive | Trivias Wrestling</title>
+  <title>Records | Trivias Wrestling</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/mi-wrestling.css">
-<link rel="stylesheet" href="css/pages/records.css">
+  <link rel="stylesheet" href="css/pages/records.css">
 
   <script src="js/mi-wrestling.js" defer></script>
   <script src="js/sound-effects.js" defer></script>
@@ -23,513 +23,398 @@
 
 <body data-page="records">
 
-  <main class="site-main tw-records" data-records-root data-records-main>
+<main class="site-main tw-records" data-records-root>
 
-    <!-- =====================================================
-         01. CABECERA PRINCIPAL
-    ====================================================== -->
+  <!-- HERO -->
+  <header class="tw-records-hero">
 
-    <header class="tw-records-hero">
-
-      <div class="tw-records-hero__top">
-        <div class="tw-records-brand">
-          <span class="tw-records-brand__symbol">TW</span>
-          <div>
-            <span class="tw-records-brand__name">TRIVIAS WRESTLING</span>
-            <span class="tw-records-brand__edition">OFFICIAL DATABASE</span>
-          </div>
-        </div>
-
-        <button class="tw-records-theme" type="button"
-          data-records-theme-toggle aria-label="Cambiar tema">
-          <span data-records-theme-icon>☼</span>
-          <span data-records-theme-label>TEMA</span>
-        </button>
-      </div>
-
-      <div class="tw-records-hero__content">
-        <p class="tw-records-kicker">
-          <span></span>
-          THE COMPLETE STATISTICAL UNIVERSE
-        </p>
-
-        <h1>
-          RECORDS
-          <span>ARCHIVE</span>
-        </h1>
-
-        <p class="tw-records-description">
-          EL HISTORIAL COMPLETO DE TRIVIAS WRESTLING.
-          <span>
-            Superestrellas, jugadores, equipos, estadísticas,
-            campeonatos y legado.
-          </span>
-        </p>
-
-        <div class="tw-records-hero__footer">
-          <span>EST. TRIVIAS WRESTLING</span>
-          <span class="tw-records-hero__line"></span>
-          <span>STATISTICS DIVISION</span>
-        </div>
-      </div>
-
-      <div class="tw-records-hero__decoration" aria-hidden="true">
-        <span>TW</span>
-      </div>
-
-    </header>
-
-
-    <!-- =====================================================
-         02. INDICADORES GENERALES
-    ====================================================== -->
-
-    <section class="tw-records-overview"
-      aria-label="Estadísticas generales">
-
-      <div class="tw-records-section-heading">
+    <div class="tw-records-hero__top">
+      <div class="tw-records-brand">
+        <span class="tw-records-brand__symbol">TW</span>
         <div>
-          <p>DATABASE OVERVIEW</p>
-          <h2>UNIVERSO ESTADÍSTICO</h2>
+          <span class="tw-records-brand__name">TRIVIAS WRESTLING</span>
+          <span class="tw-records-brand__edition">OFFICIAL DATABASE</span>
         </div>
-        <span class="tw-records-live">
-          <i></i> DATABASE
+      </div>
+
+      <button class="tw-records-theme" type="button"
+        data-records-theme-toggle aria-label="Cambiar tema">
+        <span data-records-theme-icon>☼</span>
+        <span data-records-theme-label>CLARO</span>
+      </button>
+    </div>
+
+    <div class="tw-records-hero__content">
+      <p class="tw-records-kicker">
+        <span></span> THE COMPLETE WRESTLING DATABASE
+      </p>
+
+      <h1>RECORDS<span>ARCHIVE</span></h1>
+
+      <p class="tw-records-description">
+        LA HISTORIA COMPLETA DEL UNIVERSO.
+        <span>
+          Luchadores, jugadores, agrupaciones y estadísticas.
+          Cada trayectoria. Cada combate. Cada legado.
+        </span>
+      </p>
+
+      <div class="tw-records-hero__footer">
+        <span>OFFICIAL DATABASE</span>
+        <span class="tw-records-hero__line"></span>
+        <span>STATISTICS DIVISION</span>
+      </div>
+    </div>
+
+    <div class="tw-records-hero__decoration" aria-hidden="true">TW</div>
+  </header>
+
+  <!-- OVERVIEW -->
+  <section class="tw-records-overview">
+
+    <div class="tw-records-section-heading">
+      <div>
+        <p>DATABASE OVERVIEW</p>
+        <h2>UNIVERSO ESTADÍSTICO</h2>
+      </div>
+      <span class="tw-records-index">01 / DATABASE</span>
+    </div>
+
+    <div class="tw-records-overview-grid">
+
+      <article class="tw-records-overview-card">
+        <span class="tw-records-overview-card__icon">♛</span>
+        <span class="tw-records-overview-card__label">SUPERSTARS</span>
+        <strong data-total-wrestlers>—</strong>
+        <small>ROSTER + ALUMNI</small>
+      </article>
+
+      <article class="tw-records-overview-card">
+        <span class="tw-records-overview-card__icon">◎</span>
+        <span class="tw-records-overview-card__label">PLAYERS</span>
+        <strong data-total-players>—</strong>
+        <small>PERSONAS REGISTRADAS</small>
+      </article>
+
+      <article class="tw-records-overview-card">
+        <span class="tw-records-overview-card__icon">♟</span>
+        <span class="tw-records-overview-card__label">AGRUPACIONES</span>
+        <strong data-total-teams>—</strong>
+        <small>TEAMS + STABLES</small>
+      </article>
+
+      <article class="tw-records-overview-card">
+        <span class="tw-records-overview-card__icon">⌁</span>
+        <span class="tw-records-overview-card__label">COMBATES</span>
+        <strong data-total-matches>—</strong>
+        <small>HISTORIAL REGISTRADO</small>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="tw-records-categories">
+
+    <div class="tw-records-section-heading">
+      <div>
+        <p>EXPLORE THE DATABASE</p>
+        <h2>SELECCIONÁ TU ARCHIVO</h2>
+      </div>
+      <span class="tw-records-index">02 / 03</span>
+    </div>
+
+    <div class="tw-records-category-grid">
+
+      <button class="tw-records-category is-active"
+        type="button" data-record-category="wrestlers"
+        aria-pressed="true">
+
+        <span class="tw-records-category__number">01</span>
+        <span class="tw-records-category__icon">♛</span>
+
+        <span class="tw-records-category__copy">
+          <strong>SUPERSTARS</strong>
+          <small>LUCHADORES</small>
+        </span>
+
+        <span class="tw-records-category__description">
+          Perfiles individuales, estadísticas, trayectoria y campeonatos.
+        </span>
+
+        <span class="tw-records-category__count"
+          data-category-count="wrestlers">— REGISTROS</span>
+
+        <span class="tw-records-category__arrow">↗</span>
+      </button>
+
+      <button class="tw-records-category"
+        type="button" data-record-category="players"
+        aria-pressed="false">
+
+        <span class="tw-records-category__number">02</span>
+        <span class="tw-records-category__icon">◎</span>
+
+        <span class="tw-records-category__copy">
+          <strong>PLAYERS</strong>
+          <small>JUGADORES</small>
+        </span>
+
+        <span class="tw-records-category__description">
+          Personas, personajes interpretados y sus trayectorias.
+        </span>
+
+        <span class="tw-records-category__count"
+          data-category-count="players">— REGISTROS</span>
+
+        <span class="tw-records-category__arrow">↗</span>
+      </button>
+
+      <button class="tw-records-category"
+        type="button" data-record-category="teams"
+        aria-pressed="false">
+
+        <span class="tw-records-category__number">03</span>
+        <span class="tw-records-category__icon">♟</span>
+
+        <span class="tw-records-category__copy">
+          <strong>TEAMS & FACTIONS</strong>
+          <small>EQUIPOS Y STABLES</small>
+        </span>
+
+        <span class="tw-records-category__description">
+          Parejas, tríos, agrupaciones, integrantes y legado colectivo.
+        </span>
+
+        <span class="tw-records-category__count"
+          data-category-count="teams">— REGISTROS</span>
+
+        <span class="tw-records-category__arrow">↗</span>
+      </button>
+
+    </div>
+  </section>
+
+  <!-- DIRECTORY -->
+  <section class="tw-records-directory" data-record-directory>
+
+    <div class="tw-records-directory__heading">
+      <div>
+        <p data-directory-kicker>SUPERSTAR DATABASE</p>
+        <h2 data-directory-title>CATÁLOGO DE LUCHADORES</h2>
+        <span data-directory-description>
+          Todas las superestrellas registradas.
         </span>
       </div>
 
-      <div class="tw-records-overview-grid">
-
-        <article class="tw-records-overview-card">
-          <span class="tw-records-overview-card__icon">♛</span>
-          <span class="tw-records-overview-card__label">LUCHADORES</span>
-          <strong data-total-wrestlers>—</strong>
-          <small>ROSTER + ALUMNI</small>
-        </article>
-
-        <article class="tw-records-overview-card">
-          <span class="tw-records-overview-card__icon">◎</span>
-          <span class="tw-records-overview-card__label">JUGADORES</span>
-          <strong data-total-players>—</strong>
-          <small>PERSONAS REGISTRADAS</small>
-        </article>
-
-        <article class="tw-records-overview-card">
-          <span class="tw-records-overview-card__icon">♟</span>
-          <span class="tw-records-overview-card__label">AGRUPACIONES</span>
-          <strong data-total-teams>—</strong>
-          <small>TAGS, TRÍOS Y STABLES</small>
-        </article>
-
-        <article class="tw-records-overview-card">
-          <span class="tw-records-overview-card__icon">⌁</span>
-          <span class="tw-records-overview-card__label">COMBATES</span>
-          <strong data-total-matches>—</strong>
-          <small>HISTORIAL REGISTRADO</small>
-        </article>
-
-      </div>
-    </section>
-
-
-    <!-- =====================================================
-         03. NAVEGACIÓN DE CATEGORÍAS
-    ====================================================== -->
-
-    <section class="tw-records-categories"
-      aria-label="Categorías del archivo">
-
-      <div class="tw-records-section-heading">
-        <div>
-          <p>EXPLORE THE DATABASE</p>
-          <h2>SELECCIONÁ TU ARCHIVO</h2>
-        </div>
-        <span class="tw-records-index">01 / 03</span>
-      </div>
-
-      <div class="tw-records-category-grid">
-
-        <button class="tw-records-category is-active"
-          type="button"
-          data-record-category="wrestlers"
-          aria-pressed="true">
-
-          <span class="tw-records-category__number">01</span>
-          <span class="tw-records-category__icon">♛</span>
-
-          <span class="tw-records-category__copy">
-            <strong>SUPERSTARS</strong>
-            <small>LUCHADORES</small>
-          </span>
-
-          <span class="tw-records-category__description">
-            Récords individuales, victorias, derrotas,
-            campeonatos y rivalidades.
-          </span>
-
-          <span class="tw-records-category__count"
-            data-category-count="wrestlers">— REGISTROS</span>
-
-          <span class="tw-records-category__arrow">↗</span>
-        </button>
-
-
-        <button class="tw-records-category"
-          type="button"
-          data-record-category="players"
-          aria-pressed="false">
-
-          <span class="tw-records-category__number">02</span>
-          <span class="tw-records-category__icon">◎</span>
-
-          <span class="tw-records-category__copy">
-            <strong>PLAYERS</strong>
-            <small>JUGADORES</small>
-          </span>
-
-          <span class="tw-records-category__description">
-            Trayectorias, personajes interpretados,
-            participaciones y estadísticas.
-          </span>
-
-          <span class="tw-records-category__count"
-            data-category-count="players">— REGISTROS</span>
-
-          <span class="tw-records-category__arrow">↗</span>
-        </button>
-
-
-        <button class="tw-records-category"
-          type="button"
-          data-record-category="teams"
-          aria-pressed="false">
-
-          <span class="tw-records-category__number">03</span>
-          <span class="tw-records-category__icon">♟</span>
-
-          <span class="tw-records-category__copy">
-            <strong>TEAMS &amp; FACTIONS</strong>
-            <small>EQUIPOS Y STABLES</small>
-          </span>
-
-          <span class="tw-records-category__description">
-            Parejas, tríos, agrupaciones, integrantes,
-            logros e historial colectivo.
-          </span>
-
-          <span class="tw-records-category__count"
-            data-category-count="teams">— REGISTROS</span>
-
-          <span class="tw-records-category__arrow">↗</span>
-        </button>
-
-      </div>
-    </section>
-
-
-    <!-- =====================================================
-         04. HERRAMIENTAS DEL CATÁLOGO
-    ====================================================== -->
-
-    <section class="tw-records-directory" data-record-directory>
-
-      <div class="tw-records-directory__heading">
-        <div>
-          <p data-directory-kicker>SUPERSTAR DATABASE</p>
-          <h2 data-directory-title>CATÁLOGO DE LUCHADORES</h2>
-          <span data-directory-description>
-            Todas las superestrellas registradas.
-          </span>
-        </div>
-
-        <span class="tw-records-directory__counter"
-          data-directory-counter>—</span>
-      </div>
-
-
-      <!-- BUSCADOR -->
-
-      <div class="tw-records-search">
-        <span class="tw-records-search__icon" aria-hidden="true">⌕</span>
-
-        <input
-          type="search"
-          data-record-search
-          placeholder="BUSCAR POR NOMBRE..."
-          autocomplete="off"
-          spellcheck="false"
-          aria-label="Buscar en el catálogo">
-
-        <button type="button"
-          data-record-search-clear
-          aria-label="Limpiar búsqueda">×</button>
-      </div>
-
-
-      <!-- FILTROS DINÁMICOS -->
-
-      <div class="tw-records-filter-panel">
-
-        <div class="tw-records-filter-heading">
-          <span>ADVANCED FILTERS</span>
-          <button type="button" data-record-reset>
-            RESTABLECER FILTROS ↺
-          </button>
-        </div>
-
-        <div class="tw-records-filter-groups">
-
-          <div class="tw-record-filter"
-            data-filter-container="type">
-            <label>TIPO</label>
-            <div class="tw-record-filter__options"
-              data-filter-options="type"></div>
-          </div>
-
-          <div class="tw-record-filter"
-            data-filter-container="status">
-            <label>ESTADO</label>
-            <div class="tw-record-filter__options"
-              data-filter-options="status"></div>
-          </div>
-
-          <div class="tw-record-filter"
-            data-filter-container="brand">
-            <label>MARCA</label>
-            <div class="tw-record-filter__options"
-              data-filter-options="brand"></div>
-          </div>
-
-          <div class="tw-record-filter"
-            data-filter-container="sort">
-            <label>ORDENAR POR</label>
-            <select data-record-sort aria-label="Ordenar catálogo">
-              <option value="name">NOMBRE</option>
-              <option value="wins">VICTORIAS</option>
-              <option value="losses">DERROTAS</option>
-              <option value="matches">COMBATES</option>
-              <option value="winrate">PORCENTAJE DE VICTORIAS</option>
-              <option value="titles">CAMPEONATOS</option>
-            </select>
-          </div>
-
-        </div>
-
-      </div>
-
-
-      <!-- LETRAS -->
-
-      <nav class="tw-records-alphabet"
-        aria-label="Filtrar por letra">
-
-        <button type="button" data-record-letter="all"
-          class="is-active" aria-pressed="true">ALL</button>
-        <button type="button" data-record-letter="A">A</button>
-        <button type="button" data-record-letter="B">B</button>
-        <button type="button" data-record-letter="C">C</button>
-        <button type="button" data-record-letter="D">D</button>
-        <button type="button" data-record-letter="E">E</button>
-        <button type="button" data-record-letter="F">F</button>
-        <button type="button" data-record-letter="G">G</button>
-        <button type="button" data-record-letter="H">H</button>
-        <button type="button" data-record-letter="I">I</button>
-        <button type="button" data-record-letter="J">J</button>
-        <button type="button" data-record-letter="K">K</button>
-        <button type="button" data-record-letter="L">L</button>
-        <button type="button" data-record-letter="M">M</button>
-        <button type="button" data-record-letter="N">N</button>
-        <button type="button" data-record-letter="O">O</button>
-        <button type="button" data-record-letter="P">P</button>
-        <button type="button" data-record-letter="Q">Q</button>
-        <button type="button" data-record-letter="R">R</button>
-        <button type="button" data-record-letter="S">S</button>
-        <button type="button" data-record-letter="T">T</button>
-        <button type="button" data-record-letter="U">U</button>
-        <button type="button" data-record-letter="V">V</button>
-        <button type="button" data-record-letter="W">W</button>
-        <button type="button" data-record-letter="X">X</button>
-        <button type="button" data-record-letter="Y">Y</button>
-        <button type="button" data-record-letter="Z">Z</button>
-
-      </nav>
-
-    </section>
-
-
-    <!-- =====================================================
-         05. RESULTADOS DEL CATÁLOGO
-    ====================================================== -->
-
-    <section class="tw-records-results"
-      aria-label="Resultados del catálogo">
-
-      <div class="tw-records-results__top">
-        <div>
-          <span>DATABASE RESULTS</span>
-          <h2 data-results-title>SUPERSTARS</h2>
-        </div>
-
-        <div class="tw-records-results__meta">
-          <span data-results-visible>0</span>
-          <small>RESULTADOS</small>
-        </div>
-      </div>
-
-      <div class="tw-records-grid"
-        data-record-grid
-        aria-live="polite"
-        aria-busy="true">
-
-        <div class="tw-records-loading">
-          <span class="tw-records-loading__symbol">TW</span>
-          <strong>INITIALIZING DATABASE</strong>
-          <small>CARGANDO REGISTROS...</small>
-        </div>
-
-      </div>
-
-      <div class="tw-records-empty" data-record-empty hidden>
-        <span>⌕</span>
-        <strong>NO SE ENCONTRARON RESULTADOS</strong>
-        <p>Probá cambiar los filtros o la búsqueda.</p>
-      </div>
-
-      <div class="tw-records-pagination"
-        data-record-pagination hidden>
-        <button type="button" data-record-prev disabled>
-          ← ANTERIOR
-        </button>
-        <span data-record-page>1 / 1</span>
-        <button type="button" data-record-next disabled>
-          SIGUIENTE →
+      <span class="tw-records-directory__counter"
+        data-directory-counter>—</span>
+    </div>
+
+    <div class="tw-records-search">
+      <span class="tw-records-search__icon">⌕</span>
+      <input type="search" data-record-search
+        placeholder="BUSCAR LUCHADOR, JUGADOR O EQUIPO..."
+        autocomplete="off" spellcheck="false"
+        aria-label="Buscar registros">
+      <button type="button" data-record-search-clear
+        aria-label="Limpiar búsqueda">×</button>
+    </div>
+
+    <div class="tw-records-filter-panel">
+
+      <div class="tw-records-filter-heading">
+        <span>FILTROS DE EXPLORACIÓN</span>
+        <button type="button" data-record-reset>
+          RESTABLECER ↺
         </button>
       </div>
 
-    </section>
+      <div class="tw-records-filter-groups">
 
-
-    <!-- =====================================================
-         06. ESTADÍSTICAS DESTACADAS
-    ====================================================== -->
-
-    <section class="tw-records-highlights"
-      aria-label="Estadísticas destacadas">
-
-      <div class="tw-records-section-heading">
-        <div>
-          <p>HALL OF RECORDS</p>
-          <h2>REGISTROS DESTACADOS</h2>
+        <div class="tw-record-filter" data-filter-container="type">
+          <label>TIPO DE REGISTRO</label>
+          <div class="tw-record-filter__options"
+            data-filter-options="type"></div>
         </div>
-        <span class="tw-records-index">02 / 03</span>
-      </div>
 
-      <div class="tw-records-highlight-grid">
-
-        <article class="tw-records-highlight"
-          data-highlight="wins">
-          <span>01 / MOST WINS</span>
-          <strong>—</strong>
-          <small>MÁS VICTORIAS</small>
-        </article>
-
-        <article class="tw-records-highlight"
-          data-highlight="matches">
-          <span>02 / MOST MATCHES</span>
-          <strong>—</strong>
-          <small>MÁS COMBATES</small>
-        </article>
-
-        <article class="tw-records-highlight"
-          data-highlight="titles">
-          <span>03 / MOST TITLES</span>
-          <strong>—</strong>
-          <small>MÁS CAMPEONATOS</small>
-        </article>
-
-        <article class="tw-records-highlight"
-          data-highlight="winrate">
-          <span>04 / BEST WIN RATE</span>
-          <strong>—</strong>
-          <small>MEJOR PORCENTAJE</small>
-        </article>
-
-      </div>
-    </section>
-
-
-    <!-- =====================================================
-         07. ACCESOS RÁPIDOS
-    ====================================================== -->
-
-    <section class="tw-records-shortcuts"
-      aria-label="Accesos rápidos">
-
-      <div class="tw-records-section-heading">
-        <div>
-          <p>UNIVERSE CONNECTION</p>
-          <h2>EXPLORAR EL UNIVERSO</h2>
+        <div class="tw-record-filter" data-filter-container="status">
+          <label>ESTADO</label>
+          <div class="tw-record-filter__options"
+            data-filter-options="status"></div>
         </div>
-        <span class="tw-records-index">03 / 03</span>
-      </div>
 
-      <div class="tw-records-shortcut-grid">
+        <div class="tw-record-filter" data-filter-container="brand">
+          <label>MARCA</label>
+          <div class="tw-record-filter__options"
+            data-filter-options="brand"></div>
+        </div>
 
-        <a href="roster.html" class="tw-records-shortcut">
-          <span>01</span>
-          <strong>ROSTER</strong>
-          <small>SUPERSTRELLAS ACTIVAS</small>
-          <b>↗</b>
-        </a>
-
-        <a href="alumni.html" class="tw-records-shortcut">
-          <span>02</span>
-          <strong>ALUMNI</strong>
-          <small>HISTORIA Y LEYENDAS</small>
-          <b>↗</b>
-        </a>
-
-        <a href="teams.html" class="tw-records-shortcut">
-          <span>03</span>
-          <strong>TEAMS</strong>
-          <small>AGRUPACIONES</small>
-          <b>↗</b>
-        </a>
-
-        <a href="championships.html" class="tw-records-shortcut">
-          <span>04</span>
-          <strong>CHAMPIONSHIPS</strong>
-          <small>TÍTULOS Y REINADOS</small>
-          <b>↗</b>
-        </a>
-
-        <a href="events.html" class="tw-records-shortcut">
-          <span>05</span>
-          <strong>EVENTS</strong>
-          <small>HISTORIAL DE EVENTOS</small>
-          <b>↗</b>
-        </a>
-
-        <a href="ranking.html" class="tw-records-shortcut">
-          <span>06</span>
-          <strong>POWER RANKING</strong>
-          <small>CLASIFICACIONES</small>
-          <b>↗</b>
-        </a>
+        <div class="tw-record-filter" data-filter-container="sort">
+          <label>ORDENAR POR</label>
+          <select data-record-sort>
+            <option value="name">NOMBRE</option>
+            <option value="wins">VICTORIAS</option>
+            <option value="losses">DERROTAS</option>
+            <option value="matches">COMBATES</option>
+            <option value="winrate">PORCENTAJE</option>
+            <option value="titles">CAMPEONATOS</option>
+          </select>
+        </div>
 
       </div>
-    </section>
+    </div>
 
-  </main>
+    <nav class="tw-records-alphabet" aria-label="Filtrar por letra">
+      <button type="button" data-record-letter="all"
+        class="is-active" aria-pressed="true">ALL</button>
+      <button type="button" data-record-letter="A">A</button>
+      <button type="button" data-record-letter="B">B</button>
+      <button type="button" data-record-letter="C">C</button>
+      <button type="button" data-record-letter="D">D</button>
+      <button type="button" data-record-letter="E">E</button>
+      <button type="button" data-record-letter="F">F</button>
+      <button type="button" data-record-letter="G">G</button>
+      <button type="button" data-record-letter="H">H</button>
+      <button type="button" data-record-letter="I">I</button>
+      <button type="button" data-record-letter="J">J</button>
+      <button type="button" data-record-letter="K">K</button>
+      <button type="button" data-record-letter="L">L</button>
+      <button type="button" data-record-letter="M">M</button>
+      <button type="button" data-record-letter="N">N</button>
+      <button type="button" data-record-letter="O">O</button>
+      <button type="button" data-record-letter="P">P</button>
+      <button type="button" data-record-letter="Q">Q</button>
+      <button type="button" data-record-letter="R">R</button>
+      <button type="button" data-record-letter="S">S</button>
+      <button type="button" data-record-letter="T">T</button>
+      <button type="button" data-record-letter="U">U</button>
+      <button type="button" data-record-letter="V">V</button>
+      <button type="button" data-record-letter="W">W</button>
+      <button type="button" data-record-letter="X">X</button>
+      <button type="button" data-record-letter="Y">Y</button>
+      <button type="button" data-record-letter="Z">Z</button>
+    </nav>
 
+  </section>
 
-  <!-- =======================================================
-       08. FOOTER
-  ======================================================== -->
+  <!-- RESULTS -->
+  <section class="tw-records-results">
 
-  <footer class="footer">
-    <span>TRIVIAS WRESTLING</span>
-    <span>RECORDS ARCHIVE · STATISTICS DIVISION</span>
-  </footer>
+    <div class="tw-records-results__top">
+      <div>
+        <span>OFFICIAL DIRECTORY</span>
+        <h2 data-results-title>SUPERSTARS</h2>
+      </div>
+
+      <div class="tw-records-results__meta">
+        <span data-results-visible>0</span>
+        <small>REGISTROS</small>
+      </div>
+    </div>
+
+    <div class="tw-records-grid" data-record-grid
+      aria-live="polite" aria-busy="true">
+      <div class="tw-records-loading">
+        <span class="tw-records-loading__symbol">TW</span>
+        <strong>CARGANDO ARCHIVO</strong>
+        <small>INITIALIZING DATABASE...</small>
+      </div>
+    </div>
+
+    <div class="tw-records-empty" data-record-empty hidden>
+      <span>⌕</span>
+      <strong>NO SE ENCONTRARON REGISTROS</strong>
+      <p>Modificá los filtros o la búsqueda.</p>
+    </div>
+
+    <div class="tw-records-pagination"
+      data-record-pagination hidden>
+      <button type="button" data-record-prev disabled>← ANTERIOR</button>
+      <span data-record-page>1 / 1</span>
+      <button type="button" data-record-next disabled>SIGUIENTE →</button>
+    </div>
+
+  </section>
+
+  <!-- HIGHLIGHTS -->
+  <section class="tw-records-highlights">
+
+    <div class="tw-records-section-heading">
+      <div>
+        <p>HALL OF RECORDS</p>
+        <h2>REGISTROS DESTACADOS</h2>
+      </div>
+      <span class="tw-records-index">03 / 03</span>
+    </div>
+
+    <div class="tw-records-highlight-grid">
+
+      <article class="tw-records-highlight" data-highlight="wins">
+        <span>01 / MOST WINS</span>
+        <strong>—</strong>
+        <small>MÁS VICTORIAS</small>
+      </article>
+
+      <article class="tw-records-highlight" data-highlight="matches">
+        <span>02 / MOST MATCHES</span>
+        <strong>—</strong>
+        <small>MÁS COMBATES</small>
+      </article>
+
+      <article class="tw-records-highlight" data-highlight="titles">
+        <span>03 / MOST TITLES</span>
+        <strong>—</strong>
+        <small>MÁS CAMPEONATOS</small>
+      </article>
+
+      <article class="tw-records-highlight" data-highlight="winrate">
+        <span>04 / BEST WIN RATE</span>
+        <strong>—</strong>
+        <small>MEJOR PORCENTAJE</small>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- SHORTCUTS -->
+  <section class="tw-records-shortcuts">
+
+    <div class="tw-records-section-heading">
+      <div>
+        <p>UNIVERSE CONNECTION</p>
+        <h2>EXPLORAR EL UNIVERSO</h2>
+      </div>
+    </div>
+
+    <div class="tw-records-shortcut-grid">
+      <a href="roster.html" class="tw-records-shortcut">
+        <span>01</span><strong>ROSTER</strong><small>SUPERSTARS</small>
+      </a>
+      <a href="alumni.html" class="tw-records-shortcut">
+        <span>02</span><strong>ALUMNI</strong><small>LEGENDS</small>
+      </a>
+      <a href="teams.html" class="tw-records-shortcut">
+        <span>03</span><strong>TEAMS</strong><small>FACTIONS</small>
+      </a>
+      <a href="championships.html" class="tw-records-shortcut">
+        <span>04</span><strong>CHAMPIONSHIPS</strong><small>TITLES</small>
+      </a>
+      <a href="events.html" class="tw-records-shortcut">
+        <span>05</span><strong>EVENTS</strong><small>HISTORY</small>
+      </a>
+      <a href="ranking.html" class="tw-records-shortcut">
+        <span>06</span><strong>POWER RANKING</strong><small>RANKINGS</small>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <span>TRIVIAS WRESTLING</span>
+  <span>RECORDS ARCHIVE · STATISTICS DIVISION</span>
+</footer>
 
 </body>
 </html>
