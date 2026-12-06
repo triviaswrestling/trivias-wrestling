@@ -27,7 +27,7 @@
     ["Récords", "records.html"],
     ["Personas", "personas.html"],
     ["Rivalidades", "rivalries.html"],
-    ["Recaps", "recaps.html"],
+    ["Legado", "recaps.html"],
     ["Guía", "guide.html"],
     ["Reglas", "rules.html"],
     ["Estipulaciones", "stipulations.html"],
