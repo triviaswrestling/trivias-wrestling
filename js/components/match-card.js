@@ -659,6 +659,15 @@ function profileLink(type, id, label, className = "") {
     title="Ver ficha de ${esc(label)}">${esc(label)}</a>`;
 }
 
+function championshipLink(name) {
+  const label = String(name || "").trim();
+  if (!label) return "";
+
+  return `<a class="tw-match-card__championship-link"
+    href="championships.html?name=${encodeURIComponent(label)}"
+    title="Ver ficha de ${esc(label)}">${esc(label)} ↗</a>`;
+}
+
 /* ==========================================================
    EQUIPOS Y STABLES
    ========================================================== */
@@ -1132,12 +1141,11 @@ export function renderMatchCard(rawMatch, event = {}) {
 
           <time>${esc(formatDate(date))}</time>
         </header>
-
-        ${championship ? `
-          <div class="tw-match-card__championship">
-            ${esc(championship)}
-          </div>
-        ` : ""}
+${championship ? `
+  <div class="tw-match-card__championship">
+    ${championshipLink(championship)}
+  </div>
+` : ""}
 
         <div class="tw-match-card__participants">
           ${people}
@@ -1174,8 +1182,10 @@ export function renderMatchCard(rawMatch, event = {}) {
           ` : ""}
 
           ${championship ? `
-            <p><strong>Campeonato:</strong> ${esc(championship)}</p>
-          ` : ""}
+  <p><strong>Campeonato:</strong>
+    ${championshipLink(championship)}
+  </p>
+` : ""}
 
           <h5>PARTICIPANTES Y JUGADORES</h5>
 
