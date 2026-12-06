@@ -1,10 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="es" data-records-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
   <meta name="theme-color" content="#090909">
-  <meta name="description" content="Records Archive — Trivias Wrestling">
+  <meta name="description" content="Trivias Wrestling Records">
   <title>Records | Trivias Wrestling</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,97 +17,181 @@
   <script type="module" src="js/pages/records.js"></script>
 </head>
 <body data-page="records">
-  <main class="site-main tw-records" data-records-root>
-    <header class="rec-header">
-      <div class="rec-brand">
-        <p class="rec-kicker">TRIVIAS WRESTLING <span>/</span> DATABASE &amp; LEGACY</p>
-        <h1>RECORDS <em>&amp; LEGACY</em></h1>
-        <p class="rec-subtitle">EL ARCHIVO HISTÓRICO DE SUPERSTARS, PLAYERS, TEAMS Y CAMPEONATOS</p>
+
+<main class="site-main tw-records" data-records-root>
+
+  <header class="rec-header">
+    <div>
+      <p class="rec-kicker">TRIVIAS / DATABASE</p>
+      <h1>RECORDS <em>&amp; LEGACY</em></h1>
+    </div>
+    <button class="rec-theme" type="button" data-theme-toggle aria-label="Cambiar tema">
+      <span data-theme-icon>☼</span>
+    </button>
+  </header>
+
+  <section class="rec-overview">
+    <div><strong data-total-records>—</strong><small>RECORDS</small></div>
+    <div><strong data-total-events>—</strong><small>EVENTOS</small></div>
+    <div><strong data-total-matches>—</strong><small>COMBATES</small></div>
+  </section>
+
+  <section class="rec-workspace">
+
+    <label class="rec-search">
+      <span>⌕</span>
+      <input type="search" data-search placeholder="Buscar..." autocomplete="off" spellcheck="false">
+      <button type="button" data-search-clear aria-label="Limpiar búsqueda">×</button>
+    </label>
+
+    <nav class="rec-categories" aria-label="Categorías">
+      <button class="is-active" type="button" data-category="wrestlers" aria-label="Superstars">
+        <span>01</span> SUPERSTARS
+      </button>
+      <button type="button" data-category="players" aria-label="Players">
+        <span>02</span> PLAYERS
+      </button>
+      <button type="button" data-category="teams" aria-label="Teams">
+        <span>03</span> TEAMS
+      </button>
+      <button type="button" data-category="championships" aria-label="Championships">
+        <span>04</span> TITLES
+      </button>
+    </nav>
+
+    <div class="rec-filter-row">
+      <div class="rec-filter-groups">
+        <div class="rec-filters" data-filter="status"></div>
+        <div class="rec-filters" data-filter="brand"></div>
+        <div class="rec-filters" data-filter="type"></div>
       </div>
-      <button class="rec-theme" type="button" data-theme-toggle aria-label="Cambiar tema"><span data-theme-icon>☼</span><small data-theme-label>CLARO</small></button>
+      <select class="rec-sort" data-sort aria-label="Ordenar">
+        <option value="name">A — Z</option>
+        <option value="matches">Combates</option>
+        <option value="wins">Victorias</option>
+        <option value="losses">Derrotas</option>
+        <option value="draws">Empates</option>
+        <option value="rate">Win rate</option>
+        <option value="reigns">Reinados</option>
+      </select>
+    </div>
+
+    <div class="rec-results-heading">
+      <h2 data-category-heading>SUPERSTARS</h2>
+      <span data-record-count>—</span>
+    </div>
+
+    <section class="rec-grid" data-record-grid aria-live="polite" aria-busy="true">
+      <p class="rec-loading">CARGANDO...</p>
+    </section>
+
+    <p class="rec-empty" data-record-empty hidden>Sin resultados</p>
+
+    <nav class="rec-pagination" data-record-pagination hidden>
+      <button type="button" data-prev aria-label="Anterior">‹</button>
+      <span data-record-page>1 / 1</span>
+      <button type="button" data-next aria-label="Siguiente">›</button>
+    </nav>
+
+  </section>
+
+  <footer class="rec-footer">
+    <span>TRIVIAS WRESTLING</span>
+    <span>RECORDS / 01</span>
+  </footer>
+
+</main>
+
+<section class="rec-detail" data-record-detail aria-hidden="true">
+  <div class="rec-detail__panel" data-detail-panel role="dialog" aria-modal="true" aria-label="Ficha" tabindex="-1">
+
+    <header class="rec-detail__bar">
+      <button class="rec-back" type="button" data-detail-close aria-label="Volver">←</button>
+      <span class="rec-kicker">RECORDS / DATABASE</span>
+      <button class="rec-close" type="button" data-detail-close aria-label="Cerrar">×</button>
     </header>
 
-    <section class="rec-overview" aria-label="Resumen del archivo">
-      <div><small>DATABASE</small><strong data-total-records>—</strong><span>REGISTROS</span></div>
-      <div><small>EVENT ARCHIVE</small><strong data-total-events>—</strong><span>EVENTOS</span></div>
-      <div><small>MATCH HISTORY</small><strong data-total-matches>—</strong><span>COMBATES</span></div>
-      <div class="rec-overview-note"><span class="rec-live-dot"></span><span>ARCHIVO SINCRONIZADO CON LA BASE DE DATOS</span></div>
-    </section>
+    <div class="rec-detail__scroll" data-detail-scroll>
 
-    <section class="rec-workspace" aria-label="Explorar Records">
-      <div class="rec-tools">
-        <label class="rec-search"><span aria-hidden="true">⌕</span><input type="search" data-search placeholder="BUSCAR SUPERSTAR, PLAYER, EQUIPO..." autocomplete="off" spellcheck="false"><kbd>⌕</kbd></label>
-        <nav class="rec-categories" aria-label="Categorías">
-          <button class="is-active" type="button" data-category="wrestlers"><span>01</span> SUPERSTARS</button>
-          <button type="button" data-category="players"><span>02</span> PLAYERS</button>
-          <button type="button" data-category="teams"><span>03</span> TEAMS &amp; STABLES</button>
-          <button type="button" data-category="championships"><span>04</span> CHAMPIONSHIPS</button>
-        </nav>
-        <div class="rec-filter-row">
-          <div class="rec-filter-groups">
-            <div class="rec-filters" data-filter="status" aria-label="Filtrar por estado"></div>
-            <div class="rec-filters" data-filter="brand" aria-label="Filtrar por marca"></div>
-            <div class="rec-filters" data-filter="type" aria-label="Filtrar por tipo"></div>
-          </div>
-          <label class="rec-sort-wrap"><span>ORDENAR</span><select class="rec-sort" data-sort aria-label="Ordenar registros">
-            <option value="name">NOMBRE A–Z</option><option value="matches">MÁS COMBATES</option><option value="wins">MÁS VICTORIAS</option><option value="losses">MÁS DERROTAS</option><option value="draws">MÁS EMPATES</option><option value="rate">MEJOR WIN RATE</option><option value="reigns">MÁS REINADOS</option>
-          </select></label>
-        </div>
-      </div>
+      <section class="rec-profile" data-phase-panel="profile">
 
-      <div class="rec-results-heading"><div><p class="rec-label">EXPLORAR ARCHIVO</p><h2 data-category-heading>SUPERSTARS</h2></div><p class="rec-count" data-record-count>PREPARANDO ARCHIVO...</p></div>
-      <section class="rec-grid" data-record-grid aria-live="polite" aria-busy="true"><p class="rec-loading" data-loading>CARGANDO RECORDS DATABASE...</p></section>
-      <p class="rec-empty" data-record-empty hidden>No se encontraron registros con esos filtros.</p>
-      <nav class="rec-pagination" data-record-pagination hidden aria-label="Paginación"><button type="button" data-prev disabled>← ANTERIOR</button><span data-record-page>1 / 1</span><button type="button" data-next>SIGUIENTE →</button></nav>
-    </section>
-    <footer class="rec-footer"><span>TRIVIAS WRESTLING</span><span>RECORDS ARCHIVE · EST. 2023</span><span>DATABASE / 01</span></footer>
-  </main>
+        <div class="rec-visual-column" data-profile-panel>
+          <div class="rec-visual" data-image-frame>
+            <div class="rec-visual-glow"></div>
+            <img data-profile-image src="images/renders/Vacante.webp" alt="">
 
-  <section class="rec-detail" data-record-detail aria-hidden="true">
-    <div class="rec-detail__panel" data-detail-panel role="dialog" aria-modal="true" aria-label="Ficha de Records" tabindex="-1">
-      <header class="rec-detail__bar">
-        <button class="rec-back" type="button" data-detail-close><span>←</span> VOLVER AL ARCHIVO</button>
-        <span class="rec-kicker">TRIVIAS WRESTLING <i>/</i> RECORDS</span>
-        <button class="rec-close" type="button" data-detail-close aria-label="Cerrar ficha">✕</button>
-      </header>
-      <div class="rec-detail__scroll" data-detail-scroll>
-        <section class="rec-profile" data-phase-panel="profile">
-          <div class="rec-visual-column" data-profile-panel>
-            <div class="rec-visual" data-image-frame>
-              <div class="rec-visual-glow"></div>
-              <img data-profile-image src="images/renders/Vacante.webp" alt="Render del luchador">
-              <span class="rec-current" data-profile-badge hidden>♛ CAMPEÓN ACTUAL</span>
-              <button class="rec-image-arrow prev" type="button" data-image-prev aria-label="Imagen anterior">‹</button>
-              <button class="rec-image-arrow next" type="button" data-image-next aria-label="Imagen siguiente">›</button>
-              <div class="rec-image-dots" data-image-dots></div>
-              <div class="rec-image-info"><span data-image-name>PERSONAJE</span><span data-image-count>1 / 1</span><span data-image-period>ETAPA</span></div>
+            <span class="rec-current" data-profile-badge hidden>♛</span>
+
+            <button class="rec-image-arrow prev" type="button" data-image-prev aria-label="Imagen anterior">‹</button>
+            <button class="rec-image-arrow next" type="button" data-image-next aria-label="Imagen siguiente">›</button>
+
+            <div class="rec-image-dots" data-image-dots></div>
+
+            <div class="rec-image-info">
+              <span data-image-name></span>
+              <span data-image-count></span>
+              <span data-image-period></span>
             </div>
           </div>
-          <div class="rec-identity" data-profile-panel>
-            <p class="rec-label" data-profile-kicker>SUPERSTAR PROFILE</p>
-            <h2 data-profile-name>LUCHADOR</h2>
-            <p class="rec-profile-subtitle" data-profile-subtitle></p>
-            <div class="rec-identity__meta"><span data-profile-status></span><span data-profile-brand></span></div>
-            <div class="rec-stats" data-profile-stats></div>
-            <div class="rec-generic rec-finisher"><p>FINISHER</p><h3 data-profile-finisher>—</h3><div class="rec-attributes" data-profile-attributes></div></div>
+        </div>
+
+        <div class="rec-identity" data-profile-panel>
+          <p class="rec-label" data-profile-kicker>PROFILE</p>
+          <h2 data-profile-name></h2>
+          <p class="rec-profile-subtitle" data-profile-subtitle></p>
+          <div class="rec-identity__meta">
+            <span data-profile-status></span>
+            <span data-profile-brand></span>
           </div>
-          <div class="rec-generic rec-generic-profile" data-generic-panel hidden>
-            <p class="rec-label" data-generic-kicker>ARCHIVE PROFILE</p><h2 data-generic-name></h2><p data-generic-subtitle></p><div class="rec-generic-description" data-generic-description></div><div class="rec-generic-stats" data-generic-stats></div>
+          <div class="rec-stats" data-profile-stats></div>
+          <div class="rec-generic rec-finisher">
+            <p>FINISHER</p>
+            <h3 data-profile-finisher>—</h3>
+            <div class="rec-attributes" data-profile-attributes></div>
           </div>
-        </section>
-        <nav class="rec-tabs" aria-label="Secciones de la ficha">
-          <button class="rec-tab is-active" type="button" data-phase="profile">PERFIL</button>
-          <button class="rec-tab" type="button" data-phase="history">HISTORIAL</button>
-          <button class="rec-tab" type="button" data-phase="alteregos">ALTEREGOS</button>
-          <button class="rec-tab" type="button" data-phase="titles">CAMPEONATOS</button>
-          <button class="rec-tab" type="button" data-phase="achievements">LOGROS</button>
-        </nav>
-        <section class="rec-phase" data-phase-panel="history" hidden><p class="rec-label">MATCH DATABASE</p><h3>HISTORIAL DE COMBATES</h3><div class="rec-phase-content" data-phase-history></div></section>
-        <section class="rec-phase" data-phase-panel="alteregos" hidden><p class="rec-label">CHARACTER TIMELINE</p><h3>ALTEREGOS Y RENDERS</h3><div class="rec-era-list" data-phase-alteregos></div></section>
-        <section class="rec-phase" data-phase-panel="titles" hidden><p class="rec-label">CHAMPIONSHIP LINEAGE</p><h3>REINADOS Y CAMPEONATOS</h3><div class="rec-phase-content" data-phase-titles></div></section>
-        <section class="rec-phase" data-phase-panel="achievements" hidden><p class="rec-label">CAREER ACCOMPLISHMENTS</p><h3>LOGROS Y DISTINCIONES</h3><div class="rec-phase-content" data-phase-achievements></div></section>
-      </div>
+        </div>
+
+        <div class="rec-generic rec-generic-profile" data-generic-panel hidden>
+          <p class="rec-label" data-generic-kicker>PROFILE</p>
+          <h2 data-generic-name></h2>
+          <p data-generic-subtitle></p>
+          <div class="rec-generic-description" data-generic-description></div>
+          <div class="rec-generic-stats" data-generic-stats></div>
+        </div>
+
+      </section>
+
+      <nav class="rec-tabs" aria-label="Secciones">
+        <button class="rec-tab is-active" type="button" data-phase="profile" aria-label="Perfil">◈</button>
+        <button class="rec-tab" type="button" data-phase="history" aria-label="Historial">▤</button>
+        <button class="rec-tab" type="button" data-phase="alteregos" aria-label="Alteregos">◉</button>
+        <button class="rec-tab" type="button" data-phase="titles" aria-label="Campeonatos">♛</button>
+        <button class="rec-tab" type="button" data-phase="achievements" aria-label="Logros">✦</button>
+      </nav>
+
+      <section class="rec-phase" data-phase-panel="history" hidden>
+        <h3>HISTORIAL</h3>
+        <div class="rec-phase-content" data-phase-history></div>
+      </section>
+
+      <section class="rec-phase" data-phase-panel="alteregos" hidden>
+        <h3>CRONOLOGÍA</h3>
+        <div class="rec-era-list" data-phase-alteregos></div>
+      </section>
+
+      <section class="rec-phase" data-phase-panel="titles" hidden>
+        <h3>CAMPEONATOS</h3>
+        <div class="rec-phase-content" data-phase-titles></div>
+      </section>
+
+      <section class="rec-phase" data-phase-panel="achievements" hidden>
+        <h3>LOGROS</h3>
+        <div class="rec-phase-content" data-phase-achievements></div>
+      </section>
+
     </div>
-  </section>
+  </div>
+</section>
+
 </body>
 </html>
