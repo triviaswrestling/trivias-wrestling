@@ -3,9 +3,9 @@
 <html lang="es" data-records-theme="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
   <meta name="theme-color" content="#090909">
-  <meta name="description" content="Trivias Wrestling Records: archivo de superstars, players, equipos, stables y campeonatos.">
+  <meta name="description" content="Records Archive — Trivias Wrestling">
   <title>Records | Trivias Wrestling</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,116 +18,144 @@
 </head>
 <body data-page="records">
   <main class="site-main tw-records" data-records-root>
-    <header class="tw-records-hero">
-      <div class="tw-records-hero__top">
-        <a class="tw-records-brand" href="index.html" aria-label="Trivias Wrestling">
-          <span class="tw-records-brand__symbol">TW</span>
-          <span><b>TRIVIAS WRESTLING</b><small>OFFICIAL DATABASE</small></span>
-        </a>
-        <button class="tw-records-theme" type="button" data-records-theme-toggle aria-label="Cambiar tema">
-          <span data-records-theme-icon aria-hidden="true">☼</span><span data-records-theme-label>CLARO</span>
-        </button>
+    <header class="rec-header">
+      <div>
+        <p class="rec-kicker">TRIVIAS WRESTLING <span>/</span> RECORDS ARCHIVE</p>
+        <h1>RECORDS <span>&amp; LEGACY</span></h1>
+        <p class="rec-subtitle">SUPERSTARS · PLAYERS · TEAMS · CHAMPIONSHIPS</p>
       </div>
-      <div class="tw-records-hero__content">
-        <p class="tw-records-kicker"><i></i> THE COMPLETE WRESTLING DATABASE</p>
-        <h1>RECORDS<span>ARCHIVE</span></h1>
-        <p class="tw-records-description">LA HISTORIA COMPLETA DEL UNIVERSO.<small>Luchadores, jugadores, equipos, stables y campeonatos. Cada trayectoria. Cada combate. Cada reinado.</small></p>
-        <div class="tw-records-hero__footer"><span>OFFICIAL DATABASE</span><i></i><span>STATISTICS DIVISION</span></div>
-      </div>
-      <span class="tw-records-hero__watermark" aria-hidden="true">TW</span>
+      <button class="rec-theme" type="button" data-theme-toggle aria-label="Cambiar tema">
+        <span data-theme-icon>☼</span>
+      </button>
     </header>
 
-    <section class="tw-records-overview" aria-label="Resumen de la base de datos">
-      <div class="tw-records-section-heading"><div><p>DATABASE OVERVIEW</p><h2>UNIVERSO ESTADÍSTICO</h2></div><span>01 / DATABASE</span></div>
-      <div class="tw-records-overview-grid">
-        <article><small>SUPERSTARS</small><strong data-total-wrestlers>—</strong><span>ROSTER + ALUMNI</span></article>
-        <article><small>PLAYERS</small><strong data-total-players>—</strong><span>PERSONAS REGISTRADAS</span></article>
-        <article><small>AGRUPACIONES</small><strong data-total-teams>—</strong><span>TEAMS + STABLES</span></article>
-        <article><small>CHAMPIONSHIPS</small><strong data-total-championships>—</strong><span>TÍTULOS REGISTRADOS</span></article>
-        <article><small>COMBATES</small><strong data-total-matches>—</strong><span>HISTORIAL REGISTRADO</span></article>
-      </div>
-    </section>
+    <section class="rec-tools" aria-label="Buscador y filtros">
+      <label class="rec-search">
+        <span aria-hidden="true">⌕</span>
+        <input type="search" data-search placeholder="BUSCAR EN RECORDS..." autocomplete="off" spellcheck="false">
+      </label>
 
-    <section class="tw-records-categories" aria-label="Categorías del archivo">
-      <div class="tw-records-section-heading"><div><p>EXPLORE THE DATABASE</p><h2>SELECCIONÁ TU ARCHIVO</h2></div><span>02 / DATABASE</span></div>
-      <div class="tw-records-category-grid">
-        <button class="tw-records-category is-active" type="button" data-record-category="wrestlers" aria-pressed="true"><small>01 / INDIVIDUAL</small><b>♛</b><strong>SUPERSTARS</strong><span>Perfiles, estadísticas, marcas y trayectoria.</span><em data-category-count="wrestlers">— REGISTROS</em><i aria-hidden="true">↗</i></button>
-        <button class="tw-records-category" type="button" data-record-category="players" aria-pressed="false"><small>02 / PERSONAS</small><b>◎</b><strong>PLAYERS</strong><span>Intérpretes, personajes vinculados y carreras.</span><em data-category-count="players">— REGISTROS</em><i aria-hidden="true">↗</i></button>
-        <button class="tw-records-category" type="button" data-record-category="teams" aria-pressed="false"><small>03 / GROUPS</small><b>♟</b><strong>TEAMS &amp; STABLES</strong><span>Parejas, tríos, facciones, miembros y combates colectivos.</span><em data-category-count="teams">— REGISTROS</em><i aria-hidden="true">↗</i></button>
-        <button class="tw-records-category" type="button" data-record-category="championships" aria-pressed="false"><small>04 / TITLES</small><b>⌑</b><strong>CHAMPIONSHIPS</strong><span>Campeones, linajes, reinados y eventos decisivos.</span><em data-category-count="championships">— REGISTROS</em><i aria-hidden="true">↗</i></button>
-      </div>
-    </section>
-
-    <section class="tw-records-directory" aria-label="Explorador de registros">
-      <div class="tw-records-directory__heading"><div><p data-directory-kicker>SUPERSTAR DATABASE</p><h2 data-directory-title>CATÁLOGO DE LUCHADORES</h2><span data-directory-description>Todos los registros de la base de datos.</span></div><strong data-directory-counter>—</strong></div>
-      <label class="tw-records-search"><span aria-hidden="true">⌕</span><input type="search" data-record-search placeholder="BUSCAR EN EL ARCHIVO..." autocomplete="off" spellcheck="false" aria-label="Buscar registros"><button type="button" data-record-search-clear aria-label="Limpiar búsqueda">×</button></label>
-      <div class="tw-records-filter-panel">
-        <div class="tw-records-filter-heading"><strong>FILTROS DE EXPLORACIÓN</strong><button type="button" data-record-reset>RESTABLECER ↺</button></div>
-        <div class="tw-records-filter-groups">
-          <div data-filter-container="type"><label>TIPO</label><div data-filter-options="type"></div></div>
-          <div data-filter-container="status"><label>ESTADO</label><div data-filter-options="status"></div></div>
-          <div data-filter-container="brand"><label>MARCA</label><div data-filter-options="brand"></div></div>
-          <div data-filter-container="sort"><label for="records-sort">ORDENAR POR</label><select id="records-sort" data-record-sort><option value="name">NOMBRE</option><option value="wins">VICTORIAS</option><option value="losses">DERROTAS</option><option value="matches">COMBATES</option><option value="winrate">PORCENTAJE</option><option value="titles">COMBATES TITULARES</option><option value="reigns">REINADOS</option></select></div>
-        </div>
-      </div>
-      <nav class="tw-records-alphabet" aria-label="Filtrar por letra">
-        <button class="is-active" type="button" data-record-letter="all" aria-pressed="true">ALL</button>
-        <button type="button" data-record-letter="A">A</button><button type="button" data-record-letter="B">B</button><button type="button" data-record-letter="C">C</button><button type="button" data-record-letter="D">D</button><button type="button" data-record-letter="E">E</button><button type="button" data-record-letter="F">F</button><button type="button" data-record-letter="G">G</button><button type="button" data-record-letter="H">H</button><button type="button" data-record-letter="I">I</button><button type="button" data-record-letter="J">J</button><button type="button" data-record-letter="K">K</button><button type="button" data-record-letter="L">L</button><button type="button" data-record-letter="M">M</button><button type="button" data-record-letter="N">N</button><button type="button" data-record-letter="O">O</button><button type="button" data-record-letter="P">P</button><button type="button" data-record-letter="Q">Q</button><button type="button" data-record-letter="R">R</button><button type="button" data-record-letter="S">S</button><button type="button" data-record-letter="T">T</button><button type="button" data-record-letter="U">U</button><button type="button" data-record-letter="V">V</button><button type="button" data-record-letter="W">W</button><button type="button" data-record-letter="X">X</button><button type="button" data-record-letter="Y">Y</button><button type="button" data-record-letter="Z">Z</button>
+      <nav class="rec-categories" aria-label="Categorías">
+        <button class="is-active" type="button" data-category="wrestlers">SUPERSTARS</button>
+        <button type="button" data-category="players">PLAYERS</button>
+        <button type="button" data-category="teams">TEAMS &amp; STABLES</button>
+        <button type="button" data-category="championships">CHAMPIONSHIPS</button>
       </nav>
-    </section>
 
-    <section class="tw-records-results" aria-label="Resultados del catálogo">
-      <div class="tw-records-results__top"><div><p>OFFICIAL DIRECTORY</p><h2 data-results-title>SUPERSTARS</h2></div><div><strong data-results-visible>0</strong><small>REGISTROS</small></div></div>
-      <div class="tw-records-grid" data-record-grid aria-live="polite" aria-busy="true"><div class="tw-records-loading"><b>TW</b><strong>CARGANDO ARCHIVO</strong><small>INITIALIZING DATABASE...</small></div></div>
-      <div class="tw-records-empty" data-record-empty hidden><b aria-hidden="true">⌕</b><strong>NO SE ENCONTRARON REGISTROS</strong><p>Modificá los filtros o la búsqueda.</p></div>
-      <nav class="tw-records-pagination" data-record-pagination aria-label="Paginación" hidden><button type="button" data-record-prev disabled>← ANTERIOR</button><span data-record-page>1 / 1</span><button type="button" data-record-next disabled>SIGUIENTE →</button></nav>
-    </section>
-
-    <section class="tw-records-highlights" aria-label="Récords destacados">
-      <div class="tw-records-section-heading"><div><p>HALL OF RECORDS</p><h2>REGISTROS DESTACADOS</h2></div><span>03 / DATABASE</span></div>
-      <div class="tw-records-highlight-grid">
-        <article data-highlight="wins"><small>01 / MOST WINS</small><strong>—</strong><span>MÁS VICTORIAS</span></article>
-        <article data-highlight="matches"><small>02 / MOST MATCHES</small><strong>—</strong><span>MÁS COMBATES</span></article>
-        <article data-highlight="titles"><small>03 / TITLE MATCHES</small><strong>—</strong><span>MÁS COMBATES TITULARES</span></article>
-        <article data-highlight="winrate"><small>04 / BEST WIN RATE</small><strong>—</strong><span>MEJOR PORCENTAJE</span></article>
+      <div class="rec-filter-row">
+        <div class="rec-filters" data-filter="status"></div>
+        <div class="rec-filters" data-filter="brand"></div>
+        <div class="rec-filters" data-filter="type"></div>
+        <select class="rec-sort" data-sort aria-label="Ordenar registros">
+          <option value="name">ORDENAR: NOMBRE</option>
+          <option value="wins">MÁS VICTORIAS</option>
+          <option value="losses">MÁS DERROTAS</option>
+          <option value="draws">MÁS EMPATES</option>
+          <option value="matches">MÁS COMBATES</option>
+          <option value="rate">MEJOR PORCENTAJE</option>
+          <option value="reigns">MÁS REINADOS</option>
+        </select>
       </div>
     </section>
 
-    <section class="tw-records-shortcuts" aria-label="Accesos a otras secciones">
-      <div class="tw-records-section-heading"><div><p>UNIVERSE CONNECTION</p><h2>EXPLORAR EL UNIVERSO</h2></div></div>
-      <div class="tw-records-shortcut-grid">
-        <a href="roster.html"><strong>ROSTER</strong><small>SUPERSTARS</small><i aria-hidden="true">↗</i></a>
-        <a href="alumni.html"><strong>ALUMNI</strong><small>LEGENDS</small><i aria-hidden="true">↗</i></a>
-        <a href="teams.html"><strong>TEAMS</strong><small>FACTIONS</small><i aria-hidden="true">↗</i></a>
-        <a href="championships.html"><strong>CHAMPIONSHIPS</strong><small>TITLES</small><i aria-hidden="true">↗</i></a>
-        <a href="events.html"><strong>EVENTS</strong><small>HISTORY</small><i aria-hidden="true">↗</i></a>
-        <a href="ranking.html"><strong>POWER RANKING</strong><small>RANKINGS</small><i aria-hidden="true">↗</i></a>
-      </div>
+    <p class="rec-count" data-record-count>PREPARANDO ARCHIVO...</p>
+
+    <section class="rec-grid" data-record-grid aria-live="polite" aria-busy="true">
+      <p class="rec-loading" data-loading>CARGANDO RECORDS DATABASE...</p>
     </section>
+
+    <p class="rec-empty" data-record-empty hidden>No se encontraron registros con esos filtros.</p>
+
+    <nav class="rec-pagination" data-record-pagination hidden aria-label="Paginación">
+      <button type="button" data-prev disabled>← ANTERIOR</button>
+      <span data-record-page>1 / 1</span>
+      <button type="button" data-next>SIGUIENTE →</button>
+    </nav>
   </main>
 
-  <aside class="tw-record-detail" data-record-detail aria-hidden="true">
-    <button class="tw-record-detail__backdrop" type="button" data-record-detail-close aria-label="Cerrar ficha"></button>
-    <div class="tw-record-detail__panel" data-record-detail-scroll role="dialog" aria-modal="true" aria-labelledby="record-profile-title" tabindex="-1">
-      <header class="tw-record-detail__topbar"><span>TRIVIAS WRESTLING <b>/ RECORDS ARCHIVE</b></span><button type="button" data-record-detail-close aria-label="Cerrar ficha">✕ <small>CERRAR</small></button></header>
-      <section class="tw-record-profile">
-        <div class="tw-record-profile__visual"><img data-detail-image src="images/renders/Vacante.webp" alt="Perfil"><span aria-hidden="true">TW</span></div>
-        <div class="tw-record-profile__identity"><small data-detail-kicker>SUPERSTAR PROFILE</small><h2 id="record-profile-title" data-detail-title>PERFIL</h2><p data-detail-nickname hidden></p><div class="tw-record-profile__labels"><span data-detail-type>SUPERSTAR</span><span data-detail-status></span><span data-detail-brand hidden></span></div><small>DATABASE ID: <b data-detail-id>—</b></small></div>
-      </section>
-      <div class="tw-record-detail__content">
-        <section data-detail-section="stats" hidden><header><small>01 / PERFORMANCE</small><h3>ESTADÍSTICAS</h3></header><div class="tw-record-stats-grid" data-detail-stats></div></section>
-        <section data-detail-section="info" hidden><header><small>02 / PROFILE DATA</small><h3>INFORMACIÓN GENERAL</h3></header><div class="tw-record-info-grid" data-detail-info></div></section>
-        <section data-detail-section="attributes" hidden><header><small>03 / ABILITIES</small><h3>ATRIBUTOS</h3></header><div class="tw-record-attributes-grid" data-detail-attributes></div></section>
-        <section data-detail-section="characters" hidden><header><small>04 / PLAYER CONNECTION</small><h3>PERSONAJES VINCULADOS</h3></header><div class="tw-record-characters-grid" data-detail-characters></div></section>
-        <section data-detail-section="members" hidden><header><small>05 / TEAM ROSTER</small><h3>INTEGRANTES</h3></header><div class="tw-record-members-grid" data-detail-members></div></section>
-        <section data-detail-section="timeline" hidden><header><small>06 / CAREER HISTORY</small><h3>TRAYECTORIA</h3></header><div data-detail-timeline></div></section>
-        <section data-detail-section="matches" hidden><header><small>07 / MATCH ARCHIVE</small><h3>HISTORIAL DE COMBATES</h3></header><div data-detail-matches></div></section>
-        <section data-detail-section="reigns" hidden><header><small>08 / CHAMPIONSHIP LINEAGE</small><h3>HISTORIAL DE REINADOS</h3></header><div data-detail-reigns></div></section>
-        <section data-detail-section="achievements" hidden><header><small>09 / LEGACY</small><h3>LOGROS Y DISTINCIONES</h3></header><div data-detail-achievements></div></section>
+  <section class="rec-detail" data-record-detail aria-hidden="true">
+    <div class="rec-detail__panel" data-detail-panel role="dialog" aria-modal="true" aria-label="Ficha de Records" tabindex="-1">
+      <header class="rec-detail__bar">
+        <button class="rec-back" type="button" data-detail-close>‹ VOLVER AL CATÁLOGO</button>
+        <span class="rec-kicker">TRIVIAS WRESTLING / RECORDS</span>
+        <button class="rec-close" type="button" data-detail-close aria-label="Cerrar ficha">✕</button>
+      </header>
+
+      <div class="rec-detail__scroll" data-detail-scroll>
+        <section class="rec-profile" data-phase-panel="profile">
+          <div data-profile-panel>
+            <div class="rec-visual" data-image-frame>
+              <img data-profile-image src="images/renders/Vacante.webp" alt="Render del luchador">
+              <span class="rec-current" data-profile-badge hidden>♛ CAMPEÓN ACTUAL</span>
+              <button class="rec-image-arrow prev" type="button" data-image-prev aria-label="Imagen anterior">‹</button>
+              <button class="rec-image-arrow next" type="button" data-image-next aria-label="Imagen siguiente">›</button>
+              <div class="rec-image-dots" data-image-dots></div>
+              <div class="rec-image-info">
+                <span data-image-name>PERSONAJE</span>
+                <span data-image-count>1 / 1</span>
+                <span data-image-period>ETAPA</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="rec-identity" data-profile-panel>
+            <p class="rec-label" data-profile-kicker>SUPERSTAR PROFILE</p>
+            <h2 data-profile-name>LUCHADOR</h2>
+            <p data-profile-subtitle></p>
+            <div class="rec-identity__meta">
+              <span data-profile-status></span>
+              <span data-profile-brand></span>
+            </div>
+            <div class="rec-stats" data-profile-stats></div>
+            <div class="rec-generic">
+              <p>FINISHER</p>
+              <h3 data-profile-finisher>—</h3>
+              <div class="rec-attributes" data-profile-attributes></div>
+            </div>
+          </div>
+
+          <div class="rec-generic" data-generic-panel hidden>
+            <h3 data-profile-name></h3>
+            <p data-profile-subtitle></p>
+            <p data-generic-description></p>
+          </div>
+        </section>
+
+        <nav class="rec-tabs" aria-label="Secciones de la ficha">
+          <button class="rec-tab is-active" type="button" data-phase="profile">PERFIL</button>
+          <button class="rec-tab" type="button" data-phase="history">RÉCORD / HISTORIAL</button>
+          <button class="rec-tab" type="button" data-phase="alteregos">ALTEREGOS</button>
+          <button class="rec-tab" type="button" data-phase="titles">CAMPEONATOS</button>
+          <button class="rec-tab" type="button" data-phase="achievements">LOGROS</button>
+        </nav>
+
+        <section class="rec-phase" data-phase-panel="history" hidden>
+          <p class="rec-label">MATCH DATABASE</p>
+          <h3>HISTORIAL DE COMBATES</h3>
+          <div data-phase-history></div>
+        </section>
+
+        <section class="rec-phase" data-phase-panel="alteregos" hidden>
+          <p class="rec-label">CHARACTER TIMELINE</p>
+          <h3>ALTEREGOS Y RENDERS</h3>
+          <div class="rec-era-list" data-phase-alteregos></div>
+        </section>
+
+        <section class="rec-phase" data-phase-panel="titles" hidden>
+          <p class="rec-label">CHAMPIONSHIP LINEAGE</p>
+          <h3>REINADOS Y CAMPEONATOS</h3>
+          <div data-phase-titles></div>
+        </section>
+
+        <section class="rec-phase" data-phase-panel="achievements" hidden>
+          <p class="rec-label">CAREER ACCOMPLISHMENTS</p>
+          <h3>LOGROS Y DISTINCIONES</h3>
+          <div data-phase-achievements></div>
+        </section>
       </div>
-      <footer class="tw-record-detail__footer"><span>TRIVIAS WRESTLING</span><span>OFFICIAL RECORDS DATABASE</span></footer>
     </div>
-  </aside>
-  <footer class="footer"><span>TRIVIAS WRESTLING</span><span>RECORDS ARCHIVE · STATISTICS DIVISION</span></footer>
+  </section>
+
+  <footer class="footer">TRIVIAS WRESTLING · RECORDS ARCHIVE</footer>
 </body>
 </html>
