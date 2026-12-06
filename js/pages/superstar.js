@@ -1,45 +1,511 @@
-import {wrestlers} from "../luchadores.js";
-import {players} from "../../data/jugadores.js";
 
-const root=document.querySelector("[data-profile-root]");
-if(!root)throw new Error("No existe data-profile-root");
+import { wrestlers } from "../luchadores.js";
+import { players } from "../../data/jugadores.js";
 
-const $=(s,p=document)=>p.querySelector(s);
-const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const norm=v=>String(v??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^\p{L}\p{N}]+/gu,"").toLowerCase();
-const SOURCES=["data/events/PLE.json","data/events/lives.json","data/events/speciales.json","data/events/takeovers.json","data/weekly/raw.json","data/weekly/smackdown.json","data/weekly/nxt.json","data/weekly/AAA.json","data/weekly/speed.json","data/outsiders/AEW.json","data/outsiders/TNA.json"];
-const TITLE_FILES=["undisputed-wwe.json"];
-const aliases=new Map();
+const root = document.querySelector("[data-profile-root]");
+if (!root) throw new Error("No existe data-profile-root");
 
-function dateObj(v){if(!v)return null;let m=String(v).match(/^(\d{2})\/(\d{2})\/(\d{4})$/);if(m)return new Date(+m[3],+m[2]-1,+m[1]);m=String(v).match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?new Date(+m[1],+m[2]-1,+m[3]):null}
-function dateLabel(v){const d=dateObj(v);return d?new Intl.DateTimeFormat("es-AR",{day:"2-digit",month:"short",year:"numeric"}).format(d):v||"FECHA NO INDICADA"}
-function period(a,b){return `${dateLabel(a)} — ${b?dateLabel(b):"ACTUALIDAD"}`}
-function activeAt(from,to,date){const d=dateObj(date),a=dateObj(from),b=dateObj(to);return !d||(!a||d>=a)&&(!b||d<=b)}
-function buildAliases(){for(const w of wrestlers){const names=[w.id,w.name,...(w.timeline||[]).map(x=>x.name),...(w.alteregos||[]).map(x=>x.name)];for(const n of names.filter(Boolean))aliases.set(norm(n),w)}const extra={"danielbryan":"Bryan Danielson","adamcopeland":"Edge","cesaro":"Cesaro","buddy murphy":"Buddy Murphy","kofi":"Kofi Kingston"};for(const [a,b] of Object.entries(extra)){const w=wrestlers.find(x=>norm(x.id)===norm(b)||norm(x.name)===norm(b));if(w)aliases.set(norm(a),w)}}
-function findWrestler(name){return aliases.get(norm(name))||null}
-function getSides(m){const keys=Object.keys(m||{}).filter(k=>/^side[A-H]$/i.test(k)).sort();if(keys.length)return keys.map(k=>(Array.isArray(m[k])?m[k]:[m[k]]).filter(Boolean).map(x=>typeof x==="object"?(x.name||x.wrestlerId||x.id||""):x));const p=Array.isArray(m?.participants)?m.participants:[];return p.length?[p.map(x=>typeof x==="object"?(x.name||x.wrestlerId||x.id||""):x)]:[]}
-function namesOf(m){return [...new Set(getSides(m).flat().map(x=>String(x).trim()).filter(Boolean))]}
-function belongs(m,w){return namesOf(m).some(n=>findWrestler(n)?.id===w.id)}
-function sideIndex(m,w){return getSides(m).findIndex(side=>side.some(n=>findWrestler(n)?.id===w.id))}
-function outcome(m,w){if(!belongs(m,w))return "none";const winner=m.winner;if(winner){const won=norm(winner)===norm(w.id)||findWrestler(winner)?.id===w.id;if(won)return "win";if(findWrestler(winner))return "loss"}const scores=Array.isArray(m.scores)?m.scores.map(Number):[];const sides=getSides(m);const i=sideIndex(m,w);if(scores.length&&i>=0&&scores.length>=sides.length){const max=Math.max(...scores),mine=scores[i];if(mine===max)return scores.filter(x=>x===max).length>1?"draw":"win";return "loss"}return "unknown"}
-function matchRecord(list,w){const r={wins:0,losses:0,draws:0,appearances:list.length};for(const x of list){const o=outcome(x.match,w);if(o==="win")r.wins++;if(o==="loss")r.losses++;if(o==="draw")r.draws++}const decided=r.wins+r.losses+r.draws;r.rate=decided?Math.round(r.wins/decided*100):0;return r}
-async function readJSON(path){const r=await fetch(path);if(!r.ok)throw Error(`${path} (${r.status})`);return r.json()}
-function records(data,source){if(Array.isArray(data))return data.map((x,i)=>({...x,id:x.id||`${source}-${i}`}));return Object.entries(data||{}).filter(([,v])=>v&&typeof v==="object"&&!Array.isArray(v)).map(([id,v])=>({...v,id:v.id||id}))}
-async function loadEvents(){const batches=await Promise.all(SOURCES.map(async path=>{try{return records(await readJSON(path),path)}catch(e){console.warn("[Superstar]",e);return []}}));return batches.flat().map(e=>({...e,name:e.name||e.title||e.id,date:e.date||"",source:e.source||"",matches:(e.matches||[]).map((m,i)=>({match:m,event:e,index:i}))})).flatMap(e=>e.matches)}
-async function loadTitles(){const all=await Promise.all(TITLE_FILES.map(async f=>{try{return await readJSON(`data/campeonatos/${f}`)}catch(e){console.warn("[Superstar] Campeonato no disponible",f);return null}}));return all.filter(Boolean)}
-function currentImage(w){const t=[...(w.timeline||[])].reverse().find(x=>x.to==null&&x.image)||[...(w.timeline||[])].reverse().find(x=>x.image);const a=[...(w.alteregos||[])].reverse().find(x=>x.to==null&&x.image)||[...(w.alteregos||[])].reverse().find(x=>x.image);return a?.image||t?.image||"images/renders/Vacante.webp"}
-function section(id,title,meta,body){return `<section class="tw-profile-section" id="${id}"><header class="tw-profile-heading"><h2>${title}</h2><span>${meta||""}</span></header>${body||'<p class="tw-profile-empty">Todavía no hay información cargada.</p>'}</section>`}
-function statsHTML(r){return `<div class="tw-profile-stats">${[["VICTORIAS",r.wins],["DERROTAS",r.losses],["EMPATES",r.draws],["COMBATES",r.appearances],["WIN RATE",`${r.rate}%`]].map(([a,b])=>`<article class="tw-profile-stat"><strong>${b}</strong><span>${a}</span></article>`).join("")}</div>`}
-function eventName(x){return x.event.name||x.event.id||"Evento"}
-function matchText(m){return namesOf(m).map(n=>findWrestler(n)?.name||n).join(" · ")}
-function resultLabel(m,w){const o=outcome(m,w);return o==="win"?"VICTORIA":o==="loss"?"DERROTA":o==="draw"?"EMPATE":"SIN RESULTADO"}
-function matchHTML(list,w){if(!list.length)return "";return list.slice().sort((a,b)=>(dateObj(b.event.date)?.getTime()||0)-(dateObj(a.event.date)?.getTime()||0)).map(x=>`<article class="tw-profile-match"><div><strong>${esc(x.match.championship?`${x.match.championship} · `:"")}${esc(x.match.match||x.match.stipulation||x.match.type||"COMBATE")}</strong><small>${esc(eventName(x))} · ${esc(dateLabel(x.event.date))}<br>${esc(matchText(x.match))}</small></div><span class="tw-profile-result">${resultLabel(x.match,w)}</span></article>`).join("")}
-function rivalries(list,w){const map=new Map();for(const x of list){const ns=namesOf(x.match);for(const n of ns){const other=findWrestler(n);if(!other||other.id===w.id)continue;const v=map.get(other.id)||{w:other,n:0,win:0,loss:0,draw:0};v.n++;const ownSide=sideIndex(x.match,w),otherSide=sideIndex(x.match,other),o=outcome(x.match,w);if(o==="win")v.win++;if(o==="loss")v.loss++;if(o==="draw")v.draw++;map.set(other.id,v)}}return [...map.values()].sort((a,b)=>b.n-a.n)}
-function peopleFor(w){return players.flatMap(p=>(p.wrestlers||[]).filter(a=>findWrestler(a.id)?.id===w.id).map(a=>({p,a}))).sort((a,b)=>(dateObj(b.a.from)?.getTime()||0)-(dateObj(a.a.from)?.getTime()||0))}
-function reignsFor(w,titles){return titles.flatMap(c=>(c.reigns||[]).filter(r=>r.champion&&findWrestler(r.champion)?.id===w.id).map(r=>({c,r}))).sort((a,b)=>(dateObj(b.r.startDate)?.getTime()||0)-(dateObj(a.r.startDate)?.getTime()||0))}
-function titleMatches(list){const map=new Map();for(const x of list){const title=x.match.championship||x.match.championshipName;if(!title)continue;const k=norm(title),v=map.get(k)||{name:title,matches:0,wins:0};v.matches++;if(x.match.scores&&outcome(x.match,{id:""})==="win")v.wins++;map.set(k,v)}return [...map.values()].sort((a,b)=>b.matches-a.matches)}
-function titlesHTML(list,reigns){const keys=new Map();for(const x of list){const n=x.match.championship||x.match.championshipName;if(n){const k=norm(n),v=keys.get(k)||{name:n,matches:0};v.matches++;keys.set(k,v)}}for(const x of reigns){const k=norm(x.c.name),v=keys.get(k)||{name:x.c.name,matches:0};v.reigns=(v.reigns||0)+1;keys.set(k,v)}if(!keys.size)return "";return [...keys.values()].sort((a,b)=>(b.reigns||0)-(a.reigns||0)||b.matches-a.matches).map(x=>`<article class="tw-profile-title-card"><div><strong>${esc(x.name)}</strong><small>${x.reigns||0} reinados registrados · ${x.matches} combates por el título</small></div><span class="tw-profile-title-count">${x.reigns||0}</span></article>`).join("")}
-function timelineHTML(w){const all=[...(w.timeline||[]).map(x=>({...x,label:x.name||"Etapa de presentación",kind:"ETAPA"})),...(w.alteregos||[]).filter(x=>x.name).map(x=>({...x,label:x.name,kind:"ALTER EGO"}))].sort((a,b)=>(dateObj(a.from)?.getTime()||0)-(dateObj(b.from)?.getTime()||0));return all.length?`<div class="tw-profile-timeline">${all.map(x=>`<article class="tw-profile-period"><strong>${esc(x.kind)} · ${esc(x.label)}</strong><small>${esc(period(x.from,x.to))}</small></article>`).join("")}</div>`:""}
-function render(w,list,titles){const own=list.filter(x=>belongs(x.match,w));const r=matchRecord(own,w);const people=peopleFor(w);const reigns=reignsFor(w,titles);const rivals=rivalries(own,w);const titleHTML=titlesHTML(own,reigns);const img=currentImage(w);const rivalHTML=rivals.length?rivals.map(x=>`<article class="tw-profile-item"><div class="tw-profile-item-title"><a href="superstar.html?id=${encodeURIComponent(x.w.id)}">${esc(x.w.name)}</a><b>${x.n} luchas</b></div><small>${x.win} victorias · ${x.loss} derrotas · ${x.draw} empates</small></article>`).join(""):"";const peopleHTML=people.length?people.map(({p,a})=>`<article class="tw-profile-item"><div class="tw-profile-item-title"><a href="persona.html?id=${encodeURIComponent(p.id)}">${esc(p.name)}</a><span>${esc(p.status||"")}</span></div><small>${esc(period(a.from,a.to))}</small></article>`).join(""):"";const reignHTML=reigns.length?reigns.map(({c,r})=>`<article class="tw-profile-period"><strong><a href="championships.html">${esc(c.name)}</a> · REINADO #${esc(r.reignNumber||"—")}</strong><small>${esc(period(r.startDate,r.endDate))} · ${esc(r.event||"Evento no indicado")}</small>${r.description?`<small>${esc(r.description)}</small>`:""}</article>`).join(""):"";const aliasesHTML=timelineHTML(w);root.innerHTML=`<div class="tw-profile-top"><a class="tw-profile-back" href="roster.html">← ROSTER</a><button class="tw-profile-theme" type="button" data-profile-theme-toggle>☼ TEMA</button></div><header class="tw-profile-hero"><img class="tw-profile-portrait" src="${esc(img)}" alt="${esc(w.name)}" onerror="this.src='images/renders/Vacante.webp'"><div><p class="tw-profile-kicker">TRIVIAS WRESTLING / SUPERSTAR PROFILE</p><h1 class="tw-profile-title">${esc(w.name)}</h1>${w.nickname?`<p class="tw-profile-nickname">${esc(w.nickname)}</p>`:""}<div class="tw-profile-meta"><span>${esc(w.brand||"MARCA NO INDICADA")}</span><span>${esc(w.stable||"SIN STABLE")}</span><span>ID ${esc(w.id)}</span></div><div class="tw-profile-actions"><a href="records.html?wrestler=${encodeURIComponent(w.id)}">VER RÉCORD ↗</a><a href="teams.html">EQUIPOS Y STABLES ↗</a></div></div></header>${statsHTML(r)}<nav class="tw-profile-nav">${[["overview","RESUMEN"],["identities","TRAYECTORIA"],["titles","CAMPEONATOS"],["players","JUGADORES"],["rivalries","RIVALIDADES"],["matches","COMBATES"]].map(([id,t])=>`<a href="#${id}">${t}</a>`).join("")}</nav>${section("overview","Resumen de carrera",`${own.length} APARICIONES`,`<div class="tw-profile-grid"><article class="tw-profile-item"><strong>${esc(w.finisher||"Sin registrar")}</strong><small>FINISHER</small></article><article class="tw-profile-item"><strong>${esc(w.stable||"Sin stable")}</strong><small>AGRUPACIÓN ACTUAL</small></article></div>`)}${section("identities","Trayectoria e identidades",`${(w.timeline||[]).length+(w.alteregos||[]).length} ETAPAS`,aliasesHTML)}${section("titles","Campeonatos y reinados",`${reigns.length} REINADOS`,`${titleHTML||'<p class="tw-profile-empty">No hay reinados completos vinculados a esta superestrella. Los combates por títulos sí se muestran cuando aparecen en los eventos.</p>'}${own.some(x=>x.match.championship)?`<h3>Participaciones en combates titulares</h3><div class="tw-profile-grid">${titleHTML||""}</div>`:""}`)}${section("players","Jugadores que lo manejaron",`${people.length} PERÍODOS`,`<div class="tw-profile-grid">${peopleHTML}</div>`)}${section("rivalries","Rivalidades y enfrentamientos",`${rivals.length} RIVALES`, `<div class="tw-profile-grid">${rivalHTML}</div>`)}${section("matches","Historial completo de combates",`${own.length} COMBATES`,matchHTML(own,w)||"")}`;document.title=`${w.name} | Trivias Wrestling`;const toggle=$("[data-profile-theme-toggle]");toggle.addEventListener("click",()=>{const next=document.documentElement.dataset.profileTheme==="dark"?"light":"dark";document.documentElement.dataset.profileTheme=next;try{localStorage.setItem("tw-profile-theme",next)}catch(e){}})}
-async function start(){try{buildAliases();const id=new URLSearchParams(location.search).get("id");if(!id)throw Error("Falta el ID. Abrí la ficha desde Roster o Alumni.");const w=wrestlers.find(x=>String(x.id)===String(id));if(!w)throw Error(`No existe la superestrella ${id}.`);const [list,titles]=await Promise.all([loadEvents(),loadTitles()]);render(w,list,titles);let theme="dark";try{theme=localStorage.getItem("tw-profile-theme")||"dark"}catch(e){}document.documentElement.dataset.profileTheme=theme}catch(e){root.innerHTML=`<div class="tw-profile-empty"><strong>No se pudo cargar la ficha</strong><br>${esc(e.message)}<br><a href="roster.html">VOLVER AL ROSTER</a></div>`}}
+const SOURCES = [
+  ["data/events/PLE.json", "PLE"],
+  ["data/events/lives.json", "LIVE"],
+  ["data/events/speciales.json", "SPECIAL"],
+  ["data/events/takeovers.json", "TAKEOVER"],
+  ["data/weekly/raw.json", "RAW"],
+  ["data/weekly/smackdown.json", "SMACKDOWN"],
+  ["data/weekly/nxt.json", "NXT"],
+  ["data/weekly/speed.json", "SPEED"],
+  ["data/weekly/AAA.json", "AAA"]
+];
+
+const CHAMPIONSHIP_FILES = ["undisputed-wwe.json"];
+const $ = (s, p = document) => p.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+}[c]));
+const norm = v => String(v ?? "").normalize("NFD")
+  .replace(/[\u0300-\u036f]/g, "")
+  .replace(/[^\p{L}\p{N}]+/gu, "")
+  .toLowerCase();
+
+const dateObj = value => {
+  const s = String(value ?? "");
+  let m = s.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+  if (m) return new Date(+m[3], +m[2] - 1, +m[1]);
+  m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null;
+};
+const dateLabel = value => {
+  const d = dateObj(value);
+  return d && !Number.isNaN(d.getTime())
+    ? new Intl.DateTimeFormat("es-AR", { day: "2-digit", month: "short", year: "numeric" }).format(d)
+    : value || "FECHA NO INDICADA";
+};
+const period = (from, to) => `${dateLabel(from)} — ${to ? dateLabel(to) : "ACTUALIDAD"}`;
+
+const aliases = new Map();
+
+function buildAliases() {
+  for (const w of wrestlers) {
+    for (const name of [
+      w.id, w.name,
+      ...(w.timeline || []).map(x => x.name),
+      ...(w.alteregos || []).map(x => x.name)
+    ].filter(Boolean)) aliases.set(norm(name), w);
+  }
+
+  const extra = {
+    "Daniel Bryan": "Bryan Danielson",
+    "Daniel Bryan": "Bryan Danielson",
+    "Rob Van Dam": "RVD",
+    "Kofi Kingston": "Kofi",
+    "Christian Cage": "Christian"
+  };
+
+  for (const [alias, canonical] of Object.entries(extra)) {
+    const found = wrestlers.find(w =>
+      norm(w.id) === norm(canonical) || norm(w.name) === norm(canonical)
+    );
+    if (found) aliases.set(norm(alias), found);
+  }
+}
+
+function findWrestler(value) {
+  return aliases.get(norm(value)) || null;
+}
+
+function records(data, source) {
+  if (Array.isArray(data)) {
+    return data.map((x, i) => ({ ...x, id: x.id || `${source}-${i + 1}` }));
+  }
+
+  const collection = data?.shows && typeof data.shows === "object"
+    ? data.shows
+    : data;
+
+  return Object.entries(collection || {})
+    .filter(([, value]) => value && typeof value === "object" && !Array.isArray(value))
+    .map(([id, value]) => ({ ...value, id: value.id || id }));
+}
+
+async function readJSON(path) {
+  const response = await fetch(path, { cache: "no-cache" });
+  if (!response.ok) throw new Error(`${path}: HTTP ${response.status}`);
+  return response.json();
+}
+
+async function loadEvents() {
+  const batches = await Promise.all(SOURCES.map(async ([path, source]) => {
+    try {
+      const data = await readJSON(path);
+      return records(data, source).map(event => ({
+        ...event,
+        source,
+        name: event.name || event.title || weeklyName(event.id, source),
+        date: event.date || "",
+        matches: Array.isArray(event.matches) ? event.matches : []
+      }));
+    } catch (error) {
+      console.warn(`[Superstar] No se pudo cargar ${path}`, error);
+      return [];
+    }
+  }));
+
+  return batches.flat().flatMap(event =>
+    event.matches.map((match, index) => ({ event, match, index }))
+  );
+}
+
+function weeklyName(id, source) {
+  const number = String(id || "").match(/(\d+)$/)?.[1];
+  return number ? `${source} #${number}` : source;
+}
+
+async function loadTitles() {
+  const results = await Promise.all(CHAMPIONSHIP_FILES.map(async file => {
+    try {
+      return await readJSON(`data/campeonatos/${file}`);
+    } catch (error) {
+      console.warn(`[Superstar] No se pudo cargar ${file}`, error);
+      return null;
+    }
+  }));
+
+  return results.filter(Boolean);
+}
+
+function participantName(item) {
+  return typeof item === "object"
+    ? item.name || item.wrestlerId || item.id || ""
+    : item;
+}
+
+function getSides(match) {
+  const keys = Object.keys(match || {})
+    .filter(key => /^side[A-H]$/i.test(key))
+    .sort();
+
+  if (keys.length) {
+    return keys.map(key => {
+      const values = Array.isArray(match[key]) ? match[key] : [match[key]];
+      return values.map(participantName).filter(Boolean);
+    });
+  }
+
+  if (Array.isArray(match?.participants)) {
+    return match.participants.map(item => [participantName(item)]).filter(side => side[0]);
+  }
+
+  return [];
+}
+
+function namesOf(match) {
+  return [...new Set(getSides(match).flat().map(String).filter(Boolean))];
+}
+
+function belongs(match, wrestler) {
+  return namesOf(match).some(name => findWrestler(name)?.id === wrestler.id);
+}
+
+function sideIndex(match, wrestler) {
+  return getSides(match).findIndex(side =>
+    side.some(name => findWrestler(name)?.id === wrestler.id)
+  );
+}
+
+function outcome(match, wrestler) {
+  if (!belongs(match, wrestler)) return "none";
+
+  const winner = match.winner;
+  if (winner) {
+    return findWrestler(winner)?.id === wrestler.id ||
+      norm(winner) === norm(wrestler.id) ? "win" : "loss";
+  }
+
+  const sides = getSides(match);
+  const index = sideIndex(match, wrestler);
+  const scores = Array.isArray(match.scores) ? match.scores.map(Number) : [];
+
+  if (Array.isArray(match.participants)) {
+    const participant = match.participants.find(item =>
+      findWrestler(participantName(item))?.id === wrestler.id
+    );
+
+    if (participant && participant.score !== undefined && participant.score !== null) {
+      const values = match.participants
+        .map(item => Number(item.score))
+        .filter(Number.isFinite);
+      const mine = Number(participant.score);
+      const max = Math.max(...values);
+      return mine === max
+        ? values.filter(value => value === max).length > 1 ? "draw" : "win"
+        : "loss";
+    }
+  }
+
+  if (index >= 0 && scores.length >= sides.length && scores.length > 0) {
+    const mine = scores[index];
+    const max = Math.max(...scores);
+    return mine === max
+      ? scores.filter(value => value === max).length > 1 ? "draw" : "win"
+      : "loss";
+  }
+
+  return "unknown";
+}
+
+function matchRecord(list, wrestler) {
+  const result = { wins: 0, losses: 0, draws: 0, appearances: list.length };
+
+  for (const item of list) {
+    const value = outcome(item.match, wrestler);
+    if (value === "win") result.wins++;
+    if (value === "loss") result.losses++;
+    if (value === "draw") result.draws++;
+  }
+
+  const decided = result.wins + result.losses + result.draws;
+  result.rate = decided ? Math.round(result.wins / decided * 100) : 0;
+  return result;
+}
+
+function currentImage(wrestler) {
+  const now = new Date();
+  const active = item => {
+    const from = dateObj(item.from);
+    const to = dateObj(item.to);
+    return (!from || from <= now) && (!to || to >= now);
+  };
+
+  const stages = [
+    ...(wrestler.timeline || []),
+    ...(wrestler.alteregos || [])
+  ];
+
+  return stages.find(item => item.image && active(item))?.image ||
+    [...stages].reverse().find(item => item.image)?.image ||
+    "images/renders/Vacante.webp";
+}
+
+function peopleFor(wrestler) {
+  return players.flatMap(person =>
+    (person.wrestlers || [])
+      .filter(item => findWrestler(item.id)?.id === wrestler.id)
+      .map(item => ({ person, assignment: item }))
+  ).sort((a, b) =>
+    (dateObj(b.assignment.from)?.getTime() || 0) -
+    (dateObj(a.assignment.from)?.getTime() || 0)
+  );
+}
+
+function reignsFor(wrestler, titles) {
+  return titles.flatMap(championship =>
+    (championship.reigns || [])
+      .filter(reign =>
+        reign.champion && findWrestler(reign.champion)?.id === wrestler.id
+      )
+      .map(reign => ({ championship, reign }))
+  ).sort((a, b) =>
+    (dateObj(b.reign.startDate)?.getTime() || 0) -
+    (dateObj(a.reign.startDate)?.getTime() || 0)
+  );
+}
+
+function rivalsFor(list, wrestler) {
+  const map = new Map();
+
+  for (const item of list) {
+    const result = outcome(item.match, wrestler);
+
+    for (const name of namesOf(item.match)) {
+      const rival = findWrestler(name);
+      if (!rival || rival.id === wrestler.id) continue;
+
+      const entry = map.get(rival.id) || {
+        wrestler: rival, matches: 0, wins: 0, losses: 0, draws: 0
+      };
+
+      entry.matches++;
+      if (result === "win") entry.wins++;
+      if (result === "loss") entry.losses++;
+      if (result === "draw") entry.draws++;
+      map.set(rival.id, entry);
+    }
+  }
+
+  return [...map.values()].sort((a, b) => b.matches - a.matches);
+}
+
+function titleSummary(list, reigns) {
+  const map = new Map();
+
+  for (const item of list) {
+    const name = item.match.championship || item.match.championshipName;
+    if (!name) continue;
+    const key = norm(name);
+    const entry = map.get(key) || { name, matches: 0, reigns: 0 };
+    entry.matches++;
+    map.set(key, entry);
+  }
+
+  for (const item of reigns) {
+    const name = item.championship.name;
+    const key = norm(name);
+    const entry = map.get(key) || { name, matches: 0, reigns: 0 };
+    entry.reigns++;
+    map.set(key, entry);
+  }
+
+  return [...map.values()].sort((a, b) =>
+    b.reigns - a.reigns || b.matches - a.matches
+  );
+}
+
+function section(id, title, meta, content) {
+  return `<section class="tw-profile-section" id="${id}">
+    <header class="tw-profile-heading"><h2>${title}</h2><span>${esc(meta || "")}</span></header>
+    ${content || '<p class="tw-profile-empty">Todavía no hay información cargada.</p>'}
+  </section>`;
+}
+
+function statsHTML(record) {
+  const items = [
+    ["VICTORIAS", record.wins],
+    ["DERROTAS", record.losses],
+    ["EMPATES", record.draws],
+    ["COMBATES", record.appearances],
+    ["WIN RATE", `${record.rate}%`]
+  ];
+
+  return `<div class="tw-profile-stats">${items.map(([label, value]) =>
+    `<article class="tw-profile-stat"><strong>${value}</strong><span>${label}</span></article>`
+  ).join("")}</div>`;
+}
+
+function timelineHTML(wrestler) {
+  const items = [
+    ...(wrestler.timeline || []).map(item => ({ ...item, label: item.name || "Etapa de presentación", kind: "ETAPA" })),
+    ...(wrestler.alteregos || []).filter(item => item.name).map(item => ({ ...item, label: item.name, kind: "ALTER EGO" }))
+  ].sort((a, b) =>
+    (dateObj(a.from)?.getTime() || 0) - (dateObj(b.from)?.getTime() || 0)
+  );
+
+  return items.length ? `<div class="tw-profile-timeline">${items.map(item =>
+    `<article class="tw-profile-period"><strong>${esc(item.kind)} · ${esc(item.label)}</strong><small>${esc(period(item.from, item.to))}</small></article>`
+  ).join("")}</div>` : "";
+}
+
+function matchesHTML(list, wrestler) {
+  return list.slice().sort((a, b) =>
+    (dateObj(b.event.date)?.getTime() || 0) -
+    (dateObj(a.event.date)?.getTime() || 0)
+  ).map(item => {
+    const match = item.match;
+    const names = namesOf(match).map(name => findWrestler(name)?.name || name);
+    const result = outcome(match, wrestler);
+    const label = {
+      win: "VICTORIA", loss: "DERROTA", draw: "EMPATE",
+      unknown: "SIN RESULTADO"
+    }[result] || "COMBATE";
+
+    return `<article class="tw-profile-match">
+      <div>
+        <strong>${esc(match.championship ? `${match.championship} · ` : "")}${esc(match.match || match.stipulation || match.type || "COMBATE")}</strong>
+        <small>${esc(item.event.name || item.event.id)} · ${esc(dateLabel(item.event.date))}<br>${esc(names.join(" · "))}</small>
+      </div>
+      <span class="tw-profile-result">${label}</span>
+    </article>`;
+  }).join("");
+}
+
+function render(wrestler, allMatches, titles) {
+  const own = allMatches.filter(item => belongs(item.match, wrestler));
+  const record = matchRecord(own, wrestler);
+  const people = peopleFor(wrestler);
+  const reigns = reignsFor(wrestler, titles);
+  const rivals = rivalsFor(own, wrestler);
+  const titleStats = titleSummary(own, reigns);
+
+  const peopleHTML = people.map(({ person, assignment }) =>
+    `<article class="tw-profile-item">
+      <div class="tw-profile-item-title"><a href="persona.html?id=${encodeURIComponent(person.id)}">${esc(person.name)}</a><b>${esc(person.status || "")}</b></div>
+      <small>${esc(period(assignment.from, assignment.to))}</small>
+    </article>`
+  ).join("");
+
+  const rivalHTML = rivals.map(item =>
+    `<article class="tw-profile-item">
+      <div class="tw-profile-item-title"><a href="superstar.html?id=${encodeURIComponent(item.wrestler.id)}">${esc(item.wrestler.name)}</a><b>${item.matches} combates</b></div>
+      <small>${item.wins} victorias · ${item.losses} derrotas · ${item.draws} empates</small>
+    </article>`
+  ).join("");
+
+  const reignHTML = reigns.map(({ championship, reign }) =>
+    `<article class="tw-profile-period">
+      <strong><a href="championships.html">${esc(championship.name)}</a> · REINADO #${esc(reign.reignNumber || "—")}</strong>
+      <small>${esc(period(reign.startDate, reign.endDate))} · ${esc(reign.event || "Evento no indicado")}</small>
+      ${reign.description ? `<small>${esc(reign.description)}</small>` : ""}
+    </article>`
+  ).join("");
+
+  const titleHTML = titleStats.map(item =>
+    `<article class="tw-profile-title-card">
+      <div><strong>${esc(item.name)}</strong><small>${item.reigns} reinados registrados · ${item.matches} combates titulares</small></div>
+      <span class="tw-profile-title-count">${item.reigns}</span>
+    </article>`
+  ).join("");
+
+  const image = currentImage(wrestler);
+  const identityCount = (wrestler.timeline || []).length + (wrestler.alteregos || []).length;
+
+  root.innerHTML = `
+    <div class="tw-profile-top">
+      <a class="tw-profile-back" href="roster.html">← ROSTER</a>
+      <button class="tw-profile-theme" type="button" data-profile-theme-toggle>☼ TEMA</button>
+    </div>
+
+    <header class="tw-profile-hero">
+      <img class="tw-profile-portrait" src="${esc(image)}" alt="${esc(wrestler.name)}">
+      <div>
+        <p class="tw-profile-kicker">TRIVIAS WRESTLING / SUPERSTAR PROFILE</p>
+        <h1 class="tw-profile-title">${esc(wrestler.name)}</h1>
+        ${wrestler.nickname ? `<p class="tw-profile-nickname">${esc(wrestler.nickname)}</p>` : ""}
+        <div class="tw-profile-meta">
+          <span>${esc(wrestler.brand || "MARCA NO INDICADA")}</span>
+          <span>${esc(wrestler.stable || "SIN STABLE")}</span>
+          <span>ID ${esc(wrestler.id)}</span>
+        </div>
+        <div class="tw-profile-actions">
+          <a href="records.html?wrestler=${encodeURIComponent(wrestler.id)}">VER RÉCORD ↗</a>
+          <a href="teams.html">EQUIPOS Y STABLES ↗</a>
+        </div>
+      </div>
+    </header>
+
+    ${statsHTML(record)}
+
+    <nav class="tw-profile-nav">
+      ${[["overview","RESUMEN"],["identities","TRAYECTORIA"],["titles","CAMPEONATOS"],["players","JUGADORES"],["rivalries","RIVALIDADES"],["matches","COMBATES"]]
+        .map(([id, label]) => `<a href="#${id}">${label}</a>`).join("")}
+    </nav>
+
+    ${section("overview", "Resumen de carrera", `${own.length} APARICIONES`,
+      `<div class="tw-profile-grid">
+        <article class="tw-profile-item"><strong>${esc(wrestler.finisher || "Sin registrar")}</strong><small>FINISHER</small></article>
+        <article class="tw-profile-item"><strong>${esc(wrestler.stable || "Sin stable")}</strong><small>AGRUPACIÓN ACTUAL</small></article>
+      </div>`)}
+
+    ${section("identities", "Trayectoria e identidades", `${identityCount} ETAPAS`, timelineHTML(wrestler))}
+
+    ${section("titles", "Campeonatos y reinados", `${reigns.length} REINADOS`,
+      `${reignHTML || '<p class="tw-profile-empty">No hay reinados completos vinculados a esta superestrella.</p>'}
+      ${titleHTML ? `<h3>Participaciones en combates titulares</h3><div class="tw-profile-grid">${titleHTML}</div>` : ""}`)}
+
+    ${section("players", "Jugadores que lo manejaron", `${people.length} PERÍODOS`,
+      `<div class="tw-profile-grid">${peopleHTML}</div>`)}
+
+    ${section("rivalries", "Rivalidades y enfrentamientos", `${rivals.length} RIVALES`,
+      `<div class="tw-profile-grid">${rivalHTML}</div>`)}
+
+    ${section("matches", "Historial completo de combates", `${own.length} COMBATES`,
+      matchesHTML(own, wrestler))}
+  `;
+
+  const portrait = $(".tw-profile-portrait");
+  portrait?.addEventListener("error", () => {
+    portrait.src = "images/renders/Vacante.webp";
+  }, { once: true });
+
+  $("[data-profile-theme-toggle]")?.addEventListener("click", () => {
+    const next = document.documentElement.dataset.profileTheme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.profileTheme = next;
+    try { localStorage.setItem("tw-profile-theme", next); } catch {}
+  });
+
+  document.title = `${wrestler.name} | Trivias Wrestling`;
+}
+
+async function start() {
+  try {
+    buildAliases();
+
+    const id = new URLSearchParams(location.search).get("id");
+    if (!id) throw new Error("Falta el ID. Abrí la ficha desde Roster o Alumni.");
+
+    const wrestler = wrestlers.find(item => String(item.id) === String(id));
+    if (!wrestler) throw new Error(`No existe la superestrella ${id}.`);
+
+    const [matches, titles] = await Promise.all([loadEvents(), loadTitles()]);
+    render(wrestler, matches, titles);
+
+    let theme = "dark";
+    try { theme = localStorage.getItem("tw-profile-theme") || "dark"; } catch {}
+    document.documentElement.dataset.profileTheme = theme;
+  } catch (error) {
+    root.innerHTML = `<div class="tw-profile-empty">
+      <strong>No se pudo cargar la ficha</strong><br>
+      ${esc(error.message)}<br><a href="roster.html">VOLVER AL ROSTER</a>
+    </div>`;
+  }
+}
+
 start();
