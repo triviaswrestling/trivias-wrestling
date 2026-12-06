@@ -209,6 +209,42 @@ searchPanel.setAttribute("aria-hidden","true");
 window.scrollTo(0,0);
 }
 
+function openRequestedEvent(){
+  const params=new URLSearchParams(location.search);
+  const id=params.get("event");
+  const source=params.get("source");
+  const matchIndex=Number(params.get("match"));
+
+  if(!id)return;
+
+  const event=events.find(e=>
+    e.id===id&&(!source||e.source===source)
+  );
+
+  if(!event)return;
+
+  category=event.category;
+  populateFilters();
+  renderResults();
+  openEvent(event);
+
+  if(params.has("match")){
+    requestAnimationFrame(()=>{
+      const cards=detail.querySelectorAll(".tw-match-card");
+      const target=cards[matchIndex];
+
+      if(target){
+        target.scrollIntoView({
+          behavior:"smooth",
+          block:"center",
+          inline:"center"
+        });
+
+        target.classList.add("is-requested");
+      }
+    });
+  }
+}
 function applyTheme(theme){
 currentTheme=theme==="light"?"light":"dark";
 document.documentElement.dataset.eventsTheme=currentTheme;
@@ -247,7 +283,9 @@ try{applyTheme(localStorage.getItem("tw-events-theme")||"dark");}
 catch(_){applyTheme("dark");}
 
 results.innerHTML='<div class="tw-no-results">CARGANDO ARCHIVO...</div>';
+
 loadEvents().then(()=>{
-console.info(`[Events] ${events.length} eventos cargados.`);
-renderResults();
+  console.info(`[Events] ${events.length} eventos cargados.`);
+  renderResults();
+  openRequestedEvent();
 });
