@@ -1,47 +1,43 @@
 
-/* =========================================================================
+/* ==========================================================
    TRIVIAS WRESTLING — RECORDS ARCHIVE
-   Identidad visual basada en Teams: carbón, acero, plata y oro discreto.
-   ========================================================================= */
+   MASTER DESIGN: TEAMS
+   CHARCOAL / STEEL / SILVER / GOLD
+========================================================== */
 
 body[data-page="records"] {
-  --records-bg: #090909;
-  --records-panel: #111;
-  --records-panel-2: #171717;
-  --records-text: #f2f2f2;
-  --records-muted: #999;
-  --records-line: #393939;
-  --records-line-strong: #666;
-  --records-silver: #d8d8d8;
-  --records-card-bg: #d8d8d8;
-  --records-card-footer: #e2e2e2;
-  --records-card-ink: #111;
-  --records-gold: #e5c66f;
-  --records-control: #151515;
-  --records-control-text: #eee;
-  background: var(--records-bg);
-  color: var(--records-text);
-  font-family: Inter, Arial, sans-serif;
-  transition: background-color .2s ease, color .2s ease;
+  --r-bg: #090909;
+  --r-panel: #111;
+  --r-panel-2: #191919;
+  --r-text: #f4f4f4;
+  --r-muted: #aaa;
+  --r-line: #414141;
+  --r-strong: #777;
+  --r-gold: #e5c66f;
+  --r-silver: #d9d9d9;
+  --r-card: #d9d9d9;
+  --r-card-text: #111;
+  background: var(--r-bg);
+  color: var(--r-text);
+  font-family: Inter, sans-serif;
+  -webkit-tap-highlight-color: transparent;
 }
 
 html[data-records-theme="light"] body[data-page="records"],
 body[data-records-theme="light"][data-page="records"] {
-  --records-bg: #f2f2f2;
-  --records-panel: #fff;
-  --records-panel-2: #e8e8e8;
-  --records-text: #171717;
-  --records-muted: #666;
-  --records-line: #ccc;
-  --records-line-strong: #999;
-  --records-control: #fff;
-  --records-control-text: #171717;
+  --r-bg: #ededed;
+  --r-panel: #fff;
+  --r-panel-2: #e5e5e5;
+  --r-text: #171717;
+  --r-muted: #606060;
+  --r-line: #ccc;
+  --r-strong: #999;
   color-scheme: light;
 }
 
 body[data-page="records"] .site-main {
-  width: min(calc(100% - 56px), 1180px);
-  padding: 30px 0 76px;
+  width: min(calc(100% - 48px), 1240px);
+  padding: 32px 0 80px;
 }
 
 .tw-records,
@@ -49,42 +45,46 @@ body[data-page="records"] .site-main {
   box-sizing: border-box;
 }
 
-body[data-page="records"] {
-  -webkit-tap-highlight-color: transparent;
-  touch-action: pan-x pan-y;
-}
-
 .tw-records button,
 .tw-records input,
 .tw-records select {
-  font-family: Inter, Arial, sans-serif;
+  font: inherit;
+}
+
+.tw-records button,
+.tw-records a {
+  -webkit-tap-highlight-color: transparent;
 }
 
 .tw-records button:focus-visible,
 .tw-records a:focus-visible,
 .tw-records input:focus-visible,
 .tw-records select:focus-visible {
-  outline: 2px solid var(--records-gold);
+  outline: 3px solid var(--r-gold);
   outline-offset: 3px;
 }
 
-/* =========================================================================
-   01. HERO
-   ========================================================================= */
+/* ==========================================================
+   HERO
+========================================================== */
 
 .tw-records-hero {
   position: relative;
   isolation: isolate;
-  min-height: 360px;
+  min-height: 390px;
   overflow: hidden;
-  margin-bottom: 45px;
-  padding: 23px 28px 27px;
-  border: 1px solid var(--records-line-strong);
+  margin-bottom: 55px;
+  padding: 26px 30px 30px;
+  border: 1px solid var(--r-strong);
   background:
-    linear-gradient(115deg, rgba(255,255,255,.045), transparent 48%),
-    repeating-linear-gradient(135deg, transparent 0 38px, rgba(255,255,255,.018) 39px 40px, transparent 41px 78px),
-    #0d0d0d;
-  color: #f4f4f4;
+    repeating-linear-gradient(
+      135deg,
+      transparent 0 38px,
+      rgba(255,255,255,.025) 39px 40px,
+      transparent 41px 78px
+    ),
+    linear-gradient(120deg,#191919,#090909 70%);
+  color: #fff;
 }
 
 .tw-records-hero::before {
@@ -92,39 +92,38 @@ body[data-page="records"] {
   z-index: -1;
   top: 0;
   right: 0;
-  width: 38%;
+  width: 35%;
   height: 100%;
   content: "";
-  border-left: 1px solid rgba(255,255,255,.07);
-  background: linear-gradient(135deg, transparent, rgba(255,255,255,.035));
+  border-left: 1px solid #333;
+  background: linear-gradient(140deg,transparent,#ffffff0c);
   transform: skewX(-15deg) translateX(25%);
 }
 
 .tw-records-hero__top {
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
   gap: 15px;
-  padding-bottom: 17px;
+  padding-bottom: 18px;
   border-bottom: 1px solid #383838;
 }
 
 .tw-records-brand {
   display: flex;
   align-items: center;
-  gap: 11px;
+  gap: 13px;
 }
 
 .tw-records-brand__symbol {
   display: grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
+  width: 48px;
+  height: 48px;
   border: 1px solid #999;
-  background: linear-gradient(145deg, #333, #111);
-  color: var(--records-gold);
-  font: 900 16px "Barlow Condensed", Impact, sans-serif;
-  letter-spacing: .5px;
+  background: linear-gradient(145deg,#444,#111);
+  color: var(--r-gold);
+  font: 900 19px "Barlow Condensed";
 }
 
 .tw-records-brand__name,
@@ -133,94 +132,93 @@ body[data-page="records"] {
 }
 
 .tw-records-brand__name {
-  color: #f5f5f5;
-  font: 900 13px "Barlow Condensed", Impact, sans-serif;
-  letter-spacing: 1.1px;
+  font: 900 17px "Barlow Condensed";
+  letter-spacing: 1.4px;
 }
 
 .tw-records-brand__edition {
   margin-top: 4px;
-  color: #999;
-  font: 800 8px Inter, sans-serif;
+  color: #aaa;
+  font-size: 10px;
+  font-weight: 800;
   letter-spacing: 1.6px;
 }
 
 .tw-records-theme {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-width: 105px;
-  min-height: 37px;
-  padding: 0 11px;
-  border: 1px solid #666;
-  border-radius: 0;
-  background: #171717;
-  color: #eee;
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: .8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid #777;
+  background: #191919;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 1px;
   cursor: pointer;
 }
 
 .tw-records-theme:hover {
-  border-color: var(--records-gold);
+  border-color: var(--r-gold);
+  color: var(--r-gold);
 }
 
 .tw-records-theme [data-records-theme-icon] {
-  font-size: 17px;
+  margin-right: 7px;
+  font-size: 19px;
 }
 
 .tw-records-hero__content {
   position: relative;
   z-index: 2;
-  max-width: 690px;
-  padding-top: 43px;
+  max-width: 750px;
+  padding-top: 48px;
 }
 
 .tw-records-kicker {
   display: flex;
   align-items: center;
-  gap: 9px;
-  margin: 0 0 13px;
-  color: #aaa;
-  font-size: 9px;
-  font-weight: 800;
+  gap: 12px;
+  margin: 0 0 18px;
+  color: #bbb;
+  font-size: 12px;
+  font-weight: 900;
   letter-spacing: 2px;
 }
 
 .tw-records-kicker span {
-  width: 23px;
-  height: 2px;
-  background: var(--records-gold);
+  width: 30px;
+  height: 3px;
+  background: var(--r-gold);
 }
 
 .tw-records-hero h1 {
   margin: 0;
-  color: #f5f5f5;
-  font: 900 clamp(65px, 10vw, 112px)/.77 "Barlow Condensed", Impact, sans-serif;
+  font: 900 clamp(76px,10vw,124px)/.76 "Barlow Condensed";
   letter-spacing: -2px;
+  color: #fff;
 }
 
 .tw-records-hero h1 span {
   display: block;
-  margin-top: 9px;
-  color: #bcbcbc;
+  margin-top: 12px;
+  color: #bdbdbd;
   font-style: italic;
 }
 
 .tw-records-description {
-  max-width: 510px;
-  margin: 23px 0 0;
-  color: #ddd;
-  font: 800 10px/1.6 Inter, sans-serif;
-  letter-spacing: 1px;
+  max-width: 570px;
+  margin-top: 27px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1.5;
+  letter-spacing: .7px;
 }
 
 .tw-records-description span {
   display: block;
-  margin-top: 4px;
-  color: #999;
+  margin-top: 6px;
+  color: #aaa;
+  font-size: 13px;
   font-weight: 500;
   letter-spacing: .2px;
 }
@@ -228,33 +226,33 @@ body[data-page="records"] {
 .tw-records-hero__footer {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-top: 28px;
-  color: #999;
-  font-size: 8px;
-  font-weight: 800;
-  letter-spacing: 1.3px;
+  gap: 14px;
+  margin-top: 30px;
+  color: #aaa;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.4px;
 }
 
 .tw-records-hero__line {
-  width: 55px;
+  width: 65px;
   height: 1px;
-  background: #777;
+  background: #888;
 }
 
 .tw-records-hero__decoration {
   position: absolute;
   z-index: 0;
-  top: 48px;
-  right: 25px;
+  top: 55px;
+  right: 30px;
   display: grid;
   place-items: center;
-  width: 270px;
-  height: 270px;
-  border: 1px solid rgba(255,255,255,.075);
+  width: 280px;
+  height: 280px;
+  border: 1px solid #ffffff15;
   border-radius: 50%;
-  color: rgba(255,255,255,.035);
-  font: 900 150px/.8 "Barlow Condensed", Impact, sans-serif;
+  color: #ffffff0b;
+  font: 900 150px "Barlow Condensed";
 }
 
 .tw-records-hero__decoration::before,
@@ -262,7 +260,7 @@ body[data-page="records"] {
   position: absolute;
   inset: 18px;
   content: "";
-  border: 1px solid rgba(255,255,255,.055);
+  border: 1px solid #ffffff12;
   border-radius: 50%;
 }
 
@@ -270,133 +268,115 @@ body[data-page="records"] {
   inset: 38px;
 }
 
-/* =========================================================================
-   02. TÍTULOS DE SECCIÓN
-   ========================================================================= */
+/* ==========================================================
+   SECTION HEADINGS
+========================================================== */
 
 .tw-records-section-heading {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 18px;
-  margin: 0 0 19px;
+  gap: 15px;
+  margin-bottom: 22px;
 }
 
 .tw-records-section-heading p {
-  margin: 0 0 5px;
-  color: var(--records-muted);
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 1.7px;
+  margin: 0 0 7px;
+  color: var(--r-muted);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 2px;
 }
 
 .tw-records-section-heading h2 {
   margin: 0;
-  color: var(--records-text);
-  font: 900 clamp(25px, 3.5vw, 34px)/.95 "Barlow Condensed", Impact, sans-serif;
+  color: var(--r-text);
+  font: 900 clamp(30px,4vw,42px)/.95 "Barlow Condensed";
   text-transform: uppercase;
 }
 
 .tw-records-index {
-  color: var(--records-muted);
-  font: 800 9px Inter, sans-serif;
-  letter-spacing: 1px;
+  color: var(--r-muted);
+  font-size: 11px;
+  font-weight: 900;
   white-space: nowrap;
 }
 
-/* =========================================================================
-   03. OVERVIEW
-   ========================================================================= */
+/* ==========================================================
+   OVERVIEW
+========================================================== */
 
 .tw-records-overview {
-  margin-bottom: 46px;
-}
-
-.tw-records-live {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  color: var(--records-muted);
-  font: 800 8px Inter, sans-serif;
-  letter-spacing: 1px;
-}
-
-.tw-records-live i {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #a9a9a9;
-  box-shadow: 0 0 8px rgba(220,220,220,.35);
+  margin-bottom: 58px;
 }
 
 .tw-records-overview-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 13px;
 }
 
 .tw-records-overview-card {
   position: relative;
   display: flex;
   flex-direction: column;
-  min-height: 125px;
-  padding: 14px 15px;
+  min-height: 155px;
   overflow: hidden;
-  border: 1px solid var(--records-line);
-  background: var(--records-panel);
+  padding: 19px;
+  border: 1px solid var(--r-line);
+  background: var(--r-panel);
 }
 
 .tw-records-overview-card::after {
   position: absolute;
-  right: -13px;
-  bottom: -29px;
-  width: 75px;
-  height: 75px;
+  right: -24px;
+  bottom: -35px;
+  width: 95px;
+  height: 95px;
   content: "";
-  border: 1px solid var(--records-line);
+  border: 1px solid var(--r-line);
   transform: rotate(45deg);
 }
 
 .tw-records-overview-card__icon {
-  color: var(--records-gold);
-  font-size: 18px;
-  line-height: 1;
+  color: var(--r-gold);
+  font-size: 27px;
 }
 
 .tw-records-overview-card__label {
-  margin-top: 12px;
-  color: var(--records-muted);
-  font-size: 8px;
-  font-weight: 800;
-  letter-spacing: 1.2px;
+  margin-top: 15px;
+  color: var(--r-muted);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
 }
 
 .tw-records-overview-card strong {
-  margin-top: 3px;
-  color: var(--records-text);
-  font: 900 31px/.95 "Barlow Condensed", Impact, sans-serif;
+  margin-top: 4px;
+  color: var(--r-text);
+  font: 900 42px/.95 "Barlow Condensed";
 }
 
 .tw-records-overview-card small {
-  margin-top: 6px;
-  color: var(--records-muted);
-  font-size: 8px;
-  font-weight: 700;
-  letter-spacing: .65px;
+  margin-top: 8px;
+  color: var(--r-muted);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .8px;
 }
 
-/* =========================================================================
-   04. CATEGORÍAS
-   ========================================================================= */
+/* ==========================================================
+   CATEGORY CARDS — TEAMS STYLE
+========================================================== */
 
 .tw-records-categories {
-  margin-bottom: 47px;
+  margin-bottom: 60px;
 }
 
 .tw-records-category-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 16px;
 }
 
 .tw-records-category {
@@ -404,372 +384,359 @@ body[data-page="records"] {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  min-height: 210px;
-  padding: 17px;
+  min-height: 260px;
   overflow: hidden;
-  border: 1px solid var(--records-line-strong);
+  padding: 21px;
+  border: 1px solid var(--r-strong);
   border-radius: 0;
   background:
-    linear-gradient(145deg, rgba(255,255,255,.045), transparent 65%),
-    var(--records-panel);
-  color: var(--records-text);
+    linear-gradient(145deg,#ffffff0b,transparent 70%),
+    var(--r-panel);
+  color: var(--r-text);
   text-align: left;
   cursor: pointer;
-  transition: border-color .18s ease, background .18s ease, transform .18s ease;
+  transition: .2s ease;
 }
 
 .tw-records-category:hover {
-  border-color: #aaa;
-  transform: translateY(-2px);
+  border-color: #ccc;
+  transform: translateY(-3px);
 }
 
 .tw-records-category.is-active {
-  border-color: var(--records-gold);
+  border-color: var(--r-gold);
   background:
-    linear-gradient(145deg, rgba(229,198,111,.09), transparent 65%),
-    var(--records-panel);
+    linear-gradient(145deg,#e5c66f19,transparent 75%),
+    var(--r-panel);
 }
 
 .tw-records-category__number {
-  color: var(--records-muted);
-  font: 800 9px Inter, sans-serif;
-  letter-spacing: 1px;
+  color: var(--r-muted);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
 }
 
 .tw-records-category__icon {
-  margin-top: 12px;
-  color: var(--records-gold);
-  font-size: 25px;
-  line-height: 1;
+  margin-top: 18px;
+  color: var(--r-gold);
+  font-size: 34px;
 }
 
 .tw-records-category__copy {
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  margin-top: 10px;
+  gap: 5px;
+  margin-top: 13px;
 }
 
 .tw-records-category__copy strong {
-  color: var(--records-text);
-  font: 900 25px/.9 "Barlow Condensed", Impact, sans-serif;
+  font: 900 34px/.9 "Barlow Condensed";
+  color: var(--r-text);
 }
 
 .tw-records-category__copy small {
-  color: var(--records-muted);
-  font-size: 8px;
-  font-weight: 800;
-  letter-spacing: 1px;
+  color: var(--r-muted);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1.4px;
 }
 
 .tw-records-category__description {
-  max-width: 250px;
-  margin-top: 12px;
-  color: var(--records-muted);
-  font-size: 10px;
-  line-height: 1.5;
+  max-width: 280px;
+  margin-top: 15px;
+  color: var(--r-muted);
+  font-size: 12px;
+  line-height: 1.6;
 }
 
 .tw-records-category__count {
   margin-top: auto;
-  padding-top: 15px;
-  color: var(--records-text);
-  font-size: 8px;
-  font-weight: 800;
-  letter-spacing: .9px;
+  padding-top: 17px;
+  color: var(--r-text);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1px;
 }
 
 .tw-records-category__arrow {
   position: absolute;
-  right: 14px;
-  bottom: 13px;
+  right: 17px;
+  bottom: 17px;
   display: grid;
   place-items: center;
-  width: 31px;
-  height: 31px;
-  border: 1px solid var(--records-line-strong);
-  background: var(--records-panel-2);
-  color: var(--records-gold);
-  font: 500 19px Arial, sans-serif;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--r-strong);
+  background: var(--r-panel-2);
+  color: var(--r-gold);
+  font-size: 25px;
 }
 
 .tw-records-category.is-active .tw-records-category__arrow {
-  border-color: var(--records-gold);
+  border-color: var(--r-gold);
 }
 
-/* =========================================================================
-   05. DIRECTORY Y FILTROS
-   ========================================================================= */
+/* ==========================================================
+   DIRECTORY
+========================================================== */
 
 .tw-records-directory {
-  margin-bottom: 32px;
-  padding: 22px 0 0;
-  border-top: 1px solid var(--records-line);
+  margin-bottom: 35px;
+  padding-top: 28px;
+  border-top: 1px solid var(--r-line);
 }
 
 .tw-records-directory__heading {
   display: flex;
-  align-items: flex-end;
   justify-content: space-between;
+  align-items: flex-end;
   gap: 15px;
-  margin-bottom: 18px;
+  margin-bottom: 24px;
 }
 
 .tw-records-directory__heading p {
-  margin: 0 0 5px;
-  color: var(--records-muted);
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 1.6px;
+  margin: 0 0 7px;
+  color: var(--r-muted);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1.8px;
 }
 
 .tw-records-directory__heading h2 {
   margin: 0;
-  color: var(--records-text);
-  font: 900 clamp(29px, 4.5vw, 43px)/.9 "Barlow Condensed", Impact, sans-serif;
-  text-transform: uppercase;
+  color: var(--r-text);
+  font: 900 clamp(34px,5vw,49px)/.9 "Barlow Condensed";
 }
 
-.tw-records-directory__heading > div > span,
-.tw-records-directory__heading [data-directory-description] {
+.tw-records-directory__heading > div > span {
   display: block;
-  margin-top: 7px;
-  color: var(--records-muted);
-  font-size: 10px;
-  line-height: 1.45;
+  margin-top: 9px;
+  color: var(--r-muted);
+  font-size: 12px;
 }
 
 .tw-records-directory__counter {
-  color: var(--records-gold);
-  font: 900 32px/.9 "Barlow Condensed", Impact, sans-serif;
+  color: var(--r-gold);
+  font: 900 42px "Barlow Condensed";
 }
+
+/* SEARCH */
 
 .tw-records-search {
   display: flex;
   align-items: center;
-  gap: 10px;
-  min-height: 47px;
-  margin-bottom: 12px;
-  padding: 0 13px;
-  border: 1px solid var(--records-line-strong);
-  background: var(--records-control);
-  color: var(--records-muted);
+  gap: 14px;
+  min-height: 62px;
+  margin-bottom: 16px;
+  padding: 0 18px;
+  border: 1px solid var(--r-strong);
+  background: var(--r-panel);
+  color: var(--r-muted);
 }
 
 .tw-records-search__icon {
-  color: var(--records-gold);
-  font: 400 27px/.8 Arial, sans-serif;
+  color: var(--r-gold);
+  font-size: 33px;
 }
 
 .tw-records-search input {
   width: 100%;
   min-width: 0;
-  height: 44px;
+  height: 58px;
   border: 0;
   outline: 0;
   background: transparent;
-  color: var(--records-control-text);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: .5px;
+  color: var(--r-text);
+  font-size: 15px;
+  font-weight: 800;
 }
 
 .tw-records-search input::placeholder {
-  color: var(--records-muted);
-  opacity: 1;
+  color: var(--r-muted);
 }
 
 .tw-records-search button {
-  flex: 0 0 auto;
-  padding: 7px;
-  color: var(--records-muted);
-  font-size: 17px;
+  padding: 8px;
+  color: var(--r-muted);
+  font-size: 25px;
   cursor: pointer;
 }
 
-.tw-records-search button:hover {
-  color: var(--records-gold);
-}
+/* FILTERS */
 
 .tw-records-filter-panel {
-  padding: 14px;
-  border: 1px solid var(--records-line);
-  background: var(--records-panel);
+  padding: 20px;
+  border: 1px solid var(--r-line);
+  background: var(--r-panel);
 }
 
 .tw-records-filter-heading {
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
   gap: 12px;
-  margin-bottom: 12px;
+  margin-bottom: 18px;
 }
 
 .tw-records-filter-heading > span {
-  color: var(--records-text);
-  font-size: 9px;
+  color: var(--r-text);
+  font-size: 12px;
   font-weight: 900;
-  letter-spacing: 1.2px;
+  letter-spacing: 1.5px;
 }
 
 .tw-records-filter-heading button {
-  color: var(--records-gold);
-  font-size: 8px;
-  font-weight: 800;
-  letter-spacing: .8px;
+  color: var(--r-gold);
+  font-size: 11px;
+  font-weight: 900;
   cursor: pointer;
 }
 
 .tw-records-filter-groups {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 16px;
 }
 
 .tw-record-filter {
   min-width: 0;
 }
 
-.tw-record-filter > span,
 .tw-record-filter > label {
   display: block;
-  margin-bottom: 8px;
-  color: var(--records-muted);
-  font-size: 8px;
-  font-weight: 800;
+  margin-bottom: 11px;
+  color: var(--r-muted);
+  font-size: 11px;
+  font-weight: 900;
   letter-spacing: 1px;
-  text-transform: uppercase;
 }
 
 .tw-record-filter__options {
   display: flex;
   flex-wrap: wrap;
-  gap: 5px;
+  gap: 7px;
 }
 
 .tw-record-filter-button {
-  min-height: 29px;
-  padding: 0 9px;
-  border: 1px solid var(--records-line-strong);
-  border-radius: 0;
-  background: var(--records-control);
-  color: var(--records-control-text);
-  font-size: 8px;
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--r-line);
+  background: var(--r-panel-2);
+  color: var(--r-text);
+  font-size: 11px;
   font-weight: 800;
-  letter-spacing: .35px;
   cursor: pointer;
-  transition: background .15s ease, color .15s ease, border-color .15s ease;
 }
 
 .tw-record-filter-button:hover,
 .tw-record-filter-button.is-active {
-  border-color: #aaa;
-  background: #d8d8d8;
+  border-color: var(--r-gold);
+  background: var(--r-silver);
   color: #111;
 }
 
 .tw-record-filter select {
   width: 100%;
-  min-height: 33px;
-  padding: 0 8px;
-  border: 1px solid var(--records-line-strong);
+  min-height: 42px;
+  padding: 0 10px;
+  border: 1px solid var(--r-strong);
   border-radius: 0;
-  background: var(--records-control);
-  color: var(--records-control-text);
-  font-size: 9px;
-  font-weight: 700;
+  background: var(--r-panel-2);
+  color: var(--r-text);
+  font-size: 12px;
+  font-weight: 800;
 }
 
-/* =========================================================================
-   06. ALFABETO
-   ========================================================================= */
+/* ALPHABET */
 
 .tw-records-alphabet {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
-  margin-top: 12px;
-  padding: 10px 0;
-  border-top: 1px solid var(--records-line);
-  border-bottom: 1px solid var(--records-line);
+  gap: 5px;
+  margin-top: 16px;
+  padding: 15px 0;
+  border-top: 1px solid var(--r-line);
+  border-bottom: 1px solid var(--r-line);
 }
 
 .tw-records-alphabet button {
   display: grid;
   place-items: center;
-  min-width: 27px;
-  height: 27px;
-  padding: 0 5px;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 7px;
   border: 1px solid transparent;
-  border-radius: 0;
   background: transparent;
-  color: var(--records-muted);
-  font-size: 8px;
+  color: var(--r-muted);
+  font-size: 12px;
   font-weight: 900;
   cursor: pointer;
 }
 
 .tw-records-alphabet button:hover,
 .tw-records-alphabet button.is-active {
-  border-color: var(--records-line-strong);
-  background: var(--records-panel-2);
-  color: var(--records-gold);
+  border-color: var(--r-strong);
+  background: var(--r-panel-2);
+  color: var(--r-gold);
 }
 
-/* =========================================================================
-   07. RESULTADOS Y TARJETAS
-   ========================================================================= */
+/* ==========================================================
+   RESULTS
+========================================================== */
 
 .tw-records-results {
-  margin-bottom: 48px;
+  margin-bottom: 60px;
 }
 
 .tw-records-results__top {
   display: flex;
-  align-items: flex-end;
   justify-content: space-between;
+  align-items: flex-end;
   gap: 15px;
-  margin-bottom: 18px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--records-line);
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--r-line);
 }
 
 .tw-records-results__top > div:first-child > span {
-  color: var(--records-muted);
-  font-size: 8px;
-  font-weight: 800;
+  color: var(--r-muted);
+  font-size: 11px;
+  font-weight: 900;
   letter-spacing: 1.5px;
 }
 
 .tw-records-results__top h2 {
-  margin: 4px 0 0;
-  color: var(--records-text);
-  font: 900 31px/.9 "Barlow Condensed", Impact, sans-serif;
+  margin: 6px 0 0;
+  color: var(--r-text);
+  font: 900 38px/.9 "Barlow Condensed";
 }
 
 .tw-records-results__meta {
   display: flex;
   align-items: baseline;
-  gap: 6px;
+  gap: 8px;
 }
 
 .tw-records-results__meta span {
-  color: var(--records-gold);
-  font: 900 28px/.9 "Barlow Condensed", Impact, sans-serif;
+  color: var(--r-gold);
+  font: 900 36px "Barlow Condensed";
 }
 
 .tw-records-results__meta small {
-  color: var(--records-muted);
-  font-size: 8px;
-  font-weight: 800;
-  letter-spacing: .7px;
+  color: var(--r-muted);
+  font-size: 10px;
+  font-weight: 900;
 }
+
+/* ==========================================================
+   CATALOG CARDS
+========================================================== */
 
 .tw-records-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  column-gap: 25px;
-  row-gap: 30px;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 24px;
   align-items: start;
 }
 
@@ -778,18 +745,18 @@ body[data-page="records"] {
   flex-direction: column;
   min-width: 0;
   overflow: hidden;
-  border: 1px solid #aaa;
+  border: 1px solid #999;
   border-radius: 0;
-  background: var(--records-card-bg);
-  color: var(--records-card-ink);
-  box-shadow: 0 5px 9px rgba(0,0,0,.18);
+  background: var(--r-card);
+  color: var(--r-card-text);
   text-decoration: none;
-  transition: transform .16s ease, box-shadow .16s ease;
+  box-shadow: 0 6px 14px #0003;
+  transition: transform .18s ease, box-shadow .18s ease;
 }
 
 .tw-record-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 9px 16px rgba(0,0,0,.25);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 22px #0005;
 }
 
 .tw-record-card__visual {
@@ -797,24 +764,20 @@ body[data-page="records"] {
   display: grid;
   place-items: center;
   width: 100%;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
-  padding: 0;
-  background:
-    repeating-linear-gradient(135deg, transparent 0 30px, rgba(255,255,255,.18) 31px 32px, transparent 33px 62px),
-    #c9c9c9;
+  background: #c8c8c8;
 }
 
 .tw-record-card__visual::after {
   position: absolute;
   inset: 0;
   content: "";
-  border: 7px solid rgba(255,255,255,.13);
+  border: 8px solid #ffffff24;
   pointer-events: none;
 }
 
 .tw-record-card__visual img {
-  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -824,51 +787,49 @@ body[data-page="records"] {
 .tw-record-card__index {
   position: absolute;
   z-index: 2;
-  top: 8px;
-  left: 8px;
-  max-width: calc(100% - 55px);
+  top: 11px;
+  left: 11px;
+  max-width: calc(100% - 65px);
   overflow: hidden;
-  padding: 5px 7px;
-  background: rgba(15,15,15,.83);
-  color: #eee;
-  font-size: 7px;
+  padding: 7px 10px;
+  background: #111e;
+  color: white;
+  font-size: 10px;
   font-weight: 900;
-  letter-spacing: .8px;
+  letter-spacing: 1px;
   text-overflow: ellipsis;
-  text-transform: uppercase;
   white-space: nowrap;
 }
 
 .tw-record-card__arrow {
   position: absolute;
   z-index: 2;
-  right: 8px;
-  bottom: 8px;
+  right: 11px;
+  bottom: 11px;
   display: grid;
   place-items: center;
-  width: 31px;
-  height: 31px;
+  width: 42px;
+  height: 42px;
   border: 1px solid #888;
-  border-radius: 4px;
-  background: #f3f3f3;
+  background: #f4f4f4;
   color: #111;
-  font: 500 20px/1 Arial, sans-serif;
+  font-size: 25px;
 }
 
 .tw-record-card__content {
   display: flex;
   flex-direction: column;
-  min-height: 112px;
-  padding: 9px 10px 10px;
-  background: var(--records-card-footer);
-  color: var(--records-card-ink);
+  min-height: 145px;
+  padding: 13px;
+  background: var(--r-card);
+  color: var(--r-card-text);
 }
 
 .tw-record-card__name {
   display: block;
-  min-height: 19px;
+  min-height: 28px;
   overflow: hidden;
-  font: italic 900 17px/.98 "Barlow Condensed", Impact, sans-serif;
+  font: italic 900 25px/.95 "Barlow Condensed";
   text-overflow: ellipsis;
   text-transform: uppercase;
   white-space: nowrap;
@@ -877,196 +838,188 @@ body[data-page="records"] {
 .tw-record-card__details {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 8px;
-  min-height: 19px;
-  margin-top: 5px;
-  color: #555;
-  font-size: 7px;
-  font-weight: 800;
-  letter-spacing: .4px;
+  gap: 6px 12px;
+  min-height: 25px;
+  margin-top: 8px;
+  color: #4a4a4a;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .5px;
   text-transform: uppercase;
 }
 
 .tw-record-card__stats {
   display: flex;
-  gap: 18px;
+  gap: 24px;
   margin-top: auto;
-  padding-top: 8px;
-  border-top: 1px solid #bbb;
+  padding-top: 12px;
+  border-top: 1px solid #aaa;
 }
 
 .tw-record-card__metric {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
 }
 
 .tw-record-card__metric strong {
-  color: #171717;
-  font: 900 18px/.9 "Barlow Condensed", Impact, sans-serif;
+  color: #111;
+  font: 900 26px/.9 "Barlow Condensed";
 }
 
 .tw-record-card__metric small {
-  color: #555;
-  font-size: 7px;
+  color: #444;
+  font-size: 9px;
   font-weight: 900;
   letter-spacing: .5px;
 }
 
+/* EMPTY AND LOADING */
+
 .tw-records-loading,
 .tw-records-empty {
-  grid-column: 1 / -1;
+  grid-column: 1/-1;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 190px;
-  padding: 25px;
-  border: 1px dashed var(--records-line-strong);
-  color: var(--records-muted);
+  min-height: 240px;
+  padding: 30px;
+  border: 1px dashed var(--r-strong);
+  color: var(--r-muted);
   text-align: center;
 }
 
 .tw-records-loading__symbol {
   display: grid;
   place-items: center;
-  width: 48px;
-  height: 48px;
-  margin-bottom: 12px;
-  border: 1px solid var(--records-line-strong);
-  color: var(--records-gold);
-  font: 900 17px "Barlow Condensed", Impact, sans-serif;
+  width: 60px;
+  height: 60px;
+  margin-bottom: 16px;
+  border: 1px solid var(--r-strong);
+  color: var(--r-gold);
+  font: 900 21px "Barlow Condensed";
 }
 
 .tw-records-loading strong,
 .tw-records-empty strong {
-  color: var(--records-text);
-  font: 900 18px "Barlow Condensed", Impact, sans-serif;
-  letter-spacing: .7px;
+  color: var(--r-text);
+  font: 900 25px "Barlow Condensed";
 }
 
 .tw-records-loading small {
-  margin-top: 5px;
-  font-size: 8px;
+  margin-top: 8px;
+  font-size: 11px;
   font-weight: 800;
-  letter-spacing: 1px;
 }
 
 .tw-records-empty > span {
   margin-bottom: 10px;
-  color: var(--records-gold);
-  font: 400 36px Arial, sans-serif;
+  color: var(--r-gold);
+  font-size: 42px;
 }
 
 .tw-records-empty p {
-  margin: 7px 0 0;
-  color: var(--records-muted);
-  font-size: 10px;
+  font-size: 13px;
 }
 
 .tw-records-pagination {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 17px;
-  margin-top: 25px;
+  gap: 18px;
+  margin-top: 30px;
 }
 
 .tw-records-pagination button {
-  min-height: 36px;
-  padding: 0 12px;
-  border: 1px solid var(--records-line-strong);
-  border-radius: 0;
-  background: var(--records-panel);
-  color: var(--records-text);
-  font-size: 8px;
+  min-height: 46px;
+  padding: 0 17px;
+  border: 1px solid var(--r-strong);
+  background: var(--r-panel);
+  color: var(--r-text);
+  font-size: 11px;
   font-weight: 900;
-  letter-spacing: .7px;
   cursor: pointer;
 }
 
 .tw-records-pagination button:hover:not(:disabled) {
-  border-color: var(--records-gold);
-  color: var(--records-gold);
+  border-color: var(--r-gold);
+  color: var(--r-gold);
 }
 
 .tw-records-pagination button:disabled {
   opacity: .35;
-  cursor: not-allowed;
 }
 
 .tw-records-pagination > span {
-  color: var(--records-muted);
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: .7px;
+  color: var(--r-muted);
+  font-size: 12px;
+  font-weight: 900;
 }
 
-/* =========================================================================
-   08. DESTACADOS
-   ========================================================================= */
+/* ==========================================================
+   HIGHLIGHTS
+========================================================== */
 
 .tw-records-highlights {
-  margin-bottom: 48px;
-  padding-top: 25px;
-  border-top: 1px solid var(--records-line);
+  margin-bottom: 55px;
+  padding-top: 30px;
+  border-top: 1px solid var(--r-line);
 }
 
 .tw-records-highlight-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 11px;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 13px;
 }
 
 .tw-records-highlight {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  min-height: 125px;
-  padding: 14px;
-  border: 1px solid var(--records-line);
-  background: var(--records-panel);
+  min-height: 150px;
+  padding: 18px;
+  border: 1px solid var(--r-line);
+  background: var(--r-panel);
 }
 
 .tw-records-highlight > span {
-  color: var(--records-muted);
-  font-size: 8px;
-  font-weight: 800;
+  color: var(--r-muted);
+  font-size: 10px;
+  font-weight: 900;
   letter-spacing: 1px;
 }
 
 .tw-records-highlight strong {
   display: block;
   overflow: hidden;
-  margin-top: 17px;
-  color: var(--records-text);
-  font: 900 clamp(18px, 2vw, 25px)/.95 "Barlow Condensed", Impact, sans-serif;
+  margin-top: 20px;
+  color: var(--r-text);
+  font: 900 clamp(21px,2.5vw,29px)/.95 "Barlow Condensed";
   text-overflow: ellipsis;
   text-transform: uppercase;
-  white-space: nowrap;
 }
 
 .tw-records-highlight small {
-  margin-top: 7px;
-  color: var(--records-gold);
-  font-size: 8px;
-  font-weight: 800;
-  letter-spacing: .6px;
+  margin-top: 10px;
+  color: var(--r-gold);
+  font-size: 10px;
+  font-weight: 900;
 }
 
-/* =========================================================================
-   09. ATAJOS
-   ========================================================================= */
+/* ==========================================================
+   SHORTCUTS
+========================================================== */
 
 .tw-records-shortcuts {
-  padding-top: 25px;
-  border-top: 1px solid var(--records-line);
+  padding-top: 30px;
+  border-top: 1px solid var(--r-line);
 }
 
 .tw-records-shortcut-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 9px;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 12px;
 }
 
 .tw-records-shortcut {
@@ -1074,91 +1027,98 @@ body[data-page="records"] {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  min-height: 55px;
-  padding: 0 13px;
-  border: 1px solid var(--records-line);
-  background: var(--records-panel);
-  color: var(--records-text);
-  font: 900 12px "Barlow Condensed", Impact, sans-serif;
-  letter-spacing: .7px;
-  transition: border-color .15s ease, background .15s ease;
-}
-
-.tw-records-shortcut::after {
-  content: "↗";
-  color: var(--records-gold);
-  font: 500 18px Arial, sans-serif;
+  min-height: 70px;
+  padding: 12px 17px;
+  border: 1px solid var(--r-line);
+  background: var(--r-panel);
+  color: var(--r-text);
+  text-decoration: none;
+  transition: .2s ease;
 }
 
 .tw-records-shortcut:hover {
-  border-color: var(--records-gold);
-  background: var(--records-panel-2);
+  border-color: var(--r-gold);
+  background: var(--r-panel-2);
 }
 
-/* =========================================================================
-   10. RESPONSIVE
-   ========================================================================= */
+.tw-records-shortcut span {
+  color: var(--r-gold);
+  font: 900 17px "Barlow Condensed";
+}
+
+.tw-records-shortcut strong {
+  font: 900 19px "Barlow Condensed";
+}
+
+.tw-records-shortcut small {
+  color: var(--r-muted);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+/* ==========================================================
+   TABLET
+========================================================== */
 
 @media (max-width: 950px) {
   body[data-page="records"] .site-main {
-    width: min(calc(100% - 38px), 760px);
+    width: calc(100% - 36px);
   }
 
   .tw-records-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 25px 20px;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 20px;
   }
 
   .tw-records-filter-groups {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2,minmax(0,1fr));
   }
 
   .tw-records-hero__decoration {
-    right: -35px;
-    opacity: .7;
+    right: -60px;
+    opacity: .6;
   }
 }
 
+/* ==========================================================
+   MOBILE APP
+========================================================== */
+
 @media (max-width: 650px) {
   body[data-page="records"] .site-main {
-    width: calc(100% - 28px);
-    padding-top: 23px;
+    width: calc(100% - 24px);
+    padding-top: 17px;
+    padding-bottom: 55px;
   }
 
   .tw-records-hero {
-    min-height: 315px;
-    margin-bottom: 34px;
-    padding: 15px 14px 19px;
+    min-height: 340px;
+    margin-bottom: 39px;
+    padding: 15px;
   }
 
   .tw-records-hero__top {
-    padding-bottom: 13px;
-  }
-
-  .tw-records-brand {
-    gap: 8px;
+    padding-bottom: 14px;
   }
 
   .tw-records-brand__symbol {
-    width: 36px;
-    height: 36px;
-    font-size: 14px;
+    width: 42px;
+    height: 42px;
+    font-size: 17px;
   }
 
   .tw-records-brand__name {
-    font-size: 11px;
+    font-size: 15px;
   }
 
   .tw-records-brand__edition {
-    font-size: 7px;
-    letter-spacing: 1px;
+    font-size: 9px;
   }
 
   .tw-records-theme {
-    min-width: 39px;
-    width: 39px;
-    min-height: 35px;
-    padding: 0;
+    min-width: 43px;
+    min-height: 42px;
+    padding: 0 9px;
   }
 
   .tw-records-theme [data-records-theme-label] {
@@ -1166,29 +1126,34 @@ body[data-page="records"] {
   }
 
   .tw-records-hero__content {
-    padding-top: 40px;
+    padding-top: 43px;
   }
 
   .tw-records-kicker {
-    font-size: 7px;
-    letter-spacing: 1.1px;
+    font-size: 9px;
+    letter-spacing: 1px;
   }
 
   .tw-records-hero h1 {
-    font-size: clamp(63px, 17vw, 88px);
+    font-size: clamp(70px,19vw,100px);
   }
 
   .tw-records-description {
-    max-width: 290px;
-    margin-top: 19px;
-    font-size: 9px;
+    max-width: 330px;
+    margin-top: 23px;
+    font-size: 13px;
+  }
+
+  .tw-records-description span {
+    font-size: 12px;
+    line-height: 1.6;
   }
 
   .tw-records-hero__footer {
-    gap: 7px;
-    margin-top: 23px;
-    font-size: 6px;
-    letter-spacing: .8px;
+    gap: 8px;
+    margin-top: 24px;
+    font-size: 8px;
+    letter-spacing: .6px;
   }
 
   .tw-records-hero__line {
@@ -1196,66 +1161,84 @@ body[data-page="records"] {
   }
 
   .tw-records-hero__decoration {
-    top: 75px;
-    right: -95px;
-    width: 220px;
-    height: 220px;
-    font-size: 115px;
-    opacity: .45;
+    top: 90px;
+    right: -125px;
+    width: 230px;
+    height: 230px;
+    font-size: 120px;
+    opacity: .4;
   }
 
   .tw-records-overview,
   .tw-records-categories {
-    margin-bottom: 36px;
+    margin-bottom: 42px;
   }
 
   .tw-records-section-heading {
-    margin-bottom: 14px;
+    align-items: flex-end;
+    margin-bottom: 17px;
+  }
+
+  .tw-records-section-heading p {
+    font-size: 10px;
   }
 
   .tw-records-section-heading h2 {
-    font-size: 27px;
+    font-size: 31px;
   }
 
   .tw-records-overview-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 10px;
   }
 
   .tw-records-overview-card {
-    min-height: 112px;
-    padding: 11px;
+    min-height: 135px;
+    padding: 13px;
+  }
+
+  .tw-records-overview-card__icon {
+    font-size: 23px;
+  }
+
+  .tw-records-overview-card__label {
+    font-size: 10px;
   }
 
   .tw-records-overview-card strong {
-    font-size: 27px;
+    font-size: 37px;
+  }
+
+  .tw-records-overview-card small {
+    font-size: 9px;
   }
 
   .tw-records-category-grid {
     grid-template-columns: 1fr;
-    gap: 9px;
+    gap: 11px;
   }
 
   .tw-records-category {
     display: grid;
-    grid-template-columns: 32px 35px minmax(0, 1fr) 30px;
-    grid-template-rows: auto auto;
+    grid-template-columns: 35px 43px minmax(0,1fr) 40px;
+    grid-template-rows: auto auto auto;
     align-items: center;
     column-gap: 9px;
-    min-height: 105px;
-    padding: 12px;
+    min-height: 145px;
+    padding: 14px;
   }
 
   .tw-records-category__number {
     grid-column: 1;
     grid-row: 1;
+    font-size: 10px;
   }
 
   .tw-records-category__icon {
     grid-column: 2;
-    grid-row: 1 / 3;
+    grid-row: 1/3;
     margin: 0;
-    font-size: 23px;
+    font-size: 29px;
   }
 
   .tw-records-category__copy {
@@ -1265,132 +1248,225 @@ body[data-page="records"] {
   }
 
   .tw-records-category__copy strong {
-    font-size: 22px;
+    font-size: 29px;
+  }
+
+  .tw-records-category__copy small {
+    font-size: 10px;
   }
 
   .tw-records-category__description {
     grid-column: 3;
     grid-row: 2;
     margin-top: 5px;
-    font-size: 8px;
+    font-size: 10px;
   }
 
   .tw-records-category__count {
-    grid-column: 1 / 4;
+    grid-column: 1/4;
     grid-row: 3;
-    padding-top: 8px;
+    padding-top: 11px;
+    font-size: 10px;
   }
 
   .tw-records-category__arrow {
-    right: 10px;
-    bottom: 10px;
+    right: 12px;
+    bottom: 13px;
     grid-column: 4;
-    grid-row: 1 / 3;
-    width: 29px;
-    height: 29px;
+    grid-row: 1/3;
+    width: 38px;
+    height: 38px;
+    font-size: 22px;
   }
 
   .tw-records-directory {
-    padding-top: 19px;
+    padding-top: 22px;
   }
 
   .tw-records-directory__heading h2 {
-    font-size: 32px;
+    font-size: 35px;
+  }
+
+  .tw-records-directory__heading > div > span {
+    font-size: 11px;
   }
 
   .tw-records-directory__counter {
-    font-size: 27px;
+    font-size: 34px;
   }
 
   .tw-records-search {
-    min-height: 43px;
+    min-height: 55px;
+    padding: 0 12px;
   }
 
   .tw-records-search input {
-    height: 41px;
-    font-size: 9px;
+    height: 53px;
+    font-size: 13px;
+  }
+
+  .tw-records-search__icon {
+    font-size: 29px;
   }
 
   .tw-records-filter-panel {
-    padding: 11px;
+    padding: 14px;
+  }
+
+  .tw-records-filter-heading > span {
+    font-size: 10px;
+  }
+
+  .tw-records-filter-heading button {
+    font-size: 10px;
   }
 
   .tw-records-filter-groups {
     grid-template-columns: 1fr 1fr;
-    gap: 13px 9px;
+    gap: 17px 10px;
+  }
+
+  .tw-record-filter > label {
+    font-size: 10px;
+  }
+
+  .tw-record-filter__options {
+    gap: 6px;
   }
 
   .tw-record-filter-button {
-    min-height: 27px;
-    padding: 0 7px;
-    font-size: 7px;
+    min-height: 36px;
+    padding: 0 9px;
+    font-size: 10px;
+  }
+
+  .tw-record-filter select {
+    min-height: 39px;
+    font-size: 11px;
   }
 
   .tw-records-alphabet {
-    gap: 2px;
+    gap: 3px;
+    padding: 13px 0;
   }
 
   .tw-records-alphabet button {
-    min-width: 24px;
-    height: 25px;
-    font-size: 7px;
+    min-width: 30px;
+    height: 34px;
+    font-size: 11px;
+  }
+
+  .tw-records-results__top h2 {
+    font-size: 34px;
+  }
+
+  .tw-records-results__meta span {
+    font-size: 32px;
+  }
+
+  .tw-records-results__meta small {
+    font-size: 9px;
   }
 
   .tw-records-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 13px;
-    row-gap: 22px;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    column-gap: 11px;
+    row-gap: 18px;
+  }
+
+  .tw-record-card__visual {
+    aspect-ratio: 4/5;
+  }
+
+  .tw-record-card__visual::after {
+    border-width: 5px;
+  }
+
+  .tw-record-card__index {
+    top: 7px;
+    left: 7px;
+    padding: 5px 6px;
+    font-size: 8px;
+  }
+
+  .tw-record-card__arrow {
+    right: 7px;
+    bottom: 7px;
+    width: 33px;
+    height: 33px;
+    font-size: 20px;
   }
 
   .tw-record-card__content {
-    min-height: 105px;
-    padding: 8px;
+    min-height: 128px;
+    padding: 10px;
   }
 
   .tw-record-card__name {
-    font-size: 15px;
+    min-height: 24px;
+    font-size: clamp(18px,5vw,23px);
   }
 
   .tw-record-card__details {
-    font-size: 6px;
+    gap: 4px 7px;
+    min-height: 23px;
+    margin-top: 6px;
+    font-size: 9px;
   }
 
   .tw-record-card__stats {
     gap: 13px;
+    padding-top: 9px;
   }
 
   .tw-record-card__metric strong {
-    font-size: 16px;
+    font-size: 23px;
   }
 
   .tw-record-card__metric small {
-    font-size: 6px;
+    font-size: 8px;
   }
 
   .tw-records-highlight-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 9px;
   }
 
   .tw-records-highlight {
-    min-height: 112px;
-    padding: 11px;
+    min-height: 130px;
+    padding: 13px;
+  }
+
+  .tw-records-highlight > span {
+    font-size: 9px;
   }
 
   .tw-records-highlight strong {
-    margin-top: 14px;
-    font-size: 20px;
+    margin-top: 17px;
+    font-size: 23px;
+  }
+
+  .tw-records-highlight small {
+    font-size: 9px;
   }
 
   .tw-records-shortcut-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 7px;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 8px;
   }
 
   .tw-records-shortcut {
-    min-height: 48px;
-    padding: 0 9px;
-    font-size: 10px;
+    min-height: 62px;
+    padding: 10px;
+    flex-wrap: wrap;
+  }
+
+  .tw-records-shortcut strong {
+    font-size: 16px;
+  }
+
+  .tw-records-shortcut small {
+    font-size: 9px;
   }
 
   .tw-records-pagination {
@@ -1398,19 +1474,33 @@ body[data-page="records"] {
   }
 
   .tw-records-pagination button {
-    min-height: 34px;
-    padding: 0 8px;
-    font-size: 7px;
+    min-height: 43px;
+    padding: 0 10px;
+    font-size: 10px;
+  }
+
+  .tw-records-pagination > span {
+    font-size: 11px;
   }
 }
 
+/* SMALL PHONES */
+
 @media (max-width: 360px) {
+  body[data-page="records"] .site-main {
+    width: calc(100% - 18px);
+  }
+
   .tw-records-grid {
-    column-gap: 9px;
+    column-gap: 8px;
   }
 
   .tw-record-card__name {
-    font-size: 14px;
+    font-size: 17px;
+  }
+
+  .tw-record-card__content {
+    padding: 8px;
   }
 
   .tw-records-filter-groups {
@@ -1418,9 +1508,15 @@ body[data-page="records"] {
   }
 
   .tw-records-alphabet button {
-    min-width: 22px;
+    min-width: 27px;
+  }
+
+  .tw-records-category__copy strong {
+    font-size: 25px;
   }
 }
+
+/* ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {
   .tw-records *,
