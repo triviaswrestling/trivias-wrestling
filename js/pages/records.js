@@ -1,35 +1,56 @@
 
-/* MI WRESTLING 2.0 | RECORDS ARCHIVE */
-(async function () {
-  "use strict";
+/* =========================================================================
+   TRIVIAS WRESTLING — RECORDS ARCHIVE
+   Catálogo general + estadísticas calculadas desde los registros reales.
+   ========================================================================= */
 
-  const main = document.querySelector("[data-records-main]");
-  if (!main) return;
+import { wrestlers } from "../luchadores.js";
+import { players } from "../../data/jugadores.js";
+import { teams } from "../equipos.js";
 
-  /* PALETA ALEATORIA POR RECARGA */
+const $ = (selector, root = document) => root.querySelector(selector);
+const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
-  const palettes = [
-    ["#38a8ff", "#a66cff", "#ff5579", "#ffb454", "#42e4cf", "#b8ed62"],
-    ["#f45b69", "#ff9f43", "#f7d154", "#55d6be", "#4d96ff", "#b967ff"],
-    ["#55d6ff", "#6574ff", "#bd63ff", "#ff6392", "#ffad66", "#8de969"],
-    ["#ff7043", "#ffca58", "#7ce0c3", "#49b9ff", "#aa82ff", "#ff78b7"],
-    ["#4edbca", "#65a9ff", "#c18aff", "#ff6f91", "#ffc36e", "#b4e769"],
-    ["#e96bff", "#8c7bff", "#56c7ff", "#53e0b0", "#ffd166", "#ff6b6b"]
-  ];
+const root = $("[data-records-root]");
+if (!root) throw new Error("[Records] No se encontró data-records-root.");
 
-  const palette = palettes[Math.floor(Math.random() * palettes.length)];
+const PAGE_SIZE = 24;
+const FALLBACK_IMAGE = "images/renders/Vacante.webp";
 
-  ["--rc1", "--rc2", "--rc3", "--rc4", "--rc5", "--rc6"]
-    .forEach((name, index) => {
-      main.style.setProperty(name, palette[index]);
-    });
+const state = {
+  category: "wrestlers",
+  search: "",
+  type: "all",
+  status: "all",
+  brand: "all",
+  letter: "all",
+  sort: "name",
+  page: 1,
+  records: [],
+  filtered: []
+};
 
-  const params = new URLSearchParams(location.search);
-  const wrestlerId = params.get("wrestler");
-  const interpreterId = params.get("interpreter");
-  const season = params.get("season");
+const DATA_FILES = [
+  ["data/weekly/raw.json", "RAW"],
+  ["data/weekly/smackdown.json", "SMACKDOWN"],
+  ["data/weekly/nxt.json", "NXT"],
+  ["data/weekly/speed.json", "SPEED"],
+  ["data/weekly/AAA.json", "AAA"],
+  ["data/events/PLE.json", "PLE"],
+  ["data/events/lives.json", "LIVE"],
+  ["data/events/speciales.json", "SPECIAL"],
+  ["data/events/takeovers.json", "TAKEOVER"]
+];
 
-  const esc = value => String(value ?? "").replace(/[&<>"']/g, char => ({
+const normalize = value =>
+  String(value ?? "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .trim()
+    .toLocaleLowerCase("es");
+
+const escapeHTML = value =>
+  String(value ?? "").replace(/[&<>"']/g, char => ({
     "&": "&amp;",
     "<": "&lt;",
     ">": "&gt;",
@@ -37,763 +58,954 @@
     "'": "&#39;"
   })[char]);
 
-  const link = (label, url) =>
-    `<a class="mw-record-back" href="${esc(url)}">${esc(label)}</a>`;
+const number = value =>
+  Number.isFinite(Number(value)) ? Number(value) : 0;
 
-  const empty = message =>
-    `<p class="mw-record-empty">${esc(message)}</p>`;
+function setText(selector, value) {
+  const element = $(selector, root);
+  if (element) element.textContent = value;
+}
 
-  const normalize = value =>
-    String(value ?? "").trim().toLocaleLowerCase("es");
+function currentImage(wrestler) {
+  const timeline = Array.isArray(wrestler?.timeline)
+    ? wrestler.timeline : [];
 
-  /* PAÍSES */
+  const alteregos = Array.isArray(wrestler?.alteregos)
+    ? wrestler.alteregos : [];
 
-  const countryNames = {
-    AR: "Argentina",
-    CL: "Chile",
-    MX: "México",
-    CO: "Colombia",
-    PE: "Perú",
-    ES: "España",
-    VE: "Venezuela",
-    EC: "Ecuador",
-    UY: "Uruguay",
-    IT: "Italia",
-    NI: "Nicaragua",
-    BO: "Bolivia",
-    PY: "Paraguay",
-    US: "Estados Unidos",
-    CR: "Costa Rica",
-    GQ: "Guinea Ecuatorial",
-    GT: "Guatemala",
-    PR: "Puerto Rico"
-  };
+  const currentTimeline = [...timeline].reverse().find(item =>
+    item?.to == null && item.image
+  );
 
-  const getCountry = person =>
-    String(
-      person.country ||
-      person.nationality ||
-      person.pais ||
-      person.nacionalidad ||
-      ""
-    ).trim().toUpperCase();
+  const currentAlterego = [...alteregos].reverse().find(item =>
+    item?.to == null && item.image
+  );
 
-  const countryFlag = code => {
-    const value = String(code || "").trim().toUpperCase();
+  const image =
+    currentTimeline?.image ||
+    currentAlterego?.image ||
+    [...timeline].reverse().find(item => item?.image)?.image ||
+    [...alteregos].reverse().find(item => item?.image)?.image;
 
-    return /^[A-Z]{2}$/.test(value)
-      ? String.fromCodePoint(
-          ...value.split("").map(char => 127397 + char.charCodeAt(0))
-        )
-      : "🌐";
-  };
+  return image || FALLBACK_IMAGE;
+}
 
-  const countryLabel = code => {
-    const value = String(code || "").toUpperCase();
-    return countryNames[value] || (value || "País no registrado");
-  };
+function findWrestler(value) {
+  const key = normalize(value);
 
-  /* COLOR POR PAÍS */
+  return wrestlers.find(wrestler =>
+    normalize(wrestler.id) === key ||
+    normalize(wrestler.name) === key ||
+    (wrestler.alteregos || []).some(alias =>
+      normalize(alias.name) === key && alias.name
+    )
+  );
+}
 
-  const countryColors = {
-    AR: "#65aaff",
-    CL: "#ff6575",
-    MX: "#55d99b",
-    CO: "#ffd45b",
-    PE: "#ff747c",
-    ES: "#ffb84d",
-    VE: "#ffce58",
-    EC: "#ffca55",
-    UY: "#77caff",
-    IT: "#5cda9e",
-    NI: "#64d4ef",
-    BO: "#ff7777",
-    PY: "#ff747d",
-    US: "#75aaff",
-    CR: "#6ab8ff",
-    GQ: "#61d6a0",
-    GT: "#79c9ff",
-    PR: "#70a8ff"
-  };
+function buildWrestlerAliases() {
+  const aliases = new Map();
 
-  const countryColor = code => countryColors[code] || "#a66cff";
+  wrestlers.forEach(wrestler => {
+    [wrestler.id, wrestler.name].forEach(value => {
+      if (value) aliases.set(normalize(value), wrestler.id);
+    });
 
-  /* ESTADO Y MARCA */
+    (wrestler.alteregos || []).forEach(alias => {
+      if (alias.name) aliases.set(normalize(alias.name), wrestler.id);
+    });
+  });
 
-  const getStatus = person =>
-    person.status || person.estado || "";
+  return aliases;
+}
 
-  const getBrand = person =>
-    person.currentBrand ||
-    person.current_brand ||
-    person.brand ||
-    person.currentShow ||
-    person.current_show ||
-    person.rosterBrand ||
-    person.marcaActual ||
-    person.marca ||
-    person.show ||
-    "";
+const wrestlerAliases = buildWrestlerAliases();
 
-  const statusLabel = status => {
-    const value = normalize(status);
+function canonicalWrestler(value) {
+  const key = normalize(value);
+  return wrestlerAliases.get(key) || null;
+}
 
-    if (["active", "activo", "activa", "activos", "activas"].includes(value)) {
-      return "Activo";
+/* =========================================================================
+   CARGA DE HISTORIAL
+   ========================================================================= */
+
+async function loadJSON(path) {
+  try {
+    const response = await fetch(path);
+
+    if (!response.ok) {
+      throw new Error(`${response.status} ${path}`);
     }
 
-    if (["inactive", "inactivo", "inactiva", "inactivos", "inactivas"].includes(value)) {
-      return "Inactivo";
-    }
+    const text = await response.text();
+    if (!text.trim()) return {};
 
-    if (["retired", "retirado", "retirada", "retirados"].includes(value)) {
-      return "Retirado";
-    }
+    return JSON.parse(text);
+  } catch (error) {
+    console.warn("[Records] Archivo omitido:", path, error);
+    return {};
+  }
+}
 
-    if (["released", "despedido", "despedida", "liberado", "liberada"].includes(value)) {
-      return "Liberado";
-    }
+function extractShows(data) {
+  if (!data || typeof data !== "object") return [];
 
-    return status ? String(status) : "Sin estado registrado";
-  };
+  const shows = data.shows && typeof data.shows === "object"
+    ? data.shows
+    : data;
 
-  const statMarkup = record => `
-    <div class="mw-record-stat-grid">
-      ${[
-        ["VICTORIAS", record.wins],
-        ["DERROTAS", record.losses],
-        ["EMPATES", record.draws],
-        ["COMBATES", record.appearances]
-      ].map(([label, value]) => `
-        <article class="mw-record-stat">
-          <span>${label}</span>
-          <strong>${esc(value ?? 0)}</strong>
-        </article>
-      `).join("")}
-    </div>`;
-
-  /* CATÁLOGO GENERAL */
-
-  const catalog = (title, description, items, type) => `
-    <section class="mw-record-catalog" data-catalog="${esc(type)}">
-      <div class="mw-record-catalog__heading">
-        <div>
-          <h2>${esc(title)}</h2>
-          <p>${esc(description)}</p>
-        </div>
-        <span class="mw-record-count">${items.length}</span>
-      </div>
-
-      <div class="mw-record-links" data-record-list="${esc(type)}">
-        ${items.map(item => `
-          <a class="mw-record-link" href="${esc(item.url)}">
-            <span class="mw-record-link__name">${esc(item.name)}</span>
-            <span class="mw-record-link__arrow" aria-hidden="true">↗</span>
-          </a>
-        `).join("") || empty("Todavía no hay registros disponibles.")}
-      </div>
-    </section>`;
-
-  /* BOTONES DE FILTROS */
-
-  function buildInterpreterCatalog(personas) {
-    const people = [...personas].sort((a, b) =>
-      String(a.name || "").localeCompare(String(b.name || ""), "es")
-    );
-
-    const countries = [...new Set(
-      people.map(getCountry).filter(Boolean)
-    )].sort((a, b) =>
-      countryLabel(a).localeCompare(countryLabel(b), "es")
-    );
-
-    const statuses = [...new Set(
-      people.map(person => statusLabel(getStatus(person)))
-    )].sort((a, b) => a.localeCompare(b, "es"));
-
-    const brands = [...new Set(
-      people.map(person => String(getBrand(person)).trim()).filter(Boolean)
-    )].sort((a, b) => a.localeCompare(b, "es"));
-
-    const hasUnassignedBrand = people.some(person => !getBrand(person));
-    const hasUnknownCountry = people.some(person => !getCountry(person));
-
-    const filterButtons = (type, options, allLabel) => `
-      <div class="mw-player-filter__options" data-filter-group="${type}">
-        <button type="button"
-          class="mw-player-filter__button mw-player-filter__button--all is-selected"
-          data-filter-type="${type}"
-          data-filter-value="__all__"
-          aria-pressed="true">${allLabel}</button>
-
-        ${options.map(option => `
-          <button type="button"
-            class="mw-player-filter__button"
-            data-filter-type="${type}"
-            data-filter-value="${esc(option.value)}"
-            aria-pressed="false">${option.label}</button>
-        `).join("")}
-      </div>`;
-
-    const brandOptions = [
-      ...brands.map(brand => ({
-        value: normalize(brand),
-        label: esc(brand)
-      })),
-      ...(hasUnassignedBrand ? [{
-        value: "__unassigned__",
-        label: "Sin marca asignada"
-      }] : [])
-    ];
-
-    const countryOptions = [
-      ...countries.map(country => ({
-        value: country,
-        label: `${countryFlag(country)} ${esc(countryLabel(country))}`
-      })),
-      ...(hasUnknownCountry ? [{
-        value: "__unknown__",
-        label: "🌐 Sin país"
-      }] : [])
-    ];
-
-    const statusOptions = statuses.map(status => ({
-      value: normalize(status),
-      label: esc(status)
+  return Object.entries(shows)
+    .filter(([, show]) =>
+      show && typeof show === "object" &&
+      Array.isArray(show.matches)
+    )
+    .map(([id, show]) => ({
+      id,
+      name: show.name || id,
+      date: show.date || "",
+      matches: show.matches
     }));
+}
 
-    return `
-      <section class="mw-record-catalog mw-player-directory"
-        data-catalog="interpreters">
+function extractSides(match) {
+  const sides = [];
 
-        <div class="mw-record-catalog__heading">
-          <div>
-            <h2>JUGADORES</h2>
-            <p>Activá uno o varios filtros. Tocá otra vez para desactivarlos.</p>
-          </div>
-          <span class="mw-record-count" data-player-count>${people.length}</span>
-        </div>
-
-        <div class="mw-player-filters">
-
-          <div class="mw-player-filter">
-            <span>MARCA ACTUAL</span>
-            ${filterButtons("brand", brandOptions, "TODAS")}
-          </div>
-
-          <div class="mw-player-filter">
-            <span>PAÍS</span>
-            ${filterButtons("country", countryOptions, "TODOS")}
-          </div>
-
-          <div class="mw-player-filter">
-            <span>ESTADO</span>
-            ${filterButtons("status", statusOptions, "TODOS")}
-          </div>
-
-        </div>
-
-        <div class="mw-player-results-bar">
-          <p>JUGADORES ENCONTRADOS</p>
-          <strong data-player-visible-count>${people.length}</strong>
-          <button type="button" class="mw-player-clear-filters"
-            data-clear-player-filters>RESTABLECER</button>
-        </div>
-
-        <div class="mw-record-links" data-player-list>
-          ${people.map(person => {
-            const country = getCountry(person);
-            const rawBrand = String(getBrand(person) || "").trim();
-            const status = statusLabel(getStatus(person));
-
-            const countryKey = country || "__unknown__";
-            const brandKey = rawBrand ? normalize(rawBrand) : "__unassigned__";
-
-            return `
-              <a class="mw-record-link mw-player-link"
-                href="records.html?interpreter=${encodeURIComponent(person.id)}"
-                data-brand="${esc(brandKey)}"
-                data-country="${esc(countryKey)}"
-                data-status="${esc(normalize(status))}"
-                style="--player-country:${countryColor(country)}">
-
-                <span class="mw-player-name-line">
-                  <span class="mw-player-flag"
-                    role="img"
-                    aria-label="${esc(countryLabel(country))}">${countryFlag(country)}</span>
-                  <span class="mw-player-name">${esc(person.name || "Intérprete sin nombre")}</span>
-                </span>
-
-                <span class="mw-record-link__arrow" aria-hidden="true">↗</span>
-              </a>`;
-          }).join("") || empty("Todavía no hay intérpretes registrados.")}
-        </div>
-
-        <p class="mw-record-no-results" data-player-empty hidden>
-          No hay jugadores que coincidan con los filtros seleccionados.
-        </p>
-      </section>`;
+  for (const [key, value] of Object.entries(match || {})) {
+    if (/^side[A-Z]$/i.test(key) && Array.isArray(value)) {
+      sides.push(value);
+    }
   }
 
-  function bindPlayerFilters(container) {
-    const count = container.querySelector("[data-player-count]");
-    const visibleCount = container.querySelector("[data-player-visible-count]");
-    const emptyState = container.querySelector("[data-player-empty]");
-    const clearButton = container.querySelector("[data-clear-player-filters]");
-    const items = [...container.querySelectorAll(".mw-player-link")];
+  if (!sides.length && Array.isArray(match?.participants)) {
+    const participants = match.participants.map(item => {
+      if (typeof item === "string") return item;
+      return item?.name || item?.id || "";
+    }).filter(Boolean);
 
-    const selected = {
-      brand: new Set(),
-      country: new Set(),
-      status: new Set()
-    };
+    if (participants.length) sides.push(participants);
+  }
 
-    const update = () => {
-      let visible = 0;
+  return sides;
+}
 
-      items.forEach(item => {
-        const matchesBrand =
-          selected.brand.size === 0 || selected.brand.has(item.dataset.brand);
+function extractParticipants(match) {
+  const sides = extractSides(match);
+  const names = sides.flat().filter(Boolean);
 
-        const matchesCountry =
-          selected.country.size === 0 || selected.country.has(item.dataset.country);
+  return [...new Set(names.map(canonicalWrestler).filter(Boolean))];
+}
 
-        const matchesStatus =
-          selected.status.size === 0 || selected.status.has(item.dataset.status);
+function getMatchResults(match, sides) {
+  const results = new Map();
 
-        const show = matchesBrand && matchesCountry && matchesStatus;
+  const scores = Array.isArray(match.scores)
+    ? match.scores.map(number)
+    : [];
 
-        item.hidden = !show;
+  if (scores.length && sides.length) {
+    const highest = Math.max(...scores);
+    const lowest = Math.min(...scores);
+    const draw = scores.length === 2 && highest === lowest;
 
-        if (show) visible++;
+    sides.forEach((side, index) => {
+      const score = scores[index];
+
+      let result = "unknown";
+
+      if (Number.isFinite(score)) {
+        if (draw) result = "draw";
+        else if (score === highest) result = "win";
+        else if (score === lowest) result = "loss";
+      }
+
+      side.forEach(name => {
+        const id = canonicalWrestler(name);
+        if (id) results.set(id, result);
+      });
+    });
+
+    return results;
+  }
+
+  if (Array.isArray(match.participants)) {
+    const entries = match.participants;
+
+    if (entries.some(item =>
+      item && typeof item === "object" &&
+      Number.isFinite(Number(item.score))
+    )) {
+      const scoresByParticipant = entries.map(item =>
+        number(item?.score)
+      );
+
+      const highest = Math.max(...scoresByParticipant);
+      const lowest = Math.min(...scoresByParticipant);
+      const draw = scoresByParticipant.length === 2 &&
+        highest === lowest;
+
+      entries.forEach((item, index) => {
+        const id = canonicalWrestler(
+          typeof item === "string" ? item : item?.name || item?.id
+        );
+
+        if (!id) return;
+
+        const score = scoresByParticipant[index];
+        results.set(id, draw ? "draw" :
+          score === highest ? "win" :
+          score === lowest ? "loss" : "unknown");
       });
 
-      if (count) count.textContent = visible;
-      if (visibleCount) visibleCount.textContent = visible;
-      if (emptyState) emptyState.hidden = visible > 0;
-    };
+      return results;
+    }
+  }
 
-    container.querySelectorAll("[data-filter-type][data-filter-value]")
-      .forEach(button => {
-        button.addEventListener("click", () => {
-          const type = button.dataset.filterType;
-          const value = button.dataset.filterValue;
+  const winner = match.winner;
 
-          if (!selected[type]) return;
+  if (winner) {
+    const winners = new Set(
+      (Array.isArray(winner) ? winner : [winner])
+        .map(canonicalWrestler)
+        .filter(Boolean)
+    );
 
-          const group = container.querySelector(
-            `[data-filter-group="${type}"]`
-          );
+    sides.flat().forEach(name => {
+      const id = canonicalWrestler(name);
+      if (!id) return;
+      results.set(id, winners.has(id) ? "win" : "loss");
+    });
+  }
 
-          if (value === "__all__") {
-            selected[type].clear();
+  return results;
+}
 
-            group?.querySelectorAll("[data-filter-type]").forEach(option => {
-              const active = option.dataset.filterValue === "__all__";
-              option.classList.toggle("is-selected", active);
-              option.setAttribute("aria-pressed", String(active));
-            });
+function createStats() {
+  return {
+    matches: 0,
+    appearances: 0,
+    wins: 0,
+    losses: 0,
+    draws: 0,
+    titleMatches: 0
+  };
+}
 
-            update();
-            return;
-          }
+function registerMatch(match, show, statsMap) {
+  const sides = extractSides(match);
+  const participants = extractParticipants(match);
 
-          selected[type].delete("__all__");
+  if (!participants.length) return;
 
-          if (selected[type].has(value)) {
-            selected[type].delete(value);
-            button.classList.remove("is-selected");
-            button.setAttribute("aria-pressed", "false");
-          } else {
-            selected[type].add(value);
-            button.classList.add("is-selected");
-            button.setAttribute("aria-pressed", "true");
-          }
+  const results = getMatchResults(match, sides);
+  const isTitleMatch = Boolean(match.championship);
 
-          const allButton = group?.querySelector(
-            '[data-filter-value="__all__"]'
-          );
+  participants.forEach(id => {
+    if (!statsMap.has(id)) statsMap.set(id, createStats());
 
-          if (allButton) {
-            const noneSelected = selected[type].size === 0;
-            allButton.classList.toggle("is-selected", noneSelected);
-            allButton.setAttribute("aria-pressed", String(noneSelected));
-          }
+    const stats = statsMap.get(id);
+    stats.matches++;
+    stats.appearances++;
 
-          update();
-        });
+    if (isTitleMatch) stats.titleMatches++;
+
+    const result = results.get(id);
+
+    if (result === "win") stats.wins++;
+    if (result === "loss") stats.losses++;
+    if (result === "draw") stats.draws++;
+  });
+}
+
+async function loadMatchHistory() {
+  const loaded = await Promise.all(
+    DATA_FILES.map(([path, brand]) =>
+      loadJSON(path).then(data => ({ data, brand }))
+    )
+  );
+
+  const statsMap = new Map();
+  let totalMatches = 0;
+
+  loaded.forEach(({ data, brand }) => {
+    extractShows(data).forEach(show => {
+      show.matches.forEach(match => {
+        registerMatch(match, { ...show, brand }, statsMap);
+        totalMatches++;
       });
+    });
+  });
 
-    clearButton?.addEventListener("click", () => {
-      Object.values(selected).forEach(set => set.clear());
+  return { statsMap, totalMatches };
+}
 
-      container.querySelectorAll("[data-filter-type]").forEach(button => {
-        const active = button.dataset.filterValue === "__all__";
-        button.classList.toggle("is-selected", active);
+/* =========================================================================
+   ESTADÍSTICAS DE LUCHADORES Y JUGADORES
+   ========================================================================= */
+
+function statsFor(id, statsMap) {
+  return { ...createStats(), ...(statsMap.get(id) || {}) };
+}
+
+function winRate(stats) {
+  const decided = stats.wins + stats.losses + stats.draws;
+  if (!decided) return null;
+
+  return Math.round((stats.wins / decided) * 100);
+}
+
+function makeWrestlerRecords(statsMap) {
+  return wrestlers.map(wrestler => {
+    const stats = statsFor(wrestler.id, statsMap);
+
+    return {
+      id: wrestler.id,
+      name: wrestler.name || wrestler.id,
+      image: currentImage(wrestler),
+      brand: wrestler.brand || "",
+      status: normalize(wrestler.brand) === "alumni"
+        ? "Alumni" : "Roster",
+      type: "Superstar",
+      nickname: wrestler.nickname || "",
+      stats,
+      wins: stats.wins,
+      losses: stats.losses,
+      matches: stats.matches,
+      titles: stats.titleMatches,
+      winrate: winRate(stats),
+      url: `superstar.html?id=${encodeURIComponent(wrestler.id)}`
+    };
+  });
+}
+
+function makePlayerRecords(statsMap) {
+  return players.map(player => {
+    const linkedIds = (player.wrestlers || [])
+      .map(item => canonicalWrestler(item.id))
+      .filter(Boolean);
+
+    const combined = createStats();
+
+    linkedIds.forEach(id => {
+      const stats = statsFor(id, statsMap);
+
+      Object.keys(combined).forEach(key => {
+        combined[key] += stats[key];
+      });
+    });
+
+    const firstWrestler = findWrestler(
+      player.wrestlers?.[0]?.id
+    );
+
+    return {
+      id: player.id,
+      name: player.name || player.id,
+      image: firstWrestler ? currentImage(firstWrestler) : FALLBACK_IMAGE,
+      country: player.country || "",
+      status: player.status || "",
+      brand: "",
+      type: "Player",
+      linkedCount: linkedIds.length,
+      stats: combined,
+      wins: combined.wins,
+      losses: combined.losses,
+      matches: combined.matches,
+      titles: combined.titleMatches,
+      winrate: winRate(combined),
+      url: `persona.html?id=${encodeURIComponent(player.id)}`
+    };
+  });
+}
+
+function makeTeamRecords() {
+  return teams.map(team => {
+    const ids = Array.isArray(team.id) ? team.id : [];
+
+    const members = ids
+      .map(id => findWrestler(id))
+      .filter(Boolean);
+
+    return {
+      id: ids.join("|"),
+      name: team.name || "Equipo sin nombre",
+      image: team.image || "",
+      status: team.status || "",
+      brand: "",
+      type: team.type || "stable",
+      members: ids.length,
+      memberNames: members.map(item => item.name),
+      wins: null,
+      losses: null,
+      matches: null,
+      titles: null,
+      winrate: null,
+      url: "teams.html"
+    };
+  });
+}
+
+/* =========================================================================
+   CATEGORÍAS Y FILTROS
+   ========================================================================= */
+
+const categoryConfig = {
+  wrestlers: {
+    title: "CATÁLOGO DE LUCHADORES",
+    kicker: "SUPERSTAR DATABASE",
+    description: "Roster, Alumni y estadísticas individuales.",
+    resultTitle: "SUPERSTARS"
+  },
+  players: {
+    title: "CATÁLOGO DE JUGADORES",
+    kicker: "PLAYER DATABASE",
+    description: "Intérpretes y sus trayectorias dentro del universo.",
+    resultTitle: "PLAYERS"
+  },
+  teams: {
+    title: "CATÁLOGO DE AGRUPACIONES",
+    kicker: "TEAMS & FACTIONS DATABASE",
+    description: "Parejas, tríos y stables registrados.",
+    resultTitle: "TEAMS & FACTIONS"
+  }
+};
+
+function getCategoryRecords() {
+  if (state.category === "players") return playerRecords;
+  if (state.category === "teams") return teamRecords;
+  return wrestlerRecords;
+}
+
+function getFilterValue(record, key) {
+  if (key === "type") {
+    if (state.category === "teams") {
+      const value = normalize(record.type);
+      if (value === "tag") return "Tag Team";
+      if (value === "trio") return "Trío";
+      return "Stable";
+    }
+
+    return record.type || "";
+  }
+
+  if (key === "status") return record.status || "";
+  if (key === "brand") return record.brand || "";
+
+  return "";
+}
+
+function renderFilterOptions() {
+  ["type", "status", "brand"].forEach(key => {
+    const container = $(`[data-filter-options="${key}"]`, root);
+    const wrapper = $(`[data-filter-container="${key}"]`, root);
+    if (!container) return;
+
+    const records = getCategoryRecords();
+
+    const values = [...new Set(
+      records.map(record => getFilterValue(record, key))
+        .filter(Boolean)
+    )].sort((a, b) => a.localeCompare(b, "es"));
+
+    if (!values.length) {
+      container.innerHTML = "";
+      if (wrapper) wrapper.hidden = true;
+      state[key] = "all";
+      return;
+    }
+
+    if (wrapper) wrapper.hidden = false;
+
+    const buttons = [
+      { value: "all", label: "TODOS" },
+      ...values.map(value => ({ value, label: value }))
+    ];
+
+    container.innerHTML = buttons.map(item => `
+      <button
+        class="tw-record-filter-button ${state[key] === item.value ? "is-active" : ""}"
+        type="button"
+        data-filter-key="${key}"
+        data-filter-value="${escapeHTML(item.value)}"
+        aria-pressed="${state[key] === item.value}">
+        ${escapeHTML(item.label)}
+      </button>
+    `).join("");
+  });
+}
+
+function matchesFilters(record) {
+  const query = normalize(state.search);
+
+  const haystack = normalize([
+    record.name,
+    record.id,
+    record.nickname,
+    record.brand,
+    record.status,
+    record.country,
+    ...(record.memberNames || [])
+  ].join(" "));
+
+  if (query && !haystack.includes(query)) return false;
+
+  if (state.type !== "all" &&
+      getFilterValue(record, "type") !== state.type) return false;
+
+  if (state.status !== "all" &&
+      getFilterValue(record, "status") !== state.status) return false;
+
+  if (state.brand !== "all" &&
+      getFilterValue(record, "brand") !== state.brand) return false;
+
+  if (state.letter !== "all") {
+    const first = normalize(record.name).charAt(0);
+    if (first !== normalize(state.letter)) return false;
+  }
+
+  return true;
+}
+
+function sortRecords(records) {
+  const key = state.sort;
+
+  return [...records].sort((a, b) => {
+    if (key === "name") {
+      return a.name.localeCompare(b.name, "es");
+    }
+
+    if (key === "winrate") {
+      return number(b.winrate) - number(a.winrate) ||
+        number(b.matches) - number(a.matches);
+    }
+
+    return number(b[key]) - number(a[key]) ||
+      a.name.localeCompare(b.name, "es");
+  });
+}
+
+function updateFilteredRecords() {
+  state.filtered = sortRecords(
+    getCategoryRecords().filter(matchesFilters)
+  );
+
+  state.page = 1;
+  renderCards();
+}
+
+/* =========================================================================
+   TARJETAS
+   ========================================================================= */
+
+function statValue(value) {
+  return value == null ? "—" : String(value);
+}
+
+function cardMarkup(record) {
+  const image = record.image || FALLBACK_IMAGE;
+  const stats = record.stats;
+
+  let detail = "";
+
+  if (state.category === "wrestlers") {
+    detail = `
+      <span>${escapeHTML(record.brand || "MARCA NO INDICADA")}</span>
+      <span>${escapeHTML(record.status)}</span>
+    `;
+  } else if (state.category === "players") {
+    detail = `
+      <span>${escapeHTML(record.country || "PAÍS NO INDICADO")}</span>
+      <span>${record.linkedCount || 0} PERSONAJES</span>
+    `;
+  } else {
+    detail = `
+      <span>${escapeHTML(record.typeLabel || (
+        normalize(record.type) === "tag" ? "TAG TEAM" :
+        normalize(record.type) === "trio" ? "TRÍO" : "STABLE"
+      ))}</span>
+      <span>${record.members} INTEGRANTES</span>
+    `;
+  }
+
+  const statMarkup = state.category === "teams"
+    ? `<span class="tw-record-card__metric">
+         <strong>${record.members}</strong>
+         <small>INTEGRANTES</small>
+       </span>`
+    : `
+      <span class="tw-record-card__metric">
+        <strong>${statValue(record.wins)}</strong>
+        <small>VICTORIAS</small>
+      </span>
+      <span class="tw-record-card__metric">
+        <strong>${statValue(record.matches)}</strong>
+        <small>COMBATES</small>
+      </span>
+    `;
+
+  const destination = state.category === "teams"
+    ? "teams.html"
+    : record.url;
+
+  return `
+    <a class="tw-record-card" href="${escapeHTML(destination)}"
+      aria-label="Abrir ${escapeHTML(record.name)}">
+
+      <span class="tw-record-card__visual">
+        <img src="${escapeHTML(image)}"
+          alt="${escapeHTML(record.name)}"
+          loading="lazy"
+          onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}'">
+
+        <span class="tw-record-card__index">
+          ${escapeHTML(record.type || "RECORD")}
+        </span>
+
+        <span class="tw-record-card__arrow" aria-hidden="true">↗</span>
+      </span>
+
+      <span class="tw-record-card__content">
+        <strong class="tw-record-card__name">
+          ${escapeHTML(record.name)}
+        </strong>
+
+        <span class="tw-record-card__details">${detail}</span>
+
+        <span class="tw-record-card__stats">${statMarkup}</span>
+      </span>
+    </a>
+  `;
+}
+
+function renderCards() {
+  const grid = $("[data-record-grid]", root);
+  const empty = $("[data-record-empty]", root);
+  const pagination = $("[data-record-pagination]", root);
+
+  if (!grid) return;
+
+  const total = state.filtered.length;
+  const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+
+  state.page = Math.min(state.page, pages);
+
+  const start = (state.page - 1) * PAGE_SIZE;
+  const visible = state.filtered.slice(start, start + PAGE_SIZE);
+
+  grid.innerHTML = visible.map(cardMarkup).join("");
+  grid.setAttribute("aria-busy", "false");
+
+  if (empty) empty.hidden = total !== 0;
+  if (pagination) pagination.hidden = total <= PAGE_SIZE;
+
+  setText("[data-results-visible]", String(total));
+  setText("[data-directory-counter]", String(total).padStart(2, "0"));
+  setText("[data-record-page]", `${state.page} / ${pages}`);
+
+  const previous = $("[data-record-prev]", root);
+  const next = $("[data-record-next]", root);
+
+  if (previous) previous.disabled = state.page <= 1;
+  if (next) next.disabled = state.page >= pages;
+
+  setText("[data-results-title]",
+    categoryConfig[state.category].resultTitle);
+}
+
+/* =========================================================================
+   DESTACADOS Y CONTADORES
+   ========================================================================= */
+
+function bestRecord(records, key) {
+  return [...records]
+    .filter(record => Number.isFinite(Number(record[key])) &&
+      Number(record[key]) > 0)
+    .sort((a, b) => number(b[key]) - number(a[key]))[0] || null;
+}
+
+function renderHighlights() {
+  const records = wrestlerRecords;
+
+  const highlights = {
+    wins: bestRecord(records, "wins"),
+    matches: bestRecord(records, "matches"),
+    titles: bestRecord(records, "titles"),
+    winrate: [...records]
+      .filter(record => record.winrate !== null && record.matches > 0)
+      .sort((a, b) =>
+        number(b.winrate) - number(a.winrate) ||
+        number(b.matches) - number(a.matches)
+      )[0] || null
+  };
+
+  Object.entries(highlights).forEach(([key, record]) => {
+    const container = $(`[data-highlight="${key}"]`, root);
+    if (!container) return;
+
+    const value = $("strong", container);
+    const label = $("small", container);
+
+    if (!record) {
+      if (value) value.textContent = "—";
+      if (label) label.textContent = "SIN DATOS";
+      return;
+    }
+
+    if (value) {
+      value.textContent = key === "winrate"
+        ? `${record.winrate}%`
+        : record.name;
+    }
+
+    if (label) {
+      const labels = {
+        wins: `${record.wins} VICTORIAS`,
+        matches: `${record.matches} COMBATES`,
+        titles: `${record.titles} COMBATES TITULARES`,
+        winrate: `${record.wins} VICTORIAS REGISTRADAS`
+      };
+
+      label.textContent = labels[key];
+    }
+  });
+}
+
+function renderOverview(totalMatches) {
+  setText("[data-total-wrestlers]", wrestlers.length);
+  setText("[data-total-players]", players.length);
+  setText("[data-total-teams]", teams.length);
+  setText("[data-total-matches]", totalMatches);
+
+  setText("[data-category-count='wrestlers']", `${wrestlers.length} REGISTROS`);
+  setText("[data-category-count='players']", `${players.length} REGISTROS`);
+  setText("[data-category-count='teams']", `${teams.length} REGISTROS`);
+}
+
+/* =========================================================================
+   INTERFAZ
+   ========================================================================= */
+
+function changeCategory(category) {
+  if (!categoryConfig[category]) return;
+
+  state.category = category;
+  state.type = "all";
+  state.status = "all";
+  state.brand = "all";
+  state.letter = "all";
+  state.page = 1;
+
+  $$("[data-record-category]", root).forEach(button => {
+    const active = button.dataset.recordCategory === category;
+    button.classList.toggle("is-active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
+
+  const config = categoryConfig[category];
+
+  setText("[data-directory-kicker]", config.kicker);
+  setText("[data-directory-title]", config.title);
+  setText("[data-directory-description]", config.description);
+
+  renderFilterOptions();
+  renderAlphabet();
+  updateFilteredRecords();
+}
+
+function renderAlphabet() {
+  $$("[data-record-letter]", root).forEach(button => {
+    const active = normalize(button.dataset.recordLetter) ===
+      normalize(state.letter);
+
+    button.classList.toggle("is-active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
+}
+
+function resetFilters() {
+  state.search = "";
+  state.type = "all";
+  state.status = "all";
+  state.brand = "all";
+  state.letter = "all";
+  state.sort = "name";
+  state.page = 1;
+
+  const search = $("[data-record-search]", root);
+  const sort = $("[data-record-sort]", root);
+
+  if (search) search.value = "";
+  if (sort) sort.value = "name";
+
+  renderFilterOptions();
+  renderAlphabet();
+  updateFilteredRecords();
+}
+
+function bindEvents() {
+  $$("[data-record-category]", root).forEach(button => {
+    button.addEventListener("click", () =>
+      changeCategory(button.dataset.recordCategory)
+    );
+  });
+
+  const search = $("[data-record-search]", root);
+
+  search?.addEventListener("input", () => {
+    state.search = search.value;
+    updateFilteredRecords();
+  });
+
+  $("[data-record-search-clear]", root)?.addEventListener("click", () => {
+    if (search) search.value = "";
+    state.search = "";
+    updateFilteredRecords();
+    search?.focus();
+  });
+
+  root.addEventListener("click", event => {
+    const filter = event.target.closest("[data-filter-key]");
+
+    if (filter) {
+      const key = filter.dataset.filterKey;
+      state[key] = filter.dataset.filterValue || "all";
+
+      $$(`[data-filter-key="${key}"]`, root).forEach(button => {
+        const active = button === filter;
+        button.classList.toggle("is-active", active);
         button.setAttribute("aria-pressed", String(active));
       });
 
-      update();
-    });
+      updateFilteredRecords();
+      return;
+    }
 
-    /* Tinte por país al pulsar la tarjeta, sin bloquear el enlace. */
+    const letter = event.target.closest("[data-record-letter]");
 
-    items.forEach(item => {
-      item.addEventListener("pointerdown", () => {
-        items.forEach(other => other.classList.remove("is-country-active"));
-        item.classList.add("is-country-active");
-      });
-    });
+    if (letter) {
+      state.letter = letter.dataset.recordLetter || "all";
+      renderAlphabet();
+      updateFilteredRecords();
+      return;
+    }
 
-    update();
-  }
+    if (event.target.closest("[data-record-reset]")) {
+      resetFilters();
+      return;
+    }
+
+    if (event.target.closest("[data-record-prev]")) {
+      state.page = Math.max(1, state.page - 1);
+      renderCards();
+      return;
+    }
+
+    if (event.target.closest("[data-record-next]")) {
+      const pages = Math.max(1,
+        Math.ceil(state.filtered.length / PAGE_SIZE)
+      );
+
+      state.page = Math.min(pages, state.page + 1);
+      renderCards();
+    }
+  });
+
+  $("[data-record-sort]", root)?.addEventListener("change", event => {
+    state.sort = event.target.value || "name";
+    updateFilteredRecords();
+  });
+
+  const themeButton = $("[data-records-theme-toggle]", root);
+
+  themeButton?.addEventListener("click", () => {
+    const current = document.documentElement.dataset.recordsTheme ||
+      document.body.dataset.recordsTheme || "dark";
+
+    const next = current === "dark" ? "light" : "dark";
+
+    document.documentElement.dataset.recordsTheme = next;
+    document.body.dataset.recordsTheme = next;
+
+    const icon = $("[data-records-theme-icon]", root);
+    const label = $("[data-records-theme-label]", root);
+    const meta = $("meta[name='theme-color']");
+
+    if (icon) icon.textContent = next === "dark" ? "☼" : "☾";
+    if (label) label.textContent = next === "dark" ? "CLARO" : "OSCURO";
+    if (meta) meta.content = next === "dark" ? "#090909" : "#f4f4f4";
+
+    try {
+      localStorage.setItem("tw-records-theme", next);
+    } catch (_) {}
+  });
+
+  let savedTheme = "dark";
 
   try {
-    const [
-      wrestlers,
-      personas,
-      matches,
-      events,
-      tournaments,
-      championshipData
-    ] = await Promise.all([
-      fetch("data/wrestlers/wrestlers.json").then(response => {
-        if (!response.ok) {
-          throw Error("No se pudo cargar el registro de superestrellas.");
-        }
-        return response.json();
-      }),
-      fetch("data/personas/personas.json").then(response =>
-        response.ok ? response.json() : []
-      ),
-      fetch("data/matches/matches.json").then(response =>
-        response.ok ? response.json() : []
-      ),
-      fetch("data/events/events.json").then(response =>
-        response.ok ? response.json() : []
-      ),
-      fetch("data/tournaments/tournaments.json").then(response =>
-        response.ok ? response.json() : []
-      ),
-      window.MIW_CHAMPIONSHIP_HISTORY
-        ? window.MIW_CHAMPIONSHIP_HISTORY.load()
-        : Promise.resolve(null)
-    ]);
+    savedTheme = localStorage.getItem("tw-records-theme") || "dark";
+  } catch (_) {}
 
-    if (
-      !Array.isArray(wrestlers) ||
-      !Array.isArray(personas) ||
-      !Array.isArray(matches)
-    ) {
-      throw Error("El formato de los datos del archivo no es válido.");
-    }
+  document.documentElement.dataset.recordsTheme = savedTheme;
+  document.body.dataset.recordsTheme = savedTheme;
 
-    if (championshipData) championshipData.wrestlers = wrestlers;
+  const icon = $("[data-records-theme-icon]", root);
+  const label = $("[data-records-theme-label]", root);
 
-    /* FICHA DE SUPERSTRELLA */
+  if (icon) icon.textContent = savedTheme === "dark" ? "☼" : "☾";
+  if (label) label.textContent = savedTheme === "dark" ? "CLARO" : "OSCURO";
 
-    if (wrestlerId) {
-      const wrestler = wrestlers.find(
-        item => String(item.id) === wrestlerId
-      );
+  document.addEventListener("gesturestart", event => {
+    event.preventDefault();
+  }, { passive: false });
 
-      if (!wrestler) throw Error("No se encontró esa superestrella.");
+  document.addEventListener("gesturechange", event => {
+    event.preventDefault();
+  }, { passive: false });
+}
 
-      const own = matches.filter(match =>
-        (match.participants || []).some(
-          participant =>
-            String(participant.wrestlerId) === String(wrestler.id)
-        )
-      );
+/* =========================================================================
+   INICIALIZACIÓN
+   ========================================================================= */
 
-      const record = window.MIW_STATS?.recordForWrestler(
-        matches, wrestler.id, season
-      ) || {
-        wins: 0,
-        losses: 0,
-        draws: 0,
-        appearances: own.length,
-        winRate: 0
-      };
+let wrestlerRecords = [];
+let playerRecords = [];
+let teamRecords = [];
 
-      const legacy = wrestler.record || wrestler.legacyStats || {};
+async function init() {
+  try {
+    const { statsMap, totalMatches } = await loadMatchHistory();
 
-      const recordHTML = own.length
-        ? statMarkup(record)
-        : `
-          <section class="mw-record-legacy">
-            <h2>Récord histórico conservado</h2>
-            <div class="mw-record-stat-grid">
-              <article class="mw-record-stat">
-                <span>RÉCORD 2026</span>
-                <strong>${esc(legacy.season2026 || legacy.overall2026 || "Sin datos")}</strong>
-              </article>
-              <article class="mw-record-stat">
-                <span>RÉCORD DE CARRERA</span>
-                <strong>${esc(legacy.career || legacy.careerOverall || "Sin datos")}</strong>
-              </article>
-            </div>
-            <p>Se conservan los valores históricos originales. Todavía no hay suficientes registros individuales para reconstruir todos los combates.</p>
-          </section>`;
+    wrestlerRecords = makeWrestlerRecords(statsMap);
+    playerRecords = makePlayerRecords(statsMap);
+    teamRecords = makeTeamRecords();
 
-      const titleCards = championshipData &&
-        window.MIW_CHAMPIONSHIP_HISTORY?.titleCards
-        ? window.MIW_CHAMPIONSHIP_HISTORY.titleCards(
-            wrestler.id, championshipData
-          )
-        : "";
+    renderOverview(totalMatches);
+    renderHighlights();
+    bindEvents();
 
-      const timeline = championshipData &&
-        window.MIW_CHAMPIONSHIP_HISTORY?.tournamentTimeline
-        ? window.MIW_CHAMPIONSHIP_HISTORY.tournamentTimeline(
-            wrestler.id,
-            { ...championshipData, tournaments, matches, events }
-          )
-        : "";
+    changeCategory("wrestlers");
 
-      const cards = own.length && window.MIW_MATCH_CARD
-        ? own.map(match =>
-            window.MIW_MATCH_CARD.render(
-              match, { wrestlers, personas, events }
-            )
-          ).join("")
-        : empty("Todavía no hay combates individuales vinculados a esta superestrella.");
-
-      main.innerHTML = `
-        <header class="mw-record-hero">
-          <p class="mw-record-eyebrow">SUPERSTAR ARCHIVE</p>
-          <h1>${esc(wrestler.name)}</h1>
-          <p>Récord individual${season ? ` · Temporada ${esc(season)}` : ""}</p>
-        </header>
-
-        ${recordHTML}
-
-        ${titleCards ? `
-          <section class="mw-record-note mw-record-titles">
-            <h2>Campeonatos ganados</h2>
-            ${titleCards}
-          </section>` : ""}
-
-        <section class="mw-record-note mw-record-tournaments">
-          <h2>Cronología de torneos</h2>
-          ${timeline || empty("No hay una cronología disponible.")}
-        </section>
-
-        <section class="mw-record-note">
-          <h2>Historial de combates</h2>
-          ${cards}
-        </section>
-
-        ${link("← VOLVER AL ARCHIVO", "records.html")}
-        ${link("VER FICHA DE SUPERSTRELLA",
-          `superstar.html?id=${encodeURIComponent(wrestler.id)}`)}
-      `;
-
-      document.title = `Récord de ${wrestler.name} | MI WRESTLING 2.0`;
-      return;
-    }
-
-    /* FICHA DE INTÉRPRETE */
-
-    if (interpreterId) {
-      const person = personas.find(
-        item => String(item.id) === interpreterId
-      );
-
-      if (!person) throw Error("No se encontró ese intérprete.");
-
-      const own = matches.filter(match =>
-        (match.participants || []).some(participant =>
-          String(participant.interpreterId || "") === String(person.id) &&
-          (participant.role || "competitor") === "competitor"
-        )
-      );
-
-      const record = window.MIW_STATS?.recordForInterpreter(
-        matches, person.id, season
-      ) || {
-        wins: 0,
-        losses: 0,
-        draws: 0,
-        appearances: own.length,
-        winRate: 0
-      };
-
-      const titles = championshipData &&
-        window.MIW_CHAMPIONSHIP_HISTORY?.interpreterTitleCards
-        ? window.MIW_CHAMPIONSHIP_HISTORY.interpreterTitleCards(
-            person.id, championshipData, wrestlers
-          )
-        : "";
-
-      const cards = own.length && window.MIW_MATCH_CARD
-        ? own.map(match =>
-            window.MIW_MATCH_CARD.render(
-              match, { wrestlers, personas, events }
-            )
-          ).join("")
-        : empty("Todavía no hay combates individuales cargados para este intérprete.");
-
-      const country = getCountry(person);
-
-      main.innerHTML = `
-        <header class="mw-record-hero">
-          <p class="mw-record-eyebrow">PLAYER PROFILE</p>
-          <h1>${countryFlag(country)} ${esc(person.name)}</h1>
-          <p>${esc(countryLabel(country))} · ${esc(statusLabel(getStatus(person)))}</p>
-        </header>
-
-        ${statMarkup(record)}
-
-        ${titles ? `
-          <section class="mw-record-note mw-record-titles">
-            <h2>Campeonatos de superestrellas interpretadas</h2>
-            ${titles}
-          </section>` : ""}
-
-        <section class="mw-record-note">
-          <h2>Historial de participación</h2>
-          ${cards}
-        </section>
-
-        ${link("← VOLVER AL ARCHIVO", "records.html")}
-        ${link("VER FICHA DEL INTÉRPRETE",
-          `persona.html?id=${encodeURIComponent(person.id)}`)}
-      `;
-
-      document.title = `Récord de ${person.name} | MI WRESTLING 2.0`;
-      return;
-    }
-
-    /* PORTADA Y CATEGORÍAS */
-
-    const wrestlerItems = [...wrestlers]
-      .map(wrestler => ({
-        id: wrestler.id,
-        name: wrestler.name,
-        url: `records.html?wrestler=${encodeURIComponent(wrestler.id)}`
-      }))
-      .sort((a, b) => a.name.localeCompare(b.name, "es"));
-
-    main.innerHTML = `
-      <header class="mw-record-hero">
-        <p class="mw-record-eyebrow">MI WRESTLING 2.0</p>
-        <h1>RECORDS<br>ARCHIVE</h1>
-        <p>Las estadísticas, las rivalidades y la historia de cada competidor.</p>
-        <div class="mw-record-hero__meta">
-          <span>${wrestlers.length} SUPERSTRELLAS</span>
-          <span>${personas.length} INTÉRPRETES</span>
-        </div>
-      </header>
-
-      <section class="mw-record-category-section">
-        <div class="mw-record-section-heading">
-          <h2>ELEGÍ TU CATEGORÍA</h2>
-        </div>
-
-        <div class="mw-record-category-grid">
-          <button class="mw-record-category" type="button"
-            data-open-catalog="wrestlers">
-            <span class="mw-record-category__number">01</span>
-            <span class="mw-record-category__title">WRESTLERS</span>
-            <span class="mw-record-category__description">Récords e historial individual</span>
-            <span class="mw-record-category__count">${wrestlers.length} REGISTROS</span>
-            <span class="mw-record-category__arrow" aria-hidden="true">↗</span>
-          </button>
-
-          <button class="mw-record-category" type="button"
-            data-open-catalog="interpreters">
-            <span class="mw-record-category__number">02</span>
-            <span class="mw-record-category__title">JUGADORES</span>
-            <span class="mw-record-category__description">Estadísticas por intérprete</span>
-            <span class="mw-record-category__count">${personas.length} REGISTROS</span>
-            <span class="mw-record-category__arrow" aria-hidden="true">↗</span>
-          </button>
-
-          <button class="mw-record-category" type="button"
-            data-open-catalog="teams">
-            <span class="mw-record-category__number">03</span>
-            <span class="mw-record-category__title">TAG TEAMS</span>
-            <span class="mw-record-category__description">Parejas y equipos de combate</span>
-            <span class="mw-record-category__count">PRÓXIMAMENTE</span>
-            <span class="mw-record-category__arrow" aria-hidden="true">↗</span>
-          </button>
-
-          <button class="mw-record-category" type="button"
-            data-open-catalog="factions">
-            <span class="mw-record-category__number">04</span>
-            <span class="mw-record-category__title">FACCIONES</span>
-            <span class="mw-record-category__description">Grupos y trayectorias colectivas</span>
-            <span class="mw-record-category__count">PRÓXIMAMENTE</span>
-            <span class="mw-record-category__arrow" aria-hidden="true">↗</span>
-          </button>
-        </div>
-      </section>
-
-      <section class="mw-record-catalogs" data-record-catalogs hidden>
-        <div data-catalog-content></div>
-      </section>
-    `;
-
-    const catalogs = {
-      wrestlers: {
-        html: catalog(
-          "WRESTLERS",
-          "Seleccioná una superestrella.",
-          wrestlerItems,
-          "wrestlers"
-        )
-      },
-
-      interpreters: {
-        html: buildInterpreterCatalog(personas)
-      },
-
-      teams: {
-        html: empty(
-          "Esta categoría necesita el archivo de datos de tag teams para mostrar parejas reales y enlazar sus historiales."
-        )
-      },
-
-      factions: {
-        html: empty(
-          "Esta categoría necesita el archivo de datos de facciones para mostrar grupos reales y enlazar sus historiales."
-        )
-      }
-    };
-
-    const catalogSection = main.querySelector("[data-record-catalogs]");
-    const catalogContent = main.querySelector("[data-catalog-content]");
-    const categorySection = main.querySelector(".mw-record-category-section");
-
-    main.querySelectorAll("[data-open-catalog]").forEach(button => {
-      button.addEventListener("click", () => {
-        const selectedCatalog = catalogs[button.dataset.openCatalog];
-        if (!selectedCatalog) return;
-
-        catalogContent.innerHTML = selectedCatalog.html;
-        categorySection.hidden = true;
-        catalogSection.hidden = false;
-
-        if (button.dataset.openCatalog === "interpreters") {
-          bindPlayerFilters(catalogContent);
-        }
-
-        catalogSection.scrollIntoView({
-          behavior: "auto",
-          block: "start"
-        });
-      });
+    console.info("[Trivias Wrestling] Records Archive listo.", {
+      wrestlers: wrestlerRecords.length,
+      players: playerRecords.length,
+      teams: teamRecords.length,
+      matches: totalMatches
     });
-
   } catch (error) {
-    console.error("[MI WRESTLING] Records:", error);
+    console.error("[Records]", error);
 
-    main.innerHTML = `
-      <section class="mw-record-note">
-        <h1>NO SE PUDIERON CARGAR LOS RÉCORDS</h1>
-        <p>${esc(error.message || "Error de carga.")}</p>
-        <a class="mw-record-back" href="records.html">REINTENTAR</a>
-      </section>`;
+    const grid = $("[data-record-grid]", root);
+
+    if (grid) {
+      grid.innerHTML = `
+        <div class="tw-records-loading">
+          <strong>ERROR AL CARGAR EL ARCHIVO</strong>
+          <small>REVISÁ LOS DATOS Y VOLVÉ A INTENTAR.</small>
+        </div>
+      `;
+
+      grid.setAttribute("aria-busy", "false");
+    }
   }
-})();
+}
+
+init();
