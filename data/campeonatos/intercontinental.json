@@ -1,1 +1,311 @@
 
+{ "id": "intercontinental-championship", "name": "INTERCONTINENTAL HEAVYWEIGHT CHAMPIONSHIP",
+  "status": "Activo",
+  "timeline": [
+    { "name": "INTERCONTINENTAL CHAMPIONSHIP", "from": "01/01/2023",  "to": "03/03/2023","image": "perro.webp"},
+    { "name": "INTERCONTINENTAL CHAMPIONSHIP", "from": "04/03/2023",  "to": null,"image": "gato.webp"}
+  ],
+
+  "reigns": [
+    {
+      "reignNumber": 30,
+      "champion": "",
+      "startDate": "",
+      "endDate": "",
+      "event": "",
+      "image": "",
+      "description": "",
+      "notes": ""
+    },
+    {
+      "reignNumber": 29,
+      "champion": "",
+      "startDate": "",
+      "endDate": "",
+      "event": "",
+      "image": "",
+      "description": "",
+      "notes": ""
+    },
+    {
+      "reignNumber": 28,
+      "champion": "",
+      "startDate": "",
+      "endDate": "",
+      "event": "",
+      "image": "",
+      "description": "",
+      "notes": ""
+    },
+    {
+      "reignNumber": 27,
+      "champion": "",
+      "startDate": "",
+      "endDate": "",
+      "event": "",
+      "image": "",
+      "description": "",
+      "notes": ""
+    },
+    {
+      "reignNumber": 26,
+      "champion": "",
+      "startDate": "",
+      "endDate": "",
+      "event": "",
+      "image": "",
+      "description": "",
+      "notes": ""
+    },
+    {
+      "reignNumber": 25,
+      "champion": "",
+      "startDate": "",
+      "endDate": "",
+      "event": "",
+      "image": "",
+      "description": "",
+      "notes": ""
+    },
+    {
+      "reignNumber": 24,
+      "champion": "",
+      "startDate": "",
+      "endDate": "",
+      "event": "",
+      "image": "",
+      "description": "",
+      "notes": ""
+    },
+    {
+      "reignNumber": 23,
+      "champion": "",
+      "startDate": "",
+      "endDate": "",
+      "event": "",
+      "image": "",
+      "description": "",
+      "notes": ""
+    },
+    {
+      "reignNumber": 22,
+      "champion": "",
+      "startDate": "",
+      "endDate": "",
+      "event": "",
+      "image": "",
+      "description": "",
+      "notes": ""
+    },
+    {
+      "reignNumber": 21,
+      "champion": "",
+      "startDate": "",
+      "endDate": "",
+      "event": "",
+      "image": "",
+      "description": "",
+      "notes": ""
+    },
+    {
+      "reignNumber": 20,
+      "champion": "",
+      "startDate": "",
+      "endDate": "",
+      "event": "",
+      "image": "",
+      "description": "",
+      "notes": ""
+    },
+    {
+      "reignNumber": 19,
+      "champion": "",
+      "startDate": "",
+      "endDate": "",
+      "event": "",
+      "image": "",
+      "description": "",
+      "notes": ""
+    },
+    {
+      "reignNumber": 18,
+      "champion": "",
+      "startDate": "",
+      "endDate": "",
+      "event": "",
+      "image": "",
+      "description": "",
+      "notes": ""
+    },
+    {
+      "reignNumber": 17,
+      "champion": "",
+      "startDate": "",
+      "endDate": "",
+      "event": "",
+      "image": "",
+      "description": "",
+      "notes": ""
+    },
+    {
+      "reignNumber": 16,
+      "champion": "",
+      "startDate": "",
+      "endDate": "",
+      "event": "",
+      "image": "",
+      "description": "",
+      "notes": ""
+    },
+    {
+      "reignNumber": 15,
+      "champion": "",
+      "startDate": "",
+      "endDate": "",
+      "event": "",
+      "image": "",
+      "description": "",
+      "notes": ""
+    },
+    {
+      "reignNumber": 14,
+      "champion": "",
+      "startDate": "",
+      "endDate": "",
+      "event": "",
+      "image": "",
+      "description": "",
+      "notes": ""
+    },
+    {
+      "reignNumber": 13,
+      "champion": "",
+      "startDate": "",
+      "endDate": "",
+      "event": "",
+      "image": "",
+      "description": "",
+      "notes": ""
+    },
+    {
+      "reignNumber": 12,
+      "champion": "",
+      "startDate": "",
+      "endDate": "",
+      "event": "",
+      "image": "",
+      "description": "",
+      "notes": ""
+    },
+    {
+      "reignNumber": 11,
+      "champion": "",
+      "startDate": "",
+      "endDate": "",
+      "event": "",
+      "image": "",
+      "description": "",
+      "notes": ""
+    },
+    {
+      "reignNumber": 10,
+      "champion": "",
+      "startDate": "",
+      "endDate": "",
+      "event": "",
+      "image": "",
+      "description": "",
+      "notes": ""
+    },
+    {
+      "reignNumber": 9,
+      "champion": "",
+      "startDate": "",
+      "endDate": "",
+      "event": "",
+      "image": "",
+      "description": "",
+      "notes": ""
+    },
+    {
+      "reignNumber": 8,
+      "champion": "",
+      "startDate": "",
+      "endDate": "",
+      "event": "",
+      "image": "",
+      "description": "",
+      "notes": ""
+    },
+    {
+      "reignNumber": 7,
+      "champion": "",
+      "startDate": "",
+      "endDate": "",
+      "event": "",
+      "image": "",
+      "description": "",
+      "notes": ""
+    },
+    {
+      "reignNumber": 6,
+      "champion": "",
+      "startDate": "",
+      "endDate": "",
+      "event": "",
+      "image": "",
+      "description": "",
+      "notes": ""
+    },
+    {
+      "reignNumber": 5,
+      "champion": "",
+      "startDate": "",
+      "endDate": "",
+      "event": "",
+      "image": "",
+      "description": "",
+      "notes": ""
+    },
+    {
+      "reignNumber": 4,
+      "champion": "",
+      "startDate": "",
+      "endDate": "",
+      "event": "",
+      "image": "",
+      "description": "",
+      "notes": ""
+    },
+    {
+      "reignNumber": 3,
+      "champion": "",
+      "startDate": "",
+      "endDate": "",
+      "event": "",
+      "image": "",
+      "description": "",
+      "notes": ""
+    },
+    {
+      "reignNumber": 2,
+      "champion": "",
+      "startDate": "",
+      "endDate": "",
+      "event": "",
+      "image": "",
+      "description": "",
+      "notes": ""
+    },
+    {
+      "reignNumber": 1,
+      "champion": "Cody Rhodes",
+      "startDate": "01/01/2023",
+      "endDate": "02/02/2023",
+      "event": "elimination-chamber-2023",
+      "image": "images/rvd.webp",
+      "description": "lalarila",
+      "notes": "lalarila"
+    }
+  ]
+}
