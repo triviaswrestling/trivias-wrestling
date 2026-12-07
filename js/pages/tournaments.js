@@ -368,7 +368,16 @@ function phaseMatches(phase) {
 }
 
 function allTournamentMatches(t) {
-  return tournamentPhases(t).flatMap(phaseMatches);
+  const uniqueMatches = new Map();
+
+  tournamentPhases(t).forEach(phase=>{
+    phaseMatches(phase).forEach(item=>{
+      const key = `${item.event.id}:${item.index}`;
+      if (!uniqueMatches.has(key)) uniqueMatches.set(key,item);
+    });
+  });
+
+  return [...uniqueMatches.values()];
 }
 
 function linkedEvents(t) {
@@ -965,13 +974,18 @@ function clearFilters() {
   state.formats.clear();
   state.years.clear();
 
-  $$("[data-brand]").forEach(b=>{
+  $$("[data-brand-filters] [data-brand]").forEach(b=>{
     const active = b.dataset.brand==="all";
     b.classList.toggle("is-active",active);
     b.setAttribute("aria-pressed",String(active));
   });
 
-  $$("[data-format],[data-year]").forEach(b=>{
+  $$("[data-format-filters] [data-format]").forEach(b=>{
+    b.classList.remove("is-active");
+    b.setAttribute("aria-pressed","false");
+  });
+
+  $$("[data-year-filters] [data-year]").forEach(b=>{
     b.classList.remove("is-active");
     b.setAttribute("aria-pressed","false");
   });
@@ -980,18 +994,18 @@ function clearFilters() {
 }
 
 root.addEventListener("click",event=>{
-  const brand = event.target.closest("[data-brand]");
-  const format = event.target.closest("[data-format]");
-  const year = event.target.closest("[data-year]");
+  const brand = event.target.closest("[data-brand-filters] [data-brand]");
+  const format = event.target.closest("[data-format-filters] [data-format]");
+  const year = event.target.closest("[data-year-filters] [data-year]");
   const open = event.target.closest("[data-open-tournament]");
 
   if (brand) {
     state.brand = brand.dataset.brand;
 
-    $$("[data-brand]").forEach(b=>{
-      const active = b===brand;
-      b.classList.toggle("is-active",active);
-      b.setAttribute("aria-pressed",String(active));
+    $$("[data-brand-filters] [data-brand]").forEach(button=>{
+      const active = button===brand;
+      button.classList.toggle("is-active",active);
+      button.setAttribute("aria-pressed",String(active));
     });
 
     renderCatalog();
@@ -1042,6 +1056,8 @@ root.addEventListener("click",event=>{
     applyTheme(state.theme==="dark"?"light":"dark");
   }
 });
+
+  
 
 function formatYearButton(button) {
   const active = state.years.has(button.dataset.year);
