@@ -1560,3 +1560,143 @@ html[data-teams-theme="light"] .mw-wrestler-card__brand {
   }
 }
 
+
+/* ==========================================
+   TRIVIAS WRESTLING — ROSTER PERFORMANCE
+   Mantiene identidad de marca con menos carga
+========================================== */
+
+/* Tarjeta: una sombra simple y sin filtros */
+.mw-wrestler-card {
+  position: relative;
+  isolation: isolate;
+  contain: layout paint;
+  border: 1px solid color-mix(
+    in srgb,
+    var(--wrestler-accent, #cbb783) 48%,
+    #292929
+  );
+  background: #111;
+  box-shadow:
+    0 3px 10px #0007,
+    inset 0 0 0 1px #ffffff08;
+  transition:
+    transform .16s ease,
+    border-color .16s ease;
+  animation: none !important;
+  filter: none !important;
+}
+
+/* El brillo deja de moverse constantemente */
+.mw-wrestler-card__sheen {
+  display: none !important;
+  animation: none !important;
+  filter: none !important;
+}
+
+/* Imagen limpia, sin filtros costosos */
+.mw-wrestler-card__image {
+  filter: none !important;
+  transform: none;
+}
+
+/* Marco con el color de la marca */
+.mw-wrestler-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  border: 1px solid var(--wrestler-accent, #cbb783);
+  opacity: .28;
+}
+
+/* Placa inferior: textura metálica estática */
+.mw-wrestler-card__banner {
+  background:
+    linear-gradient(
+      110deg,
+      #111 0%,
+      #292929 45%,
+      #111 100%
+    ),
+    var(--wrestler-banner, #222);
+  border-top: 2px solid var(--wrestler-accent, #cbb783);
+}
+
+/* Nombre y detalles */
+.mw-wrestler-card__name {
+  text-shadow: 0 1px 2px #000;
+}
+
+.mw-wrestler-card__subtitle {
+  color: var(--wrestler-accent, #cbb783);
+}
+
+/* Marca */
+.mw-wrestler-card__brand {
+  border-top: 1px solid #ffffff12;
+}
+
+/* Insignia: sin blur */
+.mw-wrestler-card__rank {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: 0 2px 5px #0008;
+}
+
+/* AAA: tricolor */
+.mw-wrestler-card[style*="009B3A"] .mw-wrestler-card__banner {
+  background: linear-gradient(
+    90deg,
+    #078b37 0%,
+    #078b37 33%,
+    #f2f0e9 33%,
+    #f2f0e9 66%,
+    #bd2635 66%,
+    #bd2635 100%
+  );
+}
+
+.mw-wrestler-card[style*="009B3A"] .mw-wrestler-card__name {
+  color: #151515;
+  text-shadow: none;
+}
+
+/* Alumni: champagne */
+.mw-wrestler-card[style*="cbb783"] .mw-wrestler-card__banner {
+  background: linear-gradient(
+    110deg,
+    #51452d,
+    #bda875,
+    #6c5a37
+  );
+}
+
+/* Interacción solamente en dispositivos con mouse */
+@media (hover: hover) and (pointer: fine) {
+  .mw-wrestler-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--wrestler-accent, #cbb783);
+    box-shadow: 0 5px 14px #0009;
+  }
+}
+
+/* En celulares: nada de movimientos al tocar */
+@media (hover: none) {
+  .mw-wrestler-card,
+  .mw-wrestler-card:hover,
+  .mw-wrestler-card:active {
+    transform: none !important;
+    box-shadow: 0 3px 9px #0007;
+  }
+}
+
+/* Accesibilidad */
+@media (prefers-reduced-motion: reduce) {
+  .mw-wrestler-card,
+  .mw-wrestler-card * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
