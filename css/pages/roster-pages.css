@@ -768,3 +768,335 @@ min-height: 180px;
 font-size: 1.45rem;
 }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =====================================================
+   TRIVIAS WRESTLING — ROSTER / ALUMNI · ESTÉTICA TEAMS
+   Solo catálogo, encabezados y navegación.
+===================================================== */
+
+.mw-roster-page{
+  --catalog-metal:#c5cbd4;
+  --catalog-line:#343b45;
+  --catalog-panel:#101319;
+}
+
+/* ENCABEZADO */
+.mw-roster-page .alumni-hero{
+  max-width:1320px;
+  margin:0 auto 30px;
+  padding:clamp(34px,6vw,68px) clamp(18px,3vw,34px) 25px;
+  border:1px solid #414852;
+  border-radius:3px;
+  background:
+    radial-gradient(ellipse at 80% 15%,#c5cbd41c,transparent 48%),
+    repeating-linear-gradient(135deg,#ffffff04 0 1px,transparent 1px 5px),
+    linear-gradient(120deg,#080a0e,#171b22 52%,#080a0e);
+  box-shadow:inset 0 1px #ffffff12,0 15px 35px #0005;
+}
+
+.mw-roster-page .alumni-hero::before{
+  background:linear-gradient(to bottom,transparent,#c5cbd455,transparent);
+  box-shadow:0 0 24px #c5cbd41c;
+}
+
+.mw-roster-page .alumni-hero::after{
+  height:2px;
+  background:linear-gradient(90deg,transparent,#c5cbd4,#fff, #c5cbd4,transparent);
+}
+
+.mw-roster-page .alumni-eyebrow{
+  color:#c5cbd4;
+  font-size:11px;
+  letter-spacing:2px;
+}
+
+.mw-roster-page .alumni-eyebrow-line{
+  background:#c5cbd4;
+  box-shadow:0 0 10px #c5cbd455;
+}
+
+.mw-roster-page .alumni-title{
+  font-style:normal;
+  letter-spacing:-1px;
+  text-shadow:0 3px 0 #727b88,0 12px 30px #0009;
+}
+
+.mw-roster-page .alumni-title span{
+  background:linear-gradient(180deg,#fff 5%,#dce1e8 48%,#929ba8 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.mw-roster-page .alumni-description{
+  color:#d1d5dc;
+  font-size:12px;
+  letter-spacing:1.3px;
+}
+
+.mw-roster-page .alumni-description span{
+  color:#c0c6d0;
+  font-size:14px;
+  line-height:1.7;
+}
+
+.mw-roster-page .alumni-hero-bottom{
+  border-color:#ffffff20;
+}
+
+.mw-roster-page .alumni-edition{
+  color:#f0f2f5;
+}
+
+.mw-roster-page .alumni-edition-line{
+  background:#c5cbd4;
+}
+
+.mw-roster-page .alumni-edition-label{
+  color:#929ba8;
+}
+
+/* CAMPEONES */
+.mw-roster-page .mw-current-champions{
+  max-width:1320px;
+  margin:0 auto 28px;
+  padding:20px clamp(14px,3vw,30px);
+  border:1px solid #343b45;
+  border-top:2px solid #c5cbd4;
+  background:
+    linear-gradient(120deg,#ffffff08,transparent 55%),
+    #0c1016;
+}
+
+.mw-roster-page .mw-champions-heading{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.mw-roster-page .mw-champions-heading h2{
+  color:#e5e8ed;
+  font-family:var(--mw-font-display);
+  font-size:clamp(22px,3vw,32px);
+  letter-spacing:.02em;
+}
+
+.mw-roster-page .mw-champions-kicker{
+  color:#aeb6c1;
+  letter-spacing:.16em;
+}
+
+/* PANEL DE FILTROS */
+.mw-roster-page .mw-brand-filter-panel{
+  max-width:1320px;
+  margin:0 auto 30px;
+  padding:18px clamp(14px,3vw,30px);
+  border:1px solid #343b45;
+  border-radius:3px;
+  background:
+    repeating-linear-gradient(135deg,#ffffff03 0 1px,transparent 1px 6px),
+    linear-gradient(145deg,#171b22,#090c11);
+  box-shadow:inset 0 1px #ffffff0c,0 12px 25px #0004;
+}
+
+/* BOTONES DE CATEGORÍA Y MARCA */
+.mw-roster-page .mw-category-buttons,
+.mw-roster-page .mw-brand-buttons{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-bottom:12px;
+}
+
+.mw-roster-page .mw-category-button,
+.mw-roster-page .mw-brand-button{
+  min-height:39px;
+  padding:9px 15px;
+  border:1px solid #414852;
+  border-radius:2px;
+  background:linear-gradient(180deg,#1b2028,#0b0e13);
+  color:#b9c0ca;
+  font:800 13px var(--mw-font-display);
+  letter-spacing:.08em;
+  cursor:pointer;
+  transition:background .2s,border-color .2s,color .2s;
+}
+
+.mw-roster-page .mw-category-button:hover,
+.mw-roster-page .mw-brand-button:hover,
+.mw-roster-page .mw-category-button.is-active,
+.mw-roster-page .mw-brand-button.is-active{
+  border-color:#e5e8ed;
+  background:linear-gradient(110deg,#78818e,#e5e8ed 52%,#a5adb9);
+  color:#090b0f;
+  box-shadow:inset 0 1px #ffffffaa,0 3px 12px #0005;
+}
+
+/* BUSCADOR Y SELECTORES */
+.mw-roster-page .mw-search-field,
+.mw-roster-page .mw-select-field{
+  border:1px solid #414852;
+  border-radius:2px;
+  background:linear-gradient(180deg,#171b22,#080a0e);
+  color:#dce1e8;
+}
+
+.mw-roster-page .mw-search-field:focus-within,
+.mw-roster-page .mw-select-field:focus-within{
+  border-color:#c5cbd4;
+  box-shadow:0 0 0 2px #c5cbd41a;
+}
+
+/* ALFABÉTICO */
+.mw-roster-page .mw-alphabet-filter{
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px;
+  margin-top:14px;
+}
+
+.mw-roster-page .mw-alphabet-button{
+  min-width:32px;
+  min-height:32px;
+  border:1px solid #343b45;
+  border-radius:2px;
+  background:#10141a;
+  color:#b9c0ca;
+  font:800 12px var(--mw-font-display);
+  cursor:pointer;
+}
+
+.mw-roster-page .mw-alphabet-button:hover,
+.mw-roster-page .mw-alphabet-button.is-active{
+  border-color:#e5e8ed;
+  background:linear-gradient(145deg,#78818e,#e5e8ed 55%,#a5adb9);
+  color:#080a0d;
+}
+
+/* TÍTULOS DE SECCIÓN */
+.mw-roster-page .mw-catalog-section-heading{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px 14px;
+  max-width:1320px;
+  margin:0 auto 16px;
+  padding:0 14px 12px;
+  border-bottom:1px solid #68717e;
+}
+
+.mw-roster-page .mw-catalog-section-heading h2{
+  margin:0;
+  color:#edf0f4;
+  font:900 clamp(25px,4vw,38px)/1 var(--mw-font-display);
+  letter-spacing:.02em;
+}
+
+.mw-roster-page .mw-filter-kicker{
+  color:#aeb6c1;
+  font-size:11px;
+  letter-spacing:.16em;
+}
+
+.mw-roster-page .mw-catalog-count{
+  margin-left:auto;
+  padding:5px 9px;
+  border:1px solid #414852;
+  background:#11151b;
+  color:#d1d6de;
+  font-size:12px;
+}
+
+/* SEPARACIÓN DE GRUPOS */
+.mw-roster-page .mw-roster-group{
+  max-width:1320px;
+  margin:0 auto 34px;
+}
+
+/* CARGA Y ESTADO VACÍO */
+.mw-roster-page .mw-catalog-loading,
+.mw-roster-page .mw-empty-state{
+  border:1px dashed #48515e;
+  background:#0d1117;
+  color:#c5cbd4;
+}
+
+/* MÓVIL */
+@media(max-width:600px){
+  .mw-roster-page .alumni-hero{
+    margin:0 10px 22px;
+    padding:32px 16px 22px;
+  }
+
+  .mw-roster-page .alumni-description span{
+    font-size:13px;
+  }
+
+  .mw-roster-page .mw-brand-filter-panel{
+    margin-inline:10px;
+    padding:13px 11px;
+  }
+
+  .mw-roster-page .mw-category-button,
+  .mw-roster-page .mw-brand-button{
+    min-height:36px;
+    padding:8px 11px;
+    font-size:12px;
+  }
+
+  .mw-roster-page .mw-alphabet-filter{
+    gap:4px;
+  }
+
+  .mw-roster-page .mw-alphabet-button{
+    min-width:29px;
+    min-height:30px;
+  }
+
+  .mw-roster-page .mw-catalog-section-heading{
+    gap:7px;
+    padding-inline:10px;
+  }
+
+  .mw-roster-page .mw-catalog-section-heading h2{
+    font-size:28px;
+  }
+}
+
+/* MOVIMIENTO ACCESIBLE */
+@media(prefers-reduced-motion:reduce){
+  .mw-roster-page .mw-category-button,
+  .mw-roster-page .mw-brand-button,
+  .mw-roster-page .mw-alphabet-button{
+    transition:none;
+  }
+}
