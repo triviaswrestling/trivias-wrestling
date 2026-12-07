@@ -30,7 +30,7 @@
     ["Guía", "guide.html"],
     ["Reglas", "rules.html"],
     ["Estipulaciones", "stipulations.html"],
-    ["Promociones", "promotions.html"]
+
   ];
 
   const SOCIALS = [
