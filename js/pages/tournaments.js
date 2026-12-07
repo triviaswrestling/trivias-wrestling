@@ -1,17 +1,17 @@
 
-/* TRIVIAS WRESTLING — TOURNAMENT ENGINE */
+/* =========================================================
+   TRIVIAS WRESTLING — TOURNAMENT ENGINE
+   Reutiliza components/match-card.js
+========================================================= */
+
 import { wrestlers } from "../luchadores.js";
 import { teams } from "../equipos.js";
+import { renderMatchCard } from "../components/match-card.js";
 
 const $ = (s,p=document) => p.querySelector(s);
 const $$ = (s,p=document) => [...p.querySelectorAll(s)];
-const root = $("[data-page='tournaments']");
-if (!root) throw new Error("Tournament: página no encontrada.");
-
-const grid = $("[data-tournament-grid]");
-const detail = $("[data-tournament-detail]");
-const detailPanel = $(".tw-tournament-detail-panel",detail);
-const detailScroll = $("[data-detail-scroll]");
+const list = v => Array.isArray(v) ? v : [];
+const unique = v => [...new Set(v)];
 
 const esc = v => String(v ?? "").replace(/[&<>"']/g,c=>({
   "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
@@ -21,14 +21,22 @@ const norm = v => String(v ?? "")
   .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
   .toLowerCase().trim();
 
-const list = v => Array.isArray(v) ? v : [];
-const unique = v => [...new Set(v)];
-const slug = v => norm(v).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const slug = v => norm(v)
+  .replace(/[^a-z0-9]+/g,"-")
+  .replace(/^-|-$/g,"");
+
+const root = $("[data-page='tournaments']");
+if (!root) throw new Error("Tournament: página no encontrada.");
+
+const grid = $("[data-tournament-grid]");
+const detail = $("[data-tournament-detail]");
+const detailPanel = $(".tw-tournament-detail-panel",detail);
+const detailScroll = $("[data-detail-scroll]");
 
 const state = {
   tournaments:[],
   events:new Map(),
-  seasonImages:new Map(),
+  seasons:new Map(),
   brand:"all",
   formats:new Set(),
   years:new Set(),
@@ -37,16 +45,21 @@ const state = {
   theme:"dark"
 };
 
+/* =========================================================
+   ARCHIVOS
+========================================================= */
+
 const TOURNAMENT_FILES = [
   {path:"data/torneos/torneosWWE.json",brand:"WWE"},
   {path:"data/torneos/torneosRaw.json",brand:"RAW"},
   {path:"data/torneos/torneosSmackdown.json",brand:"SMACKDOWN"},
   {path:"data/torneos/torneosNXT.json",brand:"NXT"},
   {path:"data/torneos/torneosSpeed.json",brand:"SPEED"},
-  {path:"data/torneos/torneosAAA.json",brand:"AAA"}
+  {path:"data/torneos/torneosAAA.json",brand:"AAA"},
+  {path:"data/torneos/torneosAEW.json",brand:"AEW",optional:true}
 ];
 
-const SOURCES = [
+const EVENT_FILES = [
   ["data/weekly/raw.json","RAW"],
   ["data/weekly/smackdown.json","SMACKDOWN"],
   ["data/weekly/nxt.json","NXT"],
@@ -55,94 +68,108 @@ const SOURCES = [
   ["data/events/PLE.json","WWE"],
   ["data/events/lives.json","WWE"],
   ["data/events/speciales.json","WWE"],
-  ["data/events/takeovers.json","NXT"]
+  ["data/events/takeovers.json","NXT"],
+  ["data/events/AEW.json","AEW",true]
 ];
 
 /* =========================================================
-   LUCHADORES Y EQUIPOS
+   PARTICIPANTES
 ========================================================= */
 
-const byWrestler = new Map();
-const byWrestlerName = new Map();
+const wrestlerById = new Map();
+const wrestlerByName = new Map();
 
 wrestlers.forEach(w=>{
-  byWrestler.set(String(w.id),w);
-  [w.id,w.name].filter(Boolean).forEach(n=>{
-    byWrestlerName.set(norm(n),w);
+  wrestlerById.set(String(w.id),w);
+  [w.id,w.name,w.nickname].filter(Boolean).forEach(v=>{
+    wrestlerByName.set(norm(v),w);
   });
 });
 
 function findWrestler(value) {
-  return byWrestler.get(String(value)) ||
-    byWrestlerName.get(norm(value)) || null;
+  return wrestlerById.get(String(value)) ||
+    wrestlerByName.get(norm(value)) || null;
 }
 
-function wrestlerName(value) {
-  return findWrestler(value)?.name || String(value ?? "Participante");
-}
-
-function currentImage(w) {
+function wrestlerImage(w) {
   if (!w) return "";
 
   const timeline = list(w.timeline);
-  const current = [...timeline].reverse().find(x=>x && x.to == null && x.image);
+  const current = [...timeline].reverse()
+    .find(x=>x?.image && x.to == null);
+
   if (current) return current.image;
 
-  const previous = [...timeline].reverse().find(x=>x?.image);
-  if (previous) return previous.image;
+  const alterego = [...list(w.alteregos)].reverse()
+    .find(x=>x?.image && x.to == null);
 
-  const alteregos = list(w.alteregos);
-  return [...alteregos].reverse().find(x=>x?.to == null && x.image)?.image ||
-    [...alteregos].reverse().find(x=>x?.image)?.image || "";
+  return alterego?.image ||
+    [...timeline].reverse().find(x=>x?.image)?.image ||
+    [...list(w.alteregos)].reverse().find(x=>x?.image)?.image ||
+    "images/renders/Vacante.webp";
 }
 
 function resolveParticipant(raw) {
-  const ids = Array.isArray(raw) ? raw.map(String) : [String(raw ?? "")];
+  const ids = Array.isArray(raw)
+    ? raw.map(String)
+    : [String(raw ?? "")];
+
   const members = ids.map(findWrestler).filter(Boolean);
-  const canonicalIds = members.length ? members.map(w=>String(w.id)) : ids;
-  const sorted = [...canonicalIds].sort();
+  const canonical = members.length
+    ? members.map(w=>String(w.id))
+    : ids;
 
-  const team = teams.find(t=>
-    list(t.id).length === sorted.length &&
-    [...t.id].map(String).sort().every((id,i)=>id===sorted[i])
-  );
+  const sorted = [...canonical].sort();
 
-  const isTeam = ids.length > 1;
+  const team = teams.find(t=>{
+    const ids = list(t.id).map(String).sort();
+    return ids.length===sorted.length &&
+      ids.every((id,i)=>id===sorted[i]);
+  });
+
+  const isTeam = ids.length>1;
   const key = isTeam
     ? `team:${sorted.join("|")}`
-    : `wrestler:${canonicalIds[0] || ids[0] || "unknown"}`;
+    : `wrestler:${canonical[0] || ids[0] || "unknown"}`;
 
   return {
     key,
-    ids:canonicalIds,
+    ids:canonical,
     isTeam,
-    name:team?.name || members.map(w=>w.name).join(" & ") || ids.join(" & ") || "Participante",
-    image:team?.image || (members.length===1 ? currentImage(members[0]) : ""),
-    members
+    members,
+    name:team?.name ||
+      members.map(w=>w.name).join(" & ") ||
+      ids.filter(Boolean).join(" & ") ||
+      "Participante",
+    image:team?.image ||
+      (members.length===1 ? wrestlerImage(members[0]) : "")
   };
 }
 
-function participantFromSide(side) {
-  return resolveParticipant(list(side));
+function participantSide(raw) {
+  return resolveParticipant(
+    Array.isArray(raw) ? raw : raw ? [raw] : []
+  );
 }
 
 /* =========================================================
-   FECHAS Y FORMATOS
+   FECHAS
 ========================================================= */
 
 function dateValue(value) {
   if (!value) return 0;
+
   const s = String(value);
-  let d;
+  let date;
 
   if (/^\d{2}\/\d{2}\/\d{4}$/.test(s)) {
-    const [day,month,year] = s.split("/").map(Number);
-    d = new Date(Date.UTC(year,month-1,day));
+    const [d,m,y] = s.split("/").map(Number);
+    date = new Date(Date.UTC(y,m-1,d));
   } else {
-    d = new Date(s);
+    date = new Date(s);
   }
 
-  return Number.isNaN(d.getTime()) ? 0 : d.getTime();
+  return Number.isNaN(date.getTime()) ? 0 : date.getTime();
 }
 
 function dateLabel(value) {
@@ -157,80 +184,67 @@ function dateLabel(value) {
   }).format(time).toUpperCase();
 }
 
-function formatLabel(format) {
-  const key = norm(format);
-  return ({
-    league:"LEAGUE",
-    bracket:"BRACKET",
-    liguilla:"LIGUILLA",
-    "play-in":"PLAY-IN",
-    playin:"PLAY-IN"
-  })[key] || String(format || "FORMATO").toUpperCase();
-}
-
 /* =========================================================
-   LECTURA DE SHOWS Y EVENTOS
+   LECTURA DE EVENTOS
 ========================================================= */
 
 function recordsFrom(data,path,brand) {
-  if (!data || typeof data !== "object") return [];
+  if (!data || typeof data!=="object") return [];
 
-  if (data.shows && typeof data.shows === "object") {
+  if (data.shows && typeof data.shows==="object") {
     return Object.entries(data.shows).map(([id,item])=>({
-      ...item,
-      id:item.id || id,
-      brand:item.brand || brand
+      ...item,id:item.id || id,brand:item.brand || brand
     }));
   }
 
   if (Array.isArray(data.events)) {
     return data.events.map((item,i)=>({
-      ...item,
-      id:item.id || `${slug(path)}-${i+1}`,
+      ...item,id:item.id || `${slug(path)}-${i+1}`,
       brand:item.brand || brand
     }));
   }
 
   return Object.entries(data)
     .filter(([key,item])=>
-      !["year","season","metadata","config"].includes(key) &&
-      item && typeof item === "object" && !Array.isArray(item)
+      !["year","season","metadata","config","seasonImages","temporadas"].includes(key) &&
+      item && typeof item==="object" && !Array.isArray(item)
     )
     .map(([id,item])=>({
-      ...item,
-      id:item.id || id,
-      brand:item.brand || brand
+      ...item,id:item.id || id,brand:item.brand || brand
     }));
 }
 
 async function loadEvents() {
-  const results = await Promise.all(SOURCES.map(async ([path,brand])=>{
-    try {
-      const response = await fetch(path,{cache:"no-cache"});
-      if (!response.ok) throw new Error(`${path}: ${response.status}`);
+  const results = await Promise.all(
+    EVENT_FILES.map(async ([path,brand,optional])=>{
+      try {
+        const response = await fetch(path,{cache:"no-cache"});
+        if (!response.ok) throw new Error(`${path}: ${response.status}`);
 
-      const data = await response.json();
+        const data = await response.json();
 
-      return recordsFrom(data,path,brand).map(event=>({
-        ...event,
-        id:String(event.id),
-        name:event.name || event.title || event.id,
-        date:event.date || "",
-        brand:event.brand || brand,
-        matches:list(event.matches),
-        source:path
-      }));
-    } catch(error) {
-      console.warn("[Tournament source]",error);
-      return [];
-    }
-  }));
+        return recordsFrom(data,path,brand).map(event=>({
+          ...event,
+          id:String(event.id),
+          name:event.name || event.title || event.id,
+          date:event.date || "",
+          brand:event.brand || brand,
+          matches:list(event.matches),
+          source:path
+        }));
+      } catch(error) {
+        if (!optional) console.warn("[Tournament event]",error);
+        return [];
+      }
+    })
+  );
 
   state.events.clear();
 
   results.flat().forEach(event=>{
     if (state.events.has(event.id)) {
-      console.warn(`[Tournament] ID de show duplicado: ${event.id}`);
+      console.warn(`[Tournament] ID duplicado: ${event.id}`);
+      return;
     }
     state.events.set(event.id,event);
   });
@@ -241,52 +255,54 @@ function getEvent(id) {
 }
 
 /* =========================================================
-   LECTURA DE LOS SEIS JSON DE TORNEOS
+   LECTURA DE TORNEOS
 ========================================================= */
 
 async function loadTournaments() {
-  const files = await Promise.all(TOURNAMENT_FILES.map(async file=>{
-    const response = await fetch(file.path,{cache:"no-cache"});
-    if (!response.ok) {
-      throw new Error(`No se pudo cargar ${file.path}: ${response.status}`);
-    }
+  const files = await Promise.all(
+    TOURNAMENT_FILES.map(async file=>{
+      try {
+        const response = await fetch(file.path,{cache:"no-cache"});
+        if (!response.ok) throw new Error(`${file.path}: ${response.status}`);
 
-    const data = await response.json();
-    if (!data || typeof data !== "object" || Array.isArray(data)) {
-      throw new Error(`JSON inválido: ${file.path}`);
-    }
+        const data = await response.json();
 
-    return {...file,data};
-  }));
+        return {...file,data};
+      } catch(error) {
+        if (file.optional) return {...file,data:{torneos:{}}};
+        throw error;
+      }
+    })
+  );
 
   const tournaments = [];
   const ids = new Set();
-  state.seasonImages.clear();
+  state.seasons.clear();
 
   files.forEach(({brand,data,path})=>{
     const seasons = data.seasonImages || data.temporadas || {};
 
     Object.entries(seasons).forEach(([year,value])=>{
-      const image = typeof value === "string"
+      const image = typeof value==="string"
         ? value
         : value?.image || value?.logo || "";
 
-      if (image) state.seasonImages.set(`${norm(brand)}:${year}`,image);
+      if (image) state.seasons.set(`${norm(brand)}:${year}`,image);
     });
 
     const source = data.torneos || data.tournaments || {};
 
-    if (!source || typeof source !== "object" || Array.isArray(source)) {
-      throw new Error(`Falta el objeto "torneos" en ${path}`);
+    if (!source || typeof source!=="object" || Array.isArray(source)) {
+      throw new Error(`Formato incorrecto en ${path}`);
     }
 
     Object.entries(source).forEach(([key,record])=>{
-      if (!record || typeof record !== "object" || Array.isArray(record)) {
-        throw new Error(`Registro inválido: ${key} (${path})`);
+      if (!record || typeof record!=="object" || Array.isArray(record)) {
+        throw new Error(`Registro inválido: ${key}`);
       }
 
       const id = String(record.id || key);
-      if (ids.has(id)) throw new Error(`ID de torneo duplicado: ${id}`);
+      if (ids.has(id)) throw new Error(`ID duplicado: ${id}`);
       ids.add(id);
 
       tournaments.push({
@@ -301,20 +317,18 @@ async function loadTournaments() {
 }
 
 /* =========================================================
-   TORNEOS, FASES Y CONEXIONES
+   FASES Y COMBATES
 ========================================================= */
 
-function tournamentPhases(t) {
-  return list(t.phases);
-}
+const phasesOf = t => list(t.phases);
 
-function getYear(t) {
+function yearOf(t) {
   const direct = Number(t.year);
-  if (direct > 1900) return direct;
+  if (direct>1900) return direct;
 
-  const dates = tournamentPhases(t).flatMap(phase=>
+  const dates = phasesOf(t).flatMap(phase=>
     list(phase.shows).map(show=>{
-      const id = typeof show === "string" ? show : show?.id;
+      const id = typeof show==="string" ? show : show?.id;
       return dateValue(getEvent(id)?.date);
     })
   ).filter(Boolean);
@@ -324,33 +338,45 @@ function getYear(t) {
     : null;
 }
 
-function getFormatSet(t) {
-  return unique(tournamentPhases(t).map(p=>norm(p.format)));
+function formatLabel(format) {
+  const key = norm(format);
+  return ({
+    league:"LEAGUE",
+    bracket:"BRACKET",
+    liguilla:"LIGUILLA",
+    "play-in":"PLAY-IN",
+    playin:"PLAY-IN"
+  })[key] || String(format || "FORMATO").toUpperCase();
+}
+
+function formatsOf(t) {
+  return unique(phasesOf(t).map(p=>norm(p.format)));
 }
 
 function phaseMatches(phase) {
   const result = [];
 
   list(phase.shows).forEach(show=>{
-    const id = typeof show === "string" ? show : show?.id;
+    const id = typeof show==="string" ? show : show?.id;
     const event = getEvent(id);
+
     if (!event) {
-      console.warn(`[Tournament] No se encontró el show: ${id}`);
+      console.warn(`[Tournament] Show inexistente: ${id}`);
       return;
     }
 
-    const selected = typeof show === "string"
+    const selected = typeof show==="string"
       ? event.matches.map((_,i)=>i+1)
       : Array.isArray(show.matches)
         ? show.matches.map(Number)
         : event.matches.map((_,i)=>i+1);
 
     selected.forEach(number=>{
-      if (!Number.isInteger(number) || number < 1) return;
+      if (!Number.isInteger(number) || number<1) return;
 
       const match = event.matches[number-1];
       if (!match) {
-        console.warn(`[Tournament] Combate ${number} inexistente en ${id}`);
+        console.warn(`[Tournament] Combate inexistente: ${id} #${number}`);
         return;
       }
 
@@ -359,7 +385,8 @@ function phaseMatches(phase) {
         match,
         index:number-1,
         number,
-        phase
+        phase,
+        round:show?.round || match.round || match.stage || ""
       });
     });
   });
@@ -367,127 +394,170 @@ function phaseMatches(phase) {
   return result;
 }
 
-function allTournamentMatches(t) {
-  const uniqueMatches = new Map();
+function allMatches(t) {
+  const map = new Map();
 
-  tournamentPhases(t).forEach(phase=>{
+  phasesOf(t).forEach(phase=>{
     phaseMatches(phase).forEach(item=>{
       const key = `${item.event.id}:${item.index}`;
-      if (!uniqueMatches.has(key)) uniqueMatches.set(key,item);
+      if (!map.has(key)) map.set(key,item);
     });
   });
 
-  return [...uniqueMatches.values()];
+  return [...map.values()];
 }
 
 function linkedEvents(t) {
   const ids = [];
 
-  tournamentPhases(t).forEach(phase=>{
+  phasesOf(t).forEach(phase=>{
     list(phase.shows).forEach(show=>{
-      const id = typeof show === "string" ? show : show?.id;
+      const id = typeof show==="string" ? show : show?.id;
       if (id) ids.push(String(id));
     });
   });
 
   list(t.extraShows).forEach(show=>{
-    const id = typeof show === "string" ? show : show?.id;
+    const id = typeof show==="string" ? show : show?.id;
     if (id) ids.push(String(id));
   });
 
   return unique(ids).map(getEvent).filter(Boolean);
 }
 
-function extraMatches(t) {
-  const selected = new Set();
+function extraEventMatches(t) {
+  const selected = new Set(
+    allMatches(t).map(item=>`${item.event.id}:${item.index}`)
+  );
 
-  tournamentPhases(t).forEach(phase=>{
-    phaseMatches(phase).forEach(item=>{
-      selected.add(`${item.event.id}:${item.index}`);
-    });
-  });
+  const output = [];
 
-  const extras = [];
+  list(t.extraShows).forEach(show=>{
+    const id = typeof show==="string" ? show : show?.id;
+    const event = getEvent(id);
+    if (!event) return;
 
-  linkedEvents(t).forEach(event=>{
-    event.matches.forEach((match,index)=>{
-      if (!selected.has(`${event.id}:${index}`)) {
-        extras.push({event,match,index});
+    const numbers = typeof show==="string" || !Array.isArray(show.matches)
+      ? event.matches.map((_,i)=>i+1)
+      : show.matches.map(Number);
+
+    numbers.forEach(number=>{
+      const index = number-1;
+      const match = event.matches[index];
+      const key = `${event.id}:${index}`;
+
+      if (match && !selected.has(key)) {
+        output.push({event,match,index,number});
       }
     });
   });
 
-  return extras;
+  return output;
 }
 
 /* =========================================================
-   RESULTADOS Y TABLA DE LIGA
+   MARCADORES Y PARTICIPANTES
 ========================================================= */
 
-function matchSides(match) {
+function sidesOf(match) {
   return [
-    participantFromSide(match.sideA),
-    participantFromSide(match.sideB)
+    participantSide(match.sideA),
+    participantSide(match.sideB)
   ];
 }
 
-function matchOutcome(match) {
-  const scores = list(match.scores);
-  if (scores.length !== 2) return null;
+function outcome(match) {
+  const scores = Array.isArray(match.scores)
+    ? match.scores
+    : Array.isArray(match.sideScores)
+      ? match.sideScores
+      : null;
+
+  if (!scores || scores.length!==2) return null;
 
   const a = Number(scores[0]);
   const b = Number(scores[1]);
+
   if (!Number.isFinite(a) || !Number.isFinite(b)) return null;
 
   return {
     a,b,
-    winner:a>b ? 0 : b>a ? 1 : -1,
-    difference:a-b
+    winner:a>b ? 0 : b>a ? 1 : -1
   };
 }
 
-function emptyStanding(participant) {
-  return {
-    ...participant,
-    played:0,
-    wins:0,
-    draws:0,
-    losses:0,
-    scored:0,
-    conceded:0,
-    points:0
-  };
+function resultText(match) {
+  const result = outcome(match);
+
+  if (result) {
+    return result.winner===-1
+      ? `${result.a}–${result.b} · EMPATE`
+      : `${result.a}–${result.b}`;
+  }
+
+  return match.winner
+    ? `GANADOR: ${Array.isArray(match.winner)
+      ? match.winner.join(" & ")
+      : match.winner}`
+    : "PENDIENTE";
 }
+
+function participantsOf(t,matches) {
+  const participants = new Map();
+
+  list(t.draft).forEach(raw=>{
+    const p = resolveParticipant(raw);
+    if (p.ids.length) participants.set(p.key,p);
+  });
+
+  matches.forEach(({match})=>{
+    const [a,b] = sidesOf(match);
+    if (a.ids.length) participants.set(a.key,a);
+    if (b.ids.length) participants.set(b.key,b);
+  });
+
+  return [...participants.values()];
+}
+
+/* =========================================================
+   TABLA DE POSICIONES
+========================================================= */
 
 function buildStandings(participants,matches) {
   const table = new Map();
 
-  participants.forEach(raw=>{
-    const p = resolveParticipant(raw);
-    if (p.ids.length) table.set(p.key,emptyStanding(p));
+  participants.forEach(p=>{
+    table.set(p.key,{
+      ...p,
+      played:0,wins:0,draws:0,losses:0,
+      scored:0,conceded:0,points:0
+    });
   });
 
   matches.forEach(({match})=>{
-    if (!list(match.sideA).length || !list(match.sideB).length) return;
+    const [a,b] = sidesOf(match);
+    const result = outcome(match);
 
-    const [a,b] = matchSides(match);
-    if (!a.ids.length || !b.ids.length || a.key===b.key) return;
+    if (!result || !a.ids.length || !b.ids.length || a.key===b.key) return;
 
-    const result = matchOutcome(match);
-    if (!result) return;
+    if (!table.has(a.key)) {
+      table.set(a.key,{...a,played:0,wins:0,draws:0,losses:0,scored:0,conceded:0,points:0});
+    }
 
-    if (!table.has(a.key)) table.set(a.key,emptyStanding(a));
-    if (!table.has(b.key)) table.set(b.key,emptyStanding(b));
+    if (!table.has(b.key)) {
+      table.set(b.key,{...b,played:0,wins:0,draws:0,losses:0,scored:0,conceded:0,points:0});
+    }
 
     const A = table.get(a.key);
     const B = table.get(b.key);
 
     A.played++;
     B.played++;
-    A.scored += result.a;
-    A.conceded += result.b;
-    B.scored += result.b;
-    B.conceded += result.a;
+
+    A.scored+=result.a;
+    A.conceded+=result.b;
+    B.scored+=result.b;
+    B.conceded+=result.a;
 
     if (result.winner===0) {
       A.wins++;
@@ -514,122 +584,155 @@ function buildStandings(participants,matches) {
 }
 
 /* =========================================================
-   ENLACES Y TARJETAS DE COMBATES
+   MATRIX — ENFRENTAMIENTOS DIRECTOS
 ========================================================= */
 
-function eventURL(event,index) {
-  const params = new URLSearchParams({
-    event:event.id,
-    source:event.source,
-    match:String(index)
+function buildMatrix(participants,matches) {
+  const matrix = new Map();
+
+  matches.forEach(item=>{
+    const [a,b] = sidesOf(item.match);
+    const result = outcome(item.match);
+
+    if (!result || !a.ids.length || !b.ids.length) return;
+
+    const key = `${a.key}|${b.key}`;
+    const reverse = `${b.key}|${a.key}`;
+
+    if (!matrix.has(key)) matrix.set(key,[]);
+    if (!matrix.has(reverse)) matrix.set(reverse,[]);
+
+    matrix.get(key).push({
+      text:`${result.a}–${result.b}`,
+      item,
+      reverse:false
+    });
+
+    matrix.get(reverse).push({
+      text:`${result.b}–${result.a}`,
+      item,
+      reverse:true
+    });
   });
 
-  return `events.html?${params.toString()}`;
+  return matrix;
 }
 
-function matchLabel(match) {
-  return match.match || match.type || "COMBATE";
-}
+function renderMatrix(participants,matches) {
+  const section = $("[data-matrix-section]");
+  const matrixMatches = matches.filter(({phase})=>
+    ["league","liguilla"].includes(norm(phase.format))
+  );
 
-function resultLabel(match) {
-  const result = matchOutcome(match);
-  if (!result) return match.winner
-    ? `GANADOR: ${list(match.winner).join(" & ") || match.winner}`
-    : "RESULTADO PENDIENTE";
+  const people = participants;
+  section.hidden = !people.length || !matrixMatches.length;
 
-  if (result.winner===-1) return `${result.a} — ${result.b} · EMPATE`;
-  return `${result.a} — ${result.b}`;
-}
+  if (section.hidden) return;
 
-function matchMarkup(item,extra=false) {
-  const {event,match,index} = item;
-  const [a,b] = matchSides(match);
-  const result = matchOutcome(match);
+  const matrix = buildMatrix(people,matrixMatches);
 
-  return `
-    <a class="tw-match-row ${extra?"is-extra":""}"
-       href="${esc(eventURL(event,index))}">
-      <span class="tw-match-number">${String(index+1).padStart(2,"0")}</span>
-      <span class="tw-match-main">
-        <strong>${esc(a.name)} <i>VS</i> ${esc(b.name)}</strong>
-        <small>${esc(event.name)} · ${esc(matchLabel(match))}</small>
-      </span>
-      <span class="tw-match-result ${result?"has-result":""}">
-        ${esc(resultLabel(match))}
-      </span>
-      <span class="tw-match-arrow">↗</span>
-    </a>`;
+  const head = people.map(p=>`
+    <th title="${esc(p.name)}">${esc(p.name)}</th>
+  `).join("");
+
+  const rows = people.map(a=>`
+    <tr>
+      <th>${esc(a.name)}</th>
+      ${people.map(b=>{
+        if (a.key===b.key) return '<td class="is-diagonal">—</td>';
+
+        const entries = matrix.get(`${a.key}|${b.key}`) || [];
+
+        return `<td>
+          ${entries.length
+            ? entries.map(entry=>`
+              <button class="tw-matrix-result"
+                type="button"
+                data-jump-match="${esc(entry.item.event.id)}:${entry.item.index}"
+                title="Ver ${esc(entry.item.event.name)}">
+                ${esc(entry.text)}
+              </button>
+            `).join("")
+            : '<span class="tw-matrix-empty">·</span>'}
+        </td>`;
+      }).join("")}
+    </tr>
+  `).join("");
+
+  $("[data-detail-matrix]").innerHTML = `
+    <div class="tw-matrix-scroll">
+      <table class="tw-matrix-table">
+        <thead><tr><th>VS</th>${head}</tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+    <p class="tw-table-note">TOCÁ UN RESULTADO PARA LOCALIZAR SU COMBATE.</p>
+  `;
 }
 
 /* =========================================================
-   CATÁLOGO E IMÁGENES POR TEMPORADA
+   IDENTIDAD DEL TORNEO
 ========================================================= */
 
-function tournamentFormats(t) {
-  return getFormatSet(t);
-}
-
 function catalogImage(t) {
-  const year = getYear(t);
-  const brand = norm(t.brand || "WWE");
-
+  const year = yearOf(t);
   return t.catalogImage ||
-    state.seasonImages.get(`${brand}:${year}`) ||
+    t.image ||
+    state.seasons.get(`${norm(t.brand)}:${year}`) ||
     "";
 }
 
 function cardMarkup(t) {
-  const phases = tournamentPhases(t);
-  const events = linkedEvents(t);
-  const matches = allTournamentMatches(t);
-  const year = getYear(t) || "ARCHIVE";
-  const formats = tournamentFormats(t);
-  const brand = t.brand || "WWE";
   const image = catalogImage(t);
-
-  const visual = image
-    ? `<img src="${esc(image)}" alt="${esc(brand)} ${esc(year)}" loading="lazy">`
-    : `<span class="tw-card-watermark">${esc(brand)}</span>`;
+  const matches = allMatches(t);
+  const events = linkedEvents(t);
+  const brand = t.brand || "WWE";
 
   return `
     <button class="tw-tournament-card"
-  type="button" data-brand="${esc(norm(brand))}"
-  data-open-tournament="${esc(t.id)}">
+      type="button"
+      data-open-tournament="${esc(t.id)}"
+      data-brand="${esc(norm(brand))}">
+
       <span class="tw-card-visual">
-        ${visual}
+        ${image
+          ? `<img src="${esc(image)}" alt="" loading="lazy">`
+          : `<span class="tw-card-watermark">${esc(brand)}</span>`}
         <span class="tw-card-overlay"></span>
         <span class="tw-card-brand">${esc(brand)}</span>
-        <span class="tw-card-year">${esc(year)}</span>
+        <span class="tw-card-year">${yearOf(t)||"ARCHIVE"}</span>
         <span class="tw-card-format">
-          ${formats.map(f=>esc(formatLabel(f))).join(" / ")}
+          ${formatsOf(t).map(formatLabel).join(" / ")}
         </span>
       </span>
+
       <span class="tw-card-footer">
         <span>
           <strong>${esc(t.name)}</strong>
-          <small>${phases.length} FASES · ${events.length} SHOWS</small>
+          <small>${events.length} SHOWS · ${phasesOf(t).length} FASES</small>
         </span>
         <span class="tw-card-arrow">›</span>
       </span>
+
       <span class="tw-card-metrics">
         <span><b>${matches.length}</b> COMBATES</span>
         <span><b>${list(t.draft).length}</b> PARTICIPANTES</span>
       </span>
-    </button>`;
+    </button>
+  `;
 }
 
 function filteredTournaments() {
   return state.tournaments.filter(t=>{
-    const brand = norm(t.brand || "WWE");
-    const formats = tournamentFormats(t);
-    const year = String(getYear(t) || "");
+    const brand = norm(t.brand);
+    const formats = formatsOf(t);
+    const year = String(yearOf(t)||"");
 
-    const brandOK = state.brand==="all" || brand===norm(state.brand);
-    const formatOK = !state.formats.size ||
-      [...state.formats].some(f=>formats.includes(f));
-    const yearOK = !state.years.size || state.years.has(year);
-
-    return brandOK && formatOK && yearOK;
+    return (
+      (state.brand==="all" || brand===norm(state.brand)) &&
+      (!state.formats.size || [...state.formats].some(f=>formats.includes(f))) &&
+      (!state.years.size || state.years.has(year))
+    );
   }).sort((a,b)=>{
     const latest = t=>Math.max(
       0,...linkedEvents(t).map(e=>dateValue(e.date))
@@ -643,11 +746,11 @@ function renderCatalog() {
   const visible = filteredTournaments();
 
   grid.innerHTML = visible.map(cardMarkup).join("");
-  $("[data-tournament-empty]").hidden = visible.length>0;
-  grid.hidden = visible.length===0;
+  grid.hidden = !visible.length;
+  $("[data-tournament-empty]").hidden = !!visible.length;
 
   $("[data-results-count]").textContent =
-    `${visible.length} TORNEO${visible.length===1?"":"S"}`;
+    `${visible.length} TORNEOS`;
 
   const summary = [
     state.brand==="all" ? "UNIVERSAL" : state.brand,
@@ -663,7 +766,7 @@ function renderCatalog() {
 
 function renderFilters() {
   const years = unique(
-    state.tournaments.map(t=>String(getYear(t)||"")).filter(Boolean)
+    state.tournaments.map(t=>String(yearOf(t)||"")).filter(Boolean)
   ).sort((a,b)=>Number(b)-Number(a));
 
   $("[data-year-filters]").innerHTML = years.map(year=>`
@@ -676,23 +779,58 @@ function renderFilters() {
 }
 
 /* =========================================================
-   FICHA DEL TORNEO
+   HERO Y DRAFT
 ========================================================= */
 
-function renderOverview(t) {
+function renderHero(t) {
+  const image = catalogImage(t);
+  const brand = String(t.brand || "WWE").toUpperCase();
+
+  detail.dataset.brand = norm(brand);
+  detail.style.setProperty("--tw-accent",brandAccent(brand));
+
+  $("[data-detail-image]").innerHTML = image
+    ? `<img src="${esc(image)}" alt="${esc(t.name)}" loading="eager">
+       <span class="tw-detail-watermark">TW</span>`
+    : '<span class="tw-detail-watermark">TW</span>';
+
+  $("[data-detail-kicker]").textContent =
+    `${brand} / COMPETITION SERIES`;
+
+  $("[data-detail-title]").textContent = t.name || "TOURNAMENT";
+  $("[data-detail-description]").textContent = t.description || "";
+  $("[data-detail-brand]").textContent = brand;
+  $("[data-detail-year]").textContent = yearOf(t) || "ARCHIVE";
+  $("[data-detail-status]").textContent = t.status || "EN CURSO";
+
+  const matches = allMatches(t);
   const events = linkedEvents(t);
-  const matches = allTournamentMatches(t);
 
   $("[data-detail-overview]").innerHTML = `
-    <article><strong>${events.length}</strong><span>SHOWS</span></article>
-    <article><strong>${matches.length}</strong><span>COMBATES</span></article>
     <article><strong>${list(t.draft).length}</strong><span>PARTICIPANTES</span></article>
-    <article><strong>${tournamentPhases(t).length}</strong><span>FASES</span></article>`;
+    <article><strong>${matches.length}</strong><span>COMBATES</span></article>
+    <article><strong>${events.length}</strong><span>SHOWS</span></article>
+    <article><strong>${phasesOf(t).length}</strong><span>FASES</span></article>
+  `;
 }
 
-function renderParticipants(t) {
-  const participants = list(t.draft).map(resolveParticipant);
+function brandAccent(brand) {
+  return ({
+    RAW:"#df3038",
+    SMACKDOWN:"#3989e8",
+    NXT:"#c4c8ce",
+    SPEED:"#25c9b5",
+    AAA:"#34a96a",
+    AEW:"#dedede",
+    WWE:"#d0d0d0"
+  })[brand] || "#d0d0d0";
+}
 
+function renderDraft(t) {
+  const participants = list(t.draft).map(resolveParticipant);
+  const section = $("[data-participants-section]");
+
+  section.hidden = !participants.length;
   $("[data-participants-count]").textContent =
     `${participants.length} PARTICIPANTES`;
 
@@ -704,73 +842,32 @@ function renderParticipants(t) {
           ? `<img src="${esc(p.image)}" alt="" loading="lazy">`
           : `<b>${esc(p.name.slice(0,2).toUpperCase())}</b>`}
       </span>
-      <strong>${esc(p.name)}</strong>
+      <strong title="${esc(p.name)}">${esc(p.name)}</strong>
       <small>${p.isTeam?"EQUIPO":"INDIVIDUAL"}</small>
     </article>
   `).join("");
-
-  $("[data-participants-section]").hidden = !participants.length;
 }
 
-function renderStages(t) {
-  const phases = tournamentPhases(t);
-  $("[data-phases-count]").textContent = `${phases.length} FASES`;
-
-  $("[data-detail-stages]").innerHTML = phases.map((phase,index)=>{
-    const matches = phaseMatches(phase);
-    const events = linkedEvents({phases:[phase]});
-
-    return `
-      <article class="tw-stage-card">
-        <header class="tw-stage-header">
-          <span class="tw-stage-number">${String(index+1).padStart(2,"0")}</span>
-          <div>
-            <small>${esc(formatLabel(phase.format))}</small>
-            <h4>${esc(phase.name || `FASE ${index+1}`)}</h4>
-          </div>
-          <span class="tw-stage-count">${matches.length} COMBATES</span>
-        </header>
-
-        ${norm(phase.format)==="bracket"
-          ? `<p class="tw-stage-size">${Number(phase.size)||"—"} PLAZAS</p>`
-          : ""}
-
-        <div class="tw-stage-shows">
-          ${events.map(event=>{
-            const selected = matches.filter(m=>m.event.id===event.id);
-            return `
-              <div class="tw-stage-show">
-                <div class="tw-show-heading">
-                  <strong>${esc(event.name)}</strong>
-                  <span>${selected.length}/${event.matches.length} SELECCIONADOS</span>
-                </div>
-                ${selected.map(m=>matchMarkup(m)).join("")}
-              </div>`;
-          }).join("")}
-          ${!matches.length
-            ? '<p class="tw-no-data">SIN COMBATES VINCULADOS</p>'
-            : ""}
-        </div>
-      </article>`;
-  }).join("");
-
-  if (!phases.length) {
-    $("[data-detail-stages]").innerHTML =
-      '<p class="tw-no-data">TODAVÍA NO HAY FASES REGISTRADAS.</p>';
-  }
-}
+/* =========================================================
+   TABLA Y MATRIZ
+========================================================= */
 
 function renderLeague(t) {
-  const phases = tournamentPhases(t).filter(p=>
+  const phases = phasesOf(t).filter(p=>
     ["league","liguilla"].includes(norm(p.format))
   );
 
-  const matches = phases.flatMap(phaseMatches);
-  const standings = buildStandings(list(t.draft),matches);
   const section = $("[data-standings-section]");
-
   section.hidden = !phases.length;
-  if (!phases.length) return;
+
+  if (!phases.length) return [];
+
+  const matches = phases.flatMap(phaseMatches);
+  const participants = participantsOf(t,matches);
+  const standings = buildStandings(participants,matches);
+
+  $("[data-standings-count]").textContent =
+    `${standings.length} PARTICIPANTES`;
 
   $("[data-detail-standings]").innerHTML = `
     <div class="tw-table-scroll">
@@ -784,8 +881,8 @@ function renderLeague(t) {
         </thead>
         <tbody>
           ${standings.map((p,i)=>`
-            <tr>
-              <td>${i+1}</td>
+            <tr style="--row-index:${i}">
+              <td class="tw-standing-rank">${String(i+1).padStart(2,"0")}</td>
               <td class="tw-standing-name">${esc(p.name)}</td>
               <td>${p.played}</td>
               <td>${p.wins}</td>
@@ -798,7 +895,11 @@ function renderLeague(t) {
         </tbody>
       </table>
     </div>
-    <p class="tw-table-note">VICTORIA: 3 PTS · EMPATE: 1 PT · DERROTA: 0 PTS</p>`;
+    <p class="tw-table-note">VICTORIA: 3 PTS · EMPATE: 1 PT · DERROTA: 0 PTS</p>
+  `;
+
+  renderMatrix(participants,matches);
+  return matches;
 }
 
 /* =========================================================
@@ -806,7 +907,7 @@ function renderLeague(t) {
 ========================================================= */
 
 function renderBrackets(t) {
-  const phases = tournamentPhases(t).filter(p=>norm(p.format)==="bracket");
+  const phases = phasesOf(t).filter(p=>norm(p.format)==="bracket");
   const section = $("[data-brackets-section]");
 
   section.hidden = !phases.length;
@@ -817,17 +918,29 @@ function renderBrackets(t) {
     const size = Number(phase.size)||0;
     const rounds = [];
 
-    if (size>1) {
+    const explicit = new Map();
+
+    matches.forEach(item=>{
+      const round = item.round;
+      if (round) {
+        const key = String(round);
+        if (!explicit.has(key)) explicit.set(key,[]);
+        explicit.get(key).push(item);
+      }
+    });
+
+    if (explicit.size) {
+      rounds.push(...explicit.values());
+    } else if (size>1) {
       let remaining = Math.ceil(size/2);
       let offset = 0;
 
       while (remaining>0 && offset<matches.length) {
         const chunk = matches.slice(offset,offset+remaining);
         if (!chunk.length) break;
-
         rounds.push(chunk);
-        offset += chunk.length;
-        remaining = Math.floor(remaining/2);
+        offset+=chunk.length;
+        remaining=Math.floor(remaining/2);
       }
 
       if (offset<matches.length) rounds.push(matches.slice(offset));
@@ -837,67 +950,219 @@ function renderBrackets(t) {
 
     return `
       <article class="tw-bracket-phase">
-        <header>
-          <strong>${esc(phase.name||"BRACKET")}</strong>
+        <header class="tw-bracket-title">
+          <div><small>ELIMINATION</small><h4>${esc(phase.name||"BRACKET")}</h4></div>
           <span>${size||"—"} PLAZAS</span>
         </header>
+
         <div class="tw-bracket-scroll">
           ${rounds.map((round,i)=>`
             <div class="tw-bracket-round">
-              <h4>${round.length===1?"FINAL":`RONDA ${i+1}`}</h4>
+              <h5>${round.length===1?"FINAL":`RONDA ${i+1}`}</h5>
+
               ${round.map(item=>{
-                const [a,b] = matchSides(item.match);
-                const result = matchOutcome(item.match);
+                const [a,b] = sidesOf(item.match);
+                const result = outcome(item.match);
                 const winner = result?.winner===0 ? a.name :
                   result?.winner===1 ? b.name : "";
 
                 return `
-                  <a class="tw-bracket-match"
-                    href="${esc(eventURL(item.event,item.index))}">
+                  <button type="button" class="tw-bracket-match"
+                    data-jump-match="${esc(item.event.id)}:${item.index}">
                     <span class="${winner===a.name?"is-winner":""}">
                       ${esc(a.name)}
                     </span>
                     <span class="${winner===b.name?"is-winner":""}">
                       ${esc(b.name)}
                     </span>
-                    <small>${esc(resultLabel(item.match))}</small>
-                  </a>`;
+                    <small>${esc(resultText(item.match))}</small>
+                  </button>
+                `;
               }).join("")}
             </div>
           `).join("")}
         </div>
-      </article>`;
+      </article>
+    `;
   }).join("");
 }
 
-function renderEvents(t) {
-  const events = linkedEvents(t);
+/* =========================================================
+   MATCH CARDS REALES — POR SHOW
+========================================================= */
 
-  $("[data-detail-events]").innerHTML = events.map(event=>`
-    <a class="tw-event-row"
-      href="events.html?event=${encodeURIComponent(event.id)}&source=${encodeURIComponent(event.source)}">
-      <span class="tw-event-brand">${esc(event.brand)}</span>
-      <span>
-        <strong>${esc(event.name)}</strong>
-        <small>${esc(dateLabel(event.date))}</small>
-      </span>
-      <span>${event.matches.length} COMBATES</span>
-      <b>↗</b>
-    </a>
-  `).join("") || '<p class="tw-no-data">SIN SHOWS VINCULADOS</p>';
+function matchAnchor(event,index) {
+  return `tw-match-${slug(event.id)}-${index}`;
 }
 
-function renderExtras(t) {
-  const extras = extraMatches(t);
-  const section = $("[data-extras-section]");
+function renderCard(item) {
+  const {event,match,index} = item;
 
-  section.hidden = !extras.length;
-  $("[data-detail-extras]").innerHTML =
-    extras.map(item=>matchMarkup(item,true)).join("");
+  const card = renderMatchCard(match,{
+    ...event,
+    date:event.date,
+    brand:event.brand,
+    name:event.name
+  });
+
+  return `
+    <div class="tw-tournament-match"
+      id="${esc(matchAnchor(event,index))}"
+      data-match-ref="${esc(`${event.id}:${index}`)}">
+      ${card}
+    </div>
+  `;
+}
+
+function renderEvents(t) {
+  const map = new Map();
+
+  phasesOf(t).forEach(phase=>{
+    phaseMatches(phase).forEach(item=>{
+      const id = item.event.id;
+
+      if (!map.has(id)) {
+        map.set(id,{
+          event:item.event,
+          matches:[],
+          phases:new Set()
+        });
+      }
+
+      const group = map.get(id);
+      group.matches.push(item);
+      group.phases.add(formatLabel(phase.format));
+    });
+  });
+
+  const events = [...map.values()].sort((a,b)=>
+    dateValue(a.event.date)-dateValue(b.event.date)
+  );
+
+  $("[data-events-count]").textContent =
+    `${events.length} SHOWS`;
+
+  $("[data-detail-events]").innerHTML = events.map((group,i)=>{
+    const {event,matches,phases} = group;
+
+    return `
+      <details class="tw-event-accordion" ${i===0?"":""}>
+        <summary>
+          <span class="tw-event-index">${String(i+1).padStart(2,"0")}</span>
+
+          <span class="tw-event-info">
+            <strong>${esc(event.name)}</strong>
+            <small>${esc(dateLabel(event.date))} · ${esc(event.brand)}</small>
+          </span>
+
+          <span class="tw-event-tags">
+            ${[...phases].map(p=>`<i>${esc(p)}</i>`).join("")}
+          </span>
+
+          <span class="tw-event-match-count">${matches.length} COMBATES</span>
+          <span class="tw-event-arrow">⌄</span>
+        </summary>
+
+        <div class="tw-event-content">
+          <div class="tw-event-cards">
+            ${matches.map(renderCard).join("")}
+          </div>
+        </div>
+      </details>
+    `;
+  }).join("") || '<p class="tw-no-data">SIN RESULTADOS VINCULADOS</p>';
 }
 
 /* =========================================================
-   ABRIR Y CERRAR FICHA
+   EVENTOS EXTRA — ROAD Y CAMPEONATOS
+========================================================= */
+
+function renderExtras(t) {
+  const groups = new Map();
+
+  extraEventMatches(t).forEach(item=>{
+    if (!groups.has(item.event.id)) {
+      groups.set(item.event.id,{
+        event:item.event,
+        matches:[]
+      });
+    }
+    groups.get(item.event.id).matches.push(item);
+  });
+
+  const events = [...groups.values()];
+  const section = $("[data-extras-section]");
+
+  section.hidden = !events.length;
+
+  $("[data-detail-extras]").innerHTML = events.map((group,i)=>{
+    const {event,matches} = group;
+
+    const championships = unique(
+      matches.map(x=>x.match.championship).filter(Boolean)
+    );
+
+    return `
+      <details class="tw-extra-event">
+        <summary>
+          <span class="tw-event-index">${String(i+1).padStart(2,"0")}</span>
+
+          <span class="tw-event-info">
+            <strong>${esc(event.name)}</strong>
+            <small>${esc(dateLabel(event.date))} · ${esc(event.road||"EVENTO ESPECIAL")}</small>
+          </span>
+
+          <span class="tw-event-match-count">${matches.length} COMBATES</span>
+          <span class="tw-event-arrow">⌄</span>
+        </summary>
+
+        <div class="tw-extra-context">
+          <div class="tw-extra-meta">
+            <span>ROAD: <b>${esc(event.road||"INDEPENDIENTE")}</b></span>
+            <span>MARCA: <b>${esc(event.brand)}</b></span>
+          </div>
+
+          ${championships.length ? `
+            <div class="tw-extra-championships">
+              <small>CAMPEONATOS INVOLUCRADOS</small>
+              <div>${championships.map(c=>`<span>${esc(c)}</span>`).join("")}</div>
+            </div>
+          `:""}
+
+          <div class="tw-event-cards">
+            ${matches.map(renderCard).join("")}
+          </div>
+        </div>
+      </details>
+    `;
+  }).join("");
+}
+
+/* =========================================================
+   NAVEGACIÓN INTERNA DE LA MATRIZ Y BRACKET
+========================================================= */
+
+function jumpToMatch(reference) {
+  const [eventId,index] = reference.split(":");
+  const anchor = $(`#${CSS.escape(matchAnchor(
+    {id:eventId},Number(index)
+  ))}`);
+
+  if (!anchor) return;
+
+  const accordion = anchor.closest("details");
+  if (accordion) accordion.open = true;
+
+  requestAnimationFrame(()=>{
+    anchor.scrollIntoView({
+      behavior:"smooth",
+      block:"center"
+    });
+  });
+}
+
+/* =========================================================
+   ABRIR / CERRAR FICHA
 ========================================================= */
 
 function openTournament(id) {
@@ -905,27 +1170,12 @@ function openTournament(id) {
   if (!t) return;
 
   state.current = t;
-  detail.dataset.brand = norm(t.brand || "WWE");
   state.previousFocus = document.activeElement;
+
   document.body.classList.add("tw-tournament-open");
 
-  const image = $("[data-detail-image]");
-  image.innerHTML = t.image
-    ? `<img src="${esc(t.image)}" alt="${esc(t.name)}"><span class="tw-detail-watermark">TW</span>`
-    : '<span class="tw-detail-watermark">TW</span>';
-
-  $("[data-detail-kicker]").textContent =
-    `${t.brand||"WWE"} / COMPETITION SERIES`;
-
-  $("[data-detail-title]").textContent = t.name||"TOURNAMENT";
-  $("[data-detail-description]").textContent = t.description||"";
-  $("[data-detail-brand]").textContent = t.brand||"WWE";
-  $("[data-detail-year]").textContent = getYear(t)||"ARCHIVE";
-  $("[data-detail-status]").textContent = t.status||"EN CURSO";
-
-  renderOverview(t);
-  renderParticipants(t);
-  renderStages(t);
+  renderHero(t);
+  renderDraft(t);
   renderLeague(t);
   renderBrackets(t);
   renderEvents(t);
@@ -933,10 +1183,15 @@ function openTournament(id) {
 
   detail.classList.add("is-open");
   detail.setAttribute("aria-hidden","false");
-  detailScroll.scrollTop = 0;
+  detailScroll.scrollTop=0;
 
-  requestAnimationFrame(()=>detailPanel.focus({preventScroll:true}));
-  history.replaceState(null,"",`tournaments.html?id=${encodeURIComponent(t.id)}`);
+  requestAnimationFrame(()=>{
+    detailPanel.focus({preventScroll:true});
+  });
+
+  history.replaceState(null,"",
+    `tournaments.html?id=${encodeURIComponent(t.id)}`
+  );
 }
 
 function closeTournament() {
@@ -944,7 +1199,7 @@ function closeTournament() {
   detail.setAttribute("aria-hidden","true");
   document.body.classList.remove("tw-tournament-open");
 
-  state.current = null;
+  state.current=null;
   history.replaceState(null,"","tournaments.html");
 
   if (state.previousFocus?.isConnected) {
@@ -953,29 +1208,40 @@ function closeTournament() {
 }
 
 /* =========================================================
-   FILTROS, TEMA Y NAVEGACIÓN
+   TEMA
 ========================================================= */
 
 function applyTheme(theme) {
-  state.theme = theme==="light" ? "light" : "dark";
-  document.documentElement.dataset.tournamentsTheme = state.theme;
+  state.theme=theme==="light"?"light":"dark";
 
-  const light = state.theme==="light";
-  $$("[data-theme-icon]").forEach(x=>x.textContent=light?"☾":"☼");
-  $$("[data-theme-label]").forEach(x=>x.textContent=light?"OSCURO":"CLARO");
+  document.documentElement.dataset.tournamentsTheme=state.theme;
+
+  const light=state.theme==="light";
+
+  $$("[data-theme-icon]").forEach(x=>{
+    x.textContent=light?"☾":"☼";
+  });
+
+  $$("[data-theme-label]").forEach(x=>{
+    x.textContent=light?"OSCURO":"CLARO";
+  });
 
   try {
     localStorage.setItem("tw-tournaments-theme",state.theme);
   } catch(_) {}
 }
 
+/* =========================================================
+   FILTROS
+========================================================= */
+
 function clearFilters() {
-  state.brand = "all";
+  state.brand="all";
   state.formats.clear();
   state.years.clear();
 
   $$("[data-brand-filters] [data-brand]").forEach(b=>{
-    const active = b.dataset.brand==="all";
+    const active=b.dataset.brand==="all";
     b.classList.toggle("is-active",active);
     b.setAttribute("aria-pressed",String(active));
   });
@@ -993,19 +1259,29 @@ function clearFilters() {
   renderCatalog();
 }
 
+/* =========================================================
+   EVENTOS DE INTERFAZ
+========================================================= */
+
 root.addEventListener("click",event=>{
-  const brand = event.target.closest("[data-brand-filters] [data-brand]");
-  const format = event.target.closest("[data-format-filters] [data-format]");
-  const year = event.target.closest("[data-year-filters] [data-year]");
-  const open = event.target.closest("[data-open-tournament]");
+  const brand=event.target.closest("[data-brand-filters] [data-brand]");
+  const format=event.target.closest("[data-format-filters] [data-format]");
+  const year=event.target.closest("[data-year-filters] [data-year]");
+  const open=event.target.closest("[data-open-tournament]");
+  const jump=event.target.closest("[data-jump-match]");
+
+  if (jump) {
+    jumpToMatch(jump.dataset.jumpMatch);
+    return;
+  }
 
   if (brand) {
-    state.brand = brand.dataset.brand;
+    state.brand=brand.dataset.brand;
 
-    $$("[data-brand-filters] [data-brand]").forEach(button=>{
-      const active = button===brand;
-      button.classList.toggle("is-active",active);
-      button.setAttribute("aria-pressed",String(active));
+    $$("[data-brand-filters] [data-brand]").forEach(b=>{
+      const active=b===brand;
+      b.classList.toggle("is-active",active);
+      b.setAttribute("aria-pressed",String(active));
     });
 
     renderCatalog();
@@ -1013,26 +1289,31 @@ root.addEventListener("click",event=>{
   }
 
   if (format) {
-    const value = norm(format.dataset.format);
+    const value=norm(format.dataset.format);
 
     state.formats.has(value)
       ? state.formats.delete(value)
       : state.formats.add(value);
 
-    format.classList.toggle("is-active",state.formats.has(value));
-    format.setAttribute("aria-pressed",String(state.formats.has(value)));
+    const active=state.formats.has(value);
+    format.classList.toggle("is-active",active);
+    format.setAttribute("aria-pressed",String(active));
+
     renderCatalog();
     return;
   }
 
   if (year) {
-    const value = year.dataset.year;
+    const value=year.dataset.year;
 
     state.years.has(value)
       ? state.years.delete(value)
       : state.years.add(value);
 
-    formatYearButton(year);
+    const active=state.years.has(value);
+    year.classList.toggle("is-active",active);
+    year.setAttribute("aria-pressed",String(active));
+
     renderCatalog();
     return;
   }
@@ -1057,14 +1338,6 @@ root.addEventListener("click",event=>{
   }
 });
 
-  
-
-function formatYearButton(button) {
-  const active = state.years.has(button.dataset.year);
-  button.classList.toggle("is-active",active);
-  button.setAttribute("aria-pressed",String(active));
-}
-
 document.addEventListener("keydown",event=>{
   if (event.key==="Escape" && detail.classList.contains("is-open")) {
     closeTournament();
@@ -1077,10 +1350,10 @@ document.addEventListener("keydown",event=>{
 
 async function init() {
   try {
-    let saved = "dark";
+    let saved="dark";
 
     try {
-      saved = localStorage.getItem("tw-tournaments-theme") || "dark";
+      saved=localStorage.getItem("tw-tournaments-theme") || "dark";
     } catch(_) {}
 
     applyTheme(saved);
@@ -1090,40 +1363,36 @@ async function init() {
       loadTournaments()
     ]);
 
-    $("[data-stat-tournaments]").textContent =
-      state.tournaments.length;
+    $("[data-stat-tournaments]").textContent=state.tournaments.length;
 
-    $("[data-stat-participants]").textContent = unique(
+    $("[data-stat-participants]").textContent=unique(
       state.tournaments.flatMap(t=>
         list(t.draft).map(p=>resolveParticipant(p).key)
       )
     ).length;
 
-    $("[data-stat-matches]").textContent =
-      state.tournaments.reduce(
-        (total,t)=>total+allTournamentMatches(t).length,0
-      );
+    $("[data-stat-matches]").textContent=state.tournaments.reduce(
+      (total,t)=>total+allMatches(t).length,0
+    );
 
-    $("[data-stat-events]").textContent = unique(
-      state.tournaments.flatMap(t=>
-        linkedEvents(t).map(e=>e.id)
-      )
+    $("[data-stat-events]").textContent=unique(
+      state.tournaments.flatMap(t=>linkedEvents(t).map(e=>e.id))
     ).length;
 
     renderFilters();
     renderCatalog();
 
-    const requested = new URLSearchParams(location.search).get("id");
+    const requested=new URLSearchParams(location.search).get("id");
     if (requested) openTournament(requested);
 
   } catch(error) {
     console.error("[Tournament Engine]",error);
 
-    grid.innerHTML = `
+    grid.innerHTML=`
       <div class="tw-tournaments-error">
         <strong>NO SE PUDO CARGAR EL ARCHIVO</strong>
         <p>${esc(error.message)}</p>
-        <small>Revisá los JSON de data/torneos/ y las fuentes de eventos.</small>
+        <small>Revisá los JSON de data/torneos y las fuentes de eventos.</small>
       </div>`;
   }
 }
