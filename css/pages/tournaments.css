@@ -1,1774 +1,1348 @@
 
 /* =========================================================================
    TRIVIAS WRESTLING — TOURNAMENT ARCHIVE
-   Diseño basado en TEAMS & STABLES
-   Catálogo + filtros + ficha completa
-   PC + MOBILE
-   ========================================================================= */
-
-
-/* =========================================================================
-   01. VARIABLES Y TEMAS
+   Charcoal / Steel / Silver / Restrained Gold
    ========================================================================= */
 
 body[data-page="tournaments"] {
-  --tw-bg: #090909;
-  --tw-panel: #141414;
-  --tw-panel-2: #1c1c1c;
-
-  --tw-text: #f3f3f3;
-  --tw-muted: #a7a7a7;
-  --tw-line: #393939;
-  --tw-control-line: #666;
-
-  --tw-card-bg: #d8d8d8;
-  --tw-card-footer: #dedede;
-  --tw-card-ink: #101010;
-
-  --tw-metal: #c6c9ce;
-  --tw-gold: #e5c66f;
-
-  background: var(--tw-bg);
-  color: var(--tw-text);
-  color-scheme: dark;
-
-  transition: background-color .2s ease, color .2s ease;
+  --t-bg:#090909;
+  --t-panel:#111;
+  --t-card:#d9d9d9;
+  --t-ink:#111;
+  --t-text:#f2f2f2;
+  --t-muted:#999;
+  --t-line:#383838;
+  --t-control:#171717;
+  --t-control-line:#555;
+  --t-gold:#e5c66f;
+  background:var(--t-bg);
+  color:var(--t-text);
+  transition:background .2s,color .2s;
 }
 
 html[data-tournaments-theme="light"] body[data-page="tournaments"] {
-  --tw-bg: #f4f4f4;
-  --tw-panel: #ffffff;
-  --tw-panel-2: #e8e8e8;
+  --t-bg:#f1f1f1;
+  --t-panel:#fff;
+  --t-card:#dedede;
+  --t-ink:#111;
+  --t-text:#171717;
+  --t-muted:#666;
+  --t-line:#ccc;
+  --t-control:#fff;
+  --t-control-line:#aaa;
+  color-scheme:light;
+}
 
-  --tw-text: #151515;
-  --tw-muted: #686868;
-  --tw-line: #c9c9c9;
-  --tw-control-line: #aaa;
-
-  --tw-card-bg: #dedede;
-  --tw-card-footer: #eeeeee;
-  --tw-card-ink: #111111;
-
-  --tw-metal: #555b63;
-
-  color-scheme: light;
+body[data-page="tournaments"] .site-main {
+  width:min(calc(100% - 56px),1180px);
+  padding:35px 0 75px;
 }
 
 .tw-tournaments-page,
 .tw-tournaments-page *,
 .tw-tournament-detail,
 .tw-tournament-detail * {
-  box-sizing: border-box;
+  box-sizing:border-box;
 }
 
-body[data-page="tournaments"],
-body[data-page="tournaments"] * {
-  -webkit-tap-highlight-color: transparent;
+body[data-page="tournaments"] *,
+body[data-page="tournaments"] {
+  -webkit-tap-highlight-color:transparent;
 }
 
 body[data-page="tournaments"] {
-  touch-action: pan-x pan-y;
+  touch-action:pan-x pan-y;
 }
-
-body[data-page="tournaments"] .site-main {
-  width: min(calc(100% - 56px), 1180px);
-  padding: 34px 0 76px;
-}
-
-
-/* =========================================================================
-   02. CABECERA
-   ========================================================================= */
 
 .tw-tournaments-header {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px;
-
-  margin: 0 0 30px;
-}
-
-.tw-tournaments-heading {
-  min-width: 0;
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:22px;
+  margin-bottom:29px;
 }
 
 .tw-tournaments-kicker {
-  margin: 0 0 8px;
-
-  color: var(--tw-muted);
-
-  font: 800 10px/1.2 Inter, sans-serif;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
+  margin:0 0 9px;
+  color:var(--t-muted);
+  font:800 9px Inter,sans-serif;
+  letter-spacing:1.6px;
 }
 
-.tw-tournaments-kicker span {
-  padding: 0 7px;
-  color: var(--tw-gold);
+.tw-tournaments-header h1 {
+  margin:0;
+  font:900 clamp(42px,6vw,76px)/.88 "Barlow Condensed",Impact,sans-serif;
+  letter-spacing:-1px;
 }
 
-.tw-tournaments-heading h1 {
-  margin: 0;
-
-  color: var(--tw-text);
-
-  font: 900 clamp(38px, 5.8vw, 68px)/.9 "Barlow Condensed", Impact, sans-serif;
-  letter-spacing: -.7px;
-  text-transform: uppercase;
-}
-
-.tw-tournaments-heading h1 span {
-  font-style: italic;
-  color: var(--tw-metal);
+.tw-tournaments-header h1 span {
+  color:var(--t-gold);
+  font-style:italic;
 }
 
 .tw-tournaments-subtitle {
-  margin: 9px 0 0;
-
-  color: var(--tw-muted);
-
-  font: 700 10px/1.3 Inter, sans-serif;
-  letter-spacing: 1.7px;
+  margin:12px 0 0;
+  color:var(--t-muted);
+  font:700 9px Inter,sans-serif;
+  letter-spacing:1.5px;
 }
-
-
-/* =========================================================================
-   03. BOTONES DE TEMA
-   ========================================================================= */
 
 .tw-theme-toggle,
 .tw-detail-theme {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-
-  min-width: 105px;
-  min-height: 38px;
-  padding: 0 12px;
-
-  border: 1px solid var(--tw-control-line);
-  border-radius: 0;
-
-  background: var(--tw-panel);
-  color: var(--tw-text);
-
-  font: 800 9px Inter, sans-serif;
-  letter-spacing: .9px;
-
-  cursor: pointer;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  min-width:100px;
+  min-height:38px;
+  padding:0 12px;
+  border:1px solid var(--t-control-line);
+  border-radius:0;
+  background:var(--t-control);
+  color:var(--t-text);
+  font:800 9px Inter,sans-serif;
+  letter-spacing:.8px;
+  cursor:pointer;
 }
 
-.tw-theme-icon {
-  font-size: 17px;
-  line-height: 1;
+.tw-theme-toggle span:first-child,
+.tw-detail-theme span {
+  font-size:17px;
 }
 
-.tw-detail-theme {
-  min-width: 36px;
-  width: 36px;
-  height: 36px;
-  padding: 0;
-
-  font-size: 17px;
-}
-
-
-/* =========================================================================
-   04. ESTADÍSTICAS
-   ========================================================================= */
+/* STATS */
 
 .tw-tournament-stats {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-
-  margin: 0 0 38px;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  margin-bottom:39px;
+  border-top:1px solid var(--t-line);
+  border-bottom:1px solid var(--t-line);
 }
 
-.tw-tournament-stat {
-  position: relative;
-  overflow: hidden;
-
-  min-width: 0;
-  min-height: 78px;
-  padding: 13px 15px;
-
-  border: 1px solid var(--tw-line);
-  border-bottom: 2px solid var(--tw-metal);
-
-  background: var(--tw-panel);
-  color: var(--tw-text);
+.tw-tournament-stats article {
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  padding:16px 18px;
+  border-right:1px solid var(--t-line);
 }
 
-.tw-tournament-stat strong {
-  display: block;
-
-  font: 900 30px/1 "Barlow Condensed", Impact, sans-serif;
+.tw-tournament-stats article:last-child {
+  border-right:0;
 }
 
-.tw-tournament-stat span {
-  display: block;
-  margin-top: 7px;
-
-  color: var(--tw-muted);
-
-  font: 800 9px/1.3 Inter, sans-serif;
-  letter-spacing: 1.1px;
+.tw-tournament-stats strong {
+  font:800 30px/1 "Barlow Condensed",Impact,sans-serif;
+  color:var(--t-gold);
 }
 
-
-/* =========================================================================
-   05. NAVEGADOR
-   ========================================================================= */
-
-.tw-tournament-browser {
-  width: 100%;
-  min-width: 0;
+.tw-tournament-stats span {
+  color:var(--t-muted);
+  font:800 8px Inter,sans-serif;
+  letter-spacing:1px;
 }
 
-.tw-tournament-browser-heading {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 15px;
+/* BROWSER */
 
-  margin-bottom: 21px;
+.tw-browser-heading {
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:15px;
+  margin-bottom:23px;
 }
 
-.tw-tournament-browser-heading h2 {
-  margin: 0;
-
-  color: var(--tw-text);
-
-  font: 900 clamp(25px, 4vw, 36px)/1 "Barlow Condensed", Impact, sans-serif;
-  text-transform: uppercase;
+.tw-browser-heading h2 {
+  margin:0;
+  font:900 clamp(26px,3vw,38px)/.95 "Barlow Condensed",Impact,sans-serif;
 }
 
-.tw-tournament-browser-heading > span {
-  color: var(--tw-muted);
-
-  font: 800 9px Inter, sans-serif;
-  letter-spacing: 1px;
-  text-align: right;
+.tw-browser-heading>span {
+  color:var(--t-muted);
+  font:800 8px Inter,sans-serif;
+  letter-spacing:1px;
 }
-
-
-/* =========================================================================
-   06. BUSCADOR
-   ========================================================================= */
-
-.tw-tournament-search {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-
-  width: min(100%, 360px);
-  min-height: 39px;
-  margin-bottom: 20px;
-  padding: 0 11px;
-
-  border: 1px solid var(--tw-control-line);
-  border-radius: 0;
-
-  background: var(--tw-panel);
-  color: var(--tw-muted);
-}
-
-.tw-tournament-search > span {
-  font-size: 22px;
-  line-height: 1;
-  transform: rotate(-20deg);
-}
-
-.tw-tournament-search input {
-  width: 100%;
-  min-width: 0;
-  height: 37px;
-
-  border: 0;
-  outline: 0;
-
-  background: transparent;
-  color: var(--tw-text);
-
-  font: 700 10px Inter, sans-serif;
-  letter-spacing: .8px;
-}
-
-.tw-tournament-search input::placeholder {
-  color: var(--tw-muted);
-  opacity: 1;
-}
-
-
-/* =========================================================================
-   07. SECCIONES DE FILTROS
-   ========================================================================= */
 
 .tw-filter-section {
-  min-width: 0;
-  margin-bottom: 15px;
-  padding: 12px 0 10px;
-
-  border-top: 1px solid var(--tw-line);
-  border-bottom: 1px solid var(--tw-line);
-
-  background: transparent;
+  padding:15px 0;
+  border-top:1px solid var(--t-line);
 }
 
-.tw-filter-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-
-  margin-bottom: 11px;
+.tw-filter-section>header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-bottom:12px;
 }
 
-.tw-filter-heading h3 {
-  margin: 0;
-
-  color: var(--tw-text);
-
-  font: 900 18px/1 "Barlow Condensed", Impact, sans-serif;
-  letter-spacing: 1px;
+.tw-filter-section h3 {
+  margin:0;
+  font:900 10px Inter,sans-serif;
+  letter-spacing:1px;
 }
 
-.tw-filter-heading span {
-  color: var(--tw-muted);
-
-  font: 800 8px Inter, sans-serif;
-  letter-spacing: 1.2px;
+.tw-filter-section>header span {
+  color:var(--t-muted);
+  font:700 8px Inter,sans-serif;
+  letter-spacing:.7px;
 }
-
-
-/* =========================================================================
-   08. BARRAS HORIZONTALES
-   NUNCA SE APILAN EN MÓVIL
-   ========================================================================= */
 
 .tw-filter-bar {
-  display: flex;
-  flex-wrap: nowrap;
-  align-items: center;
-  gap: 7px;
-
-  width: 100%;
-  min-width: 0;
-
-  overflow-x: auto;
-  overflow-y: hidden;
-
-  padding: 2px 2px 9px;
-
-  scrollbar-width: thin;
-  scrollbar-color: var(--tw-metal) transparent;
-
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior-x: contain;
-}
-
-.tw-filter-bar::-webkit-scrollbar {
-  height: 4px;
-}
-
-.tw-filter-bar::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.tw-filter-bar::-webkit-scrollbar-thumb {
-  background: var(--tw-metal);
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:7px;
 }
 
 .tw-filter-bar button {
-  display: inline-flex;
-  flex: 0 0 auto;
-  align-items: center;
-  justify-content: center;
-
-  min-height: 34px;
-  padding: 0 13px;
-
-  border: 1px solid var(--tw-control-line);
-  border-radius: 0;
-
-  background: var(--tw-panel);
-  color: var(--tw-text);
-
-  font: 800 9px Inter, sans-serif;
-  letter-spacing: .7px;
-
-  cursor: pointer;
-  white-space: nowrap;
-
-  transition:
-    background .16s ease,
-    color .16s ease,
-    border-color .16s ease;
+  min-height:34px;
+  padding:0 13px;
+  border:1px solid var(--t-control-line);
+  border-radius:0;
+  background:var(--t-control);
+  color:var(--t-text);
+  font:800 9px Inter,sans-serif;
+  letter-spacing:.5px;
+  cursor:pointer;
+  transition:background .16s,color .16s,border-color .16s;
 }
 
-.tw-filter-bar button:hover {
-  border-color: var(--tw-metal);
+.tw-filter-bar button:hover,
+.tw-filter-bar button.is-active {
+  background:#d9d9d9;
+  border-color:#aaa;
+  color:#111;
 }
-
-.tw-filter-bar button:focus-visible,
-.tw-theme-toggle:focus-visible,
-.tw-detail-theme:focus-visible,
-.tw-clear-filters:focus-visible,
-.tw-detail-back:focus-visible {
-  outline: 2px solid var(--tw-gold);
-  outline-offset: 3px;
-}
-
-
-/* =========================================================================
-   09. COLORES DE MARCAS
-   ========================================================================= */
-
-/* UNIVERSAL — DORADO + ROJO BORDÓ */
-
-.tw-brand-filters button[data-brand="all"].is-active {
-  border-color: #c99b53;
-  background: linear-gradient(110deg, #e5c66f, #8e2438);
-  color: #fff;
-}
-
-/* RAW */
-
-.tw-brand-filters button[data-brand="raw"].is-active {
-  border-color: #ef4352;
-  background: #c51f32;
-  color: #fff;
-}
-
-/* SMACKDOWN */
-
-.tw-brand-filters button[data-brand="smackdown"].is-active {
-  border-color: #398de7;
-  background: #1765bd;
-  color: #fff;
-}
-
-/* NXT */
-
-.tw-brand-filters button[data-brand="nxt"].is-active {
-  border-color: #969ba2;
-  background: linear-gradient(110deg, #17191c, #777d85);
-  color: #fff;
-}
-
-/* AAA — VERDE + BLANCO + ROJO */
-
-.tw-brand-filters button[data-brand="aaa"].is-active {
-  border-color: #16864c;
-  background: linear-gradient(110deg, #16864c 0%, #f1f1f1 50%, #c72d36 100%);
-  color: #151515;
-}
-
-/* SPEED — CELESTE + VERDE */
-
-.tw-brand-filters button[data-brand="speed"].is-active {
-  border-color: #70dce8;
-  background: linear-gradient(110deg, #70dce8, #62d68b);
-  color: #071c20;
-}
-
-
-/* =========================================================================
-   10. COLORES DE FORMATOS
-   ========================================================================= */
-
-.tw-format-filters button.is-active {
-  border-color: #aeb3bb;
-  background: linear-gradient(110deg, #d9dce0, #9299a1);
-  color: #171717;
-}
-
-.tw-format-filters button[data-format="liga"].is-active {
-  border-color: #d8b75e;
-  background: #d8b75e;
-  color: #171717;
-}
-
-.tw-format-filters button[data-format="bracket"].is-active {
-  border-color: #b94c4c;
-  background: #b94c4c;
-  color: #fff;
-}
-
-.tw-format-filters button[data-format="liguilla"].is-active {
-  border-color: #538b70;
-  background: #538b70;
-  color: #fff;
-}
-
-.tw-format-filters button[data-format="tag-team"].is-active {
-  border-color: #858b9c;
-  background: #858b9c;
-  color: #101114;
-}
-
-
-/* =========================================================================
-   11. AÑOS
-   ========================================================================= */
-
-.tw-year-filters button {
-  min-width: 62px;
-  text-align: center;
-}
-
-.tw-year-filters button.is-active {
-  border-color: var(--tw-gold);
-  background: var(--tw-gold);
-  color: #171717;
-}
-
-.tw-filter-loading {
-  flex: 0 0 auto;
-
-  color: var(--tw-muted);
-
-  font: 800 9px Inter, sans-serif;
-  letter-spacing: .8px;
-}
-
-
-/* =========================================================================
-   12. BARRA DE RESULTADOS
-   ========================================================================= */
 
 .tw-tournament-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-
-  margin: 25px 0 17px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding:16px 0;
+  margin-top:9px;
+  border-top:1px solid var(--t-line);
 }
 
-.tw-tournament-toolbar > span {
-  color: var(--tw-muted);
-
-  font: 800 9px Inter, sans-serif;
-  letter-spacing: 1px;
+.tw-tournament-toolbar span {
+  color:var(--t-muted);
+  font:800 9px Inter,sans-serif;
+  letter-spacing:1px;
 }
 
-.tw-clear-filters {
-  flex: 0 0 auto;
-
-  min-height: 32px;
-  padding: 0 11px;
-
-  border: 1px solid var(--tw-control-line);
-  border-radius: 0;
-
-  background: var(--tw-panel);
-  color: var(--tw-text);
-
-  font: 800 8px Inter, sans-serif;
-  letter-spacing: .8px;
-
-  cursor: pointer;
+.tw-tournament-toolbar button {
+  color:var(--t-gold);
+  font:800 9px Inter,sans-serif;
+  cursor:pointer;
 }
 
-
-/* =========================================================================
-   13. TARJETAS DEL CATÁLOGO
-   MISMA COMPOSICIÓN VISUAL QUE TEAMS
-   ========================================================================= */
+/* CATALOG CARDS */
 
 .tw-tournament-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-
-  column-gap: 28px;
-  row-gap: 32px;
-
-  align-items: start;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  column-gap:25px;
+  row-gap:30px;
+  align-items:start;
 }
 
 .tw-tournament-card {
-  --card-brand: #aeb3bb;
-  --card-brand-soft: rgba(0,0,0,.08);
-
-  position: relative;
-
-  display: flex;
-  flex-direction: column;
-
-  min-width: 0;
-  padding: 0;
-  overflow: hidden;
-
-  border: 1px solid #bcbcbc;
-  border-radius: 0;
-
-  border-bottom: 3px solid var(--card-brand);
-
-  background: var(--tw-card-bg);
-  color: var(--tw-card-ink);
-
-  text-align: left;
-  cursor: pointer;
-
-  box-shadow: 0 5px 8px rgba(0,0,0,.18);
-
-  transition:
-    transform .16s ease,
-    box-shadow .16s ease;
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  padding:0;
+  overflow:hidden;
+  border:1px solid #aaa;
+  border-radius:0;
+  background:var(--t-card);
+  color:var(--t-ink);
+  text-align:left;
+  cursor:pointer;
+  box-shadow:0 5px 10px rgba(0,0,0,.2);
+  transition:transform .18s,box-shadow .18s;
 }
 
 .tw-tournament-card:hover,
 .tw-tournament-card:focus-visible {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 13px rgba(0,0,0,.24);
-  outline: none;
+  transform:translateY(-3px);
+  box-shadow:0 10px 18px rgba(0,0,0,.3);
+  outline:none;
 }
 
-
-/* ZONA VISUAL / LOGO */
-
-.tw-tournament-card-top {
-  position: relative;
-
-  display: grid;
-  place-items: center;
-
-  width: 100%;
-  aspect-ratio: 1 / 1;
-
-  overflow: hidden;
-  padding: 13px;
-
-  border-bottom: 1px solid rgba(0,0,0,.15);
-
-  background: var(--tw-card-bg);
+.tw-card-visual {
+  position:relative;
+  display:grid;
+  place-items:center;
+  width:100%;
+  aspect-ratio:1/1;
+  overflow:hidden;
+  background:#171717;
+  color:#fff;
 }
 
-.tw-tournament-card-top::before {
-  content: "";
-
-  position: absolute;
-  inset: 0;
-
-  opacity: .28;
-
-  background: repeating-linear-gradient(
-    135deg,
-    transparent 0 34px,
-    rgba(255,255,255,.32) 35px 37px,
-    transparent 38px 68px
-  );
-
-  pointer-events: none;
+.tw-card-visual>img {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
 }
 
-.tw-tournament-card-logo,
-.tw-tournament-card-top img {
-  position: relative;
-  z-index: 1;
-
-  display: block;
-
-  width: 100%;
-  height: 100%;
-
-  object-fit: contain;
+.tw-card-watermark {
+  position:relative;
+  z-index:1;
+  font:900 clamp(40px,7vw,85px)/1 "Barlow Condensed",Impact,sans-serif;
+  letter-spacing:-2px;
+  color:#ddd;
 }
 
-.tw-tournament-card-logo {
-  display: grid;
-  place-items: center;
-
-  color: #171717;
-
-  font: 900 clamp(28px, 4vw, 49px)/.9 "Barlow Condensed", Impact, sans-serif;
-  text-align: center;
-  text-transform: uppercase;
+.tw-card-overlay {
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,rgba(0,0,0,.4),transparent 40%,rgba(0,0,0,.82));
+  pointer-events:none;
 }
 
-.tw-tournament-card-top img.is-broken {
-  visibility: hidden;
+.tw-card-brand,
+.tw-card-year,
+.tw-card-format {
+  position:absolute;
+  z-index:2;
+  color:#fff;
+  font:900 9px Inter,sans-serif;
+  letter-spacing:1px;
 }
 
-
-/* INFORMACIÓN SUPERIOR */
-
-.tw-tournament-card-brand {
-  position: absolute;
-  z-index: 2;
-
-  top: 9px;
-  left: 9px;
-
-  padding: 5px 7px;
-
-  border: 1px solid rgba(0,0,0,.25);
-
-  background: rgba(255,255,255,.82);
-  color: #111;
-
-  font: 900 8px Inter, sans-serif;
-  letter-spacing: .8px;
+.tw-card-brand {
+  top:12px;
+  left:12px;
+  padding:7px 9px;
+  border:1px solid rgba(255,255,255,.5);
+  background:rgba(0,0,0,.55);
 }
 
-.tw-tournament-card-year {
-  position: absolute;
-  z-index: 2;
-
-  top: 9px;
-  right: 9px;
-
-  color: #171717;
-
-  font: 900 10px Inter, sans-serif;
+.tw-card-year {
+  top:14px;
+  right:12px;
 }
 
-
-/* PIE DE TARJETA */
-
-.tw-tournament-card-content {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-
-  min-width: 0;
-  min-height: 69px;
-
-  padding: 9px 12px;
-
-  background: var(--tw-card-footer);
-  color: var(--tw-card-ink);
+.tw-card-format {
+  bottom:12px;
+  left:12px;
+  color:var(--t-gold);
 }
 
-.tw-tournament-card-format {
-  display: block;
-  margin-bottom: 4px;
-
-  color: #555;
-
-  font: 800 7px Inter, sans-serif;
-  letter-spacing: .9px;
-  text-transform: uppercase;
+.tw-card-footer {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  min-height:55px;
+  padding:8px 9px 8px 12px;
+  background:#dcdcdc;
+  color:#111;
 }
 
-.tw-tournament-card h3 {
-  margin: 0;
-
-  overflow: hidden;
-
-  color: var(--tw-card-ink);
-
-  font: italic 900 19px/.98 "Barlow Condensed", Impact, sans-serif;
-  text-overflow: ellipsis;
-  text-transform: uppercase;
-  white-space: nowrap;
+.tw-card-footer>span:first-child {
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  min-width:0;
 }
 
-.tw-tournament-card-description {
-  margin: 6px 0 0;
-
-  color: #555;
-
-  font: 500 9px/1.4 Inter, sans-serif;
+.tw-card-footer strong {
+  overflow:hidden;
+  font:italic 900 17px/.95 "Barlow Condensed",Impact,sans-serif;
+  text-overflow:ellipsis;
+  text-transform:uppercase;
+  white-space:nowrap;
 }
 
-
-/* FLECHA CUADRADA */
-
-.tw-tournament-card-arrow {
-  position: absolute;
-
-  right: 8px;
-  bottom: 10px;
-
-  display: grid;
-  place-items: center;
-
-  width: 31px;
-  height: 31px;
-
-  border: 1px solid #858585;
-  border-radius: 0;
-
-  background: #f4f4f4;
-  color: #171717;
-
-  font: 500 23px/1 Arial, sans-serif;
+.tw-card-footer small {
+  color:#555;
+  font:800 7px Inter,sans-serif;
+  letter-spacing:.5px;
 }
 
-
-/* ESPACIO PARA LA FLECHA */
-
-.tw-tournament-card-content {
-  padding-right: 47px;
+.tw-card-arrow {
+  display:grid;
+  place-items:center;
+  width:34px;
+  height:34px;
+  flex:0 0 34px;
+  border:1px solid #999;
+  border-radius:4px;
+  background:#f5f5f5;
+  color:#111;
+  font:400 24px Arial,sans-serif;
 }
 
-
-/* =========================================================================
-   14. IDENTIDAD DE CADA MARCA EN LAS TARJETAS
-   ========================================================================= */
-
-.tw-tournament-card[data-brand="raw"] {
-  --card-brand: #e13a49;
-  --card-brand-soft: rgba(225,58,73,.12);
+.tw-card-metrics {
+  display:flex;
+  justify-content:space-between;
+  gap:5px;
+  padding:10px 12px;
+  border-top:1px solid #aaa;
+  background:#cfcfcf;
+  color:#333;
+  font:800 7px Inter,sans-serif;
+  letter-spacing:.4px;
 }
 
-.tw-tournament-card[data-brand="smackdown"] {
-  --card-brand: #438fe5;
-  --card-brand-soft: rgba(67,143,229,.12);
+.tw-card-metrics b {
+  color:#111;
+  font-size:10px;
 }
 
-.tw-tournament-card[data-brand="nxt"] {
-  --card-brand: #a5a9ae;
-  --card-brand-soft: rgba(165,169,174,.12);
-}
-
-.tw-tournament-card[data-brand="aaa"] {
-  --card-brand: #42b879;
-  --card-brand-soft: rgba(66,184,121,.12);
-}
-
-.tw-tournament-card[data-brand="speed"] {
-  --card-brand: #69d6d9;
-  --card-brand-soft: rgba(105,214,217,.12);
-}
-
-.tw-tournament-card[data-brand="all"],
-.tw-tournament-card[data-brand="universal"] {
-  --card-brand: #d5ad58;
-  --card-brand-soft: rgba(213,173,88,.12);
-}
-
-
-/* =========================================================================
-   15. CARGA Y SIN RESULTADOS
-   ========================================================================= */
+/* EMPTY / LOADING */
 
 .tw-tournaments-loading,
-.tw-tournaments-empty {
-  grid-column: 1 / -1;
-}
-
-.tw-tournaments-loading {
-  display: grid;
-  place-content: center;
-
-  min-height: 180px;
-  margin: 18px 0;
-
-  color: var(--tw-muted);
-
-  font: 900 20px "Barlow Condensed", Impact, sans-serif;
-  letter-spacing: 1px;
-  text-align: center;
+.tw-filter-loading,
+.tw-no-data {
+  color:var(--t-muted);
+  font:800 10px Inter,sans-serif;
+  letter-spacing:1px;
 }
 
 .tw-tournaments-empty {
-  margin-top: 20px;
-  padding: 45px 20px;
-
-  border: 1px solid var(--tw-line);
-
-  background: var(--tw-panel);
-  color: var(--tw-text);
-
-  text-align: center;
+  padding:55px 15px;
+  text-align:center;
 }
 
-.tw-tournaments-empty[hidden],
-.tw-tournament-pagination[hidden] {
-  display: none !important;
+.tw-tournaments-empty[hidden] {
+  display:none;
 }
 
-.tw-tournaments-empty > span {
-  color: var(--tw-gold);
-
-  font: 900 9px Inter, sans-serif;
-  letter-spacing: 3px;
+.tw-tournaments-empty>span {
+  color:var(--t-gold);
+  font:900 10px Inter,sans-serif;
+  letter-spacing:2px;
 }
 
 .tw-tournaments-empty h3 {
-  margin: 10px 0;
-
-  font: 900 30px "Barlow Condensed", Impact, sans-serif;
+  font:900 27px "Barlow Condensed",Impact,sans-serif;
 }
 
 .tw-tournaments-empty p {
-  color: var(--tw-muted);
-  font: 500 11px/1.5 Inter, sans-serif;
+  color:var(--t-muted);
+  font-size:12px;
 }
 
 .tw-tournaments-empty button {
-  min-height: 36px;
-  margin-top: 12px;
-  padding: 0 15px;
-
-  border: 1px solid var(--tw-metal);
-
-  background: var(--tw-metal);
-  color: #111;
-
-  font: 900 9px Inter, sans-serif;
-  cursor: pointer;
+  padding:12px 18px;
+  border:1px solid var(--t-control-line);
+  background:var(--t-control);
+  color:var(--t-text);
+  font:800 9px Inter,sans-serif;
 }
 
-
-/* =========================================================================
-   16. PAGINACIÓN
-   ========================================================================= */
-
-.tw-tournament-pagination {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 13px;
-
-  margin: 34px 0 5px;
-  padding: 17px 0;
-
-  border-top: 1px solid var(--tw-line);
+.tw-tournaments-error {
+  grid-column:1/-1;
+  padding:35px;
+  border:1px solid #714c4c;
+  color:var(--t-text);
 }
 
-.tw-tournament-pagination > button {
-  display: grid;
-  place-items: center;
-
-  width: 36px;
-  height: 36px;
-
-  border: 1px solid var(--tw-control-line);
-  border-radius: 0;
-
-  background: var(--tw-panel);
-  color: var(--tw-text);
-
-  font: 400 25px/1 Arial, sans-serif;
-  cursor: pointer;
+.tw-tournaments-error strong {
+  color:#d99b9b;
+  font:900 14px Inter,sans-serif;
 }
 
-.tw-tournament-pagination > button:disabled {
-  opacity: .35;
-  cursor: not-allowed;
+.tw-tournaments-error p,
+.tw-tournaments-error small {
+  color:var(--t-muted);
 }
 
-.tw-pagination-pages {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-
-  min-width: 0;
-  overflow-x: auto;
-}
-
-.tw-pagination-current,
-.tw-pagination-pages button {
-  display: grid;
-  place-items: center;
-
-  min-width: 39px;
-  min-height: 34px;
-  padding: 0 10px;
-
-  border: 1px solid var(--tw-control-line);
-
-  background: var(--tw-panel);
-  color: var(--tw-text);
-
-  font: 800 9px Inter, sans-serif;
-  white-space: nowrap;
-}
-
-.tw-pagination-current,
-.tw-pagination-pages button.is-active {
-  border-color: var(--tw-metal);
-  background: var(--tw-metal);
-  color: #111;
-}
-
-.tw-pagination-pages button {
-  cursor: pointer;
-}
-
-
-/* =========================================================================
-   17. FICHA COMPLETA — PANEL DESDE LA DERECHA
-   ========================================================================= */
+/* FULL SCREEN DETAIL */
 
 .tw-tournament-detail {
-  position: fixed;
-  z-index: 2500;
-  inset: 0;
-
-  width: 100%;
-  height: 100%;
-  height: 100dvh;
-
-  overflow: hidden;
-
-  visibility: hidden;
-  pointer-events: none;
-
-  background: var(--tw-bg);
-  color: var(--tw-text);
-
-  transform: translateX(100%);
-
-  transition:
-    transform .38s cubic-bezier(.22,.75,.2,1),
-    visibility .38s;
+  position:fixed;
+  z-index:2500;
+  inset:0;
+  overflow:hidden;
+  visibility:hidden;
+  pointer-events:none;
+  background:var(--t-bg);
+  color:var(--t-text);
+  transform:translateX(100%);
+  transition:transform .38s cubic-bezier(.22,.75,.2,1),visibility .38s;
 }
 
 .tw-tournament-detail.is-open {
-  visibility: visible;
-  pointer-events: auto;
-  transform: translateX(0);
+  visibility:visible;
+  pointer-events:auto;
+  transform:translateX(0);
 }
 
 .tw-tournament-detail-panel {
-  display: flex;
-  flex-direction: column;
-
-  width: 100%;
-  height: 100%;
-  min-height: 0;
-
-  outline: none;
-
-  background: var(--tw-bg);
-  color: var(--tw-text);
+  display:flex;
+  flex-direction:column;
+  width:100%;
+  height:100%;
+  outline:none;
+  background:var(--t-bg);
 }
 
-
-/* =========================================================================
-   18. CABECERA DE LA FICHA
-   ========================================================================= */
-
 .tw-detail-header {
-  position: relative;
-  z-index: 2;
-
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-
-  flex: 0 0 auto;
-
-  min-height: 64px;
-  padding: 10px clamp(16px,4vw,54px);
-
-  border-bottom: 1px solid var(--tw-line);
-
-  background: var(--tw-bg);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  min-height:65px;
+  padding:10px clamp(16px,4vw,55px);
+  border-bottom:1px solid var(--t-line);
+  background:var(--t-bg);
 }
 
 .tw-detail-back {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-
-  min-height: 36px;
-  padding: 0;
-
-  border: 0;
-  background: transparent;
-  color: var(--tw-text);
-
-  font: 900 11px Inter, sans-serif;
-  letter-spacing: .7px;
-
-  cursor: pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  background:transparent;
+  color:var(--t-text);
+  font:900 10px Inter,sans-serif;
+  letter-spacing:.8px;
+  cursor:pointer;
 }
 
 .tw-detail-back span {
-  font: 400 32px/.7 Arial, sans-serif;
+  font:400 31px/.7 Arial,sans-serif;
 }
 
-.tw-detail-header-tools {
-  display: flex;
-  align-items: center;
-  gap: 14px;
+.tw-detail-header-right {
+  display:flex;
+  align-items:center;
+  gap:16px;
 }
 
-.tw-detail-header-info {
-  color: var(--tw-muted);
-
-  font: 800 9px Inter, sans-serif;
-  letter-spacing: 1px;
-  text-align: right;
+.tw-detail-header-right>span {
+  color:var(--t-muted);
+  font:800 8px Inter,sans-serif;
+  letter-spacing:1px;
 }
 
-
-/* =========================================================================
-   19. CONTENIDO DESPLAZABLE
-   ========================================================================= */
-
-.tw-tournament-detail-scroll {
-  flex: 1;
-  min-height: 0;
-
-  overflow-x: hidden;
-  overflow-y: auto;
-
-  padding: 0 0 55px;
-
-  overscroll-behavior: contain;
-  -webkit-overflow-scrolling: touch;
+.tw-detail-theme {
+  min-width:38px;
+  width:38px;
+  padding:0;
 }
 
-
-/* =========================================================================
-   20. HERO DE LA FICHA
-   ========================================================================= */
+.tw-detail-scroll {
+  flex:1;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+  scrollbar-color:#777 transparent;
+}
 
 .tw-detail-hero {
-  position: relative;
-  overflow: hidden;
+  position:relative;
+  display:flex;
+  align-items:flex-end;
+  min-height:350px;
+  overflow:hidden;
+  padding:50px clamp(20px,7vw,100px);
+  border-bottom:1px solid var(--t-line);
+  background:#111;
+}
 
-  min-height: 245px;
-  padding: 45px max(28px, calc((100% - 1180px) / 2));
+.tw-detail-hero-image {
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+}
 
-  display: flex;
-  align-items: flex-end;
+.tw-detail-hero-image img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  opacity:.4;
+}
 
-  border-bottom: 3px solid var(--tw-gold);
+.tw-detail-hero-image::after {
+  position:absolute;
+  inset:0;
+  content:"";
+  background:linear-gradient(90deg,rgba(0,0,0,.94),rgba(0,0,0,.45) 70%,rgba(0,0,0,.7));
+}
 
-  background:
-    linear-gradient(90deg, rgba(5,5,5,.97), rgba(5,5,5,.72)),
-    repeating-linear-gradient(
-      135deg,
-      #202226 0,
-      #202226 1px,
-      #111214 1px,
-      #111214 12px
-    );
+.tw-detail-watermark {
+  position:absolute;
+  right:7%;
+  bottom:-35px;
+  color:rgba(255,255,255,.055);
+  font:900 clamp(140px,28vw,350px)/1 "Barlow Condensed",Impact,sans-serif;
 }
 
 .tw-detail-identity {
-  position: relative;
-  z-index: 1;
-
-  max-width: 900px;
+  position:relative;
+  z-index:2;
+  max-width:850px;
 }
 
-.tw-detail-identity > p:first-child {
-  margin: 0 0 10px;
-
-  color: var(--tw-gold);
-
-  font: 900 10px Inter, sans-serif;
-  letter-spacing: 1.8px;
-  text-transform: uppercase;
+.tw-detail-identity>p:first-child {
+  margin:0 0 12px;
+  color:var(--t-gold);
+  font:900 10px Inter,sans-serif;
+  letter-spacing:2px;
 }
 
 .tw-detail-identity h2 {
-  margin: 0;
-
-  color: #fff;
-
-  font: italic 900 clamp(42px, 7vw, 78px)/.9 "Barlow Condensed", Impact, sans-serif;
-  text-transform: uppercase;
+  margin:0;
+  color:#fff;
+  font:900 clamp(48px,9vw,105px)/.84 "Barlow Condensed",Impact,sans-serif;
+  text-transform:uppercase;
+  overflow-wrap:anywhere;
 }
 
-.tw-detail-identity > p:not(:first-child) {
-  max-width: 700px;
-  margin: 16px 0 0;
-
-  color: #c3c5c9;
-
-  font: 500 12px/1.65 Inter, sans-serif;
+.tw-detail-identity>p:not(:first-child) {
+  color:#bbb;
+  font-size:12px;
+  line-height:1.6;
 }
 
 .tw-detail-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-
-  margin-top: 17px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:22px;
 }
 
 .tw-detail-meta span {
-  padding: 7px 10px;
-
-  border: 1px solid rgba(255,255,255,.2);
-
-  background: rgba(255,255,255,.07);
-  color: #eee;
-
-  font: 900 9px Inter, sans-serif;
-  letter-spacing: .7px;
-  text-transform: uppercase;
+  padding:8px 11px;
+  border:1px solid rgba(255,255,255,.32);
+  color:#fff;
+  font:800 8px Inter,sans-serif;
+  letter-spacing:1px;
 }
 
-
-/* =========================================================================
-   21. SECCIONES INTERNAS
-   ========================================================================= */
+/* DETAIL SECTIONS */
 
 .tw-detail-section {
-  width: min(1180px, calc(100% - 56px));
-  min-width: 0;
-
-  margin: 32px auto 0;
-  padding-bottom: 30px;
-
-  border-bottom: 1px solid var(--tw-line);
+  padding:36px clamp(16px,5vw,65px);
+  border-bottom:1px solid var(--t-line);
 }
 
 .tw-section-heading {
-  margin-bottom: 17px;
-  padding-bottom: 11px;
-
-  border-bottom: 1px solid var(--tw-line);
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:22px;
 }
 
 .tw-section-heading p {
-  margin: 0 0 5px;
-
-  color: var(--tw-gold);
-
-  font: 800 9px Inter, sans-serif;
-  letter-spacing: 1.6px;
+  margin:0 0 5px;
+  color:var(--t-gold);
+  font:800 8px Inter,sans-serif;
+  letter-spacing:1.5px;
 }
 
 .tw-section-heading h3 {
-  margin: 0;
-
-  color: var(--tw-text);
-
-  font: 900 29px/.95 "Barlow Condensed", Impact, sans-serif;
-  text-transform: uppercase;
+  margin:0;
+  font:900 clamp(23px,3vw,34px)/.95 "Barlow Condensed",Impact,sans-serif;
 }
 
+.tw-section-heading>span {
+  color:var(--t-muted);
+  font:800 8px Inter,sans-serif;
+  letter-spacing:.8px;
+}
 
-/* =========================================================================
-   22. INFORMACIÓN GENERAL
-   ========================================================================= */
+/* OVERVIEW */
 
 .tw-detail-overview {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-
-  min-width: 0;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  border-top:1px solid var(--t-line);
+  border-bottom:1px solid var(--t-line);
 }
 
-.tw-detail-overview > * {
-  min-width: 0;
-  padding: 15px;
-
-  border: 1px solid var(--tw-line);
-
-  background: var(--tw-panel);
-  color: var(--tw-text);
+.tw-detail-overview article {
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  padding:18px;
+  border-right:1px solid var(--t-line);
 }
 
+.tw-detail-overview article:last-child {
+  border-right:0;
+}
 
-/* =========================================================================
-   23. PARTICIPANTES
-   ========================================================================= */
+.tw-detail-overview strong {
+  color:var(--t-gold);
+  font:900 30px "Barlow Condensed",Impact,sans-serif;
+}
+
+.tw-detail-overview span {
+  color:var(--t-muted);
+  font:800 8px Inter,sans-serif;
+  letter-spacing:1px;
+}
+
+/* PARTICIPANTS */
 
 .tw-detail-participants {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
-
-  min-width: 0;
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:14px;
 }
 
-.tw-detail-participants > * {
-  min-width: 0;
-  overflow: hidden;
-
-  border: 1px solid #aaa;
-
-  background: #d9d9d9;
-  color: #111;
-
-  box-shadow: 0 4px 8px rgba(0,0,0,.16);
+.tw-participant-card {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:7px;
+  min-width:0;
+  padding:13px 7px;
+  border:1px solid var(--t-line);
+  background:var(--t-panel);
+  text-align:center;
 }
 
+.tw-participant-number {
+  align-self:flex-start;
+  color:var(--t-gold);
+  font:800 9px Inter,sans-serif;
+}
 
-/* =========================================================================
-   24. FASES
-   ========================================================================= */
+.tw-participant-image {
+  display:grid;
+  place-items:center;
+  width:100%;
+  max-width:100px;
+  aspect-ratio:1;
+  overflow:hidden;
+  border:1px solid var(--t-line);
+  background:#202020;
+  color:#fff;
+}
+
+.tw-participant-image img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.tw-participant-image b {
+  font:900 27px "Barlow Condensed",Impact,sans-serif;
+}
+
+.tw-participant-card>strong {
+  width:100%;
+  overflow:hidden;
+  color:var(--t-text);
+  font:900 13px "Barlow Condensed",Impact,sans-serif;
+  text-overflow:ellipsis;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+
+.tw-participant-card>small {
+  color:var(--t-muted);
+  font:800 7px Inter,sans-serif;
+  letter-spacing:1px;
+}
+
+/* STAGES */
 
 .tw-detail-stages {
-  display: grid;
-  gap: 14px;
-
-  min-width: 0;
+  display:flex;
+  flex-direction:column;
+  gap:18px;
 }
 
-.tw-detail-stages > * {
-  min-width: 0;
-  padding: 18px;
-
-  border: 1px solid var(--tw-line);
-
-  background: var(--tw-panel);
-  color: var(--tw-text);
+.tw-stage-card {
+  padding:18px;
+  border:1px solid var(--t-line);
+  background:var(--t-panel);
 }
 
-
-/* =========================================================================
-   25. TABLAS DE POSICIONES
-   ========================================================================= */
-
-.tw-detail-standings {
-  width: 100%;
-  min-width: 0;
-
-  overflow-x: auto;
-
-  border: 1px solid var(--tw-line);
-
-  background: var(--tw-panel);
-
-  -webkit-overflow-scrolling: touch;
+.tw-stage-header {
+  display:flex;
+  align-items:center;
+  gap:13px;
 }
 
-.tw-detail-standings table {
-  width: 100%;
-  min-width: 560px;
-
-  border-collapse: collapse;
-
-  color: var(--tw-text);
-
-  font: 500 11px Inter, sans-serif;
+.tw-stage-number {
+  display:grid;
+  place-items:center;
+  width:43px;
+  height:43px;
+  flex:0 0 43px;
+  border:1px solid var(--t-gold);
+  color:var(--t-gold);
+  font:900 17px "Barlow Condensed",Impact,sans-serif;
 }
 
-.tw-detail-standings th {
-  padding: 13px 12px;
-
-  background: var(--tw-panel-2);
-  color: var(--tw-gold);
-
-  font: 900 9px Inter, sans-serif;
-  letter-spacing: 1px;
-  text-align: left;
-  white-space: nowrap;
+.tw-stage-header>div {
+  flex:1;
+  min-width:0;
 }
 
-.tw-detail-standings td {
-  padding: 12px;
-
-  border-top: 1px solid var(--tw-line);
-
-  white-space: nowrap;
+.tw-stage-header small {
+  color:var(--t-gold);
+  font:800 8px Inter,sans-serif;
+  letter-spacing:1px;
 }
 
-.tw-detail-standings tr:hover td {
-  background: var(--tw-panel-2);
+.tw-stage-header h4 {
+  margin:3px 0 0;
+  font:900 22px "Barlow Condensed",Impact,sans-serif;
+  text-transform:uppercase;
 }
 
-
-/* =========================================================================
-   26. BRACKETS Y MATRICES
-   ========================================================================= */
-
-.tw-detail-brackets {
-  width: 100%;
-  min-width: 0;
-
-  overflow-x: auto;
-  overflow-y: hidden;
-
-  padding-bottom: 10px;
-
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior-x: contain;
+.tw-stage-count {
+  color:var(--t-muted);
+  font:800 8px Inter,sans-serif;
+  white-space:nowrap;
 }
 
-.tw-detail-brackets > * {
-  min-width: 650px;
+.tw-stage-size {
+  color:var(--t-gold);
+  font:800 8px Inter,sans-serif;
+  letter-spacing:1px;
 }
 
-
-/* =========================================================================
-   27. EVENTOS Y EXTRA MATCHES
-   ========================================================================= */
-
-.tw-detail-events,
-.tw-detail-extras {
-  display: grid;
-  gap: 10px;
-
-  min-width: 0;
+.tw-stage-shows {
+  margin-top:17px;
 }
 
-.tw-detail-events > *,
-.tw-detail-extras > * {
-  min-width: 0;
-  padding: 15px;
-
-  border: 1px solid var(--tw-line);
-
-  background: var(--tw-panel);
-  color: var(--tw-text);
+.tw-stage-show {
+  margin-top:15px;
+  border-top:1px solid var(--t-line);
 }
 
-
-/* =========================================================================
-   28. FOOTER
-   ========================================================================= */
-
-body[data-page="tournaments"] .footer {
-  padding: 25px 15px;
-
-  color: var(--tw-muted);
-
-  font: 800 9px Inter, sans-serif;
-  letter-spacing: 1.5px;
-  text-align: center;
+.tw-show-heading {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  padding:12px 0 7px;
 }
 
-
-/* =========================================================================
-   29. ESTADO DEL PANEL
-   ========================================================================= */
-
-body.tw-tournament-detail-open {
-  overflow: hidden;
+.tw-show-heading strong {
+  font:900 15px "Barlow Condensed",Impact,sans-serif;
 }
 
-body.tw-tournament-detail-open .site-main,
-body.tw-tournament-detail-open .footer {
-  visibility: hidden;
+.tw-show-heading span {
+  color:var(--t-muted);
+  font:800 7px Inter,sans-serif;
 }
 
+/* MATCH ROW */
 
-/* =========================================================================
-   30. TABLET Y PANTALLAS MEDIANAS
-   ========================================================================= */
+.tw-match-row {
+  display:grid;
+  grid-template-columns:32px minmax(0,1fr) auto 20px;
+  align-items:center;
+  gap:12px;
+  min-height:60px;
+  padding:8px 10px;
+  border-top:1px solid rgba(150,150,150,.13);
+  color:var(--t-text);
+  transition:background .15s;
+}
 
-@media (max-width: 900px) {
+.tw-match-row:hover {
+  background:rgba(229,198,111,.07);
+}
 
-  body[data-page="tournaments"] .site-main {
-    width: min(calc(100% - 38px), 760px);
-  }
+.tw-match-number {
+  color:var(--t-gold);
+  font:900 15px "Barlow Condensed",Impact,sans-serif;
+}
 
+.tw-match-main {
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  min-width:0;
+}
+
+.tw-match-main strong {
+  overflow:hidden;
+  font:800 12px Inter,sans-serif;
+  text-overflow:ellipsis;
+}
+
+.tw-match-main strong i {
+  color:var(--t-gold);
+  font-style:normal;
+  font-size:9px;
+}
+
+.tw-match-main small {
+  overflow:hidden;
+  color:var(--t-muted);
+  font:700 8px Inter,sans-serif;
+  text-overflow:ellipsis;
+}
+
+.tw-match-result {
+  color:var(--t-muted);
+  font:800 8px Inter,sans-serif;
+  white-space:nowrap;
+}
+
+.tw-match-result.has-result {
+  color:var(--t-gold);
+}
+
+.tw-match-arrow {
+  color:var(--t-muted);
+  font-size:15px;
+}
+
+.tw-match-row.is-extra {
+  opacity:.76;
+}
+
+/* LEAGUE TABLE */
+
+.tw-table-scroll {
+  width:100%;
+  overflow-x:auto;
+  border:1px solid var(--t-line);
+  scrollbar-width:thin;
+}
+
+.tw-standings-table {
+  width:100%;
+  min-width:590px;
+  border-collapse:collapse;
+  background:var(--t-panel);
+}
+
+.tw-standings-table th {
+  padding:13px 10px;
+  border-bottom:1px solid var(--t-line);
+  color:var(--t-muted);
+  font:800 8px Inter,sans-serif;
+  letter-spacing:.8px;
+  text-align:center;
+}
+
+.tw-standings-table td {
+  padding:12px 10px;
+  border-bottom:1px solid var(--t-line);
+  color:var(--t-text);
+  font:700 10px Inter,sans-serif;
+  text-align:center;
+  font-variant-numeric:tabular-nums;
+}
+
+.tw-standings-table tr:last-child td {
+  border-bottom:0;
+}
+
+.tw-standings-table .tw-standing-name {
+  min-width:150px;
+  font-weight:800;
+  text-align:left;
+}
+
+.tw-standings-table tr:first-child .tw-standing-name {
+  color:var(--t-gold);
+}
+
+.tw-standings-table .tw-standing-points {
+  color:var(--t-gold);
+  font-weight:900;
+}
+
+.tw-table-note {
+  color:var(--t-muted);
+  font:800 8px Inter,sans-serif;
+  letter-spacing:.6px;
+}
+
+/* BRACKET */
+
+.tw-bracket-phase {
+  padding:16px;
+  border:1px solid var(--t-line);
+  background:var(--t-panel);
+}
+
+.tw-bracket-phase>header {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:15px;
+}
+
+.tw-bracket-phase>header strong {
+  font:900 20px "Barlow Condensed",Impact,sans-serif;
+}
+
+.tw-bracket-phase>header span {
+  color:var(--t-gold);
+  font:800 8px Inter,sans-serif;
+}
+
+.tw-bracket-scroll {
+  display:flex;
+  align-items:stretch;
+  gap:22px;
+  min-width:100%;
+  overflow-x:auto;
+  padding:5px 0 14px;
+  scrollbar-width:thin;
+}
+
+.tw-bracket-round {
+  display:flex;
+  flex-direction:column;
+  justify-content:space-around;
+  gap:14px;
+  min-width:205px;
+  flex:1;
+}
+
+.tw-bracket-round h4 {
+  margin:0;
+  color:var(--t-gold);
+  font:900 11px Inter,sans-serif;
+  letter-spacing:1px;
+}
+
+.tw-bracket-match {
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  padding:12px;
+  border:1px solid var(--t-line);
+  background:#191919;
+  color:#eee;
+}
+
+.tw-bracket-match>span {
+  font:800 11px Inter,sans-serif;
+}
+
+.tw-bracket-match>span+span {
+  padding-top:7px;
+  border-top:1px solid #444;
+}
+
+.tw-bracket-match>span.is-winner {
+  color:var(--t-gold);
+}
+
+.tw-bracket-match small {
+  color:#999;
+  font:700 8px Inter,sans-serif;
+}
+
+/* EVENTS */
+
+.tw-detail-events {
+  display:flex;
+  flex-direction:column;
+  border-top:1px solid var(--t-line);
+}
+
+.tw-event-row {
+  display:grid;
+  grid-template-columns:75px minmax(0,1fr) auto 20px;
+  align-items:center;
+  gap:13px;
+  min-height:67px;
+  padding:10px 8px;
+  border-bottom:1px solid var(--t-line);
+  color:var(--t-text);
+}
+
+.tw-event-brand {
+  display:grid;
+  place-items:center;
+  min-height:34px;
+  border:1px solid var(--t-control-line);
+  font:900 10px Inter,sans-serif;
+}
+
+.tw-event-row>span:nth-child(2) {
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  min-width:0;
+}
+
+.tw-event-row strong {
+  overflow:hidden;
+  font:900 16px "Barlow Condensed",Impact,sans-serif;
+  text-overflow:ellipsis;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+
+.tw-event-row small,
+.tw-event-row>span:nth-child(3) {
+  color:var(--t-muted);
+  font:800 8px Inter,sans-serif;
+}
+
+.tw-event-row>b {
+  color:var(--t-gold);
+}
+
+/* FOOTER */
+
+.tw-tournament-footer {
+  padding:20px 15px 25px;
+  border-top:1px solid var(--t-line);
+  color:var(--t-muted);
+  font:800 8px Inter,sans-serif;
+  letter-spacing:1px;
+  text-align:center;
+}
+
+/* SCROLL LOCK */
+
+body.tw-tournament-open {
+  overflow:hidden;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1050px) {
   .tw-tournament-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 25px 20px;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:23px;
   }
 
   .tw-detail-participants {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns:repeat(4,minmax(0,1fr));
   }
-
-  .tw-detail-overview {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
 }
 
-
-/* =========================================================================
-   31. MÓVIL
-   ========================================================================= */
-
-@media (max-width: 650px) {
-
+@media(max-width:720px) {
   body[data-page="tournaments"] .site-main {
-    width: calc(100% - 28px);
-    padding-top: 25px;
+    width:calc(100% - 30px);
+    padding:26px 0 55px;
   }
 
   .tw-tournaments-header {
-    align-items: flex-start;
-    gap: 10px;
-
-    margin-bottom: 25px;
+    align-items:flex-start;
+    gap:10px;
   }
 
-  .tw-tournaments-heading h1 {
-    font-size: clamp(37px, 11vw, 54px);
-  }
-
-  .tw-tournaments-kicker {
-    font-size: 8px;
-    letter-spacing: 1px;
+  .tw-tournaments-header h1 {
+    font-size:48px;
   }
 
   .tw-tournaments-subtitle {
-    max-width: 240px;
-    font-size: 8px;
-    line-height: 1.5;
+    font-size:8px;
+    letter-spacing:1px;
   }
 
   .tw-theme-toggle {
-    min-width: 42px;
-    min-height: 36px;
-    padding: 0 8px;
-    gap: 5px;
+    min-width:39px;
+    width:39px;
+    padding:0;
+    flex-direction:column;
+    gap:1px;
+    font-size:7px;
   }
 
-  .tw-theme-toggle [data-theme-label] {
-    display: none;
+  .tw-tournament-stats article {
+    padding:12px 9px;
   }
 
-
-  /* ESTADÍSTICAS */
-
-  .tw-tournament-stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 9px;
-
-    margin-bottom: 30px;
+  .tw-tournament-stats strong {
+    font-size:25px;
   }
 
-  .tw-tournament-stat {
-    min-height: 67px;
-    padding: 11px 12px;
+  .tw-tournament-stats span {
+    font-size:7px;
   }
 
-  .tw-tournament-stat strong {
-    font-size: 26px;
+  .tw-browser-heading {
+    align-items:flex-start;
+    flex-direction:column;
   }
 
-  .tw-tournament-stat span {
-    font-size: 8px;
+  .tw-browser-heading>span {
+    font-size:7px;
   }
 
-
-  /* BUSCADOR */
-
-  .tw-tournament-browser-heading {
-    align-items: flex-end;
-    gap: 8px;
-  }
-
-  .tw-tournament-browser-heading h2 {
-    font-size: 27px;
-  }
-
-  .tw-tournament-browser-heading > span {
-    max-width: 100px;
-    font-size: 7px;
-  }
-
-  .tw-tournament-search {
-    width: 100%;
-    min-height: 42px;
-    margin-bottom: 17px;
-  }
-
-  .tw-tournament-search input {
-    height: 40px;
-    font-size: 10px;
-  }
-
-
-  /* FILTROS: SIEMPRE HORIZONTALES */
-
-  .tw-filter-section {
-    margin-bottom: 12px;
-    padding: 11px 0 8px;
-  }
-
-  .tw-filter-heading {
-    margin-bottom: 9px;
-  }
-
-  .tw-filter-heading h3 {
-    font-size: 16px;
-  }
-
-  .tw-filter-heading span {
-    font-size: 7px;
+  .tw-filter-section>header span {
+    font-size:7px;
   }
 
   .tw-filter-bar {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    gap: 7px;
+    gap:6px;
   }
 
   .tw-filter-bar button {
-    min-height: 34px;
-    padding: 0 12px;
-    font-size: 9px;
+    min-height:32px;
+    padding:0 10px;
+    font-size:8px;
   }
-
-
-  /* RESULTADOS */
-
-  .tw-tournament-toolbar {
-    margin: 20px 0 13px;
-  }
-
-  .tw-tournament-toolbar > span {
-    font-size: 8px;
-  }
-
-  .tw-clear-filters {
-    min-height: 30px;
-    padding: 0 8px;
-    font-size: 7px;
-  }
-
-
-  /* TARJETAS: DOS COLUMNAS COMO TEAMS */
 
   .tw-tournament-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 23px 13px;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    column-gap:13px;
+    row-gap:20px;
   }
 
-  .tw-tournament-card-top {
-    padding: 8px;
+  .tw-card-footer {
+    min-height:48px;
+    padding:7px;
   }
 
-  .tw-tournament-card-content {
-    min-height: 55px;
-    padding: 7px 39px 7px 8px;
+  .tw-card-footer strong {
+    font-size:14px;
   }
 
-  .tw-tournament-card h3 {
-    font-size: 15px;
+  .tw-card-footer small {
+    font-size:6px;
   }
 
-  .tw-tournament-card-format {
-    font-size: 6px;
+  .tw-card-arrow {
+    width:29px;
+    height:29px;
+    flex-basis:29px;
   }
 
-  .tw-tournament-card-arrow {
-    right: 5px;
-    bottom: 7px;
-
-    width: 28px;
-    height: 28px;
-
-    font-size: 19px;
+  .tw-card-metrics {
+    padding:8px 6px;
+    font-size:6px;
   }
-
-  .tw-tournament-card-brand {
-    top: 5px;
-    left: 5px;
-    padding: 4px 5px;
-    font-size: 6px;
-  }
-
-  .tw-tournament-card-year {
-    top: 6px;
-    right: 6px;
-    font-size: 8px;
-  }
-
-
-  /* PAGINACIÓN */
-
-  .tw-tournament-pagination {
-    gap: 8px;
-    margin-top: 27px;
-  }
-
-  .tw-tournament-pagination > button {
-    width: 33px;
-    height: 33px;
-  }
-
-  .tw-pagination-current,
-  .tw-pagination-pages button {
-    min-width: 34px;
-    min-height: 32px;
-    padding: 0 7px;
-    font-size: 8px;
-  }
-
-
-  /* PANEL DE FICHA */
 
   .tw-detail-header {
-    min-height: 56px;
-    padding:
-      max(8px, env(safe-area-inset-top))
-      13px
-      8px;
+    min-height:58px;
+    padding:8px 13px;
   }
 
   .tw-detail-back {
-    gap: 5px;
-    font-size: 9px;
+    gap:5px;
+    font-size:8px;
   }
 
-  .tw-detail-header-info {
-    display: none;
-  }
-
-  .tw-tournament-detail-scroll {
-    padding-bottom: 40px;
+  .tw-detail-header-right>span {
+    display:none;
   }
 
   .tw-detail-hero {
-    min-height: 220px;
-    padding: 34px 19px;
+    min-height:280px;
+    padding:30px 20px;
   }
 
   .tw-detail-identity h2 {
-    font-size: clamp(43px, 13vw, 65px);
-  }
-
-  .tw-detail-identity > p:not(:first-child) {
-    font-size: 11px;
+    font-size:58px;
   }
 
   .tw-detail-section {
-    width: calc(100% - 28px);
-    margin-top: 25px;
-    padding-bottom: 23px;
-  }
-
-  .tw-section-heading h3 {
-    font-size: 26px;
+    padding:27px 14px;
   }
 
   .tw-detail-overview {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  .tw-detail-overview article {
+    padding:13px;
+    border-bottom:1px solid var(--t-line);
+  }
+
+  .tw-detail-overview article:nth-child(2) {
+    border-right:0;
+  }
+
+  .tw-detail-overview article:nth-child(3),
+  .tw-detail-overview article:nth-child(4) {
+    border-bottom:0;
   }
 
   .tw-detail-participants {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 11px;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:9px;
   }
 
-  .tw-detail-stages {
-    gap: 10px;
+  .tw-participant-card {
+    padding:9px 5px;
   }
 
-  .tw-detail-stages > * {
-    padding: 13px;
+  .tw-participant-card>strong {
+    font-size:11px;
   }
 
-  .tw-detail-events > *,
-  .tw-detail-extras > * {
-    padding: 12px;
+  .tw-stage-card {
+    padding:12px;
   }
 
+  .tw-stage-header h4 {
+    font-size:18px;
+  }
+
+  .tw-stage-count {
+    font-size:7px;
+  }
+
+  .tw-match-row {
+    grid-template-columns:23px minmax(0,1fr) auto 14px;
+    gap:7px;
+    padding:8px 4px;
+  }
+
+  .tw-match-main strong {
+    font-size:10px;
+  }
+
+  .tw-match-result {
+    font-size:7px;
+  }
+
+  .tw-event-row {
+    grid-template-columns:53px minmax(0,1fr) 15px;
+    gap:9px;
+  }
+
+  .tw-event-row>span:nth-child(3) {
+    display:none;
+  }
+
+  .tw-event-brand {
+    font-size:8px;
+  }
+
+  .tw-section-heading h3 {
+    font-size:24px;
+  }
 }
 
+@media(max-width:380px) {
+  .tw-tournament-grid {
+    gap:11px;
+  }
 
-/* =========================================================================
-   32. ACCESIBILIDAD
-   ========================================================================= */
+  .tw-card-footer strong {
+    font-size:12px;
+  }
 
-@media (prefers-reduced-motion: reduce) {
+  .tw-card-metrics {
+    flex-direction:column;
+    gap:5px;
+  }
 
+  .tw-detail-participants {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  .tw-stage-count {
+    max-width:65px;
+    white-space:normal;
+    text-align:right;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
   .tw-tournament-card,
-  .tw-tournament-detail,
-  .tw-filter-bar button {
-    transition: none;
+  .tw-tournament-detail {
+    transition:none;
   }
-
-  .tw-tournament-card:hover {
-    transform: none;
-  }
-
 }
