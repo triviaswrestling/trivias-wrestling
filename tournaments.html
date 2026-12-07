@@ -10,9 +10,10 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/mi-wrestling.css">
+  <link rel="stylesheet" href="css/components/match-card.css">
   <link rel="stylesheet" href="css/pages/tournaments.css">
 
   <script src="js/mi-wrestling.js" defer></script>
@@ -26,9 +27,9 @@
 
   <header class="tw-tournaments-header">
     <div>
-      <p class="tw-tournaments-kicker">TRIVIAS WRESTLING / COMPETITION DATABASE</p>
+      <p class="tw-kicker">TRIVIAS WRESTLING / COMPETITION DATABASE</p>
       <h1>TOURNAMENT <span>ARCHIVE</span></h1>
-      <p class="tw-tournaments-subtitle">YOUR ROAD TO GLORY STARTS HERE</p>
+      <p class="tw-subtitle">THE ROAD TO GLORY</p>
     </div>
 
     <button class="tw-theme-toggle" type="button" data-theme-toggle>
@@ -48,7 +49,7 @@
 
     <header class="tw-browser-heading">
       <div>
-        <p class="tw-tournaments-kicker">THE COMPETITION DATABASE</p>
+        <p class="tw-kicker">THE COMPETITION DATABASE</p>
         <h2>EXPLORAR TORNEOS</h2>
       </div>
       <span data-filter-summary>TODAS LAS COMPETENCIAS</span>
@@ -62,26 +63,26 @@
         <button data-brand="RAW" aria-pressed="false">RAW</button>
         <button data-brand="SMACKDOWN" aria-pressed="false">SMACKDOWN</button>
         <button data-brand="NXT" aria-pressed="false">NXT</button>
-        <button data-brand="AAA" aria-pressed="false">AAA</button>
         <button data-brand="SPEED" aria-pressed="false">SPEED</button>
+        <button data-brand="AAA" aria-pressed="false">AAA</button>
+        <button data-brand="AEW" aria-pressed="false">AEW</button>
       </nav>
     </section>
 
     <section class="tw-filter-section">
       <header><h3>02 / FORMATO</h3><span>MULTISELECCIÓN</span></header>
-      
-        <nav class="tw-filter-bar" data-format-filters>
-  <button data-format="League" aria-pressed="false">LEAGUE</button>
-  <button data-format="Play-In" aria-pressed="false">PLAY-IN</button>
-  <button data-format="Bracket" aria-pressed="false">BRACKET</button>
-  <button data-format="Liguilla" aria-pressed="false">LIGUILLA</button>
-</nav> 
+      <nav class="tw-filter-bar" data-format-filters>
+        <button data-format="League" aria-pressed="false">LEAGUE</button>
+        <button data-format="Play-In" aria-pressed="false">PLAY-IN</button>
+        <button data-format="Bracket" aria-pressed="false">BRACKET</button>
+        <button data-format="Liguilla" aria-pressed="false">LIGUILLA</button>
+      </nav>
     </section>
 
     <section class="tw-filter-section">
       <header><h3>03 / TEMPORADA</h3><span>MULTISELECCIÓN</span></header>
       <nav class="tw-filter-bar" data-year-filters>
-        <span class="tw-filter-loading">GENERANDO TEMPORADAS...</span>
+        <span>GENERANDO TEMPORADAS...</span>
       </nav>
     </section>
 
@@ -91,21 +92,20 @@
     </div>
 
     <section class="tw-tournament-grid" data-tournament-grid aria-live="polite">
-      <p class="tw-tournaments-loading">CARGANDO COMPETENCIAS...</p>
+      <p>CARGANDO COMPETENCIAS...</p>
     </section>
 
     <section class="tw-tournaments-empty" data-tournament-empty hidden>
       <span>NO RESULTS</span>
       <h3>NO SE ENCONTRARON TORNEOS</h3>
-      <p>Probá con otros filtros o revisá el archivo de competencias.</p>
+      <p>Probá con otros filtros.</p>
       <button type="button" data-clear-filters>MOSTRAR TODOS</button>
     </section>
 
   </section>
-
 </main>
 
-<!-- PANEL DEL TORNEO -->
+<!-- DETAIL PANEL -->
 
 <section class="tw-tournament-detail" data-tournament-detail aria-hidden="true">
 
@@ -126,6 +126,8 @@
 
     <div class="tw-detail-scroll" data-detail-scroll>
 
+      <!-- 01 IDENTIDAD -->
+
       <section class="tw-detail-hero">
         <div class="tw-detail-hero-image" data-detail-image>
           <span class="tw-detail-watermark">TW</span>
@@ -135,62 +137,72 @@
           <p data-detail-kicker>COMPETITION SERIES</p>
           <h2 data-detail-title>TOURNAMENT</h2>
           <p data-detail-description></p>
+
           <div class="tw-detail-meta">
             <span data-detail-brand></span>
             <span data-detail-year></span>
             <span data-detail-status></span>
           </div>
+
+          <div class="tw-detail-overview" data-detail-overview></div>
         </div>
       </section>
 
-      <section class="tw-detail-section">
-        <header class="tw-section-heading">
-          <div><p>OVERVIEW</p><h3>INFORMACIÓN GENERAL</h3></div>
-        </header>
-        <div class="tw-detail-overview" data-detail-overview></div>
-      </section>
+      <!-- 02 DRAFT -->
 
       <section class="tw-detail-section" data-participants-section>
         <header class="tw-section-heading">
-          <div><p>THE CONTENDERS</p><h3>DRAFT / PARTICIPANTES</h3></div>
+          <div><p>01 / THE CONTENDERS</p><h3>DRAFT / PARTICIPANTES</h3></div>
           <span data-participants-count>0 PARTICIPANTES</span>
         </header>
         <div class="tw-detail-participants" data-detail-participants></div>
       </section>
 
-      <section class="tw-detail-section">
-        <header class="tw-section-heading">
-          <div><p>ROAD TO GLORY</p><h3>FASES DEL TORNEO</h3></div>
-          <span data-phases-count>0 FASES</span>
-        </header>
-        <div class="tw-detail-stages" data-detail-stages></div>
-      </section>
+      <!-- 03 LEAGUE TABLE -->
 
-      <section class="tw-detail-section" data-standings-section>
+      <section class="tw-detail-section" data-standings-section hidden>
         <header class="tw-section-heading">
-          <div><p>THE LEADERBOARD</p><h3>TABLA DE POSICIONES</h3></div>
+          <div><p>02 / LEAGUE STANDINGS</p><h3>TABLA DE POSICIONES</h3></div>
+          <span data-standings-count></span>
         </header>
         <div class="tw-detail-standings" data-detail-standings></div>
       </section>
 
-      <section class="tw-detail-section" data-brackets-section>
+      <!-- 04 MATRIX -->
+
+      <section class="tw-detail-section" data-matrix-section hidden>
         <header class="tw-section-heading">
-          <div><p>ELIMINATION STAGE</p><h3>BRACKET / ELIMINATORIAS</h3></div>
+          <div><p>03 / HEAD TO HEAD</p><h3>MATRIX / ENFRENTAMIENTOS</h3></div>
+          <span>RESULTADOS DIRECTOS</span>
+        </header>
+        <div class="tw-detail-matrix" data-detail-matrix></div>
+      </section>
+
+      <!-- 05 BRACKET -->
+
+      <section class="tw-detail-section" data-brackets-section hidden>
+        <header class="tw-section-heading">
+          <div><p>04 / ELIMINATION STAGE</p><h3>BRACKET / ELIMINATORIAS</h3></div>
         </header>
         <div class="tw-detail-brackets" data-detail-brackets></div>
       </section>
 
-      <section class="tw-detail-section">
+      <!-- 06 SHOW RESULTS -->
+
+      <section class="tw-detail-section" data-results-section>
         <header class="tw-section-heading">
-          <div><p>EVENT CONNECTIONS</p><h3>SHOWS VINCULADOS</h3></div>
+          <div><p>05 / COMPETITION RECORD</p><h3>RESULTADOS POR SHOW</h3></div>
+          <span data-events-count></span>
         </header>
         <div class="tw-detail-events" data-detail-events></div>
       </section>
 
-      <section class="tw-detail-section" data-extras-section>
+      <!-- 07 EXTRA EVENTS -->
+
+      <section class="tw-detail-section" data-extras-section hidden>
         <header class="tw-section-heading">
-          <div><p>OUTSIDE THE COMPETITION</p><h3>COMBATES EXTRA</h3></div>
-          <span>NO SUMAN RESULTADOS</span>
+          <div><p>06 / OUTSIDE THE COMPETITION</p><h3>EVENTOS EXTRA / ROAD</h3></div>
+          <span>CONTEXTO Y CAMPEONATOS</span>
         </header>
         <div class="tw-detail-extras" data-detail-extras></div>
       </section>
