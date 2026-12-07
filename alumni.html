@@ -1,136 +1,19 @@
 
-<!doctype html>
-<html lang="es">
-
+<!DOCTYPE html>
+<html lang="es" data-teams-theme="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-  <meta name="theme-color" content="#08090d">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#090909">
   <meta name="description" content="Archivo de leyendas y antiguas superestrellas de Trivias Wrestling.">
-
   <title>Alumni | Trivias Wrestling</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/mi-wrestling.css">
-  <link rel="stylesheet" href="css/pages/roster.css">
-
-  <style>
-    .mw-roster-page,
-    .footer {
-      font-family: "Inter", sans-serif;
-    }
-
-    .mw-roster-page h1,
-    .mw-roster-page h2,
-    .mw-roster-page h3,
-    .mw-roster-page strong,
-    .mw-roster-page label,
-    .mw-roster-page button,
-    .mw-roster-page select,
-    .mw-roster-page input {
-      font-family: "Barlow Condensed", sans-serif;
-    }
-
-    .mw-filter-compat {
-      display: none !important;
-    }
-
-    /* FILTROS: PLATINO */
-
-    .mw-category-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin: 0 0 13px;
-    }
-
-    .mw-category-button {
-      min-height: 37px;
-      padding: 7px 15px;
-      border: 1px solid #626873;
-      border-radius: 2px;
-      background: linear-gradient(180deg, #292d34, #111318);
-      color: #cbd0d8;
-      font-size: 13px;
-      font-weight: 900;
-      letter-spacing: .07em;
-      cursor: pointer;
-      transition: background .15s ease, border-color .15s ease, color .15s ease;
-    }
-
-    .mw-category-button:hover,
-    .mw-category-button.is-active {
-      border-color: #e0e3e8;
-      background: linear-gradient(180deg, #d9dde3, #9299a3);
-      color: #101216;
-    }
-
-    /* ALFABÉTICO */
-
-    .mw-alphabet-filter {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 6px;
-      margin-top: 5px;
-      padding: 13px 0;
-      border-top: 1px solid #30343b;
-    }
-
-    .mw-alphabet-button {
-      display: grid;
-      place-items: center;
-      width: 34px;
-      height: 34px;
-      padding: 0;
-      border: 1px solid #626873;
-      border-radius: 50%;
-      background: linear-gradient(145deg, #292d34, #101216);
-      color: #cbd0d8;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      transition: background .15s ease, border-color .15s ease, color .15s ease;
-    }
-
-    .mw-alphabet-button:hover,
-    .mw-alphabet-button.is-active {
-      border-color: #e0e3e8;
-      background: linear-gradient(145deg, #d9dde3, #9299a3);
-      color: #101216;
-    }
-
-    .mw-category-button:focus-visible,
-    .mw-alphabet-button:focus-visible {
-      outline: 2px solid #fff;
-      outline-offset: 2px;
-    }
-
-    @media(max-width: 560px) {
-      .mw-category-buttons {
-        gap: 5px;
-      }
-
-      .mw-category-button {
-        min-height: 34px;
-        padding: 6px 11px;
-        font-size: 12px;
-      }
-
-      .mw-alphabet-filter {
-        gap: 5px;
-      }
-
-      .mw-alphabet-button {
-        width: 29px;
-        height: 29px;
-        font-size: 11px;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="css/pages/roster-pages.css">
 
   <script src="js/mi-wrestling.js" defer></script>
   <script src="js/components/wrestler-card.js" defer></script>
@@ -140,176 +23,146 @@
 
 <body data-page="alumni">
 
-  <main class="site-main mw-roster-page">
+<main class="site-main tw-roster-page">
 
-    <!-- ENCABEZADO -->
+  <header class="tw-roster-header">
+    <div class="tw-roster-heading">
+      <p class="tw-roster-kicker">TRIVIAS WRESTLING <span>/</span> HALL OF LEGENDS</p>
+      <h1>ALUMNI <span>COLLECTION</span></h1>
+      <p class="tw-roster-subtitle">THE LEGENDS OF THE RING</p>
+    </div>
 
-    <header class="mw-page-header alumni-hero roster-hero">
-      <div class="alumni-hero-content">
+    <button class="tw-roster-theme" type="button" data-theme-toggle aria-label="Cambiar a modo claro">
+      <span data-theme-icon aria-hidden="true">☼</span>
+      <span data-theme-label>CLARO</span>
+    </button>
+  </header>
 
-        <div class="alumni-eyebrow">
-          <span class="alumni-eyebrow-line"></span>
-          <span>TRIVIAS WRESTLING</span>
-          <span class="alumni-eyebrow-divider">/</span>
-          <span class="alumni-eyebrow-muted">HALL OF LEGENDS</span>
+  <section class="tw-roster-tools" aria-label="Buscar y filtrar leyendas">
+
+    <label class="tw-roster-search">
+      <span aria-hidden="true">⌕</span>
+      <input type="search" data-wrestlers-search placeholder="BUSCAR LEYENDA..." autocomplete="off">
+    </label>
+
+    <nav class="tw-roster-filters" aria-label="Categorías">
+      <button class="is-active" type="button" data-category-choice="Alumni" aria-pressed="true">ALUMNI</button>
+      <button type="button" data-category-choice="HOF" aria-pressed="false">HALL OF FAME</button>
+    </nav>
+
+    <select id="roster-category" data-roster-filter hidden>
+      <option value="Alumni">ALUMNI</option>
+      <option value="HOF">HALL OF FAME</option>
+    </select>
+
+    <nav class="tw-roster-alphabet" data-alphabet aria-label="Filtrar alfabéticamente">
+      <button class="is-active" type="button" data-roster-letter="" aria-pressed="true">ALL</button>
+    </nav>
+
+  </section>
+
+  <section class="tw-roster-catalog">
+
+    <section class="tw-roster-group" data-roster-group="alumni">
+      <div class="tw-roster-section-heading">
+        <div>
+          <p>LEGACY ARCHIVE</p>
+          <h2>ALUMNI &amp; HALL OF FAME</h2>
         </div>
-
-        <h1 class="alumni-title">
-          <span>ALUMNI</span>
-        </h1>
-
-        <p class="alumni-description">
-          THE LEGENDS OF THE RING.
-          <span>
-            Un legado eterno. Superestrellas que dejaron su huella
-            en la historia de Trivias Wrestling.
-          </span>
-        </p>
-
-        <div class="alumni-hero-bottom">
-          <span class="alumni-edition">TRIVIAS WRESTLING</span>
-          <span class="alumni-edition-line"></span>
-          <span class="alumni-edition-label">LEGACY COLLECTION</span>
-        </div>
-
-      </div>
-    </header>
-
-
-    <!-- FILTROS -->
-
-    <section class="mw-brand-filter-panel" aria-label="Filtros de Alumni">
-
-      <!-- CATEGORÍAS -->
-
-      <div class="mw-category-buttons" role="group" aria-label="Filtrar por categoría">
-
-        <button class="mw-category-button is-active" type="button" data-category-choice="Alumni" aria-pressed="true">
-          ALUMNI
-        </button>
-
-        <button class="mw-category-button" type="button" data-category-choice="HOF" aria-pressed="false">
-          HALL OF FAME
-        </button>
-
+        <span class="tw-roster-count" data-wrestler-count="alumni"></span>
       </div>
 
-
-      <!-- SELECT INTERNO -->
-
-      <select class="mw-filter-compat" id="roster-category" data-roster-filter aria-hidden="true" tabindex="-1">
-        <option value="Alumni">ALUMNI</option>
-        <option value="HOF">HALL OF FAME</option>
-      </select>
-
-
-      <!-- ALFABÉTICO -->
-
-      <div class="mw-alphabet-filter" role="group" aria-label="Filtrar por letra inicial">
-
-        <button class="mw-alphabet-button is-active" type="button" data-roster-letter="" aria-pressed="true">ALL</button>
-        <button class="mw-alphabet-button" type="button" data-roster-letter="A" aria-pressed="false">A</button>
-        <button class="mw-alphabet-button" type="button" data-roster-letter="B" aria-pressed="false">B</button>
-        <button class="mw-alphabet-button" type="button" data-roster-letter="C" aria-pressed="false">C</button>
-        <button class="mw-alphabet-button" type="button" data-roster-letter="D" aria-pressed="false">D</button>
-        <button class="mw-alphabet-button" type="button" data-roster-letter="E" aria-pressed="false">E</button>
-        <button class="mw-alphabet-button" type="button" data-roster-letter="F" aria-pressed="false">F</button>
-        <button class="mw-alphabet-button" type="button" data-roster-letter="G" aria-pressed="false">G</button>
-        <button class="mw-alphabet-button" type="button" data-roster-letter="H" aria-pressed="false">H</button>
-        <button class="mw-alphabet-button" type="button" data-roster-letter="I" aria-pressed="false">I</button>
-        <button class="mw-alphabet-button" type="button" data-roster-letter="J" aria-pressed="false">J</button>
-        <button class="mw-alphabet-button" type="button" data-roster-letter="K" aria-pressed="false">K</button>
-        <button class="mw-alphabet-button" type="button" data-roster-letter="L" aria-pressed="false">L</button>
-        <button class="mw-alphabet-button" type="button" data-roster-letter="M" aria-pressed="false">M</button>
-        <button class="mw-alphabet-button" type="button" data-roster-letter="N" aria-pressed="false">N</button>
-        <button class="mw-alphabet-button" type="button" data-roster-letter="O" aria-pressed="false">O</button>
-        <button class="mw-alphabet-button" type="button" data-roster-letter="P" aria-pressed="false">P</button>
-        <button class="mw-alphabet-button" type="button" data-roster-letter="Q" aria-pressed="false">Q</button>
-        <button class="mw-alphabet-button" type="button" data-roster-letter="R" aria-pressed="false">R</button>
-        <button class="mw-alphabet-button" type="button" data-roster-letter="S" aria-pressed="false">S</button>
-        <button class="mw-alphabet-button" type="button" data-roster-letter="T" aria-pressed="false">T</button>
-        <button class="mw-alphabet-button" type="button" data-roster-letter="U" aria-pressed="false">U</button>
-        <button class="mw-alphabet-button" type="button" data-roster-letter="V" aria-pressed="false">V</button>
-        <button class="mw-alphabet-button" type="button" data-roster-letter="W" aria-pressed="false">W</button>
-        <button class="mw-alphabet-button" type="button" data-roster-letter="X" aria-pressed="false">X</button>
-        <button class="mw-alphabet-button" type="button" data-roster-letter="Y" aria-pressed="false">Y</button>
-        <button class="mw-alphabet-button" type="button" data-roster-letter="Z" aria-pressed="false">Z</button>
-
+      <div class="tw-roster-grid" data-wrestlers-catalog="alumni" aria-live="polite">
+        <p class="mw-catalog-loading">CARGANDO ARCHIVO DE LEYENDAS...</p>
       </div>
-
     </section>
 
+  </section>
 
-    <!-- CATÁLOGO -->
+</main>
 
-    <section class="mw-roster-catalog-section" aria-label="Archivo de leyendas">
+<footer class="footer">TRIVIAS WRESTLING · HALL OF LEGENDS</footer>
 
-      <section class="mw-roster-group" data-roster-group="alumni" aria-label="Alumni">
+<script>
+(() => {
+  "use strict";
 
-        <div class="mw-catalog-section-heading">
-          <span class="mw-filter-kicker">LEGACY ARCHIVE</span>
-          <h2>ALUMNI</h2>
-          <span class="mw-catalog-count" data-wrestler-count="alumni">CARGANDO...</span>
-        </div>
+  const $ = (s, p = document) => p.querySelector(s);
+  const $$ = (s, p = document) => [...p.querySelectorAll(s)];
+  const root = document.documentElement;
+  const themeButton = $("[data-theme-toggle]");
 
-        <div class="roster-grid-container" data-wrestlers-catalog="alumni" aria-live="polite">
-          <p class="mw-catalog-loading">CARGANDO ARCHIVO DE LEYENDAS...</p>
-        </div>
+  function applyTheme(theme) {
+    const light = theme === "light";
+    root.dataset.teamsTheme = light ? "light" : "dark";
 
-      </section>
+    try {
+      localStorage.setItem("tw-teams-theme", light ? "light" : "dark");
+    } catch (_) {}
 
-    </section>
+    themeButton.setAttribute(
+      "aria-label",
+      light ? "Cambiar a modo oscuro" : "Cambiar a modo claro"
+    );
 
-  </main>
+    $("[data-theme-icon]").textContent = light ? "☾" : "☼";
+    $("[data-theme-label]").textContent = light ? "OSCURO" : "CLARO";
 
+    const meta = $('meta[name="theme-color"]');
+    if (meta) meta.content = light ? "#f4f4f4" : "#090909";
+  }
 
-  <footer class="footer">
-    TRIVIAS WRESTLING · HALL OF LEGENDS
-  </footer>
+  let savedTheme = "dark";
+  try {
+    savedTheme = localStorage.getItem("tw-teams-theme") || "dark";
+  } catch (_) {}
 
+  applyTheme(savedTheme);
 
-  <!-- CONEXIÓN DE LOS BOTONES -->
+  themeButton.addEventListener("click", () => {
+    applyTheme(root.dataset.teamsTheme === "dark" ? "light" : "dark");
+  });
 
-  <script>
-    (() => {
+  const alphabetRoot = $("[data-alphabet]");
 
-      // CATEGORÍAS
+  "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").forEach(letter => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.rosterLetter = letter;
+    button.textContent = letter;
+    button.setAttribute("aria-pressed", "false");
+    alphabetRoot.appendChild(button);
+  });
 
-      const categorySelect = document.querySelector("[data-roster-filter]");
-      const categoryButtons = document.querySelectorAll("[data-category-choice]");
+  const categorySelect = $("[data-roster-filter]");
 
-      categoryButtons.forEach(button => {
-        button.addEventListener("click", () => {
-          if (!categorySelect) return;
+  $$("[data-category-choice]").forEach(button => {
+    button.addEventListener("click", () => {
+      categorySelect.value = button.dataset.categoryChoice;
+      categorySelect.dispatchEvent(new Event("change", { bubbles: true }));
 
-          categorySelect.value = button.dataset.categoryChoice;
-          categorySelect.dispatchEvent(new Event("change", { bubbles: true }));
-
-          categoryButtons.forEach(item => {
-            const active = item === button;
-            item.classList.toggle("is-active", active);
-            item.setAttribute("aria-pressed", String(active));
-          });
-        });
+      $$("[data-category-choice]").forEach(item => {
+        const active = item === button;
+        item.classList.toggle("is-active", active);
+        item.setAttribute("aria-pressed", String(active));
       });
+    });
+  });
 
-
-      // ALFABÉTICO
-
-      const alphabetButtons = document.querySelectorAll("[data-roster-letter]");
-
-      alphabetButtons.forEach(button => {
-        button.addEventListener("click", () => {
-          alphabetButtons.forEach(item => {
-            const active = item === button;
-            item.classList.toggle("is-active", active);
-            item.setAttribute("aria-pressed", String(active));
-          });
-        });
+  $$("[data-roster-letter]").forEach(button => {
+    button.addEventListener("click", () => {
+      $$("[data-roster-letter]").forEach(item => {
+        const active = item === button;
+        item.classList.toggle("is-active", active);
+        item.setAttribute("aria-pressed", String(active));
       });
+    });
+  });
 
-    })();
-  </script>
+  document.addEventListener("gesturestart", e => e.preventDefault(), { passive: false });
+  document.addEventListener("gesturechange", e => e.preventDefault(), { passive: false });
+})();
+</script>
 
 </body>
 </html>
