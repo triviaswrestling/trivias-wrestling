@@ -25,7 +25,6 @@
     ["Torneos", "tournaments.html"],
     ["Rankings", "ranking.html"],
     ["Récords", "records.html"],
-    ["Personas", "personas.html"],
     ["Rivalidades", "rivalries.html"],
     ["Legado", "recaps.html"],
     ["Guía", "guide.html"],
