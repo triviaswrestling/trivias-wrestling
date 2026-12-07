@@ -5,19 +5,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#090909">
-  <meta name="description" content="Catálogo de torneos, ligas, brackets, liguillas y competencias de Trivias Wrestling.">
-  <title>Torneos | Trivias Wrestling</title>
+  <meta name="description" content="Torneos y competencias de Trivias Wrestling.">
+  <title>Tournaments | Trivias Wrestling</title>
 
-  <!-- FUENTES -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <!-- ESTILOS BASE -->
   <link rel="stylesheet" href="css/mi-wrestling.css">
   <link rel="stylesheet" href="css/pages/tournaments.css">
 
-  <!-- SCRIPTS -->
   <script src="js/mi-wrestling.js" defer></script>
   <script src="js/sound-effects.js" defer></script>
   <script type="module" src="js/pages/tournaments.js"></script>
@@ -25,539 +22,184 @@
 
 <body data-page="tournaments">
 
-  <!-- =====================================================
-       CATÁLOGO PRINCIPAL
-       ===================================================== -->
+<main class="site-main tw-tournaments-page">
 
-  <main class="site-main tw-tournaments-page" data-page-content>
+  <header class="tw-tournaments-header">
+    <div>
+      <p class="tw-tournaments-kicker">TRIVIAS WRESTLING / COMPETITION DATABASE</p>
+      <h1>TOURNAMENT <span>ARCHIVE</span></h1>
+      <p class="tw-tournaments-subtitle">YOUR ROAD TO GLORY STARTS HERE</p>
+    </div>
 
-    <!-- CABECERA -->
-    <header class="tw-tournaments-header">
+    <button class="tw-theme-toggle" type="button" data-theme-toggle>
+      <span data-theme-icon>☼</span>
+      <span data-theme-label>CLARO</span>
+    </button>
+  </header>
 
-      <div class="tw-tournaments-heading">
+  <section class="tw-tournament-stats">
+    <article><strong data-stat-tournaments>0</strong><span>TORNEOS</span></article>
+    <article><strong data-stat-participants>0</strong><span>PARTICIPANTES</span></article>
+    <article><strong data-stat-matches>0</strong><span>COMBATES</span></article>
+    <article><strong data-stat-events>0</strong><span>EVENTOS</span></article>
+  </section>
 
-        <p class="tw-tournaments-kicker">
-          TRIVIAS WRESTLING
-          <span>/</span>
-          COMPETITION ARCHIVE
-        </p>
+  <section class="tw-tournament-browser">
 
-        <h1>
-          TOURNAMENT
-          <span>ARCHIVE</span>
-        </h1>
-
-        <p class="tw-tournaments-subtitle">
-          LIGAS, BRACKETS, LIGUILLAS Y COMPETENCIAS
-        </p>
-
+    <header class="tw-browser-heading">
+      <div>
+        <p class="tw-tournaments-kicker">THE COMPETITION DATABASE</p>
+        <h2>EXPLORAR TORNEOS</h2>
       </div>
-
-      <button
-        class="tw-theme-toggle"
-        type="button"
-        data-theme-toggle
-        aria-label="Cambiar a modo claro"
-        title="Cambiar modo"
-      >
-        <span class="tw-theme-icon" data-theme-icon aria-hidden="true">☼</span>
-        <span data-theme-label>CLARO</span>
-      </button>
-
+      <span data-filter-summary>TODAS LAS COMPETENCIAS</span>
     </header>
 
-
-    <!-- =================================================
-         ESTADÍSTICAS
-         ================================================= -->
-
-    <section class="tw-tournament-stats" data-tournament-stats>
-
-      <article class="tw-tournament-stat">
-        <strong data-stat-tournaments>—</strong>
-        <span>TORNEOS</span>
-      </article>
-
-      <article class="tw-tournament-stat">
-        <strong data-stat-matches>—</strong>
-        <span>COMBATES</span>
-      </article>
-
-      <article class="tw-tournament-stat">
-        <strong data-stat-events>—</strong>
-        <span>EVENTOS VINCULADOS</span>
-      </article>
-
-      <article class="tw-tournament-stat">
-        <strong data-stat-years>—</strong>
-        <span>TEMPORADAS</span>
-      </article>
-
-    </section>
-
-
-    <!-- =================================================
-         BUSCADOR Y FILTROS
-         ================================================= -->
-
-    <section class="tw-tournament-browser" aria-label="Catálogo de torneos">
-
-      <div class="tw-tournament-browser-heading">
-
-        <div>
-          <p class="tw-tournaments-kicker">THE COMPETITION DATABASE</p>
-          <h2>EXPLORAR TORNEOS</h2>
-        </div>
-
-        <span>ARCHIVO DE COMPETICIONES</span>
-
-      </div>
-
-
-    
-
-
-      <!-- FILTRO DE MARCAS -->
-
-      <section class="tw-filter-section" aria-label="Filtrar por marca">
-
-        <div class="tw-filter-heading">
-          <h3>01 / MARCA</h3>
-          <span>SELECCIÓN INDIVIDUAL</span>
-        </div>
-
-        <nav
-          class="tw-filter-bar tw-brand-filters"
-          data-brand-filters
-          aria-label="Filtrar por marca"
-        >
-
-          <button
-            type="button"
-            data-brand="all"
-            class="is-active"
-            aria-pressed="true"
-          >UNIVERSAL</button>
-
-          <button
-            type="button"
-            data-brand="raw"
-            aria-pressed="false"
-          >RAW</button>
-
-          <button
-            type="button"
-            data-brand="smackdown"
-            aria-pressed="false"
-          >SMACKDOWN</button>
-
-          <button
-            type="button"
-            data-brand="nxt"
-            aria-pressed="false"
-          >NXT</button>
-
-          <button
-            type="button"
-            data-brand="aaa"
-            aria-pressed="false"
-          >AAA</button>
-
-          <button
-            type="button"
-            data-brand="speed"
-            aria-pressed="false"
-          >SPEED</button>
-
-        </nav>
-
-      </section>
-
-
-      <!-- FILTRO DE FORMATOS -->
-
-      <section class="tw-filter-section" aria-label="Filtrar por formato">
-
-        <div class="tw-filter-heading">
-          <h3>02 / FORMATO</h3>
-          <span>MULTISELECCIÓN</span>
-        </div>
-
-        <nav
-          class="tw-filter-bar tw-format-filters"
-          data-format-filters
-          aria-label="Filtrar por formato"
-        >
-
-          <button type="button" data-format="liga" aria-pressed="false">
-            LIGA
-          </button>
-
-          <button type="button" data-format="bracket" aria-pressed="false">
-            BRACKET
-          </button>
-
-          <button type="button" data-format="liguilla" aria-pressed="false">
-            LIGUILLA
-          </button>
-
-          <button type="button" data-format="tag-team" aria-pressed="false">
-            TAG TEAM
-          </button>
-
-        </nav>
-
-      </section>
-
-
-      <!-- FILTRO DE AÑOS -->
-
-      <section class="tw-filter-section" aria-label="Filtrar por año">
-
-        <div class="tw-filter-heading">
-          <h3>03 / TEMPORADA</h3>
-          <span>MULTISELECCIÓN</span>
-        </div>
-
-        <nav
-          class="tw-filter-bar tw-year-filters"
-          data-year-filters
-          aria-label="Filtrar por año"
-        >
-
-          <span class="tw-filter-loading">
-            GENERANDO TEMPORADAS...
-          </span>
-
-        </nav>
-
-      </section>
-
-
-      <!-- RESULTADOS -->
-
-      <div class="tw-tournament-toolbar">
-
-        <span data-filter-summary>
-          TODOS LOS TORNEOS
-        </span>
-
-        <button
-          type="button"
-          class="tw-clear-filters"
-          data-clear-filters
-        >
-          LIMPIAR FILTROS
-        </button>
-
-      </div>
-
-
-      <!-- CATÁLOGO -->
-
-      <section
-        class="tw-tournament-grid"
-        data-tournament-grid
-        aria-label="Catálogo de torneos"
-        aria-live="polite"
-      >
-
-        <p class="tw-tournaments-loading">
-          CARGANDO TORNEOS...
-        </p>
-
-      </section>
-
-
-      <!-- PAGINACIÓN -->
-
-      <nav
-        class="tw-tournament-pagination"
-        data-tournament-pagination
-        aria-label="Páginas del catálogo"
-        hidden
-      >
-
-        <button
-          type="button"
-          data-page-prev
-          aria-label="Página anterior"
-          disabled
-        >
-          ‹
-        </button>
-
-        <div class="tw-pagination-pages" data-pagination-pages>
-          <span class="tw-pagination-current">PARTE 1</span>
-        </div>
-
-        <button
-          type="button"
-          data-page-next
-          aria-label="Página siguiente"
-        >
-          ›
-        </button>
-
+    <section class="tw-filter-section">
+      <header><h3>01 / MARCA</h3><span>SELECCIÓN INDIVIDUAL</span></header>
+      <nav class="tw-filter-bar" data-brand-filters>
+        <button class="is-active" data-brand="all" aria-pressed="true">UNIVERSAL</button>
+        <button data-brand="WWE" aria-pressed="false">WWE</button>
+        <button data-brand="RAW" aria-pressed="false">RAW</button>
+        <button data-brand="SMACKDOWN" aria-pressed="false">SMACKDOWN</button>
+        <button data-brand="NXT" aria-pressed="false">NXT</button>
+        <button data-brand="AAA" aria-pressed="false">AAA</button>
+        <button data-brand="SPEED" aria-pressed="false">SPEED</button>
       </nav>
-
-
-      <!-- SIN RESULTADOS -->
-
-      <section
-        class="tw-tournaments-empty"
-        data-tournament-empty
-        hidden
-      >
-
-        <span>NO RESULTS</span>
-
-        <h3>NO SE ENCONTRARON TORNEOS</h3>
-
-        <p>
-          No hay competencias registradas con los filtros seleccionados.
-        </p>
-
-        <button type="button" data-clear-filters>
-          MOSTRAR TODOS
-        </button>
-
-      </section>
-
     </section>
 
-  </main>
-
-
-  <!-- =====================================================
-       FICHA DEL TORNEO
-       PANEL COMPLETO SOBRE EL CATÁLOGO
-       ===================================================== -->
-
-  <section
-    class="tw-tournament-detail"
-    data-tournament-detail
-    aria-hidden="true"
-  >
-
-    <div
-      class="tw-tournament-detail-panel"
-      role="region"
-      aria-labelledby="tw-tournament-detail-title"
-      tabindex="-1"
-    >
-
-      <!-- CABECERA DEL PANEL -->
-
-      <header class="tw-detail-header">
-
-        <button
-          type="button"
-          class="tw-detail-back"
-          data-detail-back
-        >
-          <span aria-hidden="true">‹</span>
-          VOLVER AL CATÁLOGO
-        </button>
-
-        <div class="tw-detail-header-tools">
-
-          <span class="tw-detail-header-info">
-            TRIVIAS WRESTLING / TOURNAMENT ARCHIVE
-          </span>
-
-          <button
-            class="tw-detail-theme"
-            type="button"
-            data-theme-toggle
-            aria-label="Cambiar modo de color"
-            title="Cambiar modo"
-          >
-            <span data-theme-icon aria-hidden="true">☼</span>
-          </button>
-
-        </div>
-
-      </header>
-
-
-      <!-- CONTENIDO DESPLAZABLE -->
-
-      <div
-        class="tw-tournament-detail-scroll"
-        data-detail-scroll
-      >
-
-        <!-- HERO -->
-
-        <section class="tw-detail-hero">
-
-          <div class="tw-detail-identity">
-
-            <p data-detail-kicker></p>
-
-            <h2
-              id="tw-tournament-detail-title"
-              data-detail-title
-            >
-              TORNEO
-            </h2>
-
-            <p data-detail-description></p>
-
-            <div class="tw-detail-meta">
-              <span data-detail-brand></span>
-              <span data-detail-year></span>
-              <span data-detail-status></span>
-            </div>
-
-          </div>
-
-        </section>
-
-
-        <!-- INFORMACIÓN GENERAL -->
-
-        <section class="tw-detail-section">
-
-          <div class="tw-section-heading">
-            <p>COMPETITION OVERVIEW</p>
-            <h3>INFORMACIÓN DEL TORNEO</h3>
-          </div>
-
-          <div
-            class="tw-detail-overview"
-            data-detail-overview
-          ></div>
-
-        </section>
-
-
-        <!-- PARTICIPANTES -->
-
-        <section
-          class="tw-detail-section"
-          data-detail-participants-section
-        >
-
-          <div class="tw-section-heading">
-            <p>THE CONTENDERS</p>
-            <h3>PARTICIPANTES</h3>
-          </div>
-
-          <div
-            class="tw-detail-participants"
-            data-detail-participants
-          ></div>
-
-        </section>
-
-
-        <!-- FASES -->
-
-        <section class="tw-detail-section">
-
-          <div class="tw-section-heading">
-            <p>ROAD TO GLORY</p>
-            <h3>FASES DEL TORNEO</h3>
-          </div>
-
-          <div
-            class="tw-detail-stages"
-            data-detail-stages
-          ></div>
-
-        </section>
-
-
-        <!-- TABLAS -->
-
-        <section
-          class="tw-detail-section"
-          data-detail-standings-section
-        >
-
-          <div class="tw-section-heading">
-            <p>THE LEADERBOARD</p>
-            <h3>TABLAS DE POSICIONES</h3>
-          </div>
-
-          <div
-            class="tw-detail-standings"
-            data-detail-standings
-          ></div>
-
-        </section>
-
-
-        <!-- BRACKETS -->
-
-        <section
-          class="tw-detail-section"
-          data-detail-brackets-section
-        >
-
-          <div class="tw-section-heading">
-            <p>ELIMINATION STAGE</p>
-            <h3>BRACKETS Y ELIMINATORIAS</h3>
-          </div>
-
-          <div
-            class="tw-detail-brackets"
-            data-detail-brackets
-          ></div>
-
-        </section>
-
-
-        <!-- EVENTOS -->
-
-        <section class="tw-detail-section">
-
-          <div class="tw-section-heading">
-            <p>THE ROAD</p>
-            <h3>EVENTOS ROAD / BOOK</h3>
-          </div>
-
-          <div
-            class="tw-detail-events"
-            data-detail-events
-          ></div>
-
-        </section>
-
-
-        <!-- EXTRA MATCHES -->
-
-        <section
-          class="tw-detail-section"
-          data-detail-extras-section
-        >
-
-          <div class="tw-section-heading">
-            <p>OUTSIDE THE COMPETITION</p>
-            <h3>EXTRA MATCHES</h3>
-          </div>
-
-          <div
-            class="tw-detail-extras"
-            data-detail-extras
-          ></div>
-
-        </section>
-
-      </div>
-
+    <section class="tw-filter-section">
+      <header><h3>02 / FORMATO</h3><span>MULTISELECCIÓN</span></header>
+      <nav class="tw-filter-bar" data-format-filters>
+        <button data-format="League" aria-pressed="false">LEAGUE</button>
+        <button data-format="Bracket" aria-pressed="false">BRACKET</button>
+        <button data-format="Liguilla" aria-pressed="false">LIGUILLA</button>
+      </nav>
+    </section>
+
+    <section class="tw-filter-section">
+      <header><h3>03 / TEMPORADA</h3><span>MULTISELECCIÓN</span></header>
+      <nav class="tw-filter-bar" data-year-filters>
+        <span class="tw-filter-loading">GENERANDO TEMPORADAS...</span>
+      </nav>
+    </section>
+
+    <div class="tw-tournament-toolbar">
+      <span data-results-count>0 TORNEOS</span>
+      <button type="button" data-clear-filters>LIMPIAR FILTROS ↺</button>
     </div>
+
+    <section class="tw-tournament-grid" data-tournament-grid aria-live="polite">
+      <p class="tw-tournaments-loading">CARGANDO COMPETENCIAS...</p>
+    </section>
+
+    <section class="tw-tournaments-empty" data-tournament-empty hidden>
+      <span>NO RESULTS</span>
+      <h3>NO SE ENCONTRARON TORNEOS</h3>
+      <p>Probá con otros filtros o revisá el archivo de competencias.</p>
+      <button type="button" data-clear-filters>MOSTRAR TODOS</button>
+    </section>
 
   </section>
 
+</main>
 
-  <!-- FOOTER -->
+<!-- PANEL DEL TORNEO -->
 
-  <footer class="footer">
-    TRIVIAS WRESTLING · TOURNAMENT ARCHIVE
-  </footer>
+<section class="tw-tournament-detail" data-tournament-detail aria-hidden="true">
+
+  <div class="tw-tournament-detail-panel" tabindex="-1">
+
+    <header class="tw-detail-header">
+      <button type="button" class="tw-detail-back" data-detail-back>
+        <span>‹</span> VOLVER AL CATÁLOGO
+      </button>
+
+      <div class="tw-detail-header-right">
+        <span>TRIVIAS WRESTLING / TOURNAMENT ARCHIVE</span>
+        <button class="tw-detail-theme" type="button" data-theme-toggle>
+          <span data-theme-icon>☼</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="tw-detail-scroll" data-detail-scroll>
+
+      <section class="tw-detail-hero">
+        <div class="tw-detail-hero-image" data-detail-image>
+          <span class="tw-detail-watermark">TW</span>
+        </div>
+
+        <div class="tw-detail-identity">
+          <p data-detail-kicker>COMPETITION SERIES</p>
+          <h2 data-detail-title>TOURNAMENT</h2>
+          <p data-detail-description></p>
+          <div class="tw-detail-meta">
+            <span data-detail-brand></span>
+            <span data-detail-year></span>
+            <span data-detail-status></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="tw-detail-section">
+        <header class="tw-section-heading">
+          <div><p>OVERVIEW</p><h3>INFORMACIÓN GENERAL</h3></div>
+        </header>
+        <div class="tw-detail-overview" data-detail-overview></div>
+      </section>
+
+      <section class="tw-detail-section" data-participants-section>
+        <header class="tw-section-heading">
+          <div><p>THE CONTENDERS</p><h3>DRAFT / PARTICIPANTES</h3></div>
+          <span data-participants-count>0 PARTICIPANTES</span>
+        </header>
+        <div class="tw-detail-participants" data-detail-participants></div>
+      </section>
+
+      <section class="tw-detail-section">
+        <header class="tw-section-heading">
+          <div><p>ROAD TO GLORY</p><h3>FASES DEL TORNEO</h3></div>
+          <span data-phases-count>0 FASES</span>
+        </header>
+        <div class="tw-detail-stages" data-detail-stages></div>
+      </section>
+
+      <section class="tw-detail-section" data-standings-section>
+        <header class="tw-section-heading">
+          <div><p>THE LEADERBOARD</p><h3>TABLA DE POSICIONES</h3></div>
+        </header>
+        <div class="tw-detail-standings" data-detail-standings></div>
+      </section>
+
+      <section class="tw-detail-section" data-brackets-section>
+        <header class="tw-section-heading">
+          <div><p>ELIMINATION STAGE</p><h3>BRACKET / ELIMINATORIAS</h3></div>
+        </header>
+        <div class="tw-detail-brackets" data-detail-brackets></div>
+      </section>
+
+      <section class="tw-detail-section">
+        <header class="tw-section-heading">
+          <div><p>EVENT CONNECTIONS</p><h3>SHOWS VINCULADOS</h3></div>
+        </header>
+        <div class="tw-detail-events" data-detail-events></div>
+      </section>
+
+      <section class="tw-detail-section" data-extras-section>
+        <header class="tw-section-heading">
+          <div><p>OUTSIDE THE COMPETITION</p><h3>COMBATES EXTRA</h3></div>
+          <span>NO SUMAN RESULTADOS</span>
+        </header>
+        <div class="tw-detail-extras" data-detail-extras></div>
+      </section>
+
+    </div>
+  </div>
+</section>
+
+<footer class="tw-tournament-footer">
+  TRIVIAS WRESTLING · COMPETITION ARCHIVE
+</footer>
 
 </body>
 </html>
