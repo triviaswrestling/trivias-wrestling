@@ -584,7 +584,8 @@ function cardMarkup(t) {
 
   return `
     <button class="tw-tournament-card"
-      type="button" data-open-tournament="${esc(t.id)}">
+  type="button" data-brand="${esc(norm(brand))}"
+  data-open-tournament="${esc(t.id)}">
       <span class="tw-card-visual">
         ${visual}
         <span class="tw-card-overlay"></span>
@@ -895,6 +896,7 @@ function openTournament(id) {
   if (!t) return;
 
   state.current = t;
+  detail.dataset.brand = norm(t.brand || "WWE");
   state.previousFocus = document.activeElement;
   document.body.classList.add("tw-tournament-open");
 
