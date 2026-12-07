@@ -1196,3 +1196,367 @@ html[data-teams-theme="light"] .mw-modal-footer-meta span {
     animation:none!important;
   }
 }
+
+
+/* =========================================================
+   WRESTLER CARDS — BRAND IDENTITY / PREMIUM METALLIC
+   Recupera los colores originales de wrestler-card.js
+   ========================================================= */
+
+.mw-wrestler-card {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  border:1px solid color-mix(in srgb,var(--wrestler-accent) 75%,#777);
+  background:#111;
+  box-shadow:
+    0 5px 12px rgba(0,0,0,.24),
+    0 0 0 1px color-mix(in srgb,var(--wrestler-accent) 18%,transparent);
+  transition:
+    transform .22s ease,
+    border-color .22s ease,
+    box-shadow .22s ease;
+}
+
+/* Filete superior de identidad */
+.mw-wrestler-card::before {
+  content:"";
+  position:absolute;
+  z-index:5;
+  top:0;
+  left:0;
+  right:0;
+  height:4px;
+  background:var(--wrestler-banner);
+  pointer-events:none;
+}
+
+/* Marco exterior iluminado */
+.mw-wrestler-card::after {
+  content:"";
+  position:absolute;
+  z-index:4;
+  inset:4px;
+  border:1px solid color-mix(in srgb,var(--wrestler-accent) 22%,transparent);
+  pointer-events:none;
+}
+
+/* Imagen */
+.mw-wrestler-card__image {
+  position:relative;
+  z-index:1;
+  display:block;
+  width:100%;
+  aspect-ratio:1/1;
+  height:auto;
+  object-fit:cover;
+  object-position:center top;
+  padding:4px;
+  background:var(--wrestler-banner);
+  filter:none;
+  transition:transform .3s ease,filter .3s ease;
+}
+
+/* Textura metálica sobre la imagen */
+.mw-wrestler-card__sheen {
+  position:absolute;
+  z-index:2;
+  top:0;
+  left:0;
+  width:100%;
+  aspect-ratio:1/1;
+  display:block;
+  pointer-events:none;
+  background:
+    linear-gradient(
+      145deg,
+      transparent 25%,
+      color-mix(in srgb,var(--wrestler-accent) 17%,transparent) 48%,
+      transparent 70%
+    ),
+    repeating-linear-gradient(
+      135deg,
+      transparent 0 28px,
+      rgba(255,255,255,.075) 29px 30px,
+      transparent 31px 58px
+    );
+  opacity:.65;
+  transition:opacity .25s ease;
+}
+
+/* Identificador de marca / OVR */
+.mw-wrestler-card__rank {
+  position:absolute;
+  z-index:3;
+  top:12px;
+  right:12px;
+  max-width:calc(100% - 24px);
+  padding:7px 10px;
+  border:1px solid var(--wrestler-accent);
+  background:rgba(8,8,8,.86);
+  color:var(--wrestler-accent);
+  font:900 9px Inter,sans-serif;
+  letter-spacing:1px;
+  box-shadow:0 2px 9px var(--wrestler-glow);
+  backdrop-filter:blur(3px);
+}
+
+/* Panel inferior con el color auténtico de la marca */
+.mw-wrestler-card__banner {
+  position:relative;
+  z-index:2;
+  display:block;
+  margin:0;
+  padding:12px 11px 9px;
+  transform:none;
+  overflow:hidden;
+  border:0;
+  border-top:1px solid color-mix(in srgb,var(--wrestler-accent) 65%,#777);
+  background:
+    repeating-linear-gradient(
+      135deg,
+      transparent 0 20px,
+      rgba(255,255,255,.045) 21px 22px,
+      transparent 23px 42px
+    ),
+    var(--wrestler-banner);
+  box-shadow:
+    inset 0 1px rgba(255,255,255,.17),
+    0 -4px 14px var(--wrestler-glow);
+}
+
+.mw-wrestler-card__banner-inner {
+  position:relative;
+  z-index:1;
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  transform:none;
+}
+
+.mw-wrestler-card__subtitle {
+  display:block;
+  overflow:hidden;
+  color:var(--wrestler-accent)!important;
+  font:900 8px/1.2 Inter,sans-serif;
+  letter-spacing:1.1px;
+  text-shadow:0 1px 4px #000;
+  text-overflow:ellipsis;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+
+.mw-wrestler-card__name {
+  display:block;
+  margin:0;
+  overflow:hidden;
+  color:#fff;
+  font:italic 900 clamp(17px,2vw,23px)/.96 "Barlow Condensed",Impact,sans-serif;
+  letter-spacing:.1px;
+  text-shadow:
+    0 2px 2px #000,
+    0 0 12px rgba(0,0,0,.5);
+  text-overflow:ellipsis;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+
+/* Pie de tarjeta */
+.mw-wrestler-card__brand {
+  position:relative;
+  z-index:3;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  min-height:43px;
+  padding:6px 9px 6px 12px;
+  overflow:hidden;
+  border-top:1px solid color-mix(in srgb,var(--wrestler-accent) 50%,#555);
+  background:
+    linear-gradient(90deg,rgba(0,0,0,.92),rgba(0,0,0,.72)),
+    var(--wrestler-banner);
+  color:var(--wrestler-accent);
+  font:900 9px Inter,sans-serif;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+
+.mw-wrestler-card__brand>span:first-child {
+  overflow:hidden;
+  color:var(--wrestler-accent);
+  text-shadow:0 1px 4px #000;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+/* Botón de acceso */
+.mw-wrestler-card__view {
+  display:grid;
+  place-items:center;
+  width:29px;
+  height:29px;
+  flex:0 0 29px;
+  border:1px solid var(--wrestler-accent);
+  border-radius:3px;
+  background:#111;
+  color:var(--wrestler-accent);
+  font-size:0;
+  box-shadow:0 0 9px var(--wrestler-glow);
+  transition:background .2s,color .2s,transform .2s;
+}
+
+.mw-wrestler-card__view::after {
+  content:"›";
+  font:400 24px/1 Arial,sans-serif;
+}
+
+/* Hover */
+.mw-wrestler-card:hover {
+  transform:translateY(-4px);
+  border-color:var(--wrestler-accent);
+  box-shadow:
+    0 10px 22px rgba(0,0,0,.3),
+    0 0 15px var(--wrestler-glow);
+}
+
+.mw-wrestler-card:hover .mw-wrestler-card__image {
+  transform:scale(1.025);
+}
+
+.mw-wrestler-card:hover .mw-wrestler-card__sheen {
+  opacity:1;
+}
+
+.mw-wrestler-card:hover .mw-wrestler-card__view {
+  background:var(--wrestler-accent);
+  color:#111;
+  transform:translateX(2px);
+}
+
+/* =========================================================
+   AAA — TRICOLOR
+   ========================================================= */
+
+.mw-wrestler-card[style*="009B3A"] {
+  border-color:#009B3A;
+}
+
+.mw-wrestler-card[style*="009B3A"] .mw-wrestler-card__banner {
+  background:
+    repeating-linear-gradient(
+      135deg,
+      transparent 0 24px,
+      rgba(0,0,0,.07) 25px 26px,
+      transparent 27px 50px
+    ),
+    linear-gradient(
+      110deg,
+      #005d29 0%,
+      #009b3a 28%,
+      #f5f5f5 50%,
+      #d71920 75%,
+      #710b12 100%
+    );
+}
+
+.mw-wrestler-card[style*="009B3A"] .mw-wrestler-card__name {
+  color:#111;
+  text-shadow:0 1px 2px rgba(255,255,255,.5);
+}
+
+.mw-wrestler-card[style*="009B3A"] .mw-wrestler-card__subtitle {
+  color:#111!important;
+  text-shadow:none;
+}
+
+/* =========================================================
+   ALUMNI — CHAMPAGNE LEGACY
+   ========================================================= */
+
+.mw-wrestler-card[style*="cbb783"] {
+  border-color:#cbb783;
+  box-shadow:
+    0 5px 12px rgba(0,0,0,.25),
+    0 0 12px rgba(203,183,131,.12);
+}
+
+.mw-wrestler-card[style*="cbb783"] .mw-wrestler-card__banner {
+  background:
+    repeating-linear-gradient(
+      135deg,
+      transparent 0 25px,
+      rgba(255,255,255,.08) 26px 27px,
+      transparent 28px 52px
+    ),
+    linear-gradient(
+      110deg,
+      #171614 0%,
+      #51452f 32%,
+      #c5ad75 53%,
+      #77633b 75%,
+      #171614 100%
+    );
+}
+
+.mw-wrestler-card[style*="cbb783"] .mw-wrestler-card__name {
+  color:#fff1cc;
+}
+
+.mw-wrestler-card[style*="cbb783"] .mw-wrestler-card__brand {
+  color:#d8c394;
+}
+
+/* =========================================================
+   LIGHT MODE — CONSERVA LOS COLORES DE MARCA
+   ========================================================= */
+
+html[data-teams-theme="light"] .mw-wrestler-card {
+  box-shadow:
+    0 5px 12px rgba(0,0,0,.12),
+    0 0 0 1px color-mix(in srgb,var(--wrestler-accent) 25%,transparent);
+}
+
+html[data-teams-theme="light"] .mw-wrestler-card__banner {
+  box-shadow:inset 0 1px rgba(255,255,255,.2);
+}
+
+html[data-teams-theme="light"] .mw-wrestler-card__brand {
+  background:
+    linear-gradient(90deg,rgba(0,0,0,.9),rgba(0,0,0,.68)),
+    var(--wrestler-banner);
+}
+
+/* MÓVIL */
+@media(max-width:650px) {
+  .mw-wrestler-card__rank {
+    top:8px;
+    right:8px;
+    padding:6px 7px;
+    font-size:8px;
+  }
+
+  .mw-wrestler-card__banner {
+    padding:9px 8px 7px;
+  }
+
+  .mw-wrestler-card__name {
+    font-size:clamp(15px,4.4vw,20px);
+  }
+
+  .mw-wrestler-card__brand {
+    min-height:37px;
+    padding:5px 7px;
+    font-size:8px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .mw-wrestler-card,
+  .mw-wrestler-card__image,
+  .mw-wrestler-card__sheen,
+  .mw-wrestler-card__view {
+    transition:none!important;
+  }
+}
+
