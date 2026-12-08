@@ -1,3 +1,4 @@
+
 /* ==========================================================
    TRIVIAS WRESTLING — MATCH CARD
    PC 16:9 | MOBILE 4:5
@@ -101,7 +102,7 @@ const BRAND_ERAS = {
   RAW: [
     {
       from: "01/01/2023",
-      to: "07/06/2025",
+      to: null,
       backgroundDesktop: "images/RAW_Netflix.jpg",
       backgroundMobile: "images/RAW_Netflix.jpg",
       positionDesktop: "center center",
@@ -587,8 +588,13 @@ function findWrestler(id, name) {
   ) || null;
 }
 
-function historicalRender(wrestler, date) {
-  if (!wrestler) return CONFIG.fallbackImage;
+function wrestlerPresentation(wrestler, date) {
+  if (!wrestler) {
+    return {
+      name: "",
+      image: CONFIG.fallbackImage
+    };
+  }
 
   const timeline = arr(wrestler.timeline);
 
@@ -596,21 +602,38 @@ function historicalRender(wrestler, date) {
     item.image && dateIncludes(item.from, item.to, date)
   );
 
-  if (historical) return historical.image;
-
   const alternate = arr(wrestler.alteregos).find(item =>
     item.image && dateIncludes(item.from, item.to, date)
   );
 
-  if (alternate) return alternate.image;
+  if (alternate) {
+    return {
+      name: alternate.name || wrestler.name,
+      image: alternate.image
+    };
+  }
+
+  if (historical) {
+    return {
+      name: wrestler.name,
+      image: historical.image
+    };
+  }
 
   const current = [...timeline].reverse().find(item =>
     item.image && item.to == null
   );
 
-  return current?.image ||
-    [...timeline].reverse().find(item => item.image)?.image ||
-    CONFIG.fallbackImage;
+  return {
+    name: wrestler.name,
+    image: current?.image ||
+      [...timeline].reverse().find(item => item.image)?.image ||
+      CONFIG.fallbackImage
+  };
+}
+
+function historicalRender(wrestler, date) {
+  return wrestlerPresentation(wrestler, date).image;
 }
 
 /* ==========================================================
@@ -716,13 +739,15 @@ function participantMarkup(participant, index, total, date) {
     participant.name
   );
 
-  const name = wrestler?.name ||
+  const presentation = wrestlerPresentation(wrestler, date);
+
+  const name = presentation.name ||
     participant.name ||
     participant.wrestlerName ||
     participant.wrestlerId ||
     "SUPERSTAR";
 
-  const image = historicalRender(wrestler, date);
+  const image = presentation.image;
 
   return `
     <article class="tw-match-person"
@@ -766,12 +791,13 @@ function royalRumbleMarkup(match, participants, date) {
     winnerParticipant?.name || winnerName
   );
 
-  const winnerDisplayName = winner?.name ||
+  const winnerPresentation = wrestlerPresentation(winner, date);
+  const winnerDisplayName = winnerPresentation.name ||
     winnerParticipant?.name ||
     winnerName ||
     "WINNER";
 
-  const winnerImage = historicalRender(winner, date);
+  const winnerImage = winnerPresentation.image;
 
   const remaining = participants.filter((participant, index) =>
     index !== winnerIndex
@@ -804,11 +830,12 @@ function royalRumbleMarkup(match, participants, date) {
               participant.name
             );
 
-            const name = wrestler?.name ||
+            const presentation = wrestlerPresentation(wrestler, date);
+            const name = presentation.name ||
               participant.name ||
               "SUPERSTAR";
 
-            const image = historicalRender(wrestler, date);
+            const image = presentation.image;
 
             return `
               <div class="tw-rumble-person" title="${esc(name)}">
@@ -859,7 +886,7 @@ function scoreValues(match, sides) {
    PLACAS DE NOMBRES Y MARCADOR
    ========================================================== */
 
-function nameplatesMarkup(match, participants, type, sides) {
+function nameplatesMarkup(match, participants, type, sides, date) {
   if (
     type === "battle-royal" ||
     type === "royal-rumble"
@@ -878,6 +905,17 @@ function nameplatesMarkup(match, participants, type, sides) {
       </div>`
     : "";
 
+  const displayName = participant => {
+    const wrestler = findWrestler(
+      participant.wrestlerId,
+      participant.name
+    );
+
+    return wrestlerPresentation(wrestler, date).name ||
+      participant.name ||
+      "SUPERSTAR";
+  };
+
   if (sides.length >= 3) {
     return `
       <div class="tw-match-nameplates is-multi"
@@ -885,7 +923,9 @@ function nameplatesMarkup(match, participants, type, sides) {
 
         ${sides.map(side => `
           <div class="tw-match-nameplate">
-            ${esc(side.label)}
+            ${esc(side.members.map(item =>
+              displayName(item.participant)
+            ).join(" & "))}
           </div>
         `).join("")}
 
@@ -901,28 +941,23 @@ function nameplatesMarkup(match, participants, type, sides) {
     return `
       <div class="tw-match-nameplates">
         <div class="tw-match-nameplate is-left">
-          ${esc(sides[0].label)}
+          ${esc(sides[0].members.map(item =>
+            displayName(item.participant)
+          ).join(" & "))}
         </div>
 
         ${scoreMarkup}
 
         <div class="tw-match-nameplate is-right">
-          ${esc(sides[1].label)}
+          ${esc(sides[1].members.map(item =>
+            displayName(item.participant)
+          ).join(" & "))}
         </div>
       </div>
     `;
   }
 
-  const names = participants.slice(0, 2).map(participant => {
-    const wrestler = findWrestler(
-      participant.wrestlerId,
-      participant.name
-    );
-
-    return wrestler?.name ||
-      participant.name ||
-      "SUPERSTAR";
-  });
+  const names = participants.slice(0, 2).map(displayName);
 
   if (names.length < 2) return "";
 
@@ -1108,7 +1143,8 @@ export function renderMatchCard(rawMatch, event = {}) {
     match,
     participants,
     type,
-    sides
+    sides,
+    date
   );
 
   return `
@@ -1182,10 +1218,10 @@ ${championship ? `
           ` : ""}
 
           ${championship ? `
-  <p><strong>Campeonato:</strong>
-    ${championshipLink(championship)}
-  </p>
-` : ""}
+            <p><strong>Campeonato:</strong>
+              ${championshipLink(championship)}
+            </p>
+          ` : ""}
 
           <h5>PARTICIPANTES Y JUGADORES</h5>
 
