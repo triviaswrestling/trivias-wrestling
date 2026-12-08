@@ -197,7 +197,31 @@ async function loadEvents() {
     (a, b) => dateNumber(b.date) - dateNumber(a.date)
   );
 }
+function updateCatalogFilters() {
+  const filters = [...root.querySelectorAll("[data-event-filter]")];
 
+  filters.forEach(button => {
+    const category = button.dataset.eventFilter;
+    const hasEvents = events.some(event => event.category === category);
+
+    button.hidden = ["aew", "tna"].includes(category) && !hasEvents;
+  });
+
+  let number = 0;
+
+  filters.forEach(button => {
+    if (button.hidden) return;
+
+    number++;
+    const label = button.querySelector("span");
+    if (label) label.textContent = String(number).padStart(2, "0");
+  });
+
+  const heading = $(".tw-events-catalog-heading > span");
+  if (heading) {
+    heading.textContent = `01 / ${String(number).padStart(2, "0")}`;
+  }
+}
 /* ==========================================================
    FILTROS
    ========================================================== */
@@ -662,6 +686,7 @@ results.innerHTML =
 
 loadEvents().then(() => {
   console.info(`[Events] ${events.length} eventos cargados.`);
+  updateCatalogFilters();
   renderResults();
   openRequestedEvent();
 });
