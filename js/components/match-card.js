@@ -11,10 +11,10 @@ import { players } from "../../data/jugadores.js";
 const CONFIG = {
   fallbackImage: "images/renders/Vacante.webp",
   routes: {
-    wrestler: "superstar.html",
-    player: "persona.html",
-    team: "teams.html"
-  }
+  wrestler: "records.html",
+  player: "records.html",
+  team: "teams.html"
+}
 };
 
 const SIDE_KEYS = [
@@ -674,11 +674,17 @@ function findPlayerByWrestler(wrestler, date, interpreterId) {
 
 function profileLink(type, id, label, className = "") {
   const route = CONFIG.routes[type];
-
   if (!route || !id) return esc(label);
 
+  const params = new URLSearchParams();
+
+  if (type === "wrestler") params.set("category", "wrestlers");
+  if (type === "player") params.set("category", "players");
+
+  params.set("id", id);
+
   return `<a class="${className}"
-    href="${route}?id=${encodeURIComponent(id)}"
+    href="${route}?${params.toString()}"
     title="Ver ficha de ${esc(label)}">${esc(label)}</a>`;
 }
 
