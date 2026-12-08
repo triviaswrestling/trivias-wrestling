@@ -131,7 +131,7 @@ alteregos:[{ name: "", from: "", to: "", image: "" }]
 attributes: {power: 10,charisma:20, micro:30}, stable: "", brand: "NXT", timeline:[
 {from: "12/07/2023", to: "25/10/2025", image: "images/renders/chad-gable-2023.webp"},
 {from: "26/10/2025", to: "26/10/2025", image: "images/renders/chad-gable-actual.webp"}], 
-alteregos:[{ name: "OG Grande Americano", from: "27/10/2025", to: null, image: "images/renders/og-grande-americano.webp" }]
+alteregos:[{ name: "OG Grande Americano", from: "27/10/2025", to: null, image: "images/wrestlers/OGrande.webp" }]
 },
 
 {id: "Buddy Murphy", name: "Buddy Matthews", nickname: "", finisher:"Murphy's Law",
