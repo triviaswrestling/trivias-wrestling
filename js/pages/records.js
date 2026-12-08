@@ -1003,8 +1003,24 @@ async function init() {
     $("[data-total-matches]").textContent=
       events.reduce((n,e)=>n+e.matches.length,0);
 
+    const params=new URLSearchParams(location.search);
+    const category=params.get("category");
+    const id=params.get("id");
+
+    if(["wrestlers","players"].includes(category)&&id) {
+      state.category=category;
+      $$("[data-category]").forEach(x=>
+        x.classList.toggle("is-active",x.dataset.category===category)
+      );
+    }
+
     renderFilters();
     renderCatalog();
+
+    if(id&&["wrestlers","players"].includes(category)) {
+      const index=state.filtered.findIndex(x=>String(x.id)===String(id));
+      if(index!==-1) openRecord(index);
+    }
   } catch(error) {
     console.error("[Records]",error);
     $("[data-record-grid]").innerHTML=
