@@ -1,4 +1,4 @@
-
+{
   "shows": {
     "raw-13": {"date":"05/06/2023","matches":[{"type":"SINGLES","sideA":["AJ Styles"],"sideB":["Damian Priest"],"scores":[3,2]},{"type":"SINGLES","sideA":["Johnny Gargano"],"sideB":["Rob Van Dam"],"scores":[2,1]},{"type":"SINGLES","sideA":["Cody Rhodes"],"sideB":["Roman Reigns"],"scores":[4,1]}]},
     "raw-12": {"date":"29/05/2023","matches":[{"type":"SINGLES","sideA":["Roman Reigns"],"sideB":["Damian Priest"],"scores":[4,0]},{"type":"SINGLES","sideA":["Rob Van Dam"],"sideB":["AJ Styles"],"scores":[2,2]},{"type":"SINGLES","sideA":["Cody Rhodes"],"sideB":["Johnny Gargano"],"scores":[4,1]}]},
