@@ -1,8 +1,71 @@
-{
-  "shows": {
+{"shows": {
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    "raw-37": {"date":"18/12/2023","matches":[{"type":"SINGLES","sideA":["Kevin Owens"],"sideB":["GUNTHER"],"scores":[5,0]},{"type":"SINGLES","sideA":["Solo Sikoa"],"sideB":["Drew McIntyre"],"scores":[5,0]},{"type":"SINGLES","sideA":["Dominik Mysterio"],"sideB":["MJF"],"scores":[0,5]},{"type":"SINGLES","sideA":["Cody Rhodes"],"sideB":["Adam Cole"],"scores":[4,1]}]},
+    "raw-36": {"date":"11/12/2023","matches":[{"type":"SINGLES","sideA":["MJF"],"sideB":["GUNTHER"],"scores":[2,3]},{"type":"SINGLES","sideA":["Adam Cole"],"sideB":["Kevin Owens"],"scores":[2,1]},{"type":"SINGLES","sideA":["Dominik Mysterio"],"sideB":["Solo Sikoa"],"scores":[3,1]},{"type":"SINGLES","sideA":["Cody Rhodes"],"sideB":["Drew McIntyre"],"scores":[4,1]}]},
+    "raw-35": {"date":"04/12/2023","matches":[{"type":"SINGLES","sideA":["Adam Cole"],"sideB":["MJF"],"scores":[3,0]},{"type":"SINGLES","sideA":["Drew McIntyre"],"sideB":["Kevin Owens"],"scores":[5,0]},{"type":"SINGLES","sideA":["Dominik Mysterio"],"sideB":["GUNTHER"],"scores":[1,3]},{"type":"SINGLES","sideA":["Cody Rhodes"],"sideB":["Solo Sikoa"],"scores":[4,1]}]},
+    "raw-34": {"date":"20/11/2023","matches":[{"type":"SINGLES","sideA":["Dominik Mysterio"],"sideB":["Karrion Kross"],"scores":[2,2]},{"type":"SINGLES","sideA":["Cody Rhodes"],"sideB":["Roman Reigns"],"scores":[4,1]},{"type":"SINGLES","sideA":["MJF"],"sideB":["Randy Orton"],"scores":[0,5]},{"type":"SINGLES","sideA":["Adam Cole"],"sideB":["GUNTHER"],"scores":[5,0]}]},
+    "raw-33": {"date":"13/11/2023","matches":[{"type":"SINGLES","sideA":["Dominik Mysterio"],"sideB":["Roman Reigns"],"scores":[3,2]},{"type":"SINGLES","sideA":["Cody Rhodes"],"sideB":["Randy Orton"],"scores":[2,3]},{"type":"SINGLES","sideA":["Adam Cole"],"sideB":["Karrion Kross"],"scores":[1,1]},{"type":"SINGLES","sideA":["MJF"],"sideB":["GUNTHER"],"scores":[1,3]}]},
+    "raw-32": {"date":"06/11/2023","matches":[{"type":"SINGLES","sideA":["Adam Cole"],"sideB":["Dominik Mysterio"],"scores":[1,2]},{"type":"SINGLES","sideA":["Randy Orton"],"sideB":["Roman Reigns"],"scores":[5,0]},{"type":"SINGLES","sideA":["Cody Rhodes"],"sideB":["GUNTHER"],"scores":[5,0]},{"type":"SINGLES","sideA":["MJF"],"sideB":["Karrion Kross"],"scores":[4,1]}]},
+    "raw-31": {"date":"30/10/2023","matches":[{"type":"SINGLES","sideA":["Chris Jericho"],"sideB":["Adam Cole"],"scores":[0,5]},{"type":"SINGLES","sideA":["GUNTHER"],"sideB":["Roman Reigns"],"scores":[2,2]},{"type":"SINGLES","sideA":["Randy Orton"],"sideB":["Dominik Mysterio"],"scores":[3,2]},{"type":"SINGLES","sideA":["Cody Rhodes"],"sideB":["Karrion Kross"],"scores":[5,0]}]},
+    "raw-30": {"date":"23/10/2023","matches":[{"type":"SINGLES","sideA":["Cody Rhodes"],"sideB":["Adam Cole"],"scores":[2,2]},{"type":"SINGLES","sideA":["Karrion Kross"],"sideB":["Roman Reigns"],"scores":[1,4]},{"type":"SINGLES","sideA":["Chris Jericho"],"sideB":["Dominik Mysterio"],"scores":[1,2]},{"type":"SINGLES","sideA":["GUNTHER"],"sideB":["Randy Orton"],"scores":[0,4]},{"type":"TAG TEAM","sideA":["Roman Reigns","Solo Sikoa"],"sideB":["Pete Dunne","Tyler Bate"],"scores":[1,3]}]},
+    "raw-29": {"date":"16/10/2023","matches":[{"type":"SINGLES","sideA":["Karrion Kross"],"sideB":["Randy Orton"],"scores":[1,3]},{"type":"SINGLES","sideA":["Roman Reigns"],"sideB":["Adam Cole"],"scores":[1,4]},{"type":"SINGLES","sideA":["GUNTHER"],"sideB":["Dominik Mysterio"],"scores":[3,2]},{"type":"SINGLES","sideA":["Cody Rhodes"],"sideB":["Chris Jericho"],"scores":[4,1]},{"type":"TAG TEAM","sideA":["LA Knight","John Cena"],"sideB":["Drew McIntyre","Sheamus"],"scores":[3,0]}]},
+    "raw-28": {"date":"09/10/2023","matches":[{"type":"SINGLES","sideA":["Cody Rhodes"],"sideB":["Dominik Mysterio"],"scores":[5,0]},{"type":"SINGLES","sideA":["Adam Cole"],"sideB":["Randy Orton"],"scores":[5,0]},{"type":"SINGLES","sideA":["GUNTHER"],"sideB":["Karrion Kross"],"scores":[3,0]},{"type":"SINGLES","sideA":["Dolph Ziggler"],"sideB":["Chris Jericho"],"scores":[0,5]},{"type":"TAG TEAM","sideA":["Kevin Owens","Sami Zayn"],"sideB":["Roman Reigns","Solo Sikoa"],"scores":[0,4]}]},
+    "raw-27": {"date":"25/09/2023","matches":[{"type":"SINGLES","sideA":["AJ Styles"],"sideB":["Dominik Mysterio"],"scores":[2,3]},{"type":"SINGLES","sideA":["Cody Rhodes"],"sideB":["Karrion Kross"],"scores":[5,0]},{"type":"SINGLES","sideA":["Bron Breakker"],"sideB":["RICOCHET"],"scores":[3,2]},{"type":"SINGLES","sideA":["GUNTHER"],"sideB":["Chris Jericho"],"scores":[1,1]},{"type":"TAG TEAM","championship":"World Tag Team Championship","sideA":["Bryan Danielson","Jon Moxley"],"sideB":["Drew McIntyre","Sheamus"],"scores":[2,2]}]},
+    "raw-26": {"date":"18/09/2023","matches":[{"type":"SINGLES","sideA":["Karrion Kross"],"sideB":["GUNTHER"],"scores":[0,5]},{"type":"SINGLES","sideA":["AJ Styles"],"sideB":["Ricochet"],"scores":[3,0]},{"type":"SINGLES","sideA":["Cody Rhodes"],"sideB":["Bron Breakker"],"scores":[4,0]},{"type":"SINGLES","sideA":["Chris Jericho"],"sideB":["Dominik Mysterio"],"scores":[2,2]}]},
+    "raw-25": {"date":"11/09/2023","matches":[{"type":"SINGLES","sideA":["Chris Jericho"],"sideB":["Ricochet"],"scores":[3,2]},{"type":"SINGLES","sideA":["Karrion Kross"],"sideB":["Bron Breakker"],"scores":[3,0]},{"type":"SINGLES","sideA":["Dominik Mysterio"],"sideB":["GUNTHER"],"scores":[2,3]},{"type":"SINGLES","championship":"World Heavyweight Championship","sideA":["Cody Rhodes"],"sideB":["AJ Styles"],"scores":[9,0]}]},
+    "raw-24": {"date":"04/09/2023","matches":[{"type":"SINGLES","sideA":["Karrion Kross"],"sideB":["Dominik Mysterio"],"scores":[1,2]},{"type":"SINGLES","sideA":["AJ Styles"],"sideB":["Bron Breakker"],"scores":[2,2]},{"type":"SINGLES","sideA":["Cody Rhodes"],"sideB":["Chris Jericho"],"scores":[1,3]},{"type":"SINGLES","sideA":["GUNTHER"],"sideB":["Ricochet"],"scores":[0,0]}]},
+    "raw-23": {"date":"28/08/2023","matches":[{"type":"SINGLES","sideA":["AJ Styles"],"sideB":["Karrion Kross"],"scores":[2,1]},{"type":"SINGLES","sideA":["Cody Rhodes"],"sideB":["GUNTHER"],"scores":[4,1]},{"type":"SINGLES","sideA":["Bron Breakker"],"sideB":["Chris Jericho"],"scores":[1,3]},{"type":"SINGLES","sideA":["Ricochet"],"sideB":["Dominik Mysterio"],"scores":[2,2]},{"type":"TAG TEAM","championship":"World Tag Team Championship","sideA":["Bryan Danielson","Finn Balor"],"sideB":["Roman Reigns","Solo Sikoa"],"scores":[2,1]}]},
+    "raw-22": {"date":"21/08/2023","matches":[{"type":"SINGLES","sideA":["Karrion Kross"],"sideB":["RICOCHET"],"scores":[3,1]},{"type":"SINGLES","sideA":["Cody Rhodes"],"sideB":["Dominik Mysterio"],"scores":[4,1]},{"type":"SINGLES","sideA":["Chris Jericho"],"sideB":["AJ Styles"],"scores":[2,2]},{"type":"SINGLES","sideA":["Bron Breakker"],"sideB":["GUNTHER"],"scores":[1,2]}]},
     "raw-21": {"date":"14/08/2023","matches":[{"type":"SINGLES","sideA":["Cody Rhodes"],"sideB":["RICOCHET"],"scores":[4,1]},{"type":"SINGLES","sideA":["Chris Jericho"],"sideB":["Karrion Kross"],"scores":[2,3]},{"type":"SINGLES","sideA":["Bron Breakker"],"sideB":["Dominik Mysterio"],"scores":[1,3]},{"type":"SINGLES","sideA":["AJ Styles"],"sideB":["GUNTHER"],"scores":[0,0]}]},
     "raw-20": {"date":"31/07/2023","matches":[{"type":"SINGLES","sideA":["Cody Rhodes"],"sideB":["RICOCHET"],"scores":[2,3]},{"type":"SINGLES","sideA":["Chris Jericho"],"sideB":["Drew McIntyre"],"scores":[5,0]},{"type":"SINGLES","sideA":["Shawn Michaels"],"sideB":["Finn Balor"],"scores":[5,0]},{"type":"SINGLES","sideA":["Bryan Danielson"],"sideB":["Randy Orton"],"scores":[4,1]}]},
     "raw-19": {"date":"24/07/2023","matches":[{"type":"SINGLES","sideA":["Randy Orton"],"sideB":["Cody Rhodes"],"scores":[3,2]},{"type":"SINGLES","sideA":["Chris Jericho"],"sideB":["Finn Balor"],"scores":[3,1]},{"type":"SINGLES","sideA":["Shawn Michaels"],"sideB":["RICOCHET"],"scores":[2,1]},{"type":"SINGLES","sideA":["Bryan Danielson"],"sideB":["Drew McIntyre"],"scores":[5,0]}]},
