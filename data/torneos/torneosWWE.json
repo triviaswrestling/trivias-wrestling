@@ -1,22 +1,18 @@
 {
   "torneos": {
-  
+
+    
     "wwe-1": { "name": "CAMPEONATO WWE","brand": "WWE","year": 2023,"status": "COMPLETADO",
     "draft": ["Cody Rhodes","Seth Rollins","Roman Reigns","The Rock","John Cena","Kevin Owens","Damian Priest","AJ Styles",
               "Bryan Danielson", "Kofi Kingston","Chris Jericho", "Randy Orton","Adam Cole","RICOCHET","Rob Van Dam"
-  ],"phases":[{
-      "name": "FASE DE LIGA", "format": "League",
-      "shows":["live-1","live-2","live-3","live-4","live-5"]},
-      {"name": "REPECHAJE",
-       "format": "Play-In",
-       "shows": ["live-6"]
-        },
-    {"name": "ELIMINACIÓN DIRECTA",
-     "format": "Bracket",
-     "size": 8,"shows": ["elimination-chamber-2023"]
-        }
-      ],
-      "extraShows": []
-    }
+    ],"phases":[{
+    "name": "FASE DE LIGA", "format": "League",
+    "shows":["live-1","live-2","live-3","live-4","live-5"]},
+    {"name": "REPECHAJE","format": "Play-In","shows": ["live-6"]},
+    {"name": "ELIMINACIÓN DIRECTA","format": "Bracket",
+     "size": 8,"shows": ["elimination-chamber-2023"]}],
+      "extraShows": []}
+
+    
   }
 }
