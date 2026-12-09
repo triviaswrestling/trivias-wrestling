@@ -2373,3 +2373,104 @@ html[data-tournaments-theme="light"] .tw-bracket-match small {
     font-size:12px;
   }
 }
+
+/* =========================================================
+   02 / LEAGUE STANDINGS — SOVIET COMPETITION
+========================================================= */
+
+.tw-standings-count {
+  color:var(--t-muted);
+  font:900 11px Inter,sans-serif;
+  letter-spacing:1px;
+}
+
+.tw-standings-toolbar {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:0 0 12px;
+  padding:12px 0;
+  border-top:2px solid var(--t-line);
+  border-bottom:1px solid var(--t-line);
+}
+
+.tw-standings-caption {
+  color:var(--t-text);
+  font:900 12px Inter,sans-serif;
+  letter-spacing:1.2px;
+}
+
+.tw-standings-expand,
+.tw-standings-stats-toggle {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  min-height:38px;
+  padding:0 13px;
+  border:1px solid var(--t-line);
+  background:var(--t-soft);
+  color:var(--t-text);
+  font:900 11px Inter,sans-serif;
+  letter-spacing:.5px;
+  cursor:pointer;
+}
+
+.tw-standings-expand:hover,
+.tw-standings-stats-toggle:hover {
+  border-color:var(--tw-accent);
+  color:var(--tw-accent);
+}
+
+.tw-standings-stats-toggle {
+  display:none;
+}
+
+.tw-standings-table th.tw-standing-extra,
+.tw-standings-table td.tw-standing-extra {
+  transition:opacity .2s ease;
+}
+
+/* MOBILE STATISTICS */
+
+@media(max-width:600px) {
+  .tw-standings-toolbar {
+    align-items:stretch;
+    flex-direction:column;
+    gap:9px;
+  }
+
+  .tw-standings-caption {
+    font-size:11px;
+  }
+
+  .tw-standings-expand,
+  .tw-standings-stats-toggle {
+    width:100%;
+    min-height:42px;
+  }
+
+  .tw-standings-stats-toggle {
+    display:flex;
+  }
+
+  .tw-standings-table:not(.is-stats-expanded) .tw-standing-extra {
+    display:none;
+  }
+
+  .tw-standings-table th,
+  .tw-standings-table td {
+    padding:11px 9px;
+    font-size:12px;
+  }
+
+  .tw-standing-name {
+    min-width:125px;
+  }
+
+  .tw-standing-points {
+    font-size:20px!important;
+  }
+}
