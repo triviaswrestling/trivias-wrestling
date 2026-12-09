@@ -27,21 +27,35 @@
    LIENZO Y BACKGROUND
    ========================================================== */
 
+
 .tw-match-card__visual {
   position: relative;
   isolation: isolate;
-
+  display: block;
   width: 100%;
+  min-width: 0;
   aspect-ratio: 16 / 9;
-
   overflow: hidden;
-  background-color: var(--mc-dark);
 
+  background-color: var(--mc-dark, #090909);
   background-image: var(--mc-bg-desktop, none);
   background-position: var(--mc-bg-position-desktop, center center);
   background-size: var(--mc-bg-size-desktop, cover);
   background-repeat: no-repeat;
 }
+
+/* MOBILE */
+@media (max-width: 700px) {
+  .tw-match-card__visual {
+    aspect-ratio: 4 / 5;
+    background-color: var(--mc-dark, #090909);
+    background-image: var(--mc-bg-mobile, var(--mc-bg-desktop, none));
+    background-position: var(--mc-bg-position-mobile, center center);
+    background-size: var(--mc-bg-size-mobile, cover);
+    background-repeat: no-repeat;
+  }
+}
+
 
 /* ==========================================================
    CABECERA
