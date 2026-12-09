@@ -2046,3 +2046,330 @@ html[data-tournaments-theme="light"] .tw-detail-hero-image {
     radial-gradient(ellipse at 15% 0%,var(--nitro-glow),transparent 45%),
     linear-gradient(180deg,#45484c,#17191c);
 }
+
+
+
+/* =========================================================
+   TOURNAMENT ARCHIVE — FINAL DETAIL FIXES
+   STANDINGS / MATRIX / SOVIET BRACKET
+========================================================= */
+
+/* =========================================================
+   1. STANDINGS — POSITION BAR COLORS
+========================================================= */
+
+.tw-standings-table tbody tr {
+  position:relative;
+}
+
+/* Barra de clasificación */
+
+.tw-standing-bar {
+  display:block;
+  width:5px;
+  min-width:5px;
+  height:30px;
+  margin:auto;
+  background:var(--t-line);
+  border:1px solid #ffffff18;
+  box-shadow:inset 0 0 4px #0008;
+}
+
+/* Zonas de posiciones */
+
+.tw-standing-bar[data-zone="champion"],
+.tw-standing-bar[data-zone="first"] {
+  background:#e5c66f;
+  border-color:#f5dfa0;
+  box-shadow:0 0 9px #e5c66f70;
+}
+
+.tw-standing-bar[data-zone="promotion"],
+.tw-standing-bar[data-zone="qualified"] {
+  background:#3caa72;
+  border-color:#6bd99d;
+  box-shadow:0 0 8px #3caa7260;
+}
+
+.tw-standing-bar[data-zone="playoff"] {
+  background:#438bd0;
+  border-color:#78b9f0;
+  box-shadow:0 0 8px #438bd060;
+}
+
+.tw-standing-bar[data-zone="elimination"],
+.tw-standing-bar[data-zone="relegation"] {
+  background:#bd4141;
+  border-color:#ed7777;
+  box-shadow:0 0 8px #bd414160;
+}
+
+.tw-standing-bar[data-zone="neutral"] {
+  background:#777d84;
+  border-color:#aeb3b9;
+}
+
+/* =========================================================
+   2. MATRIX — STICKY NAME COLUMN
+========================================================= */
+
+.tw-matrix-scroll {
+  position:relative;
+  isolation:isolate;
+  overflow-x:auto;
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+}
+
+.tw-matrix-table {
+  border-collapse:separate;
+  border-spacing:0;
+}
+
+/* Primera columna: permanece fija */
+
+.tw-matrix-table tbody th,
+.tw-matrix-table thead th:first-child {
+  position:sticky;
+  left:0;
+  z-index:5;
+  min-width:150px;
+  max-width:150px;
+  background:var(--t-soft);
+  box-shadow:3px 0 7px #0005;
+}
+
+/* Encabezados superiores */
+
+.tw-matrix-table thead th {
+  position:sticky;
+  top:0;
+  z-index:4;
+  background:var(--t-soft);
+}
+
+/* Esquina superior izquierda */
+
+.tw-matrix-table thead th:first-child {
+  z-index:7;
+}
+
+/* Evita transparencias en modo claro */
+
+html[data-tournaments-theme="light"] .tw-matrix-table tbody th,
+html[data-tournaments-theme="light"] .tw-matrix-table thead th {
+  background:#e1e3e5;
+  box-shadow:3px 0 7px #0002;
+}
+
+/* =========================================================
+   3. BRACKET — SOVIET INDUSTRIAL DESIGN
+========================================================= */
+
+.tw-bracket-phase {
+  position:relative;
+  overflow:hidden;
+  border:1px solid #777;
+  background:
+    linear-gradient(135deg,#ffffff0a,transparent 35%),
+    repeating-linear-gradient(
+      135deg,
+      #ffffff05 0 2px,
+      transparent 2px 9px
+    ),
+    linear-gradient(145deg,#242629,#101112 75%);
+  box-shadow:
+    inset 0 1px #ffffff16,
+    0 8px 24px #0008;
+}
+
+/* Cabecera de fase */
+
+.tw-bracket-title {
+  position:relative;
+  padding:0 0 13px;
+  border-bottom:2px solid var(--nitro-a);
+}
+
+.tw-bracket-title small {
+  color:var(--nitro-a);
+  font:900 11px Inter,sans-serif;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+.tw-bracket-title h4 {
+  color:#f2f2f2;
+  font:900 32px/.95 "Barlow Condensed",Impact,sans-serif;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  text-shadow:2px 2px 0 #000;
+}
+
+.tw-bracket-title>span {
+  padding:6px 9px;
+  border:1px solid #777;
+  background:#17191c;
+  color:#ddd;
+  font:900 10px Inter,sans-serif;
+  letter-spacing:1px;
+}
+
+/* Rondas */
+
+.tw-bracket-scroll {
+  gap:32px;
+  padding:12px 5px 20px;
+}
+
+.tw-bracket-round {
+  flex-basis:235px;
+  gap:19px;
+}
+
+.tw-bracket-round h5 {
+  padding:8px 10px;
+  border-left:4px solid var(--nitro-a);
+  background:linear-gradient(90deg,#ffffff12,transparent);
+  color:#eee;
+  font:900 13px Inter,sans-serif;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+}
+
+/* Conectores entre rondas */
+
+.tw-bracket-round:not(:last-child)::after {
+  right:-18px;
+  width:18px;
+  border-top:2px solid var(--nitro-a);
+  opacity:.7;
+}
+
+/* Combates */
+
+.tw-bracket-match {
+  position:relative;
+  gap:0;
+  padding:0;
+  overflow:hidden;
+  border:1px solid #62666b;
+  border-left:4px solid #777;
+  background:
+    linear-gradient(110deg,#ffffff0b,transparent 60%),
+    #151719;
+  box-shadow:0 4px 12px #0007;
+  transition:border-color .2s,box-shadow .2s,transform .2s;
+}
+
+.tw-bracket-match:hover {
+  border-color:var(--nitro-a);
+  border-left-color:var(--nitro-a);
+  box-shadow:0 0 15px var(--nitro-glow);
+  transform:translateY(-2px);
+}
+
+/* Participantes */
+
+.tw-bracket-match span {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  min-height:39px;
+  margin:0;
+  padding:9px 11px;
+  border-bottom:1px solid #ffffff18;
+  color:#dedede;
+  font:900 14px Inter,sans-serif;
+  white-space:normal;
+}
+
+.tw-bracket-match span:last-of-type {
+  border-bottom:0;
+}
+
+.tw-bracket-match span.is-winner {
+  background:linear-gradient(90deg,#e5c66f20,transparent);
+  color:#e5c66f;
+  font-weight:900;
+}
+
+/* Información del combate */
+
+.tw-bracket-match small {
+  display:block;
+  padding:7px 11px;
+  border-top:1px solid #ffffff18;
+  background:#ffffff08;
+  color:#aeb1b5;
+  font:800 10px Inter,sans-serif;
+  letter-spacing:.7px;
+}
+
+/* Modo claro */
+
+html[data-tournaments-theme="light"] .tw-bracket-phase {
+  background:
+    repeating-linear-gradient(
+      135deg,
+      #00000005 0 2px,
+      transparent 2px 9px
+    ),
+    linear-gradient(145deg,#e5e5e5,#c9cacc);
+  border-color:#888;
+}
+
+html[data-tournaments-theme="light"] .tw-bracket-title h4,
+html[data-tournaments-theme="light"] .tw-bracket-round h5 {
+  color:#17191c;
+}
+
+html[data-tournaments-theme="light"] .tw-bracket-title>span {
+  background:#dedede;
+  color:#222;
+}
+
+html[data-tournaments-theme="light"] .tw-bracket-match {
+  background:#f4f4f4;
+  border-color:#999;
+}
+
+html[data-tournaments-theme="light"] .tw-bracket-match span {
+  color:#252525;
+  border-color:#ccc;
+}
+
+html[data-tournaments-theme="light"] .tw-bracket-match span.is-winner {
+  color:#80621f;
+  background:#e5c66f25;
+}
+
+html[data-tournaments-theme="light"] .tw-bracket-match small {
+  background:#e8e8e8;
+  color:#555;
+  border-color:#ccc;
+}
+
+/* Móvil */
+
+@media(max-width:600px) {
+  .tw-matrix-table tbody th,
+  .tw-matrix-table thead th:first-child {
+    min-width:125px;
+    max-width:125px;
+  }
+
+  .tw-bracket-round {
+    flex-basis:205px;
+  }
+
+  .tw-bracket-title h4 {
+    font-size:27px;
+  }
+
+  .tw-bracket-match span {
+    min-height:36px;
+    padding:8px 9px;
+    font-size:12px;
+  }
+}
