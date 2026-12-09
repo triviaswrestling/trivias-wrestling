@@ -2474,3 +2474,178 @@ html[data-tournaments-theme="light"] .tw-bracket-match small {
     font-size:20px!important;
   }
 }
+
+/* =========================================================
+   TOURNAMENT ARCHIVE — MOBILE STANDINGS & BRACKET FIX
+========================================================= */
+
+/* POSITION: SOLO NUMERO */
+.tw-standing-rank {
+  width:42px;
+  min-width:42px;
+  padding-left:5px!important;
+  padding-right:5px!important;
+  color:var(--tw-position-color,var(--tw-accent))!important;
+  text-align:center!important;
+}
+
+.tw-standing-position {
+  display:inline-block;
+  font:900 21px "Barlow Condensed",sans-serif;
+}
+
+.tw-standing-rank .tw-standing-bar {
+  display:none!important;
+}
+
+/* MOBILE: TABLA A PANTALLA COMPLETA */
+@media(max-width:600px) {
+  .tw-detail-scroll {
+    padding-left:0;
+    padding-right:0;
+  }
+
+  .tw-detail-section[data-standings-section] {
+    width:100%;
+    padding-left:0;
+    padding-right:0;
+  }
+
+  .tw-detail-section[data-standings-section] .tw-section-heading {
+    margin-left:12px;
+    margin-right:12px;
+  }
+
+  .tw-detail-standings {
+    width:100%;
+    min-width:0;
+  }
+
+  .tw-table-scroll {
+    width:100%;
+    overflow-x:hidden;
+    border-left:0;
+    border-right:0;
+  }
+
+  .tw-standings-table {
+    width:100%;
+    min-width:0!important;
+    table-layout:fixed;
+    white-space:normal;
+  }
+
+  .tw-standings-table th,
+  .tw-standings-table td {
+    padding:10px 3px!important;
+    overflow-wrap:anywhere;
+    font-size:11px;
+  }
+
+  .tw-standings-table th:first-child,
+  .tw-standings-table td:first-child {
+    width:38px;
+  }
+
+  .tw-standings-table th:nth-child(2),
+  .tw-standings-table td:nth-child(2) {
+    width:auto;
+    text-align:left;
+  }
+
+  .tw-standings-table th:nth-child(3),
+  .tw-standings-table td:nth-child(3) {
+    width:38px;
+  }
+
+  .tw-standings-table th:last-child,
+  .tw-standings-table td:last-child {
+    width:48px;
+  }
+
+  .tw-standing-name {
+    min-width:0!important;
+    white-space:normal;
+    overflow-wrap:anywhere;
+    line-height:1.15;
+  }
+
+  .tw-standing-points {
+    font-size:19px!important;
+  }
+
+  .tw-standing-position {
+    font-size:19px;
+  }
+
+  .tw-standings-table:not(.is-stats-expanded) .tw-standing-extra {
+    display:none!important;
+  }
+
+  .tw-standings-stats-toggle {
+    display:flex;
+    width:calc(100% - 24px);
+    margin:0 12px 10px;
+  }
+
+  .tw-standings-expand {
+    display:none;
+  }
+
+  /* BRACKET: NOMBRE Y MARCADOR SEPARADOS */
+  .tw-bracket-round {
+    flex-basis:215px;
+    min-width:0;
+  }
+
+  .tw-bracket-match {
+    width:100%;
+    min-width:0;
+    padding:9px;
+  }
+
+  .tw-bracket-sides {
+    display:flex;
+    flex-direction:column;
+    gap:0;
+    width:100%;
+  }
+
+  .tw-bracket-match .tw-bracket-side {
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) 30px;
+    align-items:center;
+    gap:8px;
+    width:100%;
+    min-width:0;
+    padding:8px 2px!important;
+    border-bottom:1px solid var(--t-line);
+    font:800 12px Inter,sans-serif;
+  }
+
+  .tw-bracket-side strong {
+    display:block;
+    min-width:0;
+    white-space:normal;
+    overflow-wrap:anywhere;
+    word-break:normal;
+    line-height:1.15;
+  }
+
+  .tw-bracket-side .tw-bracket-score {
+    display:block;
+    width:30px;
+    min-width:30px;
+    text-align:center;
+    font:900 17px "Barlow Condensed",sans-serif;
+  }
+
+  .tw-bracket-side.is-winner {
+    color:var(--tw-accent);
+  }
+
+  .tw-bracket-match .tw-bracket-status {
+    display:block;
+    padding-top:7px;
+  }
+}
