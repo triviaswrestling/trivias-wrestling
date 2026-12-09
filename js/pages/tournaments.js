@@ -1116,6 +1116,47 @@ function renderDraft(t) {
    TABLA DE LIGA
 ========================================================= */
 
+/* =========================================================
+   MOBILE — STANDINGS STATISTICS TOGGLE
+========================================================= */
+
+function setupStandingsStatsToggle() {
+  const wrapper = $("[data-detail-standings]");
+  if (!wrapper) return;
+
+  const toolbar = $(".tw-standings-toolbar",wrapper);
+  const table = $(".tw-standings-table",wrapper);
+
+  if (!toolbar || !table) return;
+
+  const button = document.createElement("button");
+
+  button.type = "button";
+  button.className = "tw-standings-stats-toggle";
+  button.setAttribute("aria-expanded","false");
+
+  button.innerHTML = `
+    <span>VER ESTADÍSTICAS</span>
+    <span aria-hidden="true">＋</span>
+  `;
+
+  button.addEventListener("click",()=>{
+    const expanded =
+      button.getAttribute("aria-expanded")==="true";
+
+    button.setAttribute("aria-expanded",String(!expanded));
+    table.classList.toggle("is-stats-expanded",!expanded);
+
+    $("span:first-child",button).textContent =
+      expanded ? "VER ESTADÍSTICAS" : "OCULTAR ESTADÍSTICAS";
+
+    $("span:last-child",button).textContent =
+      expanded ? "＋" : "−";
+  });
+
+  toolbar.appendChild(button);
+}
+
 function renderLeague(t) {
   const phases = phasesOf(t).filter(p=>
     ["league","liguilla"].includes(norm(p.format))
@@ -1242,7 +1283,8 @@ function renderLeague(t) {
       VICTORIA: 3 PTS · EMPATE: 1 PT · DERROTA: 0 PTS
     </p>
   `;
-
+setupStandingsStatsToggle();
+renderMatrix(participants,matches);
   renderMatrix(participants,matches);
 
   return matches;
