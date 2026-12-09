@@ -1,6 +1,7 @@
 
 /* =========================================================
    TRIVIAS WRESTLING — TOURNAMENT ENGINE
+   WCW NITRO INSPIRED · RESPONSIVE · DATA DRIVEN
    Reutiliza components/match-card.js
 ========================================================= */
 
@@ -81,6 +82,7 @@ const wrestlerByName = new Map();
 
 wrestlers.forEach(w=>{
   wrestlerById.set(String(w.id),w);
+
   [w.id,w.name,w.nickname].filter(Boolean).forEach(v=>{
     wrestlerByName.set(norm(v),w);
   });
@@ -115,6 +117,7 @@ function resolveParticipant(raw) {
     : [String(raw ?? "")];
 
   const members = ids.map(findWrestler).filter(Boolean);
+
   const canonical = members.length
     ? members.map(w=>String(w.id))
     : ids;
@@ -122,12 +125,14 @@ function resolveParticipant(raw) {
   const sorted = [...canonical].sort();
 
   const team = teams.find(t=>{
-    const ids = list(t.id).map(String).sort();
-    return ids.length===sorted.length &&
-      ids.every((id,i)=>id===sorted[i]);
+    const teamIds = list(t.id).map(String).sort();
+
+    return teamIds.length===sorted.length &&
+      teamIds.every((id,i)=>id===sorted[i]);
   });
 
   const isTeam = ids.length>1;
+
   const key = isTeam
     ? `team:${sorted.join("|")}`
     : `wrestler:${canonical[0] || ids[0] || "unknown"}`;
@@ -193,24 +198,34 @@ function recordsFrom(data,path,brand) {
 
   if (data.shows && typeof data.shows==="object") {
     return Object.entries(data.shows).map(([id,item])=>({
-      ...item,id:item.id || id,brand:item.brand || brand
+      ...item,
+      id:item.id || id,
+      brand:item.brand || brand
     }));
   }
 
   if (Array.isArray(data.events)) {
     return data.events.map((item,i)=>({
-      ...item,id:item.id || `${slug(path)}-${i+1}`,
+      ...item,
+      id:item.id || `${slug(path)}-${i+1}`,
       brand:item.brand || brand
     }));
   }
 
   return Object.entries(data)
     .filter(([key,item])=>
-      !["year","season","metadata","config","seasonImages","temporadas"].includes(key) &&
-      item && typeof item==="object" && !Array.isArray(item)
+      ![
+        "year","season","metadata","config",
+        "seasonImages","temporadas"
+      ].includes(key) &&
+      item &&
+      typeof item==="object" &&
+      !Array.isArray(item)
     )
     .map(([id,item])=>({
-      ...item,id:item.id || id,brand:item.brand || brand
+      ...item,
+      id:item.id || id,
+      brand:item.brand || brand
     }));
 }
 
@@ -219,7 +234,10 @@ async function loadEvents() {
     EVENT_FILES.map(async ([path,brand,optional])=>{
       try {
         const response = await fetch(path,{cache:"no-cache"});
-        if (!response.ok) throw new Error(`${path}: ${response.status}`);
+
+        if (!response.ok) {
+          throw new Error(`${path}: ${response.status}`);
+        }
 
         const data = await response.json();
 
@@ -232,6 +250,7 @@ async function loadEvents() {
           matches:list(event.matches),
           source:path
         }));
+
       } catch(error) {
         if (!optional) console.warn("[Tournament event]",error);
         return [];
@@ -246,6 +265,7 @@ async function loadEvents() {
       console.warn(`[Tournament] ID duplicado: ${event.id}`);
       return;
     }
+
     state.events.set(event.id,event);
   });
 }
@@ -263,13 +283,20 @@ async function loadTournaments() {
     TOURNAMENT_FILES.map(async file=>{
       try {
         const response = await fetch(file.path,{cache:"no-cache"});
-        if (!response.ok) throw new Error(`${file.path}: ${response.status}`);
+
+        if (!response.ok) {
+          throw new Error(`${file.path}: ${response.status}`);
+        }
 
         const data = await response.json();
 
         return {...file,data};
+
       } catch(error) {
-        if (file.optional) return {...file,data:{torneos:{}}};
+        if (file.optional) {
+          return {...file,data:{torneos:{}}};
+        }
+
         throw error;
       }
     })
@@ -277,6 +304,7 @@ async function loadTournaments() {
 
   const tournaments = [];
   const ids = new Set();
+
   state.seasons.clear();
 
   files.forEach(({brand,data,path})=>{
@@ -287,22 +315,36 @@ async function loadTournaments() {
         ? value
         : value?.image || value?.logo || "";
 
-      if (image) state.seasons.set(`${norm(brand)}:${year}`,image);
+      if (image) {
+        state.seasons.set(`${norm(brand)}:${year}`,image);
+      }
     });
 
     const source = data.torneos || data.tournaments || {};
 
-    if (!source || typeof source!=="object" || Array.isArray(source)) {
+    if (
+      !source ||
+      typeof source!=="object" ||
+      Array.isArray(source)
+    ) {
       throw new Error(`Formato incorrecto en ${path}`);
     }
 
     Object.entries(source).forEach(([key,record])=>{
-      if (!record || typeof record!=="object" || Array.isArray(record)) {
+      if (
+        !record ||
+        typeof record!=="object" ||
+        Array.isArray(record)
+      ) {
         throw new Error(`Registro inválido: ${key}`);
       }
 
       const id = String(record.id || key);
-      if (ids.has(id)) throw new Error(`ID duplicado: ${id}`);
+
+      if (ids.has(id)) {
+        throw new Error(`ID duplicado: ${id}`);
+      }
+
       ids.add(id);
 
       tournaments.push({
@@ -340,6 +382,7 @@ function yearOf(t) {
 
 function formatLabel(format) {
   const key = norm(format);
+
   return ({
     league:"LEAGUE",
     bracket:"BRACKET",
@@ -375,8 +418,11 @@ function phaseMatches(phase) {
       if (!Number.isInteger(number) || number<1) return;
 
       const match = event.matches[number-1];
+
       if (!match) {
-        console.warn(`[Tournament] Combate inexistente: ${id} #${number}`);
+        console.warn(
+          `[Tournament] Combate inexistente: ${id} #${number}`
+        );
         return;
       }
 
@@ -400,6 +446,7 @@ function allMatches(t) {
   phasesOf(t).forEach(phase=>{
     phaseMatches(phase).forEach(item=>{
       const key = `${item.event.id}:${item.index}`;
+
       if (!map.has(key)) map.set(key,item);
     });
   });
@@ -435,11 +482,13 @@ function extraEventMatches(t) {
   list(t.extraShows).forEach(show=>{
     const id = typeof show==="string" ? show : show?.id;
     const event = getEvent(id);
+
     if (!event) return;
 
-    const numbers = typeof show==="string" || !Array.isArray(show.matches)
-      ? event.matches.map((_,i)=>i+1)
-      : show.matches.map(Number);
+    const numbers = typeof show==="string" ||
+      !Array.isArray(show.matches)
+        ? event.matches.map((_,i)=>i+1)
+        : show.matches.map(Number);
 
     numbers.forEach(number=>{
       const index = number-1;
@@ -464,6 +513,20 @@ function sidesOf(match) {
     participantSide(match.sideA),
     participantSide(match.sideB)
   ];
+}
+
+/* Obtiene todos los lados de un combate para el bracket.
+   La liga conserva su cálculo de dos lados. */
+
+function allSidesOf(match) {
+  return Object.keys(match)
+    .filter(key=>/^side[A-Z]$/.test(key))
+    .sort((a,b)=>a.localeCompare(b))
+    .map(key=>({
+      key,
+      participant:participantSide(match[key])
+    }))
+    .filter(side=>side.participant.ids.length);
 }
 
 function outcome(match) {
@@ -502,18 +565,91 @@ function resultText(match) {
     : "PENDIENTE";
 }
 
+/* Resuelve el ganador del bracket:
+   - scores por lado
+   - winner por nombre, ID o array
+   - winner numérico como índice de lado */
+
+function bracketWinner(match,sides) {
+  const scores = Array.isArray(match.scores)
+    ? match.scores
+    : Array.isArray(match.sideScores)
+      ? match.sideScores
+      : null;
+
+  if (scores && scores.length===sides.length) {
+    const values = scores.map(Number);
+
+    if (values.every(Number.isFinite)) {
+      const max = Math.max(...values);
+      const winners = values
+        .map((value,index)=>value===max ? index : -1)
+        .filter(index=>index>=0);
+
+      return winners.length===1 ? winners[0] : -1;
+    }
+  }
+
+  if (match.winner == null) return -1;
+
+  if (
+    typeof match.winner==="number" &&
+    Number.isInteger(match.winner)
+  ) {
+    return match.winner>=0 && match.winner<sides.length
+      ? match.winner
+      : -1;
+  }
+
+  const winnerValues = Array.isArray(match.winner)
+    ? match.winner.map(String)
+    : [String(match.winner)];
+
+  const winnerNames = winnerValues.map(norm);
+
+  const index = sides.findIndex(side=>{
+    const p = side.participant;
+
+    return (
+      winnerNames.includes(norm(p.name)) ||
+      p.ids.some(id=>winnerValues.includes(String(id))) ||
+      p.members.some(w=>
+        winnerNames.includes(norm(w.name)) ||
+        winnerNames.includes(norm(w.nickname))
+      )
+    );
+  });
+
+  return index;
+}
+
+function bracketScore(match,index) {
+  const scores = Array.isArray(match.scores)
+    ? match.scores
+    : Array.isArray(match.sideScores)
+      ? match.sideScores
+      : [];
+
+  const value = scores[index];
+
+  return value == null || value===""
+    ? ""
+    : String(value);
+}
+
 function participantsOf(t,matches) {
   const participants = new Map();
 
   list(t.draft).forEach(raw=>{
     const p = resolveParticipant(raw);
+
     if (p.ids.length) participants.set(p.key,p);
   });
 
   matches.forEach(({match})=>{
-    const [a,b] = sidesOf(match);
-    if (a.ids.length) participants.set(a.key,a);
-    if (b.ids.length) participants.set(b.key,b);
+    allSidesOf(match).forEach(({participant:p})=>{
+      if (p.ids.length) participants.set(p.key,p);
+    });
   });
 
   return [...participants.values()];
@@ -529,8 +665,13 @@ function buildStandings(participants,matches) {
   participants.forEach(p=>{
     table.set(p.key,{
       ...p,
-      played:0,wins:0,draws:0,losses:0,
-      scored:0,conceded:0,points:0
+      played:0,
+      wins:0,
+      draws:0,
+      losses:0,
+      scored:0,
+      conceded:0,
+      points:0
     });
   });
 
@@ -538,14 +679,27 @@ function buildStandings(participants,matches) {
     const [a,b] = sidesOf(match);
     const result = outcome(match);
 
-    if (!result || !a.ids.length || !b.ids.length || a.key===b.key) return;
+    if (
+      !result ||
+      !a.ids.length ||
+      !b.ids.length ||
+      a.key===b.key
+    ) return;
 
     if (!table.has(a.key)) {
-      table.set(a.key,{...a,played:0,wins:0,draws:0,losses:0,scored:0,conceded:0,points:0});
+      table.set(a.key,{
+        ...a,
+        played:0,wins:0,draws:0,losses:0,
+        scored:0,conceded:0,points:0
+      });
     }
 
     if (!table.has(b.key)) {
-      table.set(b.key,{...b,played:0,wins:0,draws:0,losses:0,scored:0,conceded:0,points:0});
+      table.set(b.key,{
+        ...b,
+        played:0,wins:0,draws:0,losses:0,
+        scored:0,conceded:0,points:0
+      });
     }
 
     const A = table.get(a.key);
@@ -556,6 +710,7 @@ function buildStandings(participants,matches) {
 
     A.scored+=result.a;
     A.conceded+=result.b;
+
     B.scored+=result.b;
     B.conceded+=result.a;
 
@@ -563,10 +718,12 @@ function buildStandings(participants,matches) {
       A.wins++;
       B.losses++;
       A.points+=3;
+
     } else if (result.winner===1) {
       B.wins++;
       A.losses++;
       B.points+=3;
+
     } else {
       A.draws++;
       B.draws++;
@@ -581,6 +738,59 @@ function buildStandings(participants,matches) {
     b.scored-a.scored ||
     a.name.localeCompare(b.name,"es")
   );
+}
+
+/* =========================================================
+   ESTILO DE POSICIONES — CONFIGURACIÓN OPCIONAL
+========================================================= */
+
+function standingsConfig(t) {
+  const config = t.standingsStyle || {};
+
+  return {
+    bar:config.bar===true,
+    zones:list(config.zones)
+      .filter(zone=>
+        Number(zone.from)>0 &&
+        Number(zone.to)>=Number(zone.from) &&
+        typeof zone.color==="string" &&
+        zone.color.trim()
+      )
+      .map(zone=>({
+        from:Number(zone.from),
+        to:Number(zone.to),
+        color:zone.color.trim()
+      })),
+    relegation:{
+      last:Math.max(0,Number(config.relegation?.last)||0),
+      color:typeof config.relegation?.color==="string"
+        ? config.relegation.color.trim()
+        : ""
+    }
+  };
+}
+
+function standingsPositionStyle(position,total,config) {
+  let color = "";
+
+  const relegation = config.relegation;
+
+  if (
+    relegation.last>0 &&
+    relegation.color &&
+    position>total-relegation.last
+  ) {
+    color = relegation.color;
+
+  } else {
+    const zone = config.zones.find(item=>
+      position>=item.from && position<=item.to
+    );
+
+    if (zone) color = zone.color;
+  }
+
+  return color;
 }
 
 /* =========================================================
@@ -620,14 +830,20 @@ function buildMatrix(participants,matches) {
 
 function renderMatrix(participants,matches) {
   const section = $("[data-matrix-section]");
+  const container = $("[data-detail-matrix]");
+
   const matrixMatches = matches.filter(({phase})=>
     ["league","liguilla"].includes(norm(phase.format))
   );
 
   const people = participants;
+
   section.hidden = !people.length || !matrixMatches.length;
 
-  if (section.hidden) return;
+  if (section.hidden) {
+    container.innerHTML="";
+    return;
+  }
 
   const matrix = buildMatrix(people,matrixMatches);
 
@@ -637,9 +853,14 @@ function renderMatrix(participants,matches) {
 
   const rows = people.map(a=>`
     <tr>
-      <th>${esc(a.name)}</th>
+      <th class="tw-matrix-name" scope="row">
+        ${esc(a.name)}
+      </th>
+
       ${people.map(b=>{
-        if (a.key===b.key) return '<td class="is-diagonal">—</td>';
+        if (a.key===b.key) {
+          return '<td class="is-diagonal">—</td>';
+        }
 
         const entries = matrix.get(`${a.key}|${b.key}`) || [];
 
@@ -659,14 +880,22 @@ function renderMatrix(participants,matches) {
     </tr>
   `).join("");
 
-  $("[data-detail-matrix]").innerHTML = `
+  container.innerHTML = `
     <div class="tw-matrix-scroll">
       <table class="tw-matrix-table">
-        <thead><tr><th>VS</th>${head}</tr></thead>
+        <thead>
+          <tr>
+            <th class="tw-matrix-corner">VS</th>
+            ${head}
+          </tr>
+        </thead>
         <tbody>${rows}</tbody>
       </table>
     </div>
-    <p class="tw-table-note">TOCÁ UN RESULTADO PARA LOCALIZAR SU COMBATE.</p>
+
+    <p class="tw-table-note">
+      TOCÁ UN RESULTADO PARA LOCALIZAR SU COMBATE.
+    </p>
   `;
 }
 
@@ -676,6 +905,7 @@ function renderMatrix(participants,matches) {
 
 function catalogImage(t) {
   const year = yearOf(t);
+
   return t.catalogImage ||
     t.image ||
     state.seasons.get(`${norm(t.brand)}:${year}`) ||
@@ -698,9 +928,11 @@ function cardMarkup(t) {
         ${image
           ? `<img src="${esc(image)}" alt="" loading="lazy">`
           : `<span class="tw-card-watermark">${esc(brand)}</span>`}
+
         <span class="tw-card-overlay"></span>
         <span class="tw-card-brand">${esc(brand)}</span>
         <span class="tw-card-year">${yearOf(t)||"ARCHIVE"}</span>
+
         <span class="tw-card-format">
           ${formatsOf(t).map(formatLabel).join(" / ")}
         </span>
@@ -711,6 +943,7 @@ function cardMarkup(t) {
           <strong>${esc(t.name)}</strong>
           <small>${events.length} SHOWS · ${phasesOf(t).length} FASES</small>
         </span>
+
         <span class="tw-card-arrow">›</span>
       </span>
 
@@ -730,13 +963,16 @@ function filteredTournaments() {
 
     return (
       (state.brand==="all" || brand===norm(state.brand)) &&
-      (!state.formats.size || [...state.formats].some(f=>formats.includes(f))) &&
+      (!state.formats.size ||
+        [...state.formats].some(f=>formats.includes(f))) &&
       (!state.years.size || state.years.has(year))
     );
+
   }).sort((a,b)=>{
     const latest = t=>Math.max(
       0,...linkedEvents(t).map(e=>dateValue(e.date))
     );
+
     return latest(b)-latest(a) ||
       String(a.name).localeCompare(String(b.name),"es");
   });
@@ -747,6 +983,7 @@ function renderCatalog() {
 
   grid.innerHTML = visible.map(cardMarkup).join("");
   grid.hidden = !visible.length;
+
   $("[data-tournament-empty]").hidden = !!visible.length;
 
   $("[data-results-count]").textContent =
@@ -759,18 +996,23 @@ function renderCatalog() {
   ];
 
   $("[data-filter-summary]").textContent =
-    state.brand==="all" && !state.formats.size && !state.years.size
+    state.brand==="all" &&
+    !state.formats.size &&
+    !state.years.size
       ? "TODAS LAS COMPETENCIAS"
       : summary.join(" · ");
 }
 
 function renderFilters() {
   const years = unique(
-    state.tournaments.map(t=>String(yearOf(t)||"")).filter(Boolean)
+    state.tournaments
+      .map(t=>String(yearOf(t)||""))
+      .filter(Boolean)
   ).sort((a,b)=>Number(b)-Number(a));
 
   $("[data-year-filters]").innerHTML = years.map(year=>`
-    <button type="button" data-year="${esc(year)}"
+    <button type="button"
+      data-year="${esc(year)}"
       aria-pressed="${state.years.has(year)}"
       class="${state.years.has(year)?"is-active":""}">
       ${esc(year)}
@@ -807,10 +1049,25 @@ function renderHero(t) {
   const events = linkedEvents(t);
 
   $("[data-detail-overview]").innerHTML = `
-    <article><strong>${list(t.draft).length}</strong><span>PARTICIPANTES</span></article>
-    <article><strong>${matches.length}</strong><span>COMBATES</span></article>
-    <article><strong>${events.length}</strong><span>SHOWS</span></article>
-    <article><strong>${phasesOf(t).length}</strong><span>FASES</span></article>
+    <article>
+      <strong>${list(t.draft).length}</strong>
+      <span>PARTICIPANTES</span>
+    </article>
+
+    <article>
+      <strong>${matches.length}</strong>
+      <span>COMBATES</span>
+    </article>
+
+    <article>
+      <strong>${events.length}</strong>
+      <span>SHOWS</span>
+    </article>
+
+    <article>
+      <strong>${phasesOf(t).length}</strong>
+      <span>FASES</span>
+    </article>
   `;
 }
 
@@ -831,25 +1088,32 @@ function renderDraft(t) {
   const section = $("[data-participants-section]");
 
   section.hidden = !participants.length;
+
   $("[data-participants-count]").textContent =
     `${participants.length} PARTICIPANTES`;
 
-  $("[data-detail-participants]").innerHTML = participants.map((p,i)=>`
-    <article class="tw-participant-card">
-      <span class="tw-participant-number">${String(i+1).padStart(2,"0")}</span>
-      <span class="tw-participant-image">
-        ${p.image
-          ? `<img src="${esc(p.image)}" alt="" loading="lazy">`
-          : `<b>${esc(p.name.slice(0,2).toUpperCase())}</b>`}
-      </span>
-      <strong title="${esc(p.name)}">${esc(p.name)}</strong>
-      <small>${p.isTeam?"EQUIPO":"INDIVIDUAL"}</small>
-    </article>
-  `).join("");
+  $("[data-detail-participants]").innerHTML =
+    participants.map((p,i)=>`
+      <article class="tw-participant-card">
+        <span class="tw-participant-number">
+          ${String(i+1).padStart(2,"0")}
+        </span>
+
+        <span class="tw-participant-image">
+          ${p.image
+            ? `<img src="${esc(p.image)}" alt="" loading="lazy">`
+            : `<b>${esc(p.name.slice(0,2).toUpperCase())}</b>`}
+        </span>
+
+        <strong title="${esc(p.name)}">${esc(p.name)}</strong>
+
+        <small>${p.isTeam?"EQUIPO":"INDIVIDUAL"}</small>
+      </article>
+    `).join("");
 }
 
 /* =========================================================
-   TABLA Y MATRIZ
+   TABLA DE LIGA
 ========================================================= */
 
 function renderLeague(t) {
@@ -858,47 +1122,129 @@ function renderLeague(t) {
   );
 
   const section = $("[data-standings-section]");
+  const matrixSection = $("[data-matrix-section]");
+
   section.hidden = !phases.length;
 
-  if (!phases.length) return [];
+  if (!phases.length) {
+    $("[data-detail-standings]").innerHTML="";
+    matrixSection.hidden=true;
+    $("[data-detail-matrix]").innerHTML="";
+    return [];
+  }
 
   const matches = phases.flatMap(phaseMatches);
   const participants = participantsOf(t,matches);
   const standings = buildStandings(participants,matches);
+  const config = standingsConfig(t);
+  const total = standings.length;
 
   $("[data-standings-count]").textContent =
-    `${standings.length} PARTICIPANTES`;
+    `${total} PARTICIPANTES`;
+
+  if (!total) {
+    $("[data-detail-standings]").innerHTML =
+      '<p class="tw-no-data">SIN PARTICIPANTES REGISTRADOS</p>';
+
+    matrixSection.hidden=true;
+    $("[data-detail-matrix]").innerHTML="";
+    return matches;
+  }
+
+  const rows = standings.map((p,i)=>{
+    const position = i+1;
+    const zoneColor = standingsPositionStyle(
+      position,total,config
+    );
+
+    const colorStyle = zoneColor
+      ? `--tw-position-color:${esc(zoneColor)};`
+      : "";
+
+    const bar = config.bar
+      ? `<button type="button"
+          class="tw-standing-bar"
+          data-standing-bar
+          aria-label="Iluminar posición ${position}"
+          aria-pressed="false"
+          style="${colorStyle}">
+          <span></span>
+        </button>`
+      : `<span class="tw-standing-bar is-static"
+          aria-hidden="true"
+          style="${colorStyle}">
+          <span></span>
+        </span>`;
+
+    return `
+      <tr style="--row-index:${i};${colorStyle}"
+        data-standing-position="${position}">
+
+        <td class="tw-standing-rank">
+          <span class="tw-standing-position">
+            ${String(position).padStart(2,"0")}
+          </span>
+          ${bar}
+        </td>
+
+        <td class="tw-standing-name">
+          ${esc(p.name)}
+        </td>
+
+        <td>${p.played}</td>
+        <td class="tw-standing-extra">${p.wins}</td>
+        <td class="tw-standing-extra">${p.draws}</td>
+        <td class="tw-standing-extra">${p.losses}</td>
+        <td class="tw-standing-extra">
+          ${p.scored-p.conceded}
+        </td>
+
+        <td class="tw-standing-points">${p.points}</td>
+      </tr>
+    `;
+  }).join("");
 
   $("[data-detail-standings]").innerHTML = `
+    <div class="tw-standings-toolbar">
+      <span class="tw-standings-caption">
+        CLASIFICACIÓN GENERAL
+      </span>
+
+      <button type="button"
+        class="tw-standings-expand"
+        data-standings-expand
+        aria-expanded="false">
+        <span>VER TABLA COMPLETA</span>
+        <span aria-hidden="true">＋</span>
+      </button>
+    </div>
+
     <div class="tw-table-scroll">
       <table class="tw-standings-table">
         <thead>
           <tr>
-            <th>#</th><th>PARTICIPANTE</th>
-            <th>PJ</th><th>PG</th><th>PE</th><th>PP</th>
-            <th>DF</th><th>PTS</th>
+            <th>#</th>
+            <th>PARTICIPANTE</th>
+            <th>PJ</th>
+            <th class="tw-standing-extra">PG</th>
+            <th class="tw-standing-extra">PE</th>
+            <th class="tw-standing-extra">PP</th>
+            <th class="tw-standing-extra">DF</th>
+            <th>PTS</th>
           </tr>
         </thead>
-        <tbody>
-          ${standings.map((p,i)=>`
-            <tr style="--row-index:${i}">
-              <td class="tw-standing-rank">${String(i+1).padStart(2,"0")}</td>
-              <td class="tw-standing-name">${esc(p.name)}</td>
-              <td>${p.played}</td>
-              <td>${p.wins}</td>
-              <td>${p.draws}</td>
-              <td>${p.losses}</td>
-              <td>${p.scored-p.conceded}</td>
-              <td class="tw-standing-points">${p.points}</td>
-            </tr>
-          `).join("")}
-        </tbody>
+
+        <tbody>${rows}</tbody>
       </table>
     </div>
-    <p class="tw-table-note">VICTORIA: 3 PTS · EMPATE: 1 PT · DERROTA: 0 PTS</p>
+
+    <p class="tw-table-note">
+      VICTORIA: 3 PTS · EMPATE: 1 PT · DERROTA: 0 PTS
+    </p>
   `;
 
   renderMatrix(participants,matches);
+
   return matches;
 }
 
@@ -907,13 +1253,21 @@ function renderLeague(t) {
 ========================================================= */
 
 function renderBrackets(t) {
-  const phases = phasesOf(t).filter(p=>norm(p.format)==="bracket");
+  const phases = phasesOf(t).filter(p=>
+    norm(p.format)==="bracket"
+  );
+
   const section = $("[data-brackets-section]");
+  const container = $("[data-detail-brackets]");
 
   section.hidden = !phases.length;
-  if (!phases.length) return;
 
-  $("[data-detail-brackets]").innerHTML = phases.map(phase=>{
+  if (!phases.length) {
+    container.innerHTML="";
+    return;
+  }
+
+  container.innerHTML = phases.map(phase=>{
     const matches = phaseMatches(phase);
     const size = Number(phase.size)||0;
     const rounds = [];
@@ -922,28 +1276,39 @@ function renderBrackets(t) {
 
     matches.forEach(item=>{
       const round = item.round;
+
       if (round) {
         const key = String(round);
-        if (!explicit.has(key)) explicit.set(key,[]);
+
+        if (!explicit.has(key)) {
+          explicit.set(key,[]);
+        }
+
         explicit.get(key).push(item);
       }
     });
 
     if (explicit.size) {
       rounds.push(...explicit.values());
+
     } else if (size>1) {
       let remaining = Math.ceil(size/2);
       let offset = 0;
 
       while (remaining>0 && offset<matches.length) {
         const chunk = matches.slice(offset,offset+remaining);
+
         if (!chunk.length) break;
+
         rounds.push(chunk);
         offset+=chunk.length;
         remaining=Math.floor(remaining/2);
       }
 
-      if (offset<matches.length) rounds.push(matches.slice(offset));
+      if (offset<matches.length) {
+        rounds.push(matches.slice(offset));
+      }
+
     } else {
       rounds.push(matches);
     }
@@ -951,31 +1316,76 @@ function renderBrackets(t) {
     return `
       <article class="tw-bracket-phase">
         <header class="tw-bracket-title">
-          <div><small>ELIMINATION</small><h4>${esc(phase.name||"BRACKET")}</h4></div>
+          <div>
+            <small>ELIMINATION</small>
+            <h4>${esc(phase.name||"BRACKET")}</h4>
+          </div>
+
           <span>${size||"—"} PLAZAS</span>
         </header>
 
         <div class="tw-bracket-scroll">
           ${rounds.map((round,i)=>`
             <div class="tw-bracket-round">
-              <h5>${round.length===1?"FINAL":`RONDA ${i+1}`}</h5>
+              <h5>
+                ${round.length===1
+                  ? "FINAL"
+                  : `RONDA ${i+1}`}
+              </h5>
 
               ${round.map(item=>{
-                const [a,b] = sidesOf(item.match);
-                const result = outcome(item.match);
-                const winner = result?.winner===0 ? a.name :
-                  result?.winner===1 ? b.name : "";
+                const sides = allSidesOf(item.match);
+                const winner = bracketWinner(item.match,sides);
+
+                const scores = Array.isArray(item.match.scores)
+                  ? item.match.scores
+                  : Array.isArray(item.match.sideScores)
+                    ? item.match.sideScores
+                    : [];
+
+                const hasScores = scores.length===sides.length &&
+                  scores.length>0;
+
+                const rows = sides.map((side,index)=>{
+                  const participant = side.participant;
+                  const isWinner = winner===index;
+                  const score = bracketScore(item.match,index);
+
+                  return `
+                    <span class="tw-bracket-side
+                      ${isWinner?"is-winner":""}">
+                      <strong title="${esc(participant.name)}">
+                        ${esc(participant.name)}
+                      </strong>
+
+                      <b class="tw-bracket-score">
+                        ${esc(score)}
+                      </b>
+                    </span>
+                  `;
+                }).join("");
+
+                const resultLabel = !hasScores && item.match.winner
+                  ? "GANADOR DEFINIDO"
+                  : !hasScores
+                    ? "PENDIENTE"
+                    : "";
 
                 return `
-                  <button type="button" class="tw-bracket-match"
-                    data-jump-match="${esc(item.event.id)}:${item.index}">
-                    <span class="${winner===a.name?"is-winner":""}">
-                      ${esc(a.name)}
+                  <button type="button"
+                    class="tw-bracket-match"
+                    data-jump-match="${esc(item.event.id)}:${item.index}"
+                    aria-label="Ver combate del bracket">
+
+                    <span class="tw-bracket-sides">
+                      ${rows}
                     </span>
-                    <span class="${winner===b.name?"is-winner":""}">
-                      ${esc(b.name)}
-                    </span>
-                    <small>${esc(resultText(item.match))}</small>
+
+                    ${resultLabel
+                      ? `<small class="tw-bracket-status">
+                          ${resultLabel}
+                        </small>`
+                      : ""}
                   </button>
                 `;
               }).join("")}
@@ -1030,6 +1440,7 @@ function renderEvents(t) {
       }
 
       const group = map.get(id);
+
       group.matches.push(item);
       group.phases.add(formatLabel(phase.format));
     });
@@ -1046,20 +1457,27 @@ function renderEvents(t) {
     const {event,matches,phases} = group;
 
     return `
-      <details class="tw-event-accordion" ${i===0?"":""}>
+      <details class="tw-event-accordion">
         <summary>
-          <span class="tw-event-index">${String(i+1).padStart(2,"0")}</span>
+          <span class="tw-event-index">
+            ${String(i+1).padStart(2,"0")}
+          </span>
 
           <span class="tw-event-info">
             <strong>${esc(event.name)}</strong>
-            <small>${esc(dateLabel(event.date))} · ${esc(event.brand)}</small>
+            <small>
+              ${esc(dateLabel(event.date))} · ${esc(event.brand)}
+            </small>
           </span>
 
           <span class="tw-event-tags">
             ${[...phases].map(p=>`<i>${esc(p)}</i>`).join("")}
           </span>
 
-          <span class="tw-event-match-count">${matches.length} COMBATES</span>
+          <span class="tw-event-match-count">
+            ${matches.length} COMBATES
+          </span>
+
           <span class="tw-event-arrow">⌄</span>
         </summary>
 
@@ -1087,15 +1505,17 @@ function renderExtras(t) {
         matches:[]
       });
     }
+
     groups.get(item.event.id).matches.push(item);
   });
 
   const events = [...groups.values()];
   const section = $("[data-extras-section]");
+  const container = $("[data-detail-extras]");
 
   section.hidden = !events.length;
 
-  $("[data-detail-extras]").innerHTML = events.map((group,i)=>{
+  container.innerHTML = events.map((group,i)=>{
     const {event,matches} = group;
 
     const championships = unique(
@@ -1105,27 +1525,45 @@ function renderExtras(t) {
     return `
       <details class="tw-extra-event">
         <summary>
-          <span class="tw-event-index">${String(i+1).padStart(2,"0")}</span>
+          <span class="tw-event-index">
+            ${String(i+1).padStart(2,"0")}
+          </span>
 
           <span class="tw-event-info">
             <strong>${esc(event.name)}</strong>
-            <small>${esc(dateLabel(event.date))} · ${esc(event.road||"EVENTO ESPECIAL")}</small>
+            <small>
+              ${esc(dateLabel(event.date))} ·
+              ${esc(event.road||"EVENTO ESPECIAL")}
+            </small>
           </span>
 
-          <span class="tw-event-match-count">${matches.length} COMBATES</span>
+          <span class="tw-event-match-count">
+            ${matches.length} COMBATES
+          </span>
+
           <span class="tw-event-arrow">⌄</span>
         </summary>
 
         <div class="tw-extra-context">
           <div class="tw-extra-meta">
-            <span>ROAD: <b>${esc(event.road||"INDEPENDIENTE")}</b></span>
-            <span>MARCA: <b>${esc(event.brand)}</b></span>
+            <span>
+              ROAD: <b>${esc(event.road||"INDEPENDIENTE")}</b>
+            </span>
+
+            <span>
+              MARCA: <b>${esc(event.brand)}</b>
+            </span>
           </div>
 
           ${championships.length ? `
             <div class="tw-extra-championships">
               <small>CAMPEONATOS INVOLUCRADOS</small>
-              <div>${championships.map(c=>`<span>${esc(c)}</span>`).join("")}</div>
+
+              <div>
+                ${championships.map(c=>
+                  `<span>${esc(c)}</span>`
+                ).join("")}
+              </div>
             </div>
           `:""}
 
@@ -1144,13 +1582,16 @@ function renderExtras(t) {
 
 function jumpToMatch(reference) {
   const [eventId,index] = reference.split(":");
+
   const anchor = $(`#${CSS.escape(matchAnchor(
-    {id:eventId},Number(index)
+    {id:eventId},
+    Number(index)
   ))}`);
 
   if (!anchor) return;
 
   const accordion = anchor.closest("details");
+
   if (accordion) accordion.open = true;
 
   requestAnimationFrame(()=>{
@@ -1166,7 +1607,10 @@ function jumpToMatch(reference) {
 ========================================================= */
 
 function openTournament(id) {
-  const t = state.tournaments.find(x=>String(x.id)===String(id));
+  const t = state.tournaments.find(x=>
+    String(x.id)===String(id)
+  );
+
   if (!t) return;
 
   state.current = t;
@@ -1183,6 +1627,7 @@ function openTournament(id) {
 
   detail.classList.add("is-open");
   detail.setAttribute("aria-hidden","false");
+
   detailScroll.scrollTop=0;
 
   requestAnimationFrame(()=>{
@@ -1197,9 +1642,11 @@ function openTournament(id) {
 function closeTournament() {
   detail.classList.remove("is-open");
   detail.setAttribute("aria-hidden","true");
+
   document.body.classList.remove("tw-tournament-open");
 
   state.current=null;
+
   history.replaceState(null,"","tournaments.html");
 
   if (state.previousFocus?.isConnected) {
@@ -1242,6 +1689,7 @@ function clearFilters() {
 
   $$("[data-brand-filters] [data-brand]").forEach(b=>{
     const active=b.dataset.brand==="all";
+
     b.classList.toggle("is-active",active);
     b.setAttribute("aria-pressed",String(active));
   });
@@ -1264,22 +1712,85 @@ function clearFilters() {
 ========================================================= */
 
 root.addEventListener("click",event=>{
-  const brand=event.target.closest("[data-brand-filters] [data-brand]");
-  const format=event.target.closest("[data-format-filters] [data-format]");
-  const year=event.target.closest("[data-year-filters] [data-year]");
-  const open=event.target.closest("[data-open-tournament]");
-  const jump=event.target.closest("[data-jump-match]");
+  const target = event.target;
+
+  const brand = target.closest(
+    "[data-brand-filters] [data-brand]"
+  );
+
+  const format = target.closest(
+    "[data-format-filters] [data-format]"
+  );
+
+  const year = target.closest(
+    "[data-year-filters] [data-year]"
+  );
+
+  const open = target.closest("[data-open-tournament]");
+  const jump = target.closest("[data-jump-match]");
+
+  /* Navegación a combate */
 
   if (jump) {
     jumpToMatch(jump.dataset.jumpMatch);
     return;
   }
 
+  /* Expandir / contraer tabla */
+
+  const expand = target.closest("[data-standings-expand]");
+
+  if (expand) {
+    const wrapper = expand.closest("[data-detail-standings]");
+    const table = $(".tw-standings-table",wrapper);
+    const expanded = expand.getAttribute("aria-expanded")==="true";
+
+    expand.setAttribute("aria-expanded",String(!expanded));
+
+    table?.classList.toggle("is-expanded",!expanded);
+
+    const label = $("span:first-child",expand);
+    const icon = $("span:last-child",expand);
+
+    if (label) {
+      label.textContent = expanded
+        ? "VER TABLA COMPLETA"
+        : "TABLA COMPACTA";
+    }
+
+    if (icon) {
+      icon.textContent = expanded ? "＋" : "−";
+    }
+
+    return;
+  }
+
+  /* Iluminar barra de posición */
+
+  const standingBar = target.closest("[data-standing-bar]");
+
+  if (standingBar) {
+    const active = standingBar.getAttribute("aria-pressed")==="true";
+
+    standingBar.setAttribute("aria-pressed",String(!active));
+
+    standingBar.classList.toggle("is-lit",!active);
+
+    const row = standingBar.closest("tr");
+
+    row?.classList.toggle("is-highlighted",!active);
+
+    return;
+  }
+
+  /* Filtro de marca */
+
   if (brand) {
     state.brand=brand.dataset.brand;
 
     $$("[data-brand-filters] [data-brand]").forEach(b=>{
       const active=b===brand;
+
       b.classList.toggle("is-active",active);
       b.setAttribute("aria-pressed",String(active));
     });
@@ -1287,6 +1798,8 @@ root.addEventListener("click",event=>{
     renderCatalog();
     return;
   }
+
+  /* Filtro de formato */
 
   if (format) {
     const value=norm(format.dataset.format);
@@ -1296,12 +1809,15 @@ root.addEventListener("click",event=>{
       : state.formats.add(value);
 
     const active=state.formats.has(value);
+
     format.classList.toggle("is-active",active);
     format.setAttribute("aria-pressed",String(active));
 
     renderCatalog();
     return;
   }
+
+  /* Filtro de año */
 
   if (year) {
     const value=year.dataset.year;
@@ -1311,6 +1827,7 @@ root.addEventListener("click",event=>{
       : state.years.add(value);
 
     const active=state.years.has(value);
+
     year.classList.toggle("is-active",active);
     year.setAttribute("aria-pressed",String(active));
 
@@ -1318,28 +1835,39 @@ root.addEventListener("click",event=>{
     return;
   }
 
+  /* Abrir torneo */
+
   if (open) {
     openTournament(open.dataset.openTournament);
     return;
   }
 
-  if (event.target.closest("[data-clear-filters]")) {
+  /* Limpiar filtros */
+
+  if (target.closest("[data-clear-filters]")) {
     clearFilters();
     return;
   }
 
-  if (event.target.closest("[data-detail-back]")) {
+  /* Cerrar ficha */
+
+  if (target.closest("[data-detail-back]")) {
     closeTournament();
     return;
   }
 
-  if (event.target.closest("[data-theme-toggle]")) {
+  /* Cambiar tema */
+
+  if (target.closest("[data-theme-toggle]")) {
     applyTheme(state.theme==="dark"?"light":"dark");
   }
 });
 
 document.addEventListener("keydown",event=>{
-  if (event.key==="Escape" && detail.classList.contains("is-open")) {
+  if (
+    event.key==="Escape" &&
+    detail.classList.contains("is-open")
+  ) {
     closeTournament();
   }
 });
@@ -1363,7 +1891,8 @@ async function init() {
       loadTournaments()
     ]);
 
-    $("[data-stat-tournaments]").textContent=state.tournaments.length;
+    $("[data-stat-tournaments]").textContent =
+      state.tournaments.length;
 
     $("[data-stat-participants]").textContent=unique(
       state.tournaments.flatMap(t=>
@@ -1371,18 +1900,23 @@ async function init() {
       )
     ).length;
 
-    $("[data-stat-matches]").textContent=state.tournaments.reduce(
-      (total,t)=>total+allMatches(t).length,0
-    );
+    $("[data-stat-matches]").textContent=
+      state.tournaments.reduce(
+        (total,t)=>total+allMatches(t).length,
+        0
+      );
 
     $("[data-stat-events]").textContent=unique(
-      state.tournaments.flatMap(t=>linkedEvents(t).map(e=>e.id))
+      state.tournaments.flatMap(t=>
+        linkedEvents(t).map(e=>e.id)
+      )
     ).length;
 
     renderFilters();
     renderCatalog();
 
     const requested=new URLSearchParams(location.search).get("id");
+
     if (requested) openTournament(requested);
 
   } catch(error) {
@@ -1392,7 +1926,9 @@ async function init() {
       <div class="tw-tournaments-error">
         <strong>NO SE PUDO CARGAR EL ARCHIVO</strong>
         <p>${esc(error.message)}</p>
-        <small>Revisá los JSON de data/torneos y las fuentes de eventos.</small>
+        <small>
+          Revisá los JSON de data/torneos y las fuentes de eventos.
+        </small>
       </div>`;
   }
 }
