@@ -201,9 +201,11 @@ function identityFor(event = {}) {
   const brand = isPLE ? "PLE" : rawBrand;
   const theme = BRAND_THEMES[brand] || BRAND_THEMES.DEFAULT;
 
-  const era = arr(BRAND_ERAS[brand]).find(item =>
-    dateIncludes(item.from, item.to, event.date)
-  );
+  const eras = arr(BRAND_ERAS[brand]);
+
+const era = eras.find(item =>
+  dateIncludes(item.from, item.to, event.date)
+) || (brand === "RAW" ? eras[0] : null);
 
   const desktop =
     event.cardBackground ||
