@@ -1817,3 +1817,232 @@ html[data-tournaments-theme="light"] .tw-matrix-table tbody th {
     scroll-behavior:auto!important;
   }
 }
+
+/* =========================================================
+   TRIVIAS WRESTLING — WCW NITRO 1998
+   UNIFIED TOURNAMENT DESIGN
+========================================================= */
+
+body[data-page="tournaments"] {
+  --nitro-a:#dedede;
+  --nitro-b:#777;
+  --nitro-glow:rgba(220,220,220,.25);
+}
+
+/* BRAND LIGHTING */
+
+.tw-tournament-detail[data-brand="wwe"] {
+  --nitro-a:#eee;
+  --nitro-b:#888;
+  --nitro-glow:rgba(230,230,230,.25);
+}
+
+.tw-tournament-detail[data-brand="raw"] {
+  --nitro-a:#ff343d;
+  --nitro-b:#8d1019;
+  --nitro-glow:rgba(255,35,48,.32);
+}
+
+.tw-tournament-detail[data-brand="smackdown"] {
+  --nitro-a:#3989e8;
+  --nitro-b:#174c91;
+  --nitro-glow:rgba(45,130,255,.3);
+}
+
+.tw-tournament-detail[data-brand="nxt"] {
+  --nitro-a:#e5c66f;
+  --nitro-b:#80612a;
+  --nitro-glow:rgba(229,198,111,.28);
+}
+
+.tw-tournament-detail[data-brand="speed"] {
+  --nitro-a:#45e0ad;
+  --nitro-b:#13795e;
+  --nitro-glow:rgba(45,220,165,.3);
+}
+
+.tw-tournament-detail[data-brand="aaa"] {
+  --nitro-a:#36b86d;
+  --nitro-b:#b82e35;
+  --nitro-glow:rgba(54,184,109,.25);
+}
+
+.tw-tournament-detail[data-brand="aew"] {
+  --nitro-a:#eee;
+  --nitro-b:#777;
+  --nitro-glow:rgba(230,230,230,.22);
+}
+
+/* WCW-STYLE TYPOGRAPHY */
+
+.tw-tournaments-header h1,
+.tw-browser-heading h2,
+.tw-card-footer strong,
+.tw-detail-identity h2,
+.tw-section-heading h3,
+.tw-bracket-title h4,
+.tw-event-info strong,
+.tw-tournaments-empty h3 {
+  font-family:"Barlow Condensed",Impact,sans-serif;
+  font-weight:900;
+  letter-spacing:.2px;
+  -webkit-text-stroke:.3px currentColor;
+  text-shadow:0 2px 2px #0008;
+}
+
+.tw-tournaments-header h1,
+.tw-detail-identity h2 {
+  text-transform:uppercase;
+}
+
+.tw-detail-identity h2 {
+  line-height:.9;
+  letter-spacing:0;
+  text-shadow:1px 1px 0 #000,2px 2px 0 #0009;
+}
+
+/* INDUSTRIAL STAGE */
+
+.tw-card-visual,
+.tw-detail-hero-image {
+  isolation:isolate;
+  border-color:color-mix(in srgb,var(--nitro-a) 45%,var(--t-line));
+  background:
+    radial-gradient(ellipse at 15% 0%,var(--nitro-glow),transparent 45%),
+    radial-gradient(ellipse at 85% 0%,color-mix(in srgb,var(--nitro-b) 40%,transparent),transparent 45%),
+    linear-gradient(180deg,#292c30,#101214 55%,#050505);
+}
+
+.tw-card-visual::before,
+.tw-detail-hero-image::before {
+  content:"";
+  position:absolute;
+  z-index:1;
+  inset:0;
+  pointer-events:none;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 9%,
+      #ffffff0c 9.3% 9.6%,
+      transparent 10% 19%
+    ),
+    linear-gradient(
+      115deg,
+      transparent 12%,
+      color-mix(in srgb,var(--nitro-a) 22%,transparent) 13%,
+      transparent 15% 83%,
+      color-mix(in srgb,var(--nitro-b) 25%,transparent) 84%,
+      transparent 86%
+    );
+}
+
+.tw-card-visual::after,
+.tw-detail-hero-image::after {
+  content:"";
+  position:absolute;
+  z-index:1;
+  inset:0;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 50% -15%,var(--nitro-glow),transparent 55%),
+    linear-gradient(90deg,transparent 8%,#ffffff18 8.2%,transparent 9%);
+  mix-blend-mode:screen;
+}
+
+.tw-card-visual>img,
+.tw-detail-hero-image img {
+  position:relative;
+  z-index:0;
+}
+
+.tw-card-overlay {
+  z-index:2;
+  background:linear-gradient(0deg,#000f, #0005 45%,transparent);
+}
+
+.tw-card-brand,
+.tw-card-year,
+.tw-card-format {
+  z-index:3;
+  color:#fff;
+  font-weight:900;
+  text-shadow:0 2px 5px #000;
+}
+
+/* UNIFIED PANELS */
+
+.tw-filter-section,
+.tw-bracket-phase,
+.tw-event-accordion,
+.tw-extra-event,
+.tw-participant-card,
+.tw-tournament-card {
+  border-color:color-mix(in srgb,var(--nitro-a) 25%,var(--t-line));
+}
+
+.tw-filter-section,
+.tw-bracket-phase,
+.tw-event-accordion,
+.tw-extra-event {
+  background:
+    linear-gradient(110deg,var(--nitro-glow),transparent 38%),
+    linear-gradient(180deg,#ffffff08,transparent 45%),
+    var(--t-panel);
+}
+
+.tw-filter-bar button.is-active {
+  border-color:var(--nitro-a);
+  background:var(--nitro-a);
+  color:#080808;
+  font-weight:900;
+}
+
+.tw-card-arrow,
+.tw-event-index,
+.tw-event-match-count,
+.tw-bracket-title small,
+.tw-standing-rank,
+.tw-standing-points,
+.tw-section-heading>div>p {
+  color:var(--nitro-a);
+}
+
+.tw-tournament-card:hover,
+.tw-bracket-match:hover,
+.tw-matrix-result:hover {
+  border-color:var(--nitro-a);
+  box-shadow:0 0 22px var(--nitro-glow);
+}
+
+.tw-detail-header {
+  background:
+    linear-gradient(90deg,var(--nitro-glow),transparent 65%),
+    var(--t-panel);
+}
+
+.tw-detail-meta span:first-child {
+  border-color:var(--nitro-a);
+  color:var(--nitro-a);
+}
+
+.tw-bracket-match span.is-winner,
+.tw-matrix-result {
+  color:var(--nitro-a);
+}
+
+.tw-event-accordion[open]>summary,
+.tw-extra-event[open]>summary {
+  background:
+    linear-gradient(90deg,var(--nitro-glow),transparent 75%),
+    var(--t-soft);
+}
+
+/* LIGHT MODE */
+
+html[data-tournaments-theme="light"] .tw-card-visual,
+html[data-tournaments-theme="light"] .tw-detail-hero-image {
+  background:
+    radial-gradient(ellipse at 15% 0%,var(--nitro-glow),transparent 45%),
+    linear-gradient(180deg,#45484c,#17191c);
+}
