@@ -97,8 +97,6 @@ const BRAND_THEMES = {
 /* ==========================================================
    FONDOS, OVERLAYS Y LOGOS
    ========================================================== */
-
-const BRAND_ERAS = {
 const BRAND_ERAS = {
   RAW: [
     {
