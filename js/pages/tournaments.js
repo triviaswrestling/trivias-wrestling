@@ -515,9 +515,6 @@ function sidesOf(match) {
   ];
 }
 
-/* Obtiene todos los lados de un combate para el bracket.
-   La liga conserva su cálculo de dos lados. */
-
 function allSidesOf(match) {
   return Object.keys(match)
     .filter(key=>/^side[A-Z]$/.test(key))
@@ -565,11 +562,6 @@ function resultText(match) {
     : "PENDIENTE";
 }
 
-/* Resuelve el ganador del bracket:
-   - scores por lado
-   - winner por nombre, ID o array
-   - winner numérico como índice de lado */
-
 function bracketWinner(match,sides) {
   const scores = Array.isArray(match.scores)
     ? match.scores
@@ -607,7 +599,7 @@ function bracketWinner(match,sides) {
 
   const winnerNames = winnerValues.map(norm);
 
-  const index = sides.findIndex(side=>{
+  return sides.findIndex(side=>{
     const p = side.participant;
 
     return (
@@ -619,8 +611,6 @@ function bracketWinner(match,sides) {
       )
     );
   });
-
-  return index;
 }
 
 function bracketScore(match,index) {
@@ -741,14 +731,13 @@ function buildStandings(participants,matches) {
 }
 
 /* =========================================================
-   ESTILO DE POSICIONES — CONFIGURACIÓN OPCIONAL
+   ESTILO DE POSICIONES
 ========================================================= */
 
 function standingsConfig(t) {
   const config = t.standingsStyle || {};
 
   return {
-    bar:config.bar===true,
     zones:list(config.zones)
       .filter(zone=>
         Number(zone.from)>0 &&
@@ -771,8 +760,6 @@ function standingsConfig(t) {
 }
 
 function standingsPositionStyle(position,total,config) {
-  let color = "";
-
   const relegation = config.relegation;
 
   if (
@@ -780,17 +767,14 @@ function standingsPositionStyle(position,total,config) {
     relegation.color &&
     position>total-relegation.last
   ) {
-    color = relegation.color;
-
-  } else {
-    const zone = config.zones.find(item=>
-      position>=item.from && position<=item.to
-    );
-
-    if (zone) color = zone.color;
+    return relegation.color;
   }
 
-  return color;
+  const zone = config.zones.find(item=>
+    position>=item.from && position<=item.to
+  );
+
+  return zone?.color || "";
 }
 
 /* =========================================================
@@ -1116,9 +1100,21 @@ function renderDraft(t) {
    TABLA DE LIGA
 ========================================================= */
 
-/* =========================================================
-   MOBILE — STANDINGS STATISTICS TOGGLE
-========================================================= */
+function updateStatsToggle(button,table,expanded) {
+  button.setAttribute("aria-expanded",String(expanded));
+  table.classList.toggle("is-stats-expanded",expanded);
+
+  const label = $("span:first-child",button);
+  const icon = $("span:last-child",button);
+
+  if (label) {
+    label.textContent = expanded
+      ? "OCULTAR ESTADÍSTICAS"
+      : "VER ESTADÍSTICAS";
+  }
+
+  if (icon) icon.textContent = expanded ? "−" : "＋";
+}
 
 function setupStandingsStatsToggle() {
   const wrapper = $("[data-detail-standings]");
@@ -1144,14 +1140,7 @@ function setupStandingsStatsToggle() {
     const expanded =
       button.getAttribute("aria-expanded")==="true";
 
-    button.setAttribute("aria-expanded",String(!expanded));
-    table.classList.toggle("is-stats-expanded",!expanded);
-
-    $("span:first-child",button).textContent =
-      expanded ? "VER ESTADÍSTICAS" : "OCULTAR ESTADÍSTICAS";
-
-    $("span:last-child",button).textContent =
-      expanded ? "＋" : "−";
+    updateStatsToggle(button,table,!expanded);
   });
 
   toolbar.appendChild(button);
@@ -1194,6 +1183,7 @@ function renderLeague(t) {
 
   const rows = standings.map((p,i)=>{
     const position = i+1;
+
     const zoneColor = standingsPositionStyle(
       position,total,config
     );
@@ -1201,21 +1191,6 @@ function renderLeague(t) {
     const colorStyle = zoneColor
       ? `--tw-position-color:${esc(zoneColor)};`
       : "";
-
-    const bar = config.bar
-      ? `<button type="button"
-          class="tw-standing-bar"
-          data-standing-bar
-          aria-label="Iluminar posición ${position}"
-          aria-pressed="false"
-          style="${colorStyle}">
-          <span></span>
-        </button>`
-      : `<span class="tw-standing-bar is-static"
-          aria-hidden="true"
-          style="${colorStyle}">
-          <span></span>
-        </span>`;
 
     return `
       <tr style="--row-index:${i};${colorStyle}"
@@ -1225,7 +1200,6 @@ function renderLeague(t) {
           <span class="tw-standing-position">
             ${String(position).padStart(2,"0")}
           </span>
-          ${bar}
         </td>
 
         <td class="tw-standing-name">
@@ -1283,8 +1257,10 @@ function renderLeague(t) {
       VICTORIA: 3 PTS · EMPATE: 1 PT · DERROTA: 0 PTS
     </p>
   `;
-setupStandingsStatsToggle();
-renderMatrix(participants,matches);
+
+  setupStandingsStatsToggle();
+
+  /* MATRIX: UNA SOLA EJECUCIÓN */
   renderMatrix(participants,matches);
 
   return matches;
@@ -1396,6 +1372,7 @@ function renderBrackets(t) {
                   return `
                     <span class="tw-bracket-side
                       ${isWinner?"is-winner":""}">
+
                       <strong title="${esc(participant.name)}">
                         ${esc(participant.name)}
                       </strong>
@@ -1771,21 +1748,23 @@ root.addEventListener("click",event=>{
   const open = target.closest("[data-open-tournament]");
   const jump = target.closest("[data-jump-match]");
 
-  /* Navegación a combate */
+  /* NAVEGACIÓN A COMBATE */
 
   if (jump) {
     jumpToMatch(jump.dataset.jumpMatch);
     return;
   }
 
-  /* Expandir / contraer tabla */
+  /* EXPANDIR / CONTRAER TABLA */
 
   const expand = target.closest("[data-standings-expand]");
 
   if (expand) {
     const wrapper = expand.closest("[data-detail-standings]");
     const table = $(".tw-standings-table",wrapper);
-    const expanded = expand.getAttribute("aria-expanded")==="true";
+
+    const expanded =
+      expand.getAttribute("aria-expanded")==="true";
 
     expand.setAttribute("aria-expanded",String(!expanded));
 
@@ -1807,25 +1786,7 @@ root.addEventListener("click",event=>{
     return;
   }
 
-  /* Iluminar barra de posición */
-
-  const standingBar = target.closest("[data-standing-bar]");
-
-  if (standingBar) {
-    const active = standingBar.getAttribute("aria-pressed")==="true";
-
-    standingBar.setAttribute("aria-pressed",String(!active));
-
-    standingBar.classList.toggle("is-lit",!active);
-
-    const row = standingBar.closest("tr");
-
-    row?.classList.toggle("is-highlighted",!active);
-
-    return;
-  }
-
-  /* Filtro de marca */
+  /* FILTRO DE MARCA */
 
   if (brand) {
     state.brand=brand.dataset.brand;
@@ -1841,7 +1802,7 @@ root.addEventListener("click",event=>{
     return;
   }
 
-  /* Filtro de formato */
+  /* FILTRO DE FORMATO */
 
   if (format) {
     const value=norm(format.dataset.format);
@@ -1859,7 +1820,7 @@ root.addEventListener("click",event=>{
     return;
   }
 
-  /* Filtro de año */
+  /* FILTRO DE AÑO */
 
   if (year) {
     const value=year.dataset.year;
@@ -1877,28 +1838,28 @@ root.addEventListener("click",event=>{
     return;
   }
 
-  /* Abrir torneo */
+  /* ABRIR TORNEO */
 
   if (open) {
     openTournament(open.dataset.openTournament);
     return;
   }
 
-  /* Limpiar filtros */
+  /* LIMPIAR FILTROS */
 
   if (target.closest("[data-clear-filters]")) {
     clearFilters();
     return;
   }
 
-  /* Cerrar ficha */
+  /* CERRAR FICHA */
 
   if (target.closest("[data-detail-back]")) {
     closeTournament();
     return;
   }
 
-  /* Cambiar tema */
+  /* CAMBIAR TEMA */
 
   if (target.closest("[data-theme-toggle]")) {
     applyTheme(state.theme==="dark"?"light":"dark");
