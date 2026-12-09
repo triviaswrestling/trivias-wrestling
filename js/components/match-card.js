@@ -11,10 +11,10 @@ import { players } from "../../data/jugadores.js";
 const CONFIG = {
   fallbackImage: "images/renders/Vacante.webp",
   routes: {
-    wrestler: "records.html",
-    player: "records.html",
-    team: "teams.html"
-  }
+  wrestler: "records.html",
+  player: "records.html",
+  team: "teams.html"
+}
 };
 
 const SIDE_KEYS = [
@@ -102,17 +102,17 @@ const BRAND_ERAS = {
   RAW: [
     {
       from: "01/01/2023",
-      to: "",
-      backgroundDesktop: "images/RAW_Netflix.jpg",
-      backgroundMobile: "images/RAW_Netflix.jpg",
+      to: "07/06/2025",
+      backgroundDesktop: "images/RAW_2023.jpg",
+      backgroundMobile: "images/RAW_2023.jpg",
       positionDesktop: "center center",
       positionMobile: "center center",
       sizeDesktop: "cover",
       sizeMobile: "cover",
-      overlayDesktop: "",
-      overlayMobile: "",
+      overlayDesktop: "images/RAW_2023_overlay.png",
+      overlayMobile: "images/RAW_2023_overlay.png",
       logo: "",
-      overlayIncludesLogo: false
+      overlayIncludesLogo: true
     }
   ],
   SMACKDOWN: [],
@@ -201,11 +201,10 @@ function identityFor(event = {}) {
 
   const brand = isPLE ? "PLE" : rawBrand;
   const theme = BRAND_THEMES[brand] || BRAND_THEMES.DEFAULT;
-  const eras = arr(BRAND_ERAS[brand]);
 
-  const era = eras.find(item =>
+  const era = arr(BRAND_ERAS[brand]).find(item =>
     dateIncludes(item.from, item.to, event.date)
-  ) || (brand === "RAW" ? eras[0] : null);
+  );
 
   const desktop =
     event.cardBackground ||
@@ -771,7 +770,7 @@ function participantMarkup(participant, index, total, date) {
 }
 
 /* ==========================================================
-   ROYAL RUMBLE — GANADOR + PARTICIPANTES
+   ROYAL RUMBLE — GANADOR + 29 PARTICIPANTES
    ========================================================== */
 
 function royalRumbleMarkup(match, participants, date) {
@@ -1000,21 +999,17 @@ function logoMarkup(identity) {
 }
 
 function overlayMarkup(identity) {
-  const desktop = identity.overlayDesktop;
-  const mobile = identity.overlayMobile || desktop;
-
-  if (!desktop && !mobile) return "";
+  if (!identity.overlayDesktop && !identity.overlayMobile) return "";
 
   return `
     <picture class="tw-match-overlay">
-      ${mobile ? `
-        <source
-          media="(max-width:700px)"
-          srcset="${esc(mobile)}">
+      ${identity.overlayMobile ? `
+        <source media="(max-width:700px)"
+          srcset="${esc(identity.overlayMobile)}">
       ` : ""}
 
       <img
-        src="${esc(desktop || mobile)}"
+        src="${esc(identity.overlayDesktop || identity.overlayMobile)}"
         alt=""
         aria-hidden="true">
     </picture>`;
@@ -1170,11 +1165,10 @@ export function renderMatchCard(rawMatch, event = {}) {
       data-match-type="${esc(type)}"
       data-brand="${esc(identity.brand)}"
       data-participant-count="${participants.length}"
-      data-side-count="${sides.length}">
+      data-side-count="${sides.length}"
+      style="${backgroundStyle}">
 
-      <div
-        class="tw-match-card__visual"
-        style="${backgroundStyle}">
+      <div class="tw-match-card__visual">
 
         <header class="tw-match-card__header">
           <div class="tw-match-card__heading">
@@ -1189,12 +1183,11 @@ export function renderMatchCard(rawMatch, event = {}) {
 
           <time>${esc(formatDate(date))}</time>
         </header>
-
-        ${championship ? `
-          <div class="tw-match-card__championship">
-            ${championshipLink(championship)}
-          </div>
-        ` : ""}
+${championship ? `
+  <div class="tw-match-card__championship">
+    ${championshipLink(championship)}
+  </div>
+` : ""}
 
         <div class="tw-match-card__participants">
           ${people}
