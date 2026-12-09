@@ -99,20 +99,21 @@ const BRAND_THEMES = {
    ========================================================== */
 
 const BRAND_ERAS = {
+const BRAND_ERAS = {
   RAW: [
     {
       from: "01/01/2023",
       to: "07/06/2025",
-      backgroundDesktop: "images/RAW_2023.jpg",
-      backgroundMobile: "images/RAW_2023.jpg",
+      backgroundDesktop: "images/RAW_Netflix.jpg",
+      backgroundMobile: "images/RAW_Netflix.jpg",
       positionDesktop: "center center",
       positionMobile: "center center",
       sizeDesktop: "cover",
       sizeMobile: "cover",
-      overlayDesktop: "images/RAW_2023_overlay.png",
-      overlayMobile: "images/RAW_2023_overlay.png",
+      overlayDesktop: "",
+      overlayMobile: "",
       logo: "",
-      overlayIncludesLogo: true
+      overlayIncludesLogo: false
     }
   ],
   SMACKDOWN: [],
