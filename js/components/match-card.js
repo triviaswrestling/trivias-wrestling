@@ -390,7 +390,7 @@ export function normalizeMatchData(raw) {
    LADOS DEL COMBATE
    ========================================================== */
 
-function getSides(match) {
+function getSides(match, date = match.date || "") {
   const participants = arr(match.participants);
 
   const sides = SIDE_KEYS
@@ -413,7 +413,7 @@ function getSides(match) {
     return sides.map(side => {
       const team = teamById(side.key) ||
         teamById(match[`side${side.key}Team`]) ||
-        teamByMembers(side.members.map(item => item.participant));
+        teamByMembers(side.members.map(item => item.participant), date);
 
       return {
         ...side,
@@ -444,7 +444,7 @@ function getSides(match) {
   if (groups.size >= 2) {
     return [...groups.entries()].map(([key, members]) => {
       const team = teamById(key) ||
-        teamByMembers(members.map(item => item.participant));
+        teamByMembers(members.map(item => item.participant), date);
 
       return {
         key,
@@ -507,10 +507,11 @@ const TYPE_LABELS = {
   unknown: "MATCH"
 };
 
-export function inferMatchType(raw = {}) {
+export function inferMatchType(raw = {}, eventDate = "") {
   const match = normalizeMatchData(raw);
   const participants = arr(match.participants);
-  const sides = getSides(match);
+  const date = eventDate || match.date || "";
+  const sides = getSides(match, date);
 
   const description = norm([
     match.type,
@@ -698,31 +699,76 @@ function championshipLink(name) {
 }
 
 /* ==========================================================
-   EQUIPOS Y STABLES
+   EQUIPOS Y STABLES — RECONOCIMIENTO HISTÓRICO
    ========================================================== */
 
-function teamByMembers(members) {
+function activeTeamMembers(team, date) {
+  if (!team || !date) return [];
+
+  if (team.type === "tag") {
+    if (!dateIncludes(team.from, team.to, date)) return [];
+
+    return arr(team.id).map(member => ({
+      id: typeof member === "object"
+        ? member.id || member.name
+        : member
+    }));
+  }
+
+  const period = arr(team.timeline).find(item =>
+    dateIncludes(item.from, item.to, date)
+  );
+
+  if (!period) return [];
+
+  return arr(period.members)
+    .filter(member =>
+      dateIncludes(member.from, member.to, date)
+    )
+    .map(member => ({
+      id: typeof member === "object"
+        ? member.id || member.name
+        : member
+    }));
+}
+
+function teamByMembers(members, date) {
   const keys = arr(members)
     .map(p => norm(p.wrestlerId || p.name))
+    .filter(Boolean);
+
+  if (!keys.length || !date) return null;
+
+  const candidates = teams
+    .map(team => {
+      const active = activeTeamMembers(team, date)
+        .map(member => norm(member.id))
+        .filter(Boolean);
+
+      if (!active.length) return null;
+
+      const exact = active.length === keys.length &&
+        keys.every(key => active.includes(key));
+
+      const subset = team.type === "stable" &&
+        keys.length >= 2 &&
+        keys.every(key => active.includes(key));
+
+      if (!exact && !subset) return null;
+
+      return {
+        team,
+        exact,
+        rosterSize: active.length
+      };
+    })
     .filter(Boolean)
-    .sort();
+    .sort((a, b) =>
+      Number(b.exact) - Number(a.exact) ||
+      a.rosterSize - b.rosterSize
+    );
 
-  if (!keys.length) return null;
-
-  return teams.find(team => {
-    const rawIds = Array.isArray(team.id)
-      ? team.id
-      : arr(team.members).map(member =>
-          typeof member === "object"
-            ? member.id || member.name
-            : member
-        );
-
-    const ids = rawIds.map(norm).sort();
-
-    return ids.length === keys.length &&
-      ids.every((id, index) => id === keys[index]);
-  }) || null;
+  return candidates[0]?.team || null;
 }
 
 function teamById(id) {
@@ -929,7 +975,7 @@ function nameplatesMarkup(match, participants, type, sides, date) {
 
         ${sides.map(side => `
           <div class="tw-match-nameplate">
-            ${esc(side.members.map(item =>
+            ${esc(side.label || side.members.map(item =>
               displayName(item.participant)
             ).join(" & "))}
           </div>
@@ -947,7 +993,7 @@ function nameplatesMarkup(match, participants, type, sides, date) {
     return `
       <div class="tw-match-nameplates">
         <div class="tw-match-nameplate is-left">
-          ${esc(sides[0].members.map(item =>
+          ${esc(sides[0].label || sides[0].members.map(item =>
             displayName(item.participant)
           ).join(" & "))}
         </div>
@@ -955,7 +1001,7 @@ function nameplatesMarkup(match, participants, type, sides, date) {
         ${scoreMarkup}
 
         <div class="tw-match-nameplate is-right">
-          ${esc(sides[1].members.map(item =>
+          ${esc(sides[1].label || sides[1].members.map(item =>
             displayName(item.participant)
           ).join(" & "))}
         </div>
@@ -1070,7 +1116,7 @@ export function renderMatchCard(rawMatch, event = {}) {
   const participants = arr(match.participants);
 
   const date = match.date || event.date;
-  const type = inferMatchType(match);
+  const type = inferMatchType(match, date);
   const label = TYPE_LABELS[type] || "MATCH";
 
   const identity = identityFor({
@@ -1078,7 +1124,7 @@ export function renderMatchCard(rawMatch, event = {}) {
     date
   });
 
-  const sides = getSides(match);
+  const sides = getSides(match, date);
 
   const isTeam =
     type === "team" &&
