@@ -15,6 +15,12 @@ type: "tag", status: "Inactivo",
 from: "10/02/2024", to: "28/04/2024"
 },
 
+{id: ["Grayson Waller", "Austin Theory"],
+name: "A-Town Down Under", image: "images/teams/a-town-down-under.webp",
+type: "tag", status: "Inactivo",
+from: "23/09/2026", to: "30/09/2026"
+},
+
 {id: ["Cody Rhodes", "Bryan Danielson", "Jon Moxley", "Finn Balor"], 
 name: "Blackpool Combat Club", image: "images/teams/blackpool-combat-club.webp", type: "stable", status: "Activo", timeline:[
 {from: "14/06/2023", to: null, members:[
