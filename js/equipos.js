@@ -26,14 +26,20 @@ name: "Awesome Truth", image: "images/teams/awesome-truth.webp",
 type: "tag", status: "Inactivo",
 from: "27/05/2024", to: "27/05/2024"
 },
+
+{id: ["Drew McIntyre", "Sheamus"],
+name: "Banger Bros", image: "images/teams/banger-bros.webp",
+type: "tag", status: "Inactivo",
+from: "25/09/2023", to: "27/10/2024"
+},
    
 {id: ["Cody Rhodes", "Bryan Danielson", "Jon Moxley", "Finn Balor"], 
 name: "Blackpool Combat Club", image: "images/teams/blackpool-combat-club.webp", type: "stable", status: "Activo", timeline:[
 {from: "14/06/2023", to: null, members:[
-{id: "Cody Rhodes", from: "", to: null},
-{id: "Bryan Danielson", from: "", to: null},
-{id: "Jon Moxley", from: "", to: null},
-{id: "Finn Balor", from: "", to: null}
+{id: "Cody Rhodes", from: "14/06/2023", to: null},
+{id: "Bryan Danielson", from: "14/06/2023", to: null},
+{id: "Jon Moxley", from: "14/06/2023", to: null},
+{id: "Finn Balor", from: "14/06/2023", to: null}
 ]}
 ]},
 
