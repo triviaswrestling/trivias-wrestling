@@ -1,619 +1,1204 @@
+
 /* =========================================================================
-   TRIVIAS WRESTLING — CHAMPIONSHIPS.JS
-   Catálogo, jerarquía, carrusel de diseños, campeón vigente e historial.
-   Mantiene el esquema JSON: id, name, status, brand, category, timeline,
-   reigns; timeline: image, from, to, name; reigns: champion, reignNumber,
-   startDate, endDate, event, image, description, notes.
+   TRIVIAS WRESTLING — CHAMPIONSHIPS
+   Catálogo, filtros, ficha, diseños y reinados.
    ========================================================================= */
 
-/* 1. CONFIGURACIÓN */
+import { wrestlers } from "../luchadores.js";
+import { players } from "../../data/jugadores.js";
+
+const DATA_PATH = "data/campeonatos/";
+const EVENTS_PATH = "data/events/events.json";
+const THEME_KEY = "tw-teams-theme";
+
+/* Agregá acá el nombre de cada JSON nuevo. */
+
 const CHAMPIONSHIP_FILES = [
-  "undisputed-wwe.json"
-  // Agregar los demás archivos JSON cuando existan:
-  // "world-heavyweight.json",
-  // "world-tag-team.json",
-  // "united-states.json"
+  "NXT-championship.json",
+  "USA-championship.json",
+  "World-tag-championship.json",
+  "intercontinental.json",
+  "undisputed-wwe.json",
+  "world-heavyweight.json"
 ];
 
-const DATA_PATH = new URL("../../data/campeonatos/", import.meta.url);
-const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-/* 2. ELEMENTOS */
-const catalogView = document.querySelector("[data-champ-catalog]");
-const detailView = document.querySelector("[data-champ-detail]");
-const detailPanel = detailView?.querySelector(".tw-champ-detail-panel");
-const detailScroll = document.querySelector("[data-detail-scroll]");
-const featuredGrid = document.querySelector("[data-champ-featured]");
-const championshipGrid = document.querySelector("[data-champ-grid]");
-const searchInput = document.querySelector("[data-champ-search]");
-const countLabel = document.querySelector("[data-champ-count]");
-const emptyCatalog = document.querySelector("[data-champ-empty]");
-const backButton = document.querySelector("[data-detail-back]");
-const currentChampionContainer = document.querySelector("[data-detail-current]");
-const reignsContainer = document.querySelector("[data-detail-reigns]");
-const reignsEmpty = document.querySelector("[data-detail-reigns-empty]");
-const designContainer = document.querySelector("[data-detail-belt]");
-const statusButtons = [...document.querySelectorAll("[data-status-filter]")];
-const categoryButtons = [...document.querySelectorAll("[data-category-filter]")];
+const $ = (selector, root = document) => root.querySelector(selector);
+const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
-const detailFields = {
-  name: document.querySelector("[data-detail-title]"),
-  category: document.querySelector("[data-detail-category]"),
-  status: document.querySelector("[data-detail-status]"),
-  brand: document.querySelector("[data-detail-brand]"),
-  reignCount: document.querySelector("[data-detail-reign-count]"),
-  total: document.querySelector("[data-detail-total]")
+const state = {
+  championships: [],
+  events: [],
+  eventsById: new Map(),
+  eventsByName: new Map(),
+  search: "",
+  status: "all",
+  category: "all",
+  theme: "dark",
+  lastFocus: null
 };
 
-/* 3. ESTADO */
-let championships = [];
-let selectedChampionship = null;
-let selectedStatus = "all";
-let selectedCategory = "all";
-let selectedDesignIndex = 0;
-let animationObserver = null;
-let loadError = null;
+const CATEGORY_LABELS = {
+  world: "CAMPEONATO MUNDIAL",
+  midcard: "CAMPEONATO MIDCARD",
+  tag: "CAMPEONATO DE PAREJAS",
+  other: "CAMPEONATO ESPECIAL"
+};
 
-/* 4. UTILIDADES */
-function createElement(tag, className = "", text = "") {
-  const element = document.createElement(tag);
-  if (className) element.className = className;
-  if (text !== "") element.textContent = text;
-  return element;
+const allWrestlers = Array.isArray(wrestlers) ? wrestlers : [];
+const allPlayers = Array.isArray(players) ? players : [];
+
+/* =========================================================================
+   UTILIDADES
+   ========================================================================= */
+
+function safe(value = "") {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
 }
 
-function safeText(value, fallback = "") {
-  return typeof value === "string" && value.trim() ? value.trim() : fallback;
+function normalize(value = "") {
+  return String(value)
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim()
+    .toLowerCase();
+}
+
+function hasContent(value) {
+  return value !== null &&
+    value !== undefined &&
+    String(value).trim() !== "";
 }
 
 function parseDate(value) {
-  if (!value || typeof value !== "string") return null;
-  const parts = value.split("/").map(Number);
-  if (parts.length !== 3) return null;
-  const [day, month, year] = parts;
-  if (!day || !month || !year) return null;
-  const date = new Date(year, month - 1, day);
+  if (!value) return null;
+  if (value instanceof Date) {
+    return Number.isNaN(value.getTime()) ? null : value;
+  }
+
+  const text = String(value).trim();
+  let match = text.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+
+  if (match) {
+    const date = new Date(+match[3], +match[2] - 1, +match[1]);
+    return date.getDate() === +match[1] &&
+      date.getMonth() === +match[2] - 1 &&
+      date.getFullYear() === +match[3] ? date : null;
+  }
+
+  match = text.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+
+  if (match) {
+    const date = new Date(+match[1], +match[2] - 1, +match[3]);
+    return date.getDate() === +match[3] &&
+      date.getMonth() === +match[2] - 1 &&
+      date.getFullYear() === +match[1] ? date : null;
+  }
+
+  return null;
+}
+
+function formatDate(value) {
+  const date = parseDate(value);
+
+  if (!date) {
+    return value ? String(value) : "FECHA NO INDICADA";
+  }
+
+  return new Intl.DateTimeFormat("es-AR", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric"
+  }).format(date);
+}
+
+function daysBetween(start, end) {
+  const first = parseDate(start);
+  const last = end ? parseDate(end) : new Date();
+
+  if (!first || (end && !last)) return null;
+
+  const a = Date.UTC(
+    first.getFullYear(),
+    first.getMonth(),
+    first.getDate()
+  );
+
+  const b = Date.UTC(
+    last.getFullYear(),
+    last.getMonth(),
+    last.getDate()
+  );
+
+  return Math.max(1, Math.floor((b - a) / 86400000) + 1);
+}
+
+/* =========================================================================
+   CARGA DE DATOS
+   ========================================================================= */
+
+function categoryOf(data) {
+  const explicit = normalize(data.category || data.type || "");
+
+  if (["world", "mundial", "world title"].includes(explicit)) {
+    return "world";
+  }
+
+  if (["midcard", "secundario", "secondary"].includes(explicit)) {
+    return "midcard";
+  }
+
+  if (["tag", "parejas", "tag team", "teams"].includes(explicit)) {
+    return "tag";
+  }
+
+  if (["other", "especial"].includes(explicit)) {
+    return "other";
+  }
+
+  const name = normalize(data.name || "");
+
   if (
-    date.getFullYear() !== year ||
-    date.getMonth() !== month - 1 ||
-    date.getDate() !== day
-  ) return null;
-  return date;
-}
+    name.includes("tag team") ||
+    name.includes("tag championship") ||
+    name.includes("tag title")
+  ) {
+    return "tag";
+  }
 
-function dateToUTC(date) {
-  return Date.UTC(date.getFullYear(), date.getMonth(), date.getDate());
-}
+  if ([
+    "intercontinental",
+    "united states",
+    "north american",
+    "speed championship",
+    "television championship",
+    "cruiserweight"
+  ].some(term => name.includes(term))) {
+    return "midcard";
+  }
 
-function getDaysBetween(startValue, endValue = null) {
-  const start = parseDate(startValue);
-  const end = endValue ? parseDate(endValue) : new Date();
-  if (!start || !end) return 0;
-  return Math.max(0, Math.floor((dateToUTC(end) - dateToUTC(start)) / 86400000));
-}
+  if ([
+    "world championship",
+    "world heavyweight",
+    "wwe championship",
+    "universal championship",
+    "megacampeonato"
+  ].some(term => name.includes(term))) {
+    return "world";
+  }
 
-function getReignDays(reign) {
-  return reign?.startDate ? getDaysBetween(reign.startDate, reign.endDate || null) : 0;
-}
-
-function formatEventName(event) {
-  if (!event) return "No especificado";
-  return String(event)
-    .replace(/[-_]/g, " ")
-    .replace(/\b\w/g, letter => letter.toUpperCase());
-}
-
-function getCurrentReign(championship) {
-  return (championship.reigns || []).find(reign =>
-    reign.champion && (reign.endDate === null || reign.endDate === undefined || reign.endDate === "")
-  ) || null;
-}
-
-function getValidReigns(championship) {
-  return (championship.reigns || [])
-    .filter(reign =>
-      reign.champion || reign.startDate || reign.image ||
-      reign.description || reign.notes
-    )
-    .sort((a, b) => Number(b.reignNumber || 0) - Number(a.reignNumber || 0));
-}
-
-function getTimeline(championship) {
-  return Array.isArray(championship.timeline)
-    ? championship.timeline.filter(item => item && item.image)
-    : [];
-}
-
-function getCurrentDesignIndex(championship) {
-  const timeline = getTimeline(championship);
-  if (!timeline.length) return -1;
-  const today = new Date();
-  const currentIndex = timeline.findIndex(design => {
-    const from = parseDate(design.from);
-    const to = design.to ? parseDate(design.to) : null;
-    return from && today >= from && (!to || today <= to);
-  });
-  return currentIndex >= 0 ? currentIndex : timeline.length - 1;
-}
-
-function getCategory(championship) {
-  const explicit = safeText(championship.category).toLowerCase();
-  if (["world", "midcard", "tag", "other"].includes(explicit)) return explicit;
-
-  const name = safeText(championship.name).toLowerCase();
-  if (/tag|team|pareja|duplas/.test(name)) return "tag";
-  if (/world|undisputed|universal|heavyweight|wwe championship/.test(name)) return "world";
-  if (/intercontinental|united states|north american|speed|cruiserweight|crown jewel/.test(name)) return "midcard";
   return "other";
 }
 
-function getChampionshipPriority(championship) {
-  const name = safeText(championship.name).toLowerCase();
-  const priorities = [
-    [/world heavyweight/, 10],
-    [/undisputed wwe/, 20],
-    [/world tag team/, 30],
-    [/united states/, 40],
-    [/intercontinental/, 50],
-    [/crown jewel/, 60],
-    [/\bnxt\b/, 70],
-    [/\bspeed\b/, 80]
-  ];
-  const match = priorities.find(([pattern]) => pattern.test(name));
-  if (match) return match[1];
+function normalizeChampionship(data) {
+  if (!data || typeof data !== "object" || Array.isArray(data)) {
+    return null;
+  }
 
-  const categoryOrder = { world: 100, midcard: 200, tag: 300, other: 400 };
-  return (categoryOrder[getCategory(championship)] || 500) + name.charCodeAt(0) / 1000;
+  const id = String(data.id || "").trim();
+  const name = String(data.name || "").trim();
+
+  if (!id || !name) return null;
+
+  const reigns = (
+    Array.isArray(data.reigns) ? data.reigns : []
+  ).filter(reign =>
+    reign &&
+    typeof reign === "object" &&
+    [
+      reign.champion,
+      reign.startDate,
+      reign.endDate,
+      reign.event,
+      reign.image,
+      reign.description,
+      reign.notes
+    ].some(hasContent)
+  );
+
+  const timeline = (
+    Array.isArray(data.timeline) ? data.timeline : []
+  ).filter(design =>
+    design &&
+    typeof design === "object" &&
+    [
+      design.name,
+      design.from,
+      design.to,
+      design.image
+    ].some(hasContent)
+  );
+
+  return {
+    ...data,
+    id,
+    name,
+    status: String(data.status || ""),
+    category: categoryOf(data),
+    promotion: String(data.promotion || data.brand || ""),
+    reigns,
+    timeline
+  };
 }
 
-function sortChampionships(items) {
-  return [...items].sort((a, b) =>
-    getChampionshipPriority(a) - getChampionshipPriority(b) ||
-    safeText(a.name).localeCompare(safeText(b.name), "es")
+
+function findChampionship(identifier) {
+  const key = normalize(identifier);
+  if (!key) return null;
+
+  return state.championships.find(item =>
+    [
+      item.id,
+      item.name,
+      ...(item.timeline || []).map(design => design.name)
+    ].some(name => normalize(name) === key)
+  ) || null;
+}
+
+async function readJSON(path) {
+  const response = await fetch(path, { cache: "no-cache" });
+
+  if (!response.ok) {
+    throw new Error(`${path}: HTTP ${response.status}`);
+  }
+
+  return response.json();
+}
+
+async function loadChampionships() {
+  const files = CHAMPIONSHIP_FILES.filter(file =>
+    typeof file === "string" &&
+    file.trim() &&
+    !file.includes("..") &&
+    !file.includes("/")
+  );
+
+  const results = await Promise.allSettled(
+    files.map(file => readJSON(`${DATA_PATH}${file}`))
+  );
+
+  const loaded = [];
+
+  results.forEach((result, index) => {
+    if (result.status !== "fulfilled") {
+      console.warn(
+        `[Championships] Se omitió ${files[index]}.`,
+        result.reason
+      );
+      return;
+    }
+
+    const item = normalizeChampionship(result.value);
+
+    if (!item) {
+      console.warn(
+        `[Championships] JSON sin ID o nombre: ${files[index]}`
+      );
+      return;
+    }
+
+    loaded.push(item);
+  });
+
+  state.championships = loaded.sort((a, b) =>
+    a.name.localeCompare(b.name, "es")
   );
 }
 
-function setTheme(theme) {
-  const value = theme === "light" ? "light" : "dark";
-  document.documentElement.setAttribute("data-championships-theme", value);
-  document.body.setAttribute("data-championships-theme", value);
-  const label = document.querySelector("[data-theme-label]");
-  const icon = document.querySelector("[data-theme-icon]");
-  if (label) label.textContent = value === "dark" ? "CLARO" : "OSCURO";
-  if (icon) icon.textContent = value === "dark" ? "☼" : "☾";
+/* =========================================================================
+   EVENTOS
+   Busca el evento por ID o por nombre en events.json.
+   ========================================================================= */
+
+async function loadEvents() {
+  try {
+    const data = await readJSON(EVENTS_PATH);
+    state.events = Array.isArray(data) ? data : [];
+
+    state.eventsById.clear();
+    state.eventsByName.clear();
+
+    state.events.forEach(event => {
+      if (!event || typeof event !== "object") return;
+
+      if (event.id) {
+        state.eventsById.set(String(event.id), event);
+      }
+
+      [
+        event.title,
+        event.name,
+        event.legacyKey
+      ].filter(Boolean).forEach(name => {
+        state.eventsByName.set(normalize(name), event);
+      });
+    });
+  } catch (error) {
+    state.events = [];
+    state.eventsById.clear();
+    state.eventsByName.clear();
+    console.warn("[Championships] No se pudo cargar events.json.", error);
+  }
 }
 
-function toggleTheme() {
-  const current = document.documentElement.getAttribute("data-championships-theme") || "dark";
-  setTheme(current === "dark" ? "light" : "dark");
+function eventForReign(reign) {
+  const value = reign?.event;
+
+  if (!hasContent(value)) return null;
+
+  if (typeof value === "object" && value) {
+    if (value.id && state.eventsById.has(String(value.id))) {
+      return state.eventsById.get(String(value.id));
+    }
+
+    const objectName = value.title || value.name;
+
+    if (objectName) {
+      return state.eventsByName.get(normalize(objectName)) || null;
+    }
+
+    return null;
+  }
+
+  const key = String(value).trim();
+
+  return state.eventsById.get(key) ||
+    state.eventsByName.get(normalize(key)) ||
+    null;
 }
 
-function setButtonGroup(buttons, selectedValue, attribute) {
-  buttons.forEach(button => {
-    const active = button.getAttribute(attribute) === selectedValue;
-    button.classList.toggle("is-active", active);
-    button.setAttribute("aria-pressed", String(active));
+function eventNameForReign(reign) {
+  const event = eventForReign(reign);
+
+  if (event) {
+    return String(event.title || event.name || event.id || "");
+  }
+
+  if (typeof reign?.event === "object" && reign.event) {
+    return String(
+      reign.event.title ||
+      reign.event.name ||
+      reign.event.id ||
+      ""
+    );
+  }
+
+  return String(reign?.event || "").trim();
+}
+
+function eventAccent(event) {
+  const name = normalize(event?.title || event?.name || "");
+  const brand = normalize(event?.brand || event?.categoryName || "");
+
+  if (name.includes("wrestlemania")) return "#d8b65d";
+  if (name.includes("royal rumble")) return "#d8b65d";
+  if (name.includes("money in the bank")) return "#d8b65d";
+  if (name.includes("crown jewel")) return "#d8b65d";
+  if (name.includes("summer slam") || name.includes("summerslam")) {
+    return "#d69b55";
+  }
+  if (name.includes("survivor series")) return "#b94b4b";
+  if (name.includes("elimination chamber")) return "#9ba9bb";
+  if (name.includes("backlash")) return "#d47743";
+  if (name.includes("night of champions")) return "#c5a75b";
+  if (name.includes("clash")) return "#9ba9bb";
+
+  if (brand.includes("raw")) return "#c94b4b";
+  if (brand.includes("smackdown")) return "#638fc7";
+  if (brand.includes("nxt")) return "#a9a9a9";
+  if (brand.includes("aaa")) return "#d2b45e";
+
+  return "#b9a36a";
+}
+
+function eventMarkup(reign) {
+  const label = eventNameForReign(reign);
+
+  if (!label) return "";
+
+  const event = eventForReign(reign);
+
+  if (!event?.id) {
+    return `
+      <div class="tw-reign-event-link is-unavailable">
+        <span class="tw-reign-event-link__eyebrow">EVENTO</span>
+        <span class="tw-reign-event-link__name">${safe(label)}</span>
+      </div>`;
+  }
+
+  const accent = eventAccent(event);
+  const href = `event.html?id=${encodeURIComponent(event.id)}`;
+
+  return `
+    <a
+      class="tw-reign-event-link"
+      href="${safe(href)}"
+      style="--reign-event-accent:${safe(accent)}"
+      aria-label="Ver evento ${safe(label)}"
+    >
+      <span class="tw-reign-event-link__eyebrow">GANADO EN</span>
+      <span class="tw-reign-event-link__name">${safe(label)}</span>
+      <span class="tw-reign-event-link__arrow" aria-hidden="true">↗</span>
+    </a>`;
+}
+
+/* =========================================================================
+   LUCHADORES E INTÉRPRETES
+   ========================================================================= */
+
+function findWrestler(identifier) {
+  const key = normalize(identifier);
+
+  if (!key) return null;
+
+  return allWrestlers.find(w =>
+    [w.id, w.name].some(value => normalize(value) === key)
+  ) || null;
+}
+
+function wrestlerImage(identifier, dateValue) {
+  const wrestler = findWrestler(identifier);
+
+  if (!wrestler) return "";
+
+  const timeline = Array.isArray(wrestler.timeline)
+    ? wrestler.timeline
+    : [];
+
+  const target = parseDate(dateValue);
+
+  if (target) {
+    const match = timeline.find(item => {
+      const from = parseDate(item.from);
+      const to = parseDate(item.to);
+
+      return item.image &&
+        from &&
+        from <= target &&
+        (!to || to >= target);
+    });
+
+    if (match) return match.image;
+  }
+
+  const current = [...timeline]
+    .reverse()
+    .find(item => item && item.to == null && item.image);
+
+  return current?.image ||
+    [...timeline].reverse().find(item => item && item.image)?.image ||
+    "";
+}
+
+function interpreterFor(identifier, dateValue) {
+  const key = normalize(identifier);
+
+  if (!key) return "";
+
+  const target = parseDate(dateValue);
+
+  for (const player of allPlayers) {
+    const assignment = (
+      Array.isArray(player.wrestlers) ? player.wrestlers : []
+    ).find(item => {
+      if (normalize(item.id) !== key) return false;
+      if (!target) return true;
+
+      const from = parseDate(item.from);
+      const to = parseDate(item.to);
+
+      return (!from || from <= target) &&
+        (!to || to >= target);
+    });
+
+    if (assignment) {
+      return [
+        player.name || player.id,
+        player.country
+      ].filter(Boolean).join(" ");
+    }
+  }
+
+  return "";
+}
+
+/* =========================================================================
+   CAMPEONES Y REINADOS
+   ========================================================================= */
+
+function championName(reign) {
+  if (!reign) return "";
+
+  if (typeof reign.champion === "object" && reign.champion) {
+    return String(reign.champion.name || "").trim();
+  }
+
+  return String(reign.champion || "").trim();
+}
+
+function isVacant(reign) {
+  return normalize(championName(reign)) === "vacante";
+}
+
+function isCurrentReign(reign) {
+  return Boolean(
+    championName(reign) &&
+    !reign.endDate &&
+    !isVacant(reign)
+  );
+}
+
+function getReigns(championship) {
+  return [...championship.reigns].sort((a, b) => {
+    const numberA = Number(a.reignNumber);
+    const numberB = Number(b.reignNumber);
+
+    if (
+      Number.isFinite(numberA) &&
+      Number.isFinite(numberB) &&
+      numberA !== numberB
+    ) {
+      return numberB - numberA;
+    }
+
+    return (
+      (parseDate(b.startDate)?.getTime() || 0) -
+      (parseDate(a.startDate)?.getTime() || 0)
+    );
   });
 }
 
-/* 5. CARGA DE JSON */
-async function loadChampionships() {
-  const results = await Promise.all(CHAMPIONSHIP_FILES.map(async file => {
-    const url = new URL(file, DATA_PATH);
-    const response = await fetch(url);
-    if (!response.ok) throw new Error(`No se pudo cargar ${file}: ${response.status}`);
-    const data = await response.json();
-    return Array.isArray(data) ? data : [data];
-  }));
-
-  championships = results.flat().filter(item =>
-    item && typeof item === "object" && item.id && item.name
-  );
-  return championships;
+function currentReign(championship) {
+  return getReigns(championship).find(isCurrentReign) || null;
 }
 
-/* 6. CATÁLOGO */
-function createCatalogCard(championship, index) {
-  const card = createElement("button", "tw-champ-card");
-  card.type = "button";
-  card.setAttribute("aria-label", `Abrir ${championship.name}`);
-  card.style.setProperty("--card-delay", `${Math.min(index * 35, 280)}ms`);
+function imageForReign(reign) {
+  return String(reign.image || "").trim() ||
+    wrestlerImage(championName(reign), reign.startDate);
+}
 
-  const designIndex = getCurrentDesignIndex(championship);
-  const design = designIndex >= 0 ? getTimeline(championship)[designIndex] : null;
-  const currentReign = getCurrentReign(championship);
+function designImage(championship) {
+  const designs = championship.timeline;
 
-  const visual = createElement("div", "tw-champ-card__visual");
-  if (design?.image) {
-    const image = createElement("img", "tw-champ-card__image");
-    image.src = design.image;
-    image.alt = `${championship.name} — diseño actual`;
-    image.loading = "lazy";
-    image.decoding = "async";
-    visual.appendChild(image);
-  } else {
-    visual.appendChild(createElement("span", "tw-champ-card__placeholder", "SIN DISEÑO"));
-  }
+  const current = [...designs]
+    .reverse()
+    .find(item => item.to == null && item.image);
 
-  const footer = createElement("div", "tw-champ-card__footer");
-  const info = createElement("div", "tw-champ-card__info");
-  info.append(
-    createElement("span", "tw-champ-card__eyebrow", safeText(championship.brand, "CHAMPIONSHIP")),
-    createElement("h3", "tw-champ-card__name", championship.name),
-    createElement("span", "tw-champ-card__champion", currentReign?.champion || "VACANTE")
-  );
-  const status = createElement("span", "tw-champ-card__status", safeText(championship.status, ""));
-  const arrow = createElement("span", "tw-champ-card__arrow", "↗");
-  footer.append(info, status, arrow);
-  card.append(visual, footer);
-  card.addEventListener("click", () => openChampionship(championship.id));
-  return card;
+  return current?.image ||
+    [...designs].reverse().find(item => item.image)?.image ||
+    "";
+}
+
+function statusLabel(championship) {
+  const status = normalize(championship.status);
+
+  return ["inactivo", "inactive"].includes(status)
+    ? "INACTIVO"
+    : "ACTIVO";
+}
+
+/* =========================================================================
+   CATÁLOGO Y FILTROS
+   ========================================================================= */
+
+function filteredChampionships() {
+  return state.championships.filter(item => {
+    const text = normalize([
+      item.name,
+      item.id,
+      item.promotion,
+      ...item.reigns.map(championName)
+    ].join(" "));
+
+    const searchOK = text.includes(normalize(state.search));
+    const status = normalize(item.status);
+
+    const statusOK = state.status === "all" ||
+      (
+        state.status === "Activo" &&
+        ["activo", "active"].includes(status)
+      ) ||
+      (
+        state.status === "Inactivo" &&
+        ["inactivo", "inactive"].includes(status)
+      );
+
+    return searchOK &&
+      statusOK &&
+      (state.category === "all" || item.category === state.category);
+  });
+}
+
+function imageMarkup(src, alt, className = "") {
+  if (!src) return "";
+
+  return `
+    <img
+      class="${safe(className)}"
+      src="${safe(src)}"
+      alt="${safe(alt)}"
+      loading="lazy"
+    >`;
+}
+
+function cardMarkup(championship, featured = false) {
+  const reign = currentReign(championship);
+  const first = getReigns(championship)[0];
+
+  const currentName = reign
+    ? championName(reign)
+    : (first && isVacant(first) ? "VACANTE" : "SIN REGISTRAR");
+
+  const image = designImage(championship);
+  const count = championship.reigns.length;
+
+  return `
+    <button
+      class="tw-champ-card ${featured ? "tw-champ-card--featured" : ""}"
+      type="button"
+      data-open-champ="${safe(championship.id)}"
+      aria-label="Abrir ${safe(championship.name)}"
+    >
+      <span class="tw-champ-card__visual">
+        ${
+          image
+            ? imageMarkup(image, championship.name, "tw-champ-card__image")
+            : `<span class="tw-champ-card__fallback">${safe(championship.name)}</span>`
+        }
+      </span>
+
+      <span class="tw-champ-card__footer">
+        <span class="tw-champ-card__caption">
+          <span class="tw-champ-card__name">${safe(championship.name)}</span>
+          <span class="tw-champ-card__meta">
+            ${safe(statusLabel(championship))} ·
+            ${count} REINADOS ·
+            ${safe(currentName)}
+          </span>
+        </span>
+
+        <span class="tw-champ-card__arrow" aria-hidden="true">›</span>
+      </span>
+    </button>`;
+}
+
+function bindImageFallback(root) {
+  $$("img", root).forEach(img => {
+    img.addEventListener("error", () => {
+      img.classList.add("is-broken");
+      img.alt = "Imagen no disponible";
+    }, { once: true });
+  });
 }
 
 function renderCatalog() {
-  if (!championshipGrid) return;
+   const params = new URLSearchParams(location.search);
+const requested = params.get("id") || params.get("name");
 
-  const search = searchInput?.value.trim().toLocaleLowerCase("es") || "";
-  const filtered = sortChampionships(championships.filter(championship => {
-    const name = safeText(championship.name).toLocaleLowerCase("es");
-    const brand = safeText(championship.brand).toLocaleLowerCase("es");
-    const matchesSearch = !search || name.includes(search) || brand.includes(search);
-    const matchesStatus = selectedStatus === "all" || championship.status === selectedStatus;
-    const matchesCategory = selectedCategory === "all" || getCategory(championship) === selectedCategory;
-    return matchesSearch && matchesStatus && matchesCategory;
-  }));
+if (requested) {
+  const championship = findChampionship(requested);
+  if (championship) openDetail(championship.id);
+}
+  const results = filteredChampionships();
+  const featured = results.slice(0, 2);
+  const regular = results.slice(2);
 
-  championshipGrid.replaceChildren();
-  if (featuredGrid) featuredGrid.replaceChildren();
+  const featuredRoot = $("[data-champ-featured]");
+  const grid = $("[data-champ-grid]");
+  const count = $("[data-champ-count]");
+  const empty = $("[data-champ-empty]");
 
-  // Los tres primeros lugares del orden jerárquico forman la primera fila.
-  const featured = filtered.slice(0, 3);
-  const remaining = filtered.slice(3);
+  featuredRoot.innerHTML = featured
+    .map(item => cardMarkup(item, true))
+    .join("");
 
-  if (featuredGrid && featured.length) {
-    featuredGrid.hidden = false;
-    featured.forEach((item, index) => featuredGrid.appendChild(createCatalogCard(item, index)));
-  } else if (featuredGrid) {
-    featuredGrid.hidden = true;
+  grid.innerHTML = regular
+    .map(item => cardMarkup(item))
+    .join("");
+
+  if (count) {
+    count.textContent =
+      `${results.length} CAMPEONATO${results.length === 1 ? "" : "S"} · ` +
+      `${state.championships.length} EN ARCHIVO`;
   }
 
-  remaining.forEach((item, index) => {
-    championshipGrid.appendChild(createCatalogCard(item, index + featured.length));
-  });
+  if (empty) empty.hidden = results.length !== 0;
 
-
-  if (countLabel) {
-    countLabel.textContent = `${filtered.length} ${filtered.length === 1 ? "CAMPEONATO" : "CAMPEONATOS"} EN ARCHIVO`;
+  if (!results.length) {
+    featuredRoot.innerHTML = "";
+    grid.innerHTML = "";
   }
-  if (emptyCatalog) emptyCatalog.hidden = filtered.length > 0;
+
+  bindImageFallback(featuredRoot);
+  bindImageFallback(grid);
 }
 
-/* 7. APERTURA Y CIERRE */
-function openChampionship(id) {
-  const championship = championships.find(item => String(item.id) === String(id));
-  if (!championship || !catalogView || !detailView) return;
+/* =========================================================================
+   FICHA — CAMPEÓN ACTUAL
+   ========================================================================= */
 
-  selectedChampionship = championship;
-  selectedDesignIndex = getCurrentDesignIndex(championship);
-  renderChampionshipDetail(championship);
+function renderCurrent(championship) {
+  const root = $("[data-detail-current]");
+  const section = $("[data-current-section]");
+  const reign = currentReign(championship);
 
-  catalogView.inert = true;
-  catalogView.setAttribute("aria-hidden", "true");
-  detailView.inert = false;
-  detailView.setAttribute("aria-hidden", "false");
-  detailView.classList.add("is-active");
+  if (!reign) {
+    section.hidden = true;
+    root.innerHTML = "";
+    return;
+  }
+
+  section.hidden = false;
+
+  const name = championName(reign);
+  const image = imageForReign(reign);
+  const interpreter = interpreterFor(name, reign.startDate);
+
+  root.innerHTML = `
+    ${imageMarkup(image, name)}
+
+    <div class="tw-current-champion-info">
+      <span>CAMPEÓN ACTUAL</span>
+      <strong>${safe(name)}</strong>
+      ${
+        interpreter
+          ? `<span>INTÉRPRETE: ${safe(interpreter)}</span>`
+          : ""
+      }
+      ${
+        reign.startDate
+          ? `<span>DESDE ${safe(formatDate(reign.startDate))}</span>`
+          : ""
+      }
+    </div>`;
+
+  bindImageFallback(root);
+}
+
+/* =========================================================================
+   FICHA — DISEÑOS DEL CAMPEONATO
+   ========================================================================= */
+
+function renderDesigns(championship) {
+  const root = $("[data-detail-designs]");
+  const section = $("[data-design-section]");
+
+  const designs = [...championship.timeline].sort((a, b) =>
+    (parseDate(a.from)?.getTime() || 0) -
+    (parseDate(b.from)?.getTime() || 0)
+  );
+
+  if (!designs.length) {
+    section.hidden = true;
+    root.innerHTML = "";
+    return;
+  }
+
+  section.hidden = false;
+
+  root.innerHTML = designs.map((design, index) => `
+    <article class="tw-champ-design-item">
+      <div class="tw-champ-design-image">
+        ${imageMarkup(
+          design.image,
+          design.name || `Diseño ${index + 1}`
+        )}
+      </div>
+
+      <div class="tw-champ-design-info">
+        <strong>${safe(design.name || `DISEÑO ${index + 1}`)}</strong>
+        <span>
+          ${
+            design.from
+              ? safe(formatDate(design.from))
+              : "FECHA NO INDICADA"
+          }
+          —
+          ${
+            design.to
+              ? safe(formatDate(design.to))
+              : "ACTUALIDAD"
+          }
+        </span>
+      </div>
+    </article>
+  `).join("");
+
+  bindImageFallback(root);
+}
+
+/* =========================================================================
+   FICHA — BOLETOS DE REINADOS
+   ========================================================================= */
+
+function reignMarkup(reign) {
+  const name = championName(reign) || "SIN REGISTRAR";
+  const image = imageForReign(reign);
+  const interpreter = interpreterFor(name, reign.startDate);
+  const days = daysBetween(reign.startDate, reign.endDate);
+  const current = isCurrentReign(reign);
+
+  const details = [
+    reign.startDate
+      ? ["WON DATE", formatDate(reign.startDate)]
+      : null,
+
+    reign.endDate
+      ? ["END DATE", formatDate(reign.endDate)]
+      : (current ? ["ESTADO", "REINADO ACTUAL"] : null),
+
+    hasContent(reign.description)
+      ? ["DESCRIPCIÓN", reign.description]
+      : null,
+
+    hasContent(reign.notes)
+      ? ["NOTAS", reign.notes]
+      : null,
+
+    isVacant(reign)
+      ? ["ESTADO", "VACANTE"]
+      : null
+  ].filter(Boolean);
+
+  return `
+    <article class="tw-reign-ticket">
+
+      <div class="tw-reign-ticket__image">
+        ${
+          image
+            ? imageMarkup(image, name)
+            : `<span class="tw-reign-ticket__no-image">${safe(name)}</span>`
+        }
+      </div>
+
+      <div class="tw-reign-ticket__content">
+
+        <div class="tw-reign-ticket__top">
+          <span class="tw-reign-number">
+            REINADO #${safe(reign.reignNumber ?? "—")}
+          </span>
+
+          <span class="tw-reign-days">
+            ${
+              days !== null
+                ? `${days} DÍAS`
+                : "DURACIÓN NO REGISTRADA"
+            }
+            ${current ? " · EN CURSO" : ""}
+          </span>
+        </div>
+
+        <h4 class="tw-reign-champion">${safe(name)}</h4>
+
+        ${
+          interpreter
+            ? `<p class="tw-reign-interpreter">INTÉRPRETE: ${safe(interpreter)}</p>`
+            : ""
+        }
+
+        ${eventMarkup(reign)}
+
+        <div class="tw-reign-details">
+          ${details.map(([label, value]) => `
+            <div class="tw-reign-detail">
+              <span>${safe(label)}</span>
+              <strong>${safe(value)}</strong>
+            </div>
+          `).join("")}
+        </div>
+
+        <button
+          class="tw-reign-expand"
+          type="button"
+          aria-expanded="false"
+        >
+          <span>VER DETALLES DEL REINADO</span>
+          <span aria-hidden="true">⌄</span>
+        </button>
+
+      </div>
+    </article>`;
+}
+
+function renderReigns(championship) {
+  const root = $("[data-detail-reigns]");
+  const section = $("[data-reigns-section]");
+  const empty = $("[data-detail-reigns-empty]");
+
+  const reigns = getReigns(championship);
+
+  root.innerHTML = reigns.map(reignMarkup).join("");
+
+  section.hidden = false;
+  empty.hidden = reigns.length !== 0;
+
+  $("[data-detail-total]").textContent =
+    `${reigns.length} REINADO${reigns.length === 1 ? "" : "S"}`;
+
+  bindImageFallback(root);
+}
+
+/* =========================================================================
+   ABRIR Y CERRAR FICHA
+   ========================================================================= */
+
+function openDetail(identifier) {
+  const championship = findChampionship(identifier);
+   
+  if (!championship) return;
+
+  const detail = $("[data-champ-detail]");
+  const panel = $(".tw-champ-detail-panel", detail);
+
+  state.lastFocus = document.activeElement;
+
+  $("[data-detail-title]").textContent = championship.name;
+  $("[data-detail-category]").textContent =
+    CATEGORY_LABELS[championship.category] || "CAMPEONATO";
+
+  $("[data-detail-status]").textContent = statusLabel(championship);
+  $("[data-detail-brand]").textContent = championship.promotion;
+
+  $("[data-detail-reign-count]").textContent =
+    `${championship.reigns.length} REINADOS`;
+
+  const belt = $("[data-detail-belt]");
+  const beltImage = designImage(championship);
+
+  belt.innerHTML = beltImage
+    ? imageMarkup(beltImage, championship.name)
+    : "";
+
+  renderCurrent(championship);
+  renderDesigns(championship);
+  renderReigns(championship);
+
+  detail.classList.add("is-open");
+  detail.setAttribute("aria-hidden", "false");
+  detail.inert = false;
+
   document.body.classList.add("tw-champ-detail-open");
 
-  if (detailScroll) detailScroll.scrollTop = 0;
-  window.scrollTo({ top: 0, behavior: REDUCED_MOTION.matches ? "auto" : "instant" });
-  requestAnimationFrame(() => detailPanel?.focus({ preventScroll: true }));
-  observeReignCards();
+  $("[data-detail-scroll]").scrollTop = 0;
+
+  bindImageFallback(belt);
+
+  window.setTimeout(() => {
+    panel.focus({ preventScroll: true });
+  }, 380);
 }
 
-function closeChampionship() {
-  if (!selectedChampionship || !detailView || !catalogView) return;
-  detailView.classList.remove("is-active");
-  detailView.setAttribute("aria-hidden", "true");
-  detailView.inert = true;
-  catalogView.inert = false;
-  catalogView.setAttribute("aria-hidden", "false");
+function closeDetail() {
+  const detail = $("[data-champ-detail]");
+
+  if (!detail.classList.contains("is-open")) return;
+
+  detail.classList.remove("is-open");
+  detail.setAttribute("aria-hidden", "true");
+  detail.inert = true;
+
   document.body.classList.remove("tw-champ-detail-open");
-  selectedChampionship = null;
-  if (animationObserver) animationObserver.disconnect();
-  window.scrollTo({ top: 0, behavior: REDUCED_MOTION.matches ? "auto" : "instant" });
-  backButton?.blur();
-}
 
-/* 8. PANEL DEL CAMPEONATO */
-function renderChampionshipDetail(championship) {
-  const reigns = getValidReigns(championship);
-  const current = getCurrentReign(championship);
-
-  if (detailFields.name) detailFields.name.textContent = championship.name;
-  if (detailFields.category) detailFields.category.textContent = getCategoryLabel(getCategory(championship));
-  if (detailFields.status) detailFields.status.textContent = safeText(championship.status, "SIN ESTADO");
-  if (detailFields.brand) detailFields.brand.textContent = safeText(championship.brand, "TRIVIAS WRESTLING");
-  if (detailFields.reignCount) detailFields.reignCount.textContent = `${reigns.length} REINADOS`;
-  if (detailFields.total) detailFields.total.textContent = `${reigns.length} ${reigns.length === 1 ? "REINADO" : "REINADOS"}`;
-
-  renderDesignCarousel(championship);
-  renderCurrentChampion(championship, current);
-  renderReigns(reigns);
-
-  const currentSection = document.querySelector("[data-current-section]");
-  if (currentSection) currentSection.hidden = !current;
-  if (reignsEmpty) reignsEmpty.hidden = reigns.length > 0;
-}
-
-function getCategoryLabel(category) {
-  return ({
-    world: "CAMPEONATO MUNDIAL",
-    midcard: "CAMPEONATO MIDCARD",
-    tag: "CAMPEONATO POR PAREJAS",
-    other: "CAMPEONATO ESPECIAL"
-  })[category] || "CAMPEONATO";
-}
-
-/* 9. CARRUSEL DE DISEÑOS INTEGRADO */
-function renderDesignCarousel(championship) {
-  if (!designContainer) return;
-  designContainer.replaceChildren();
-
-  const timeline = getTimeline(championship);
-  if (!timeline.length) {
-    designContainer.appendChild(createElement("div", "tw-belt-empty", "DISEÑO NO DISPONIBLE"));
-    return;
+  if (state.lastFocus?.isConnected) {
+    state.lastFocus.focus();
   }
-
-  if (selectedDesignIndex < 0 || selectedDesignIndex >= timeline.length) {
-    selectedDesignIndex = timeline.length - 1;
-  }
-
-  const stage = createElement("div", "tw-belt-stage");
-  const image = createElement("img", "tw-belt-image");
-  image.src = timeline[selectedDesignIndex].image;
-  image.alt = `${championship.name} — ${getDesignName(timeline[selectedDesignIndex], selectedDesignIndex)}`;
-  image.loading = "eager";
-  image.decoding = "async";
-  stage.appendChild(image);
-
-  if (timeline.length > 1) {
-    const previous = createElement("button", "tw-belt-arrow tw-belt-arrow--prev", "‹");
-    previous.type = "button";
-    previous.setAttribute("aria-label", "Diseño anterior");
-    previous.addEventListener("click", () => changeDesign(-1));
-    const next = createElement("button", "tw-belt-arrow tw-belt-arrow--next", "›");
-    next.type = "button";
-    next.setAttribute("aria-label", "Diseño siguiente");
-    next.addEventListener("click", () => changeDesign(1));
-    stage.append(previous, next);
-  }
-
-  const counter = createElement("span", "tw-belt-counter", `${selectedDesignIndex + 1} / ${timeline.length}`);
-  stage.appendChild(counter);
-
-  const details = createElement("details", "tw-design-details");
-  const summary = createElement("summary", "tw-design-details__summary");
-  const selected = timeline[selectedDesignIndex];
-  summary.append(
-    createElement("span", "tw-design-details__label", "DISEÑO SELECCIONADO"),
-    createElement("strong", "tw-design-details__name", getDesignName(selected, selectedDesignIndex)),
-    createElement("span", "tw-design-details__toggle", "＋")
-  );
-
-  const dateLine = createElement("div", "tw-design-details__dates");
-  dateLine.append(
-    createElement("span", "", `DESDE ${safeText(selected.from, "FECHA NO REGISTRADA")}`),
-    createElement("span", "", `HASTA ${selected.to ? selected.to : "VIGENTE"}`)
-  );
-  details.append(summary, dateLine);
-
-  const dots = createElement("div", "tw-belt-dots");
-  dots.setAttribute("aria-label", "Seleccionar diseño");
-  timeline.forEach((design, index) => {
-    const dot = createElement("button", `tw-belt-dot${index === selectedDesignIndex ? " is-active" : ""}`);
-    dot.type = "button";
-    dot.setAttribute("aria-label", `Ver ${getDesignName(design, index)}`);
-    dot.setAttribute("aria-pressed", String(index === selectedDesignIndex));
-    dot.addEventListener("click", () => {
-      selectedDesignIndex = index;
-      renderDesignCarousel(championship);
-    });
-    dots.appendChild(dot);
-  });
-
-  designContainer.append(stage, details, dots);
 }
 
-function getDesignName(design, index) {
-  return safeText(design.name || design.title || design.label, `DISEÑO ${index + 1}`);
-}
+/* =========================================================================
+   TEMA CLARO / OSCURO
+   ========================================================================= */
 
-function changeDesign(direction) {
-  if (!selectedChampionship) return;
-  const timeline = getTimeline(selectedChampionship);
-  if (timeline.length < 2) return;
-  selectedDesignIndex = (selectedDesignIndex + direction + timeline.length) % timeline.length;
-  renderDesignCarousel(selectedChampionship);
-}
+function applyTheme(theme) {
+  state.theme = theme === "light" ? "light" : "dark";
 
-/* 10. CAMPEÓN ACTUAL */
-function renderCurrentChampion(championship, reign) {
-  if (!currentChampionContainer) return;
-  currentChampionContainer.replaceChildren();
-  if (!reign) return;
+  const dark = state.theme === "dark";
 
-  const wrapper = createElement("article", "tw-current-card");
-  const visual = createElement("div", "tw-current-card__visual");
-  if (reign.image) {
-    const image = createElement("img", "tw-current-card__image");
-    image.src = reign.image;
-    image.alt = reign.champion || "Campeón actual";
-    image.loading = "lazy";
-    image.decoding = "async";
-    visual.appendChild(image);
-  } else {
-    visual.appendChild(createElement("span", "tw-current-card__placeholder", "SIN RENDER"));
-  }
+  document.documentElement.dataset.championshipsTheme = state.theme;
 
-  const info = createElement("div", "tw-current-card__info");
-  info.append(
-    createElement("span", "tw-current-card__eyebrow", "CURRENT TITLE HOLDER"),
-    createElement("h4", "tw-current-card__name", reign.champion),
-    createElement("p", "tw-current-card__meta", `REINADO #${reign.reignNumber || "—"} · ${getReignDays(reign)} DÍAS`)
-  );
-  wrapper.append(visual, info);
-  currentChampionContainer.appendChild(wrapper);
-}
+  try {
+    localStorage.setItem(THEME_KEY, state.theme);
+  } catch (_) {}
 
-/* 11. TARJETAS DE HISTORIAL */
-function createReignCard(reign, index) {
-  const card = createElement("article", "tw-reign-card");
-  card.style.setProperty("--reign-delay", `${Math.min(index * 35, 280)}ms`);
+  const main = $("[data-theme-toggle]");
+  const detail = $("[data-detail-theme]");
 
-  const visual = createElement("div", "tw-reign-card__visual");
-  if (reign.image) {
-    const image = createElement("img", "tw-reign-card__image");
-    image.src = reign.image;
-    image.alt = reign.champion || "Campeón";
-    image.loading = "lazy";
-    image.decoding = "async";
-    visual.appendChild(image);
-  } else {
-    visual.appendChild(createElement("span", "tw-reign-card__placeholder", "SIN RENDER"));
-  }
-
-  const body = createElement("div", "tw-reign-card__body");
-  const top = createElement("div", "tw-reign-card__top");
-  top.append(
-    createElement("span", "tw-reign-card__number", `REINADO Nº ${reign.reignNumber ?? "—"}`),
-    createElement("h4", "tw-reign-card__champion", safeText(reign.champion, "Campeón sin especificar"))
-  );
-
-  const facts = createElement("div", "tw-reign-card__facts");
-  [
-    ["INICIO", reign.startDate || "—"],
-    ["FINAL", reign.endDate || "VIGENTE"],
-    ["EVENTO", formatEventName(reign.event)],
-    ["DURACIÓN", reign.startDate ? `${getReignDays(reign)} DÍAS` : "—"]
-  ].forEach(([label, value]) => {
-    const fact = createElement("div", "tw-reign-card__fact");
-    fact.append(
-      createElement("span", "tw-reign-card__fact-label", label),
-      createElement("span", "tw-reign-card__fact-value", value)
+  if (main) {
+    main.setAttribute(
+      "aria-label",
+      dark ? "Cambiar a modo claro" : "Cambiar a modo oscuro"
     );
-    facts.appendChild(fact);
-  });
 
-  const expandable = createElement("details", "tw-reign-card__details");
-  const summary = createElement("summary", "tw-reign-card__details-toggle");
-  summary.append(
-    createElement("span", "", "DETALLES DEL REINADO"),
-    createElement("span", "tw-reign-card__details-icon", "＋")
-  );
-  expandable.appendChild(summary);
-  expandable.appendChild(facts);
+    $("[data-theme-icon]", main).textContent = dark ? "☼" : "☾";
+    $("[data-theme-label]", main).textContent = dark ? "CLARO" : "OSCURO";
+  }
 
-  if (reign.description) {
-    const description = createElement("div", "tw-reign-card__extra");
-    description.append(
-      createElement("span", "tw-reign-card__fact-label", "DESCRIPCIÓN"),
-      createElement("p", "", reign.description)
+  if (detail) {
+    detail.textContent = dark ? "☼" : "☾";
+
+    detail.setAttribute(
+      "aria-label",
+      dark ? "Cambiar a modo claro" : "Cambiar a modo oscuro"
     );
-    expandable.appendChild(description);
-  }
-  if (reign.notes) {
-    const notes = createElement("div", "tw-reign-card__extra");
-    notes.append(
-      createElement("span", "tw-reign-card__fact-label", "NOTAS"),
-      createElement("p", "", reign.notes)
-    );
-    expandable.appendChild(notes);
   }
 
-  body.append(top, expandable);
-  card.append(visual, body);
-  return card;
-}
+  const meta = $("meta[name='theme-color']");
 
-function renderReigns(reigns) {
-  if (!reignsContainer) return;
-  reignsContainer.replaceChildren();
-  reigns.forEach((reign, index) => reignsContainer.appendChild(createReignCard(reign, index)));
-}
-
-/* 12. ANIMACIÓN PROGRESIVA */
-function observeReignCards() {
-  if (animationObserver) animationObserver.disconnect();
-  if (!reignsContainer) return;
-
-  const cards = reignsContainer.querySelectorAll(".tw-reign-card");
-  if (!("IntersectionObserver" in window) || REDUCED_MOTION.matches) {
-    cards.forEach(card => card.classList.add("is-visible"));
-    return;
+  if (meta) {
+    meta.content = dark ? "#090909" : "#f4f4f4";
   }
-
-  animationObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("is-visible");
-        animationObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.06, rootMargin: "0px 0px 70px 0px" });
-
-  cards.forEach(card => animationObserver.observe(card));
 }
 
-/* 13. EVENTOS Y FILTROS */
-searchInput?.addEventListener("input", renderCatalog);
+function initTheme() {
+  let saved = "dark";
 
-statusButtons.forEach(button => {
-  button.addEventListener("click", () => {
-    selectedStatus = button.getAttribute("data-status-filter") || "all";
-    setButtonGroup(statusButtons, selectedStatus, "data-status-filter");
+  try {
+    saved = localStorage.getItem(THEME_KEY) || "dark";
+  } catch (_) {}
+
+  applyTheme(saved);
+
+  const toggle = () => {
+    applyTheme(state.theme === "dark" ? "light" : "dark");
+  };
+
+  $("[data-theme-toggle]").addEventListener("click", toggle);
+  $("[data-detail-theme]").addEventListener("click", toggle);
+}
+
+/* =========================================================================
+   FILTROS
+   ========================================================================= */
+
+function bindFilters() {
+  $("[data-champ-search]").addEventListener("input", event => {
+    state.search = event.target.value;
     renderCatalog();
   });
-});
 
-categoryButtons.forEach(button => {
-  button.addEventListener("click", () => {
-    selectedCategory = button.getAttribute("data-category-filter") || "all";
-    setButtonGroup(categoryButtons, selectedCategory, "data-category-filter");
-    renderCatalog();
+  $$("[data-status-filter]").forEach(button => {
+    button.addEventListener("click", () => {
+      state.status = button.dataset.statusFilter;
+
+      $$("[data-status-filter]").forEach(item => {
+        const active = item === button;
+
+        item.classList.toggle("is-active", active);
+        item.setAttribute("aria-pressed", String(active));
+      });
+
+      renderCatalog();
+    });
   });
-});
 
-backButton?.addEventListener("click", closeChampionship);
-document.querySelector("[data-champ-theme-toggle]")?.addEventListener("click", toggleTheme);
-document.querySelector("[data-detail-theme]")?.addEventListener("click", toggleTheme);
+  $$("[data-category-filter]").forEach(button => {
+    button.addEventListener("click", () => {
+      state.category = button.dataset.categoryFilter;
 
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape" && selectedChampionship) closeChampionship();
-  if (selectedChampionship && (event.key === "ArrowLeft" || event.key === "ArrowRight")) {
-    const timeline = getTimeline(selectedChampionship);
-    if (timeline.length > 1 && !["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName)) {
-      changeDesign(event.key === "ArrowLeft" ? -1 : 1);
+      $$("[data-category-filter]").forEach(item => {
+        const active = item === button;
+
+        item.classList.toggle("is-active", active);
+        item.setAttribute("aria-pressed", String(active));
+      });
+
+      renderCatalog();
+    });
+  });
+}
+
+/* =========================================================================
+   EVENTOS DE INTERACCIÓN
+   ========================================================================= */
+
+function bindDetailEvents() {
+  document.addEventListener("click", event => {
+    const card = event.target.closest("[data-open-champ]");
+
+    if (card) {
+      openDetail(card.dataset.openChamp);
+      return;
+    }
+
+    const expand = event.target.closest(".tw-reign-expand");
+
+    if (expand) {
+      const ticket = expand.closest(".tw-reign-ticket");
+
+      if (!ticket) return;
+
+      const expanded = ticket.classList.toggle("is-expanded");
+
+      expand.setAttribute("aria-expanded", String(expanded));
+
+      $("span:first-child", expand).textContent = expanded
+        ? "OCULTAR DETALLES"
+        : "VER DETALLES DEL REINADO";
+
+      return;
+    }
+  });
+
+  $("[data-detail-back]").addEventListener("click", closeDetail);
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      closeDetail();
+    }
+  });
+
+  $("[data-champ-detail]").addEventListener("click", event => {
+    if (event.target === $("[data-champ-detail]")) {
+      closeDetail();
+    }
+  });
+}
+
+/* =========================================================================
+   INICIO
+   ========================================================================= */
+
+async function init() {
+  if (document.body.dataset.page !== "championships") return;
+
+  initTheme();
+  bindFilters();
+  bindDetailEvents();
+
+  try {
+    await Promise.all([
+      loadChampionships(),
+      loadEvents()
+    ]);
+
+    renderCatalog();
+
+    console.info(
+      `[Trivias Wrestling] ${state.championships.length} campeonatos cargados.`
+    );
+  } catch (error) {
+    console.error("[Championships]", error);
+
+    const grid = $("[data-champ-grid]");
+
+    if (grid) {
+      grid.innerHTML = `
+        <p class="tw-championships-loading">
+          NO SE PUDIERON CARGAR LOS CAMPEONATOS.
+          REVISÁ LOS ARCHIVOS JSON.
+        </p>`;
     }
   }
-});
-
-/* 14. INICIALIZACIÓN */
-async function initChampionships() {
-  try {
-    await loadChampionships();
-    renderCatalog();
-    console.info(`[Trivias Wrestling] ${championships.length} campeonatos cargados.`);
-  } catch (error) {
-    console.error("[Trivias Wrestling] Error al cargar campeonatos:", error);
-    loadError = error;
-    if (featuredGrid) featuredGrid.hidden = true;
-    championshipGrid?.replaceChildren(
-      createElement("p", "tw-championships-error", "NO SE PUDIERON CARGAR LOS CAMPEONATOS. REVISÁ LA RUTA Y LOS ARCHIVOS JSON.")
-    );
-    if (countLabel) countLabel.textContent = "ERROR DE CARGA";
-  }
 }
 
-setTheme(document.documentElement.getAttribute("data-championships-theme") || "dark");
-initChampionships();
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", init, { once: true });
+} else {
+  init();
+}
