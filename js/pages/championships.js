@@ -11,6 +11,29 @@ const DATA_PATH = "data/campeonatos/";
 const EVENTS_PATH = "data/events/events.json";
 const THEME_KEY = "tw-teams-theme";
 
+/* =========================================================================
+   ORDEN Y CATEGORÍAS DEL CATÁLOGO
+   Modificá esta lista para cambiar el orden o el grupo.
+   Los campeonatos no incluidos aparecen después, alfabéticamente.
+   ========================================================================= */
+
+const CHAMPIONSHIP_ORDER = [
+  // FILA 1 — MUNDIALES
+  { id: "undisputed-wwe-championship", group: "world", order: 1 },
+  { id: "WHC", group: "world", order: 2 },
+  { id: "CROWN-JEWEL-ID", group: "world", order: 3 },
+
+  // FILA 2 — PAREJAS Y MIDCARD
+  { id: "WTT-championship", group: "tag", order: 4 },
+  { id: "intercontinental-championship", group: "midcard", order: 5 },
+  { id: "USA-championship", group: "midcard", order: 6 },
+
+  // FILA 3 — MARCAS
+  { id: "NXT-championship", group: "other", order: 7 },
+  { id: "AAA-ID", group: "other", order: 8 },
+  { id: "SPEED-ID", group: "other", order: 9 }
+];
+
 /* Agregá acá el nombre de cada JSON nuevo. */
 
 const CHAMPIONSHIP_FILES = [
@@ -145,6 +168,12 @@ function daysBetween(start, end) {
    ========================================================================= */
 
 function categoryOf(data) {
+  const configured = CHAMPIONSHIP_ORDER.find(
+    item => item.id === data.id
+  );
+
+  if (configured) return configured.group;
+
   const explicit = normalize(data.category || data.type || "");
 
   if (["world", "mundial", "world title"].includes(explicit)) {
@@ -307,9 +336,19 @@ async function loadChampionships() {
     loaded.push(item);
   });
 
-  state.championships = loaded.sort((a, b) =>
-    a.name.localeCompare(b.name, "es")
-  );
+  state.championships = loaded.sort((a, b) => {
+    const orderA = CHAMPIONSHIP_ORDER.find(
+      item => item.id === a.id
+    )?.order ?? Infinity;
+
+    const orderB = CHAMPIONSHIP_ORDER.find(
+      item => item.id === b.id
+    )?.order ?? Infinity;
+
+    if (orderA !== orderB) return orderA - orderB;
+
+    return a.name.localeCompare(b.name, "es");
+  });
 }
 
 /* =========================================================================
@@ -699,27 +738,24 @@ function bindImageFallback(root) {
 }
 
 function renderCatalog() {
-   const params = new URLSearchParams(location.search);
-const requested = params.get("id") || params.get("name");
+  const params = new URLSearchParams(location.search);
+  const requested = params.get("id") || params.get("name");
 
-if (requested) {
-  const championship = findChampionship(requested);
-  if (championship) openDetail(championship.id);
-}
+  if (requested) {
+    const championship = findChampionship(requested);
+    if (championship) openDetail(championship.id);
+  }
+
   const results = filteredChampionships();
-  const featured = results.slice(0, 2);
-  const regular = results.slice(2);
 
   const featuredRoot = $("[data-champ-featured]");
   const grid = $("[data-champ-grid]");
   const count = $("[data-champ-count]");
   const empty = $("[data-champ-empty]");
 
-  featuredRoot.innerHTML = featured
-    .map(item => cardMarkup(item, true))
-    .join("");
+  featuredRoot.innerHTML = "";
 
-  grid.innerHTML = regular
+  grid.innerHTML = results
     .map(item => cardMarkup(item))
     .join("");
 
@@ -731,12 +767,6 @@ if (requested) {
 
   if (empty) empty.hidden = results.length !== 0;
 
-  if (!results.length) {
-    featuredRoot.innerHTML = "";
-    grid.innerHTML = "";
-  }
-
-  bindImageFallback(featuredRoot);
   bindImageFallback(grid);
 }
 
