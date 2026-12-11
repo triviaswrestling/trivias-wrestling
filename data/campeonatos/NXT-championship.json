@@ -2,7 +2,7 @@
   "status": "Activo",
   "timeline": [
     { "name": "NXT Title", "from": "01/01/2023",  "to": "03/03/2023","image": "perro.webp"},
-    { "name": "Campeonato NXT", "from": "04/03/2023",  "to": null,"image": "gato.webp"}
+    { "name": "Campeonato NXT", "from": "04/03/2023",  "to": null,"image": "images/NXT2.webp"}
   ],
 
   "reigns": [
