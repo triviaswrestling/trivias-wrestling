@@ -1341,3 +1341,40 @@ body.tw-champ-detail-open { overflow: hidden; }
   text-shadow: 0 1px 4px #000;
   box-shadow: 0 2px 8px rgba(0, 0, 0, .3);
 }
+
+/* =========================================================
+   CHAMPIONSHIPS — HERO HORIZONTAL EN PC
+   ========================================================= */
+
+@media (min-width: 681px) {
+  .tw-champ-detail .tw-detail-hero {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 16 / 6;
+    max-height: 420px;
+    overflow: hidden;
+  }
+
+  .tw-champ-detail .tw-detail-belt {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .tw-champ-detail .tw-detail-belt img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .tw-champ-detail .tw-detail-identity {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    padding: 28px 34px;
+  }
+}
