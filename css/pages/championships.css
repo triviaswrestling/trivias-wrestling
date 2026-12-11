@@ -807,3 +807,401 @@ body.tw-champ-detail-open { overflow: hidden; }
     transition: none !important;
   }
 }
+
+/* ==========================================================================
+   CHAMPIONSHIPS — FICHA VISUAL
+   Hero 1:1 + diseños desplegables con imágenes a sangre.
+   No modifica el catálogo ni el historial de reinados.
+   ========================================================================== */
+
+/* ── HERO DEL CAMPEONATO: CUADRADO COMPLETO ───────────────────────────── */
+
+.tw-detail-hero {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  border-bottom: 1px solid var(--champ-line);
+  isolation: isolate;
+  background: #080706;
+}
+
+.tw-detail-belt {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: #080706;
+  box-shadow: none;
+}
+
+.tw-detail-belt img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+  object-position: center;
+  filter: none;
+}
+
+/* Degradado inferior para integrar el nombre con la fotografía */
+.tw-detail-hero::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 35% 0 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(0, 0, 0, .18) 28%,
+    rgba(0, 0, 0, .78) 76%,
+    rgba(0, 0, 0, .96) 100%
+  );
+}
+
+.tw-detail-identity {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  min-width: 0;
+  padding: clamp(18px, 4vw, 42px);
+}
+
+.tw-detail-kicker {
+  margin: 0 0 9px;
+  color: var(--champ-gold-bright);
+  font: 900 10px/1.2 Inter, sans-serif;
+  letter-spacing: 2px;
+  text-shadow: 0 2px 8px #000;
+}
+
+.tw-detail-identity h2 {
+  max-width: 100%;
+  margin: 0 0 15px;
+  color: #fff8e9;
+  font: italic 900 clamp(38px, 7vw, 82px)/.88 "Barlow Condensed", Impact, sans-serif;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  text-shadow: 0 3px 16px rgba(0, 0, 0, .9);
+}
+
+.tw-detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.tw-detail-meta span {
+  padding: 7px 10px;
+  border: 1px solid rgba(232, 197, 119, .38);
+  background: rgba(5, 5, 5, .72);
+  color: #f4e8cf;
+  font: 900 9px Inter, sans-serif;
+  letter-spacing: .8px;
+  text-shadow: none;
+}
+
+/* ── BARRA DESPLEGABLE: DISEÑOS ───────────────────────────────────────── */
+
+.tw-detail-section[data-design-section] {
+  padding-top: 24px;
+}
+
+.tw-designs-dropdown {
+  width: 100%;
+  border: 1px solid var(--champ-line-strong);
+  background: var(--champ-panel);
+  box-shadow: inset 0 1px rgba(255,255,255,.035);
+}
+
+.tw-designs-dropdown__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 66px;
+  margin: 0;
+  padding: 13px 17px;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+  transition: background .2s ease, border-color .2s ease;
+}
+
+.tw-designs-dropdown__summary::-webkit-details-marker {
+  display: none;
+}
+
+.tw-designs-dropdown__summary::marker {
+  content: "";
+}
+
+.tw-designs-dropdown__summary:hover {
+  background: linear-gradient(
+    90deg,
+    rgba(215, 173, 85, .12),
+    transparent 75%
+  );
+}
+
+.tw-designs-dropdown__titles {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.tw-designs-dropdown__titles > span {
+  color: var(--champ-gold);
+  font: 900 8px/1.2 Inter, sans-serif;
+  letter-spacing: 1.8px;
+}
+
+.tw-designs-dropdown__titles strong {
+  color: var(--champ-text);
+  font: 900 clamp(23px, 3vw, 32px)/.95 "Barlow Condensed", Impact, sans-serif;
+  text-transform: uppercase;
+}
+
+.tw-designs-dropdown__icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  border: 1px solid var(--champ-control-line);
+  background: var(--champ-control);
+  color: var(--champ-gold-bright);
+  font: 400 25px/1 Arial, sans-serif;
+  transition: transform .25s ease, background .2s ease;
+}
+
+.tw-designs-dropdown[open] .tw-designs-dropdown__icon {
+  transform: rotate(180deg);
+  background: var(--champ-panel-raised);
+}
+
+/* ── GALERÍA DE DISEÑOS ───────────────────────────────────────────────── */
+
+.tw-champ-design-timeline {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 0 12px 12px;
+}
+
+.tw-champ-design-item {
+  display: grid;
+  grid-template-columns: minmax(0, 38%) minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--champ-line);
+  background: var(--champ-panel-raised);
+}
+
+/* Cuadrado sin márgenes internos */
+.tw-champ-design-image {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: #080706;
+}
+
+.tw-champ-design-image img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* El texto permanece al costado del diseño */
+.tw-champ-design-info {
+  min-width: 0;
+  padding: 10px 12px 10px 0;
+}
+
+.tw-champ-design-info strong {
+  display: block;
+  margin: 0 0 7px;
+  color: var(--champ-gold-bright);
+  font: 900 clamp(17px, 2vw, 23px)/.98 "Barlow Condensed", Impact, sans-serif;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.tw-champ-design-info span {
+  display: block;
+  color: var(--champ-muted);
+  font: 700 9px/1.55 Inter, sans-serif;
+}
+
+/* ── MÓVIL ────────────────────────────────────────────────────────────── */
+
+@media (max-width: 680px) {
+  .tw-detail-hero {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+  }
+
+  .tw-detail-identity {
+    padding: 18px 14px 14px;
+  }
+
+  .tw-detail-kicker {
+    margin-bottom: 7px;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+  }
+
+  .tw-detail-identity h2 {
+    margin-bottom: 10px;
+    font-size: clamp(34px, 10vw, 55px);
+    line-height: .88;
+  }
+
+  .tw-detail-meta {
+    gap: 5px;
+  }
+
+  .tw-detail-meta span {
+    padding: 6px 7px;
+    font-size: 7px;
+  }
+
+  .tw-detail-section[data-design-section] {
+    padding-top: 18px;
+  }
+
+  .tw-designs-dropdown__summary {
+    min-height: 58px;
+    padding: 11px 12px;
+  }
+
+  .tw-designs-dropdown__titles > span {
+    font-size: 7px;
+  }
+
+  .tw-designs-dropdown__titles strong {
+    font-size: 24px;
+  }
+
+  .tw-designs-dropdown__icon {
+    width: 30px;
+    height: 30px;
+    flex-basis: 30px;
+    font-size: 22px;
+  }
+
+  .tw-champ-design-timeline {
+    grid-template-columns: 1fr;
+    gap: 9px;
+    padding: 0 8px 8px;
+  }
+
+  .tw-champ-design-item {
+    grid-template-columns: minmax(0, 32%) minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .tw-champ-design-image {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    padding: 0;
+  }
+
+  .tw-champ-design-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .tw-champ-design-info {
+    padding: 8px 9px 8px 0;
+  }
+
+  .tw-champ-design-info strong {
+    margin-bottom: 5px;
+    font-size: 18px;
+  }
+
+  .tw-champ-design-info span {
+    font-size: 7px;
+    line-height: 1.45;
+  }
+}
+
+/* ── TELÉFONOS ESTRECHOS ──────────────────────────────────────────────── */
+
+@media (max-width: 360px) {
+  .tw-detail-identity {
+    padding: 14px 10px 11px;
+  }
+
+  .tw-detail-identity h2 {
+    font-size: 33px;
+  }
+
+  .tw-detail-meta span {
+    padding: 5px 6px;
+    font-size: 6px;
+  }
+
+  .tw-designs-dropdown__summary {
+    padding-inline: 9px;
+  }
+
+  .tw-designs-dropdown__titles strong {
+    font-size: 21px;
+  }
+
+  .tw-champ-design-item {
+    grid-template-columns: 31% minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .tw-champ-design-info strong {
+    font-size: 16px;
+  }
+}
+
+/* ── ACCESIBILIDAD ───────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .tw-designs-dropdown__icon {
+    transition: none !important;
+  }
+}
