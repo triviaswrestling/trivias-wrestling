@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es" data-championships-theme="dark">
 <head>
@@ -86,8 +87,16 @@
         </section>
 
         <section class="tw-detail-section" data-design-section>
-          <div class="tw-section-heading"><p>THE EVOLUTION</p><h3>DISEÑOS DEL CAMPEONATO</h3></div>
-          <div class="tw-champ-design-timeline" data-detail-designs></div>
+          <details class="tw-designs-dropdown">
+            <summary class="tw-section-heading tw-designs-dropdown__summary">
+              <span class="tw-designs-dropdown__titles">
+                <span>THE EVOLUTION</span>
+                <strong>DISEÑOS DEL CAMPEONATO</strong>
+              </span>
+              <span class="tw-designs-dropdown__icon" aria-hidden="true">⌄</span>
+            </summary>
+            <div class="tw-champ-design-timeline" data-detail-designs></div>
+          </details>
         </section>
 
         <section class="tw-detail-section" data-reigns-section>
