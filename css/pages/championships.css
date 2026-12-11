@@ -1205,3 +1205,126 @@ body.tw-champ-detail-open { overflow: hidden; }
     transition: none !important;
   }
 }
+
+/* =========================================================
+   CHAMPIONSHIPS — FIX HERO MOBILE
+   Imagen 1:1 completa + nombre superpuesto.
+   ========================================================= */
+
+@media (max-width: 680px) {
+
+  /* El hero vuelve a ser un único cuadrado */
+  .tw-champ-detail .tw-detail-hero {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 1 / 1;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+    isolation: isolate;
+    background: #080706;
+  }
+
+  /* La imagen ocupa todo el cuadrado */
+  .tw-champ-detail .tw-detail-belt {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    max-height: none;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+    border: 0;
+    background: #080706;
+    box-shadow: none;
+  }
+
+  .tw-champ-detail .tw-detail-belt img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    object-fit: cover;
+    object-position: center;
+    filter: none;
+  }
+
+  /* Sombra suave para integrar las palabras */
+  .tw-champ-detail .tw-detail-hero::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 45% 0 0;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      rgba(0,0,0,.20) 25%,
+      rgba(0,0,0,.72) 75%,
+      rgba(0,0,0,.92) 100%
+    );
+  }
+
+  /* Nombre y categoría superpuestos abajo */
+  .tw-champ-detail .tw-detail-identity {
+    position: absolute;
+    z-index: 2;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    width: 100%;
+    min-width: 0;
+    padding: 18px 14px 15px;
+    margin: 0;
+  }
+
+  .tw-champ-detail .tw-detail-kicker {
+    margin: 0 0 7px;
+    color: #ffe3a0;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    text-shadow: 0 1px 5px rgba(0,0,0,.9);
+  }
+
+  .tw-champ-detail .tw-detail-identity h2 {
+    max-width: 100%;
+    margin: 0 0 11px;
+    color: #fff8e9;
+    font-size: clamp(34px, 10vw, 55px);
+    line-height: .88;
+    text-shadow:
+      0 2px 3px rgba(0,0,0,.95),
+      0 3px 10px rgba(0,0,0,.85);
+    overflow-wrap: anywhere;
+  }
+
+  .tw-champ-detail .tw-detail-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .tw-champ-detail .tw-detail-meta span {
+    padding: 6px 7px;
+    border: 1px solid rgba(232,197,119,.42);
+    background: rgba(5,5,5,.68);
+    color: #f4e8cf;
+    font-size: 7px;
+    text-shadow: 0 1px 3px #000;
+  }
+}
