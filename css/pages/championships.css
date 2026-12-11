@@ -1335,7 +1335,7 @@ body.tw-champ-detail-open { overflow: hidden; }
   width: fit-content;
   padding: 6px 10px;
   margin-bottom: 8px;
-  border-left: 2px solid #e5c66f;
+  
   background: rgba(0, 0, 0, .62);
   color: #ffe3a0;
   text-shadow: 0 1px 4px #000;
