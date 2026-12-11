@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es" data-championships-theme="dark">
 <head>
- <meta charset="UTF-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#090909">
   <meta name="description" content="Catálogo de campeonatos, campeones e historiales de Trivias Wrestling.">
@@ -13,17 +13,17 @@
   <link rel="stylesheet" href="css/pages/championships.css">
   <script src="js/mi-wrestling.js" defer></script>
   <script src="js/sound-effects.js" defer></script>
-  <script type="module" src="js/campeonatos.js"></script>
+  <script type="module" src="js/pages/championships.js"></script>
 </head>
 <body data-page="championships">
-  <main class="site-main tw-championships-page" data-champ-catalog>
+  <main class="site-main tw-championships-page" data-page-content>
     <header class="tw-championships-header">
       <div class="tw-championships-heading">
         <p class="tw-championships-kicker">TRIVIAS WRESTLING <span>/</span> TITLE ARCHIVE</p>
         <h1>CHAMPIONSHIPS <span>&amp; TITLES</span></h1>
         <p class="tw-championships-subtitle">CAMPEONATOS, CAMPEONES E HISTORIA</p>
       </div>
-      <button class="tw-theme-toggle" type="button" data-champ-theme-toggle aria-label="Cambiar a modo claro" title="Cambiar modo">
+      <button class="tw-theme-toggle" type="button" data-theme-toggle aria-label="Cambiar a modo claro" title="Cambiar modo">
         <span class="tw-theme-icon" data-theme-icon aria-hidden="true">☼</span>
         <span data-theme-label>CLARO</span>
       </button>
@@ -49,7 +49,7 @@
     </section>
 
     <p class="tw-championships-count" data-champ-count aria-live="polite"></p>
-    <section class="tw-championships-featured" data-champ-featured aria-label="Campeonatos principales" hidden></section>
+    <section class="tw-championships-featured" data-champ-featured aria-label="Campeonatos destacados"></section>
     <section class="tw-championships-grid" data-champ-grid aria-label="Catálogo de campeonatos" aria-live="polite">
       <p class="tw-championships-loading">CARGANDO CAMPEONATOS...</p>
     </section>
@@ -62,7 +62,7 @@
         <button class="tw-detail-back" type="button" data-detail-back><span aria-hidden="true">‹</span> VOLVER AL CATÁLOGO</button>
         <div class="tw-detail-header-tools">
           <span class="tw-detail-brand">TRIVIAS WRESTLING / CHAMPIONSHIPS</span>
-          <button class="tw-detail-theme" type="button" data-detail-theme aria-label="Cambiar modo de color" title="Cambiar modo">☼</button>
+          <button class="tw-detail-theme" type="button" data-detail-theme aria-label="Cambiar modo de color">☼</button>
         </div>
       </header>
 
@@ -77,12 +77,17 @@
               <span data-detail-reign-count></span>
             </div>
           </div>
-          <div class="tw-detail-belt" data-detail-belt aria-label="Diseño del campeonato"></div>
+          <div class="tw-detail-belt" data-detail-belt></div>
         </section>
 
         <section class="tw-detail-section" data-current-section>
           <div class="tw-section-heading"><p>CURRENT CHAMPION</p><h3>CAMPEÓN ACTUAL</h3></div>
           <div class="tw-current-champion" data-detail-current></div>
+        </section>
+
+        <section class="tw-detail-section" data-design-section>
+          <div class="tw-section-heading"><p>THE EVOLUTION</p><h3>DISEÑOS DEL CAMPEONATO</h3></div>
+          <div class="tw-champ-design-timeline" data-detail-designs></div>
         </section>
 
         <section class="tw-detail-section" data-reigns-section>
