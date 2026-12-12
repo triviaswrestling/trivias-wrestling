@@ -462,7 +462,7 @@ alteregos:[{ name: "", from: "", to: "", image: "" }]
 
 {id: "R-Truth", name: "R-Truth", nickname: "", finisher:"Little Jimmy",
 attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Alumni", timeline:[
-{from: "", to: null, image: ""}], 
+{from: "01/01/2023", to: null, image: "images/wrestlers/Truth.webp"}], 
 alteregos:[{ name: "", from: "", to: "", image: "" }]
 },
 
