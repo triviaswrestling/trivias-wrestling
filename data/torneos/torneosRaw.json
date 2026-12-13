@@ -1,3 +1,30 @@
 {
-  "torneos": {}
+  "torneos": {
+    "monday-night-raw-1": {
+      "name": "MONDAY NIGHT RAW #1",
+      "brand": "RAW",
+      "year": 2023,
+      "status": "COMPLETADO",
+      "draft": ["AJ Styles", "Cody Rhodes", "Damian Priest", "Johnny Gargano", "Rob Van Dam", "Roman Reigns"],
+      "phases": [
+        {
+          "name": "FASE DE LIGA",
+          "format": "League",
+          "shows": ["raw-9", "raw-10", "raw-11", "raw-12", "raw-13"]
+        },
+        {
+          "name": "ELIMINACIÓN DIRECTA",
+          "format": "Bracket",
+          "size": 4,
+          "shows": [
+            {
+              "id": "night-of-champions-2023",
+              "matches": [1, 2, 5]
+            }
+          ]
+        }
+      ],
+      "extraShows": ["live-7"]
+    }
+  }
 }
