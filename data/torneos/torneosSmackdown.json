@@ -1,3 +1,18 @@
-{
-  "torneos": {}
+{"torneos": {
+    "friday-night-smackdown-1": {"name": "FRIDAY NIGHT SMACKDOWN #1","brand": "SmackDown",
+      "year": 2023,"status": "COMPLETADO",
+      "draft": ["John Cena", "Shawn Michaels", "RICOCHET", "Kofi Kingston", "Adam Cole", "Bryan Danielson"],
+      "phases": [
+    {"name": "FASE DE LIGA","format": "League",
+    "shows": ["smackdown-9", "smackdown-10", "smackdown-11", "smackdown-12", "smackdown-13"]
+    },
+    {"name": "ELIMINACIÓN DIRECTA","format": "Bracket",
+    "size": 4,"shows": [
+    {"id": "night-of-champions-2023","matches": [3, 4, 6]}
+          ]
+        }
+      ],
+      "extraShows": ["live-7"]
+    }
+  }
 }
