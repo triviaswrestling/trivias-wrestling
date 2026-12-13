@@ -584,6 +584,7 @@ export function inferMatchType(raw = {}, eventDate = "") {
   return participants.length > 7 ? "multi-way" : "unknown";
 }
 
+
 /* ==========================================================
    LUCHADORES Y RENDERS HISTÓRICOS
    ========================================================== */
@@ -598,12 +599,13 @@ function findWrestler(id, name) {
   ) || null;
 }
 
-function wrestlerPresentation(wrestler, date) {
+// Campeonatos disponibles
 const CHAMPIONSHIPS = [
   AAA, NXT, USA, TAG, CROWN,
   IC, SPEED, WWE, WHC
 ];
 
+// Busca el render de campeón correspondiente a la fecha.
 function championPresentation(wrestler, date) {
   if (!wrestler || !date) return null;
 
@@ -615,19 +617,31 @@ function championPresentation(wrestler, date) {
 
   for (const championship of CHAMPIONSHIPS) {
     for (const reign of arr(championship.reigns)) {
+
       if (!dateIncludes(reign.startDate, reign.endDate, date)) {
         continue;
       }
 
-      // Formato nuevo: varios campeones en un mismo reinado.
+      // Reinado compartido: Tag Team o Freebird.
       const members = arr(reign.champions);
 
       const member = members.find(item => {
-        const id = typeof item === "object"
+        const isObject = item && typeof item === "object";
+
+        const id = isObject
           ? item.id || item.wrestlerId || item.name
           : item;
 
-        return keys.includes(norm(id));
+        const from = isObject && item.from !== undefined
+          ? item.from
+          : reign.startDate;
+
+        const to = isObject && item.to !== undefined
+          ? item.to
+          : reign.endDate;
+
+        return keys.includes(norm(id)) &&
+          dateIncludes(from, to, date);
       });
 
       if (member) {
@@ -644,8 +658,11 @@ function championPresentation(wrestler, date) {
         }
       }
 
-      // Compatibilidad con los reinados individuales actuales.
-      if (keys.includes(norm(reign.champion)) && reign.image) {
+      // Reinado individual: formato actual.
+      if (
+        keys.includes(norm(reign.champion)) &&
+        reign.image
+      ) {
         return {
           name: wrestler.name,
           image: reign.image,
@@ -658,6 +675,7 @@ function championPresentation(wrestler, date) {
   return null;
 }
 
+// Resuelve qué render debe mostrarse en esa fecha.
 export function wrestlerPresentation(wrestler, date) {
   if (!wrestler) {
     return {
@@ -666,17 +684,19 @@ export function wrestlerPresentation(wrestler, date) {
     };
   }
 
-  // 1. Prioridad: render de campeón.
+  // 1. Primero: render de campeón.
   const champion = championPresentation(wrestler, date);
 
   if (champion) return champion;
 
+  // 2. Después: timeline histórico.
   const timeline = arr(wrestler.timeline);
 
   const historical = timeline.find(item =>
     item.image && dateIncludes(item.from, item.to, date)
   );
 
+  // 3. Alteregos.
   const alternate = arr(wrestler.alteregos).find(item =>
     item.image && dateIncludes(item.from, item.to, date)
   );
@@ -695,6 +715,7 @@ export function wrestlerPresentation(wrestler, date) {
     };
   }
 
+  // 4. Render más reciente como respaldo.
   const current = [...timeline].reverse().find(item =>
     item.image && item.to == null
   );
@@ -707,10 +728,10 @@ export function wrestlerPresentation(wrestler, date) {
   };
 }
 
-
 function historicalRender(wrestler, date) {
   return wrestlerPresentation(wrestler, date).image;
 }
+
 
 /* ==========================================================
    JUGADORES DE ESA NOCHE
