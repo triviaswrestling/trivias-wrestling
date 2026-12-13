@@ -7,6 +7,15 @@
 import { wrestlers } from "../luchadores.js";
 import { teams } from "../equipos.js";
 import { players } from "../../data/jugadores.js";
+import AAA from "../../data/campeonatos/AAA-megacampeonato.json";
+import NXT from "../../data/campeonatos/NXT-championship.json";
+import USA from "../../data/campeonatos/USA-championship.json";
+import TAG from "../../data/campeonatos/World-tag-championship.json";
+import CROWN from "../../data/campeonatos/crown-jewel.json";
+import IC from "../../data/campeonatos/intercontinental.json";
+import SPEED from "../../data/campeonatos/speed.json";
+import WWE from "../../data/campeonatos/undisputed-wwe.json";
+import WHC from "../../data/campeonatos/world-heavyweight.json";
 
 const CONFIG = {
   fallbackImage: "images/renders/Vacante.webp",
@@ -590,12 +599,77 @@ function findWrestler(id, name) {
 }
 
 function wrestlerPresentation(wrestler, date) {
+const CHAMPIONSHIPS = [
+  AAA, NXT, USA, TAG, CROWN,
+  IC, SPEED, WWE, WHC
+];
+
+function championPresentation(wrestler, date) {
+  if (!wrestler || !date) return null;
+
+  const keys = [
+    wrestler.id,
+    wrestler.name,
+    wrestler.nickname
+  ].map(norm).filter(Boolean);
+
+  for (const championship of CHAMPIONSHIPS) {
+    for (const reign of arr(championship.reigns)) {
+      if (!dateIncludes(reign.startDate, reign.endDate, date)) {
+        continue;
+      }
+
+      // Formato nuevo: varios campeones en un mismo reinado.
+      const members = arr(reign.champions);
+
+      const member = members.find(item => {
+        const id = typeof item === "object"
+          ? item.id || item.wrestlerId || item.name
+          : item;
+
+        return keys.includes(norm(id));
+      });
+
+      if (member) {
+        const image = typeof member === "object"
+          ? member.image
+          : "";
+
+        if (image) {
+          return {
+            name: wrestler.name,
+            image,
+            isChampion: true
+          };
+        }
+      }
+
+      // Compatibilidad con los reinados individuales actuales.
+      if (keys.includes(norm(reign.champion)) && reign.image) {
+        return {
+          name: wrestler.name,
+          image: reign.image,
+          isChampion: true
+        };
+      }
+    }
+  }
+
+  return null;
+}
+
+export function wrestlerPresentation(wrestler, date) {
   if (!wrestler) {
     return {
       name: "",
       image: CONFIG.fallbackImage
     };
   }
+
+  // 1. Prioridad: render de campeón.
+  const champion = championPresentation(wrestler, date);
+
+  if (champion) return champion;
 
   const timeline = arr(wrestler.timeline);
 
@@ -632,6 +706,7 @@ function wrestlerPresentation(wrestler, date) {
       CONFIG.fallbackImage
   };
 }
+
 
 function historicalRender(wrestler, date) {
   return wrestlerPresentation(wrestler, date).image;
