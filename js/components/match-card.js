@@ -8,16 +8,16 @@ import { wrestlers } from "../luchadores.js";
 import { teams } from "../equipos.js";
 import { players } from "../../data/jugadores.js";
 
-import AAA from "../../data/campeonatos/AAA-megacampeonato.json";
-import NXT from "../../data/campeonatos/NXT-championship.json";
-import USA from "../../data/campeonatos/USA-championship.json";
-import TAG from "../../data/campeonatos/World-tag-championship.json";
-import CROWN from "../../data/campeonatos/crown-jewel.json";
-import IC from "../../data/campeonatos/intercontinental.json";
-import SPEED from "../../data/campeonatos/speed.json";
-import WWE from "../../data/campeonatos/undisputed-wwe.json";
-import WHC from "../../data/campeonatos/world-heavyweight.json";
 
+import AAA from "../../data/campeonatos/AAA-megacampeonato.json" with { type: "json" };
+import NXT from "../../data/campeonatos/NXT-championship.json" with { type: "json" };
+import USA from "../../data/campeonatos/USA-championship.json" with { type: "json" };
+import TAG from "../../data/campeonatos/World-tag-championship.json" with { type: "json" };
+import CROWN from "../../data/campeonatos/crown-jewel.json" with { type: "json" };
+import IC from "../../data/campeonatos/intercontinental.json" with { type: "json" };
+import SPEED from "../../data/campeonatos/speed.json" with { type: "json" };
+import WWE from "../../data/campeonatos/undisputed-wwe.json" with { type: "json" };
+import WHC from "../../data/campeonatos/world-heavyweight.json" with { type: "json" };
 /* ==========================================================
    CONFIGURACIÓN
    ========================================================== */
