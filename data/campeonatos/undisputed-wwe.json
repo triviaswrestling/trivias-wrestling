@@ -65,7 +65,7 @@
     "notes": "This is the longest reign in the history of the championship"},
     
     {"reignNumber": 20,"champion": "Randy Orton",
-    "startDate": "26/04/2026","endDate": "",
+    "startDate": "26/04/2026","endDate": "21/06/2026",
     "event": "wrestlemania-4-life","image": "",
     "description": "Defeated Christian in a Singles match.",
     "notes": ""},
@@ -77,7 +77,7 @@
     "notes": ""},
     
     {"reignNumber": 18,"champion": "Trick Williams",
-    "startDate": "20/12/2025","endDate": "",
+    "startDate": "20/12/2025","endDate": "24/01/2026",
     "event": "survivor-series-2025","image": "",
     "description": "Defeated Randy Orton in a Singles match.",
     "notes": ""},
