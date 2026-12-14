@@ -1,7 +1,7 @@
 { "id": "undisputed-wwe-championship", "name": "Undisputed WWE Championship",
   "status": "Activo","timeline": 
   [{ "name": "WWE Championship", "from": "01/01/2023",  "to": "12/06/2023","image": "images/championship/trivias-wwe-championship .webp"},
-  { "name": "Undisputed WWE Championship", "from": "12/06/2023",  "to": null,"image": "images/championship/UWU.webp"}],
+  { "name": "Undisputed WWE Championship", "from": "17/06/2023",  "to": null,"image": "images/championship/UWU.webp"}],
 
   "reigns": [
     {"reignNumber": ,"champion": "",
