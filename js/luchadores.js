@@ -511,7 +511,7 @@ alteregos:[{ name: "", from: "", to: "", image: "" }]
 {id: "Roman Reigns", name: "Roman Reigns", nickname: "Tribal Chief", finisher:"Spear",
 attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "Alumni", timeline:[
 {from: "01/01/2023", to: null, image: "images/wrestlers/RR.webp"}], 
-alteregos:[{ name: "", from: "", to: "", image: "images/wrestlers/RVD.webp" }]
+alteregos:[{ name: "", from: "", to: "", image: "images/wrestlers/RR.webp" }]
 },
 
 {id: "Sami Zayn", name: "Sami Zayn", nickname: "", finisher:"Helluva Kick",
