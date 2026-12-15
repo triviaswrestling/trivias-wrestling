@@ -1,310 +1,84 @@
-{ "id": "WHC", "name": "Undisputed World Heavyweight Championship",
+{ "id": "World Heavyweight Championship", "name": "WORLD HEAVYWEIGHT CHAMPIONSHIP",
   "status": "Activo",
-  "timeline": [
-    { "name": "WWE WHC Championship", "from": "01/01/2023",  "to": "03/03/2023","image": "perro.webp"},
-    { "name": "WHCWWE Championship", "from": "04/03/2023",  "to": null,"image": "gato.webp"}
-  ],
-
+  "timeline": [{ "name": "WORLD HEAVYWEIGHT CHAMPIONSHIP", "from": "01/01/2023",  "to": "null","image": "trivias-WHC.webp"}],
+  
   "reigns": [
-    {
-      "reignNumber": 30,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 29,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 28,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 27,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 26,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 25,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 24,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 23,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 22,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 21,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 20,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 19,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 18,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 17,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 16,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 15,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 14,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 13,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 12,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 11,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 10,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 9,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 8,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 7,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 6,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 5,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 4,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 3,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 2,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 1,
-      "champion": "Roman Reigns",
-      "startDate": "01/01/2023",
-      "endDate": "02/02/2023",
-      "event": "elimination-chamber-2023",
-      "image": "images/rvd.webp",
-      "description": "lalarila",
-      "notes": "lalarila"
-    }
-  ]
-}
+    
+    {"reignNumber": 13,"champion": "Jacob Fatu",
+    "startDate": "25/10/2026","endDate": "",
+    "event": "money-in-the-bank-2026","image": "",
+    "description": "",
+    "notes": ""},
+    
+    {"reignNumber": 12,"champion": "Bret Hart",
+    "startDate": "21/06/2026","endDate": "25/10/2026",
+    "event": "clash-in-italy-2026","image": "",
+    "description": "",
+    "notes": ""},
+    
+    {"reignNumber": 11,"champion": "Jacob Fatu",
+    "startDate": "24/05/2026","endDate": "21/06/2026",
+    "event": "backlash-2026","image": "",
+    "description": "",
+    "notes": ""},
+    
+    {"reignNumber": 10,"champion": "Swerve Strickland",
+    "startDate": "26/04/2026","endDate": "24/05/2026",
+    "event": "wrestlemania-4-life","image": "",
+    "description": "Defeated Seth Rollins in a Singles match",
+    "notes": ""},
+    
+    {"reignNumber": 9,"champion": "Seth Rollins",
+    "startDate": "23/02/2026","endDate": "26/04/2026",
+    "event": "royal-rumble-2026","image": "",
+    "description": "Defeated Undashing Cody in a Singles match",
+    "notes": ""},
+    
+    {"reignNumber": 8,"champion": "Cody Rhodes",
+    "startDate": "28/06/2025","endDate": "23/02/2026",
+    "event": "backlash-2025","image": "",
+    "description": "Defeated Swerve Strickland in a Singles match",
+    "notes": ""},
+    
+    {"reignNumber": 7,"champion": "Swerve Strickland",
+    "startDate": "07/06/2025","endDate": "28/06/2025",
+    "event": "wrestlemania-iii-saturday-2025","image": "",
+    "description": "Defeated Pete Dunne in a Singles match",
+    "notes": ""},
+    
+    {"reignNumber": 6,"champion": "Pete Dunne",
+    "startDate": "22/04/2025","endDate": "07/06/2025",
+    "event": "elimination-chamber-2025","image": "",
+    "description": "Defeated Cody Rhodes in a Singles match",
+    "notes": ""},
+    
+    {"reignNumber": 5,"champion": "Cody Rhodes",
+    "startDate": "24/02/2025","endDate": "22/04/2025",
+    "event": "tlc-2025","image": "",
+    "description": "Defeated Adam Cole in a Tables, Ladders & Chairs match.",
+    "notes": "2nd Rhodes reign, undashing version"},
+    
+    {"reignNumber": 4,"champion": "Adam Cole",
+    "startDate": "25/01/2025","endDate": "24/02/2025",
+    "event": "saturday-night-main-event-2025","image": "",
+    "description": "Defeated Bryan in a Singles match",
+    "notes": ""},
+    
+    {"reignNumber": 3,"champion": "Bryan Danielson",
+    "startDate": "23/09/2024","endDate": "25/01/2025",
+    "event": "bash-in-berlin-2024","image": "",
+    "description": "Defeated Bret Hart in a Singles match.",
+    "notes": ""},
+    
+    {"reignNumber": 2,"champion": "Bret Hart",
+    "startDate": "20/05/2024","endDate": "23/09/2024",
+    "event": "Backlash France 2024","image": "",
+    "description": "Defeated Cody Rhodes in a Singles match",
+    "notes": ""},
+    
+  
+    {"reignNumber": 1, "champion": "Cody Rhodes",
+    "startDate": "12/06/2023","endDate": "20/05/2024",
+    "event": "night-of-champions-2023","image": "images/wrestlers/DanielsonWWE.webp",
+    "description": "It was the final of the World Heavyweight Championship tournament.",
+    "notes": "Inaugural world heavyweight champion, and one of the longest reign with the most successful title defenses in the company's history."}]}
