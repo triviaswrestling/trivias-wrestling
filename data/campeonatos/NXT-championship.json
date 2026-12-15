@@ -1,4 +1,4 @@
-{ { "id": "NXT-championship", "name": "NXT CHAMPIONSHIP",
+{ "id": "NXT-championship", "name": "NXT CHAMPIONSHIP",
   "status": "Activo", "timeline": [
     { "name": "NXT Title", "from": "01/01/2023",  "to": "23/01/2026","image": "images/NXT1.webp"},
     { "name": "Campeonato NXT", "from": "24/01/2026",  "to": null,"image": "images/NXT2.webp"}],
@@ -26,8 +26,8 @@
     "notes": ""},
     
     {"reignNumber": 13,"champion": "Jacob Fatu",
-    "startDate": "saturday-night-main-event-2026","endDate": "",
-    "event": "24/01/2026","image": "26/04/2026",
+    "startDate": " 24/01/2026","endDate": "26/04/2026",
+    "event": "saturday-night-main-event-2026","image": "",
     "description": "Defeated Timothy Thatcher in a Winner Takes All match. The NXT Championship and Speed Championship were unified.",
     "notes": "During his reign, the new design of the title was introduced"},
     
@@ -50,14 +50,14 @@
     "notes": "He left the title vacant after NXT#100 following a heated discussion with the Board of Directors for cheating in his match against Jey Uso."},
     
     {"reignNumber": 9,"champion": "Christian",
-    "startDate": "18/12/2024","endDate": "26/05/2024",
+    "startDate": "18/12/2024","endDate": "26/05/2025",
     "event": "nxt-takeover-x","image": "",
     "description": "Defeated Kyle O'Reilly in a Singles match",
     "notes": "He vacated the title after winning the Intercontinental Championship."},
     
     {"reignNumber": 8,"champion": "Kyle O'Reilly",
     "startDate": "25/09/2024","endDate": "18/12/2024",
-    "event": "nxt-takover-ix","image": "",
+    "event": "nxt-takeover-ix","image": "",
     "description": "Defeated Edge in the finals of the tournament for the vacant NXT Championship",
     "notes": ""},
     
@@ -68,7 +68,7 @@
     "notes": "He vacated the title after winning the United States Championship"},
     
     {"reignNumber": 6,"champion": "Finn Balor",
-    "startDate": "22/05/2024","endDate": "",
+    "startDate": "22/05/2024","endDate": "24/07/2024",
     "event": "nxt-takeover-vii","image": "",
     "description": "Defeated Alberto Del Rio in the finals of the tournament for the vacant NXT Championship",
     "notes": ""},
