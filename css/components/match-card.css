@@ -892,19 +892,9 @@
   }
 }
 /* Render izquierdo */
-.tw-match-card.is-singles
-.tw-match-person:nth-of-type(1)
-.tw-match-person__portrait img {
-  left: 12.5%;
-  right: auto;
-  transform: translateX(-50%);
-}
+left: 25%;
+transform: translateX(-50%);
 
 /* Render derecho */
-.tw-match-card.is-singles
-.tw-match-person:nth-of-type(2)
-.tw-match-person__portrait img {
-  left: 87.5%;
-  right: auto;
-  transform: translateX(-50%);
-}
+left: 75%;
+transform: translateX(-50%);
