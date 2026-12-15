@@ -115,23 +115,30 @@
 
 /* ==========================================================
    ONE VS ONE
+   CENTROS EN 1/6 Y 5/6 DEL POSTER
    ========================================================== */
+
+/* Los dos contenedores ocupan todo el ancho */
+
+.tw-match-card.is-singles .tw-match-person {
+  top: 14%;
+  bottom: 0;
+  left: 0;
+  right: auto;
+
+  width: 100%;
+  height: 86%;
+}
 
 /* Primer participante: izquierda y delante */
 
 .tw-match-card.is-singles .tw-match-person:nth-of-type(1) {
-  left: 2%;
-  right: auto;
-
   z-index: 2;
 }
 
 /* Segundo participante: derecha y detrás */
 
 .tw-match-card.is-singles .tw-match-person:nth-of-type(2) {
-  right: 2%;
-  left: auto;
-
   z-index: 1;
 }
 
@@ -170,20 +177,26 @@
     drop-shadow(0 0 3px #ffffff20);
 }
 
-/* Anclaje de cada render */
+/* Centro del render izquierdo: 16.666% */
 
 .tw-match-card.is-singles
 .tw-match-person:nth-of-type(1)
 .tw-match-person__portrait img {
-  left: 0;
+  left: 16.666%;
   right: auto;
+
+  transform: translateX(-50%);
 }
+
+/* Centro del render derecho: 83.333% */
 
 .tw-match-card.is-singles
 .tw-match-person:nth-of-type(2)
 .tw-match-person__portrait img {
-  right: 0;
-  left: auto;
+  left: 83.333%;
+  right: auto;
+
+  transform: translateX(-50%);
 }
 
 /* ==========================================================
@@ -761,10 +774,16 @@
     font-size: clamp(18px, 4.8vw, 27px);
   }
 
+  /* 1V1: conserva los centros en 1/6 y 5/6 */
+
   .tw-match-card.is-singles .tw-match-person {
     top: 14%;
+    bottom: 0;
+    left: 0;
+    right: auto;
+
     height: 86%;
-    width: 76%;
+    width: 100%;
   }
 
   .tw-match-nameplates {
@@ -871,51 +890,4 @@
   .tw-match-details__arrow {
     transition: none;
   }
-}
-/* ========================================================
-   ONE VS ONE — MOBILE 4:5
-   RECORTE LATERAL DE LOS RENDERS 3:4
-   ======================================================== */
-
-.tw-match-card.is-singles .tw-match-person {
-  top: 26%;
-  bottom: 0;
-  width: 76%;
-  height: 74%;
-  overflow: hidden;
-}
-
-/* Ventana de cada render */
-.tw-match-card.is-singles .tw-match-person__portrait {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-}
-
-/* Render izquierdo: conservar 2/3 izquierdos */
-.tw-match-card.is-singles
-.tw-match-person:nth-of-type(1)
-.tw-match-person__portrait img {
-  width: auto;
-  height: 116.22%;
-  max-height: none;
-  bottom: 0;
-  left: 0;
-  right: auto;
-
-  clip-path: inset(0 33.333% 0 0);
-}
-
-/* Render derecho: conservar 2/3 derechos */
-.tw-match-card.is-singles
-.tw-match-person:nth-of-type(2)
-.tw-match-person__portrait img {
-  width: auto;
-  height: 116.22%;
-  max-height: none;
-  bottom: 0;
-  right: 0;
-  left: auto;
-
-  clip-path: inset(0 0 0 33.333%);
 }
