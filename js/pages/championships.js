@@ -1,3 +1,4 @@
+
 /* =========================================================================
    TRIVIAS WRESTLING — CHAMPIONSHIPS
    Campeonatos, equipos, stables y reconocimientos anuales.
@@ -957,6 +958,12 @@ function teamName(reign) {
   return team || championNames(reign).join(" & ");
 }
 
+/* Nombre principal para tarjetas y fichas. */
+
+function displayChampionName(reign) {
+  return teamName(reign) || "SIN REGISTRAR";
+}
+
 function isVacant(reign) {
   const names = championNames(reign);
 
@@ -1681,7 +1688,7 @@ function reignMarkup(reign, championship, index) {
               </h4>
 
               <span class="tw-reign-team-members">
-                ${safe(name)}
+                ${safe(names.join(" · "))}
               </span>
             `
             : `
