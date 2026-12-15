@@ -1598,9 +1598,8 @@ function renderDesigns(championship) {
   bindImageFallback(root);
 }
 
-/* =========================================================================
-   FICHA — REINADOS Y EDICIONES
-   ========================================================================= */
+
+
 
 /* =========================================================================
    FICHA — REINADOS Y EDICIONES
@@ -1642,7 +1641,6 @@ function reignMarkup(reign, championship, index) {
     vacant
       ? ["ESTADO", "VACANTE"]
       : null
-
   ].filter(Boolean);
 
   return `
@@ -1684,11 +1682,7 @@ function reignMarkup(reign, championship, index) {
 
         ${
           team
-            ? `
-              <h4 class="tw-reign-champion">
-                ${safe(team)}
-              </h4>
-            `
+            ? `<h4 class="tw-reign-champion">${safe(team)}</h4>`
             : ""
         }
 
@@ -1702,11 +1696,8 @@ function reignMarkup(reign, championship, index) {
 
           ${details.map(([label, value]) => `
             <div class="tw-reign-detail">
-
               <span>${safe(label)}</span>
-
               <strong>${safe(value)}</strong>
-
             </div>
           `).join("")}
 
@@ -1717,11 +1708,12 @@ function reignMarkup(reign, championship, index) {
           type="button"
           aria-expanded="false"
         >
-
-          <span>VER ${annual ? "DETALLES DE LA EDICIÓN" : "DETALLES DEL REINADO"}</span>
-
+          <span>VER ${
+            annual
+              ? "DETALLES DE LA EDICIÓN"
+              : "DETALLES DEL REINADO"
+          }</span>
           <span aria-hidden="true">⌄</span>
-
         </button>
 
       </div>
@@ -1729,44 +1721,13 @@ function reignMarkup(reign, championship, index) {
     </article>`;
 }
 
-        <!-- MISMA UBICACIÓN QUE EN LOS REINADOS DE CAMPEONATOS -->
-        ${reignInterpretersMarkup(reign)}
+      
 
-        <!-- MISMO COMPONENTE Y MISMO ENLACE DE EVENTO -->
-        ${eventMarkup(reign)}
 
-        ${cashInMarkup(reign)}
+              
 
-        <div class="tw-reign-details">
-
-          ${details.map(([label, value]) => `
-            <div class="tw-reign-detail">
-
-              <span>${safe(label)}</span>
-
-              <strong>${safe(value)}</strong>
-
-            </div>
-          `).join("")}
-
-        </div>
-
-        <button
-          class="tw-reign-expand"
-          type="button"
-          aria-expanded="false"
-        >
-
-          <span>VER ${annual ? "DETALLES DE LA EDICIÓN" : "DETALLES DEL REINADO"}</span>
-
-          <span aria-hidden="true">⌄</span>
-
-        </button>
-
-      </div>
-
-    </article>`;
-}
+              
+         
 
 function renderReigns(championship) {
   const root = $("[data-detail-reigns]");
