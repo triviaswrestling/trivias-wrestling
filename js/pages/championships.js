@@ -43,6 +43,9 @@ const CHAMPIONSHIP_FILES = [
   "intercontinental.json",
   "undisputed-wwe.json",
   "world-heavyweight.json"
+   "AAA-megacampeonato.json"
+"crown-jewel.json"
+"speed.json"
 ];
 
 
