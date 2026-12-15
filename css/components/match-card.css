@@ -1,7 +1,7 @@
 
 /* ==========================================================
    TRIVIAS WRESTLING — MATCH CARD
-   PC 16:9 | MOBILE 4:5
+   POSTER UNIFICADO 4:5 — PC Y MOBILE
    ========================================================== */
 
 .tw-match-card {
@@ -24,93 +24,31 @@
 }
 
 /* ==========================================================
-   LIENZO Y BACKGROUND
+   POSTER — SIEMPRE 4:5
    ========================================================== */
-
 
 .tw-match-card__visual {
   position: relative;
   isolation: isolate;
+
   display: block;
   width: 100%;
   min-width: 0;
-  aspect-ratio: 16 / 9;
+
+  aspect-ratio: 4 / 5;
   overflow: hidden;
 
-  background-color: var(--mc-dark, #090909);
-  background-image: var(--mc-bg-desktop, none);
-  background-position: var(--mc-bg-position-desktop, center center);
-  background-size: var(--mc-bg-size-desktop, cover);
+  background-color: var(--mc-dark);
+  background-image: var(--mc-bg-mobile, var(--mc-bg-desktop, none));
+  background-position: var(--mc-bg-position-mobile, center center);
+  background-size: var(--mc-bg-size-mobile, cover);
   background-repeat: no-repeat;
 }
 
-/* MOBILE */
-@media (max-width: 700px) {
-  .tw-match-card__visual {
-    aspect-ratio: 4 / 5;
-    background-color: var(--mc-dark, #090909);
-    background-image: var(--mc-bg-mobile, var(--mc-bg-desktop, none));
-    background-position: var(--mc-bg-position-mobile, center center);
-    background-size: var(--mc-bg-size-mobile, cover);
-    background-repeat: no-repeat;
-  }
-}
-
-
-/* ==========================================================
-   CABECERA
-   ========================================================== */
+/* No mostrar ONE ON ONE, TAG TEAM ni fecha arriba */
 
 .tw-match-card__header {
-  position: absolute;
-  z-index: 15;
-
-  top: 0;
-  left: 0;
-  right: 0;
-
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-
-  padding: 3% 4%;
-
-  text-transform: uppercase;
-  pointer-events: none;
-}
-
-.tw-match-card__heading {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  min-width: 0;
-}
-
-.tw-match-card__eyebrow {
-  color: #fff;
-
-  font: 900 clamp(23px, 3.2vw, 40px)/.95
-    "Barlow Condensed", Impact, sans-serif;
-
-  letter-spacing: .10em;
-  text-shadow: 0 2px 5px #000;
-}
-
-.tw-match-card__format,
-.tw-match-card__header time {
-  color: #fff;
-
-  font: 800 clamp(10px, 1vw, 14px)/1.2
-    Inter, sans-serif;
-
-  letter-spacing: .14em;
-  text-shadow: 0 2px 4px #000;
-}
-
-.tw-match-card__header time {
-  text-align: right;
-  white-space: nowrap;
+  display: none !important;
 }
 
 /* ==========================================================
@@ -121,7 +59,7 @@
   position: absolute;
   z-index: 15;
 
-  top: 14%;
+  top: 4%;
   left: 50%;
   transform: translateX(-50%);
 
@@ -132,25 +70,25 @@
 
   color: #fff;
 
-  font: 900 clamp(19px, 2.7vw, 35px)/1.05
+  font: 900 clamp(19px, 4vw, 35px)/1.05
     "Barlow Condensed", Impact, sans-serif;
 
-  letter-spacing: .11em;
+  letter-spacing: .08em;
   text-align: center;
-  text-shadow: 0 2px 5px #000;
+  text-shadow: 0 2px 6px #000;
 
   overflow-wrap: anywhere;
 }
 
 /* ==========================================================
-   RENDERS
+   PARTICIPANTES
    ========================================================== */
 
 .tw-match-card__participants {
   position: absolute;
   z-index: 6;
 
-  inset: 22% 0 0;
+  inset: 0;
 
   overflow: hidden;
   pointer-events: none;
@@ -160,19 +98,38 @@
   position: absolute;
   bottom: 0;
 
+  width: 76%;
+  height: 100%;
+
+  display: block;
+}
+
+/* Primer luchador: delante, izquierda */
+
+.tw-match-person:first-child {
+  z-index: 2;
+  left: -5%;
+}
+
+/* Segundo luchador: detrás, derecha */
+
+.tw-match-person:nth-child(2) {
+  z-index: 1;
+  right: -5%;
+}
+
+/* Otros participantes */
+
+.tw-match-person:not(:first-child):not(:nth-child(2)) {
+  z-index: 3;
+
   left: calc(
     (var(--person-index) + .5) *
     100% / var(--person-total)
   );
 
   width: calc(100% / var(--person-total) * 1.2);
-  height: 100%;
-
   transform: translateX(-50%);
-
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
 }
 
 .tw-match-person__portrait {
@@ -183,45 +140,60 @@
   align-items: flex-end;
   justify-content: center;
 
-  overflow: visible;
+  overflow: hidden;
 }
 
+/* Renders ampliados */
+
 .tw-match-person__portrait img {
+  position: absolute;
+  bottom: -5%;
+
   display: block;
 
-  width: 100%;
-  height: 100%;
+  width: auto;
+  height: 115%;
   max-width: none;
 
   object-fit: contain;
   object-position: center bottom;
 
-  border-radius: 8px 8px 0 0;
-
   filter:
-    drop-shadow(0 5px 5px #000b)
+    drop-shadow(0 5px 8px #000b)
     drop-shadow(0 0 3px #ffffff20);
 }
 
+/* Recorte horizontal por lado */
+
+.tw-match-person:first-child
+.tw-match-person__portrait img {
+  left: 0;
+}
+
+.tw-match-person:nth-child(2)
+.tw-match-person__portrait img {
+  right: 0;
+}
+
 /* ==========================================================
-   ONE ON ONE
+   ONE VS ONE
    ========================================================== */
 
 .tw-match-card.is-singles .tw-match-person {
-  width: 64%;
+  width: 78%;
   height: 100%;
 }
 
 .tw-match-card.is-singles .tw-match-person:first-child {
-  left: 32%;
+  left: -5%;
 }
 
-.tw-match-card.is-singles .tw-match-person:last-child {
-  left: 68%;
+.tw-match-card.is-singles .tw-match-person:nth-child(2) {
+  right: -5%;
 }
 
 /* ==========================================================
-   EQUIPOS
+   TAG TEAM
    ========================================================== */
 
 .tw-match-card.is-tag-team .tw-match-person {
@@ -231,19 +203,27 @@
 
 .tw-match-card.is-tag-team .tw-match-person:nth-child(1) {
   left: 19%;
+  right: auto;
 }
 
 .tw-match-card.is-tag-team .tw-match-person:nth-child(2) {
   left: 38%;
+  right: auto;
 }
 
 .tw-match-card.is-tag-team .tw-match-person:nth-child(3) {
   left: 62%;
+  right: auto;
 }
 
 .tw-match-card.is-tag-team .tw-match-person:nth-child(4) {
   left: 81%;
+  right: auto;
 }
+
+/* ==========================================================
+   ETIQUETAS DE EQUIPOS
+   ========================================================== */
 
 .tw-match-team-label {
   position: absolute;
@@ -298,7 +278,6 @@
   inset: 0;
 
   display: block;
-
   width: 100%;
   height: 100%;
 
@@ -318,8 +297,7 @@
 }
 
 /* ==========================================================
-   LOGO INDEPENDIENTE
-   SOLO CUANDO EL OVERLAY NO LO INCLUYE
+   LOGO
    ========================================================== */
 
 .tw-match-brand-logo-wrap {
@@ -439,6 +417,30 @@
 
   font-size: clamp(27px, 4vw, 45px);
   white-space: nowrap;
+}
+
+/* MULTI-WAY */
+
+.tw-match-nameplates.is-multi {
+  display: grid;
+  grid-template-columns: repeat(var(--side-count), minmax(0, 1fr));
+  gap: 4px;
+  align-items: end;
+}
+
+.tw-match-nameplates.is-multi .tw-match-nameplate {
+  min-width: 0;
+  padding: 7px 4px;
+  text-align: center;
+  font-size: clamp(12px, 1.8vw, 23px);
+  clip-path: none;
+}
+
+.tw-match-nameplates.is-multi .tw-match-nameplate-score {
+  grid-column: 1 / -1;
+  min-width: 0;
+  padding: 5px;
+  font-size: clamp(17px, 2.5vw, 29px);
 }
 
 /* ==========================================================
@@ -596,84 +598,157 @@
 }
 
 /* ==========================================================
-   MOBILE
+   ROYAL RUMBLE
+   ========================================================== */
+
+.tw-match-card.is-royal-rumble .tw-match-card__participants {
+  inset: 0;
+  z-index: 11;
+  overflow: hidden;
+}
+
+.tw-match-card.is-royal-rumble .tw-rumble-winner {
+  position: absolute;
+  z-index: 1;
+  inset: 12% 0 0;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+
+  pointer-events: none;
+}
+
+.tw-match-card.is-royal-rumble .tw-rumble-winner img {
+  width: 65%;
+  height: 88%;
+
+  object-fit: contain;
+  object-position: center bottom;
+
+  filter: drop-shadow(0 4px 12px #000);
+}
+
+.tw-match-card.is-royal-rumble .tw-rumble-winner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    to bottom,
+    #09090950 0%,
+    transparent 35%,
+    #09090930 100%
+  );
+}
+
+.tw-match-card.is-royal-rumble .tw-rumble-winner span,
+.tw-match-card.is-royal-rumble .tw-rumble-winner strong {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  transform: translateX(-50%);
+
+  text-align: center;
+  text-shadow: 0 2px 8px #000;
+  white-space: nowrap;
+}
+
+.tw-match-card.is-royal-rumble .tw-rumble-winner span {
+  top: 28%;
+
+  color: var(--mc-accent);
+
+  font: 900 clamp(12px, 1.5vw, 19px) Inter, sans-serif;
+  letter-spacing: .2em;
+}
+
+.tw-match-card.is-royal-rumble .tw-rumble-winner strong {
+  top: 33%;
+
+  color: #fff;
+
+  font: 900 clamp(25px, 4vw, 52px)/1
+    "Barlow Condensed", Impact, sans-serif;
+
+  letter-spacing: .06em;
+}
+
+.tw-match-card.is-royal-rumble .tw-rumble-participants {
+  position: absolute;
+  z-index: 8;
+
+  inset: 47% 1.5% 2%;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 3%;
+}
+
+.tw-match-card.is-royal-rumble .tw-rumble-row {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+
+  align-items: end;
+  justify-items: center;
+
+  width: 100%;
+  height: 31%;
+  gap: 2px;
+}
+
+.tw-match-card.is-royal-rumble .tw-rumble-row--top {
+  width: 90%;
+  margin: 0 auto;
+
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+}
+
+.tw-match-card.is-royal-rumble .tw-rumble-person {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.tw-match-card.is-royal-rumble .tw-rumble-person img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+  object-position: center bottom;
+
+  filter: drop-shadow(0 2px 4px #000);
+}
+
+/* ==========================================================
+   MOBILE — MISMO 4:5, SOLO AJUSTES DE TAMAÑO
    ========================================================== */
 
 @media (max-width: 700px) {
 
   .tw-match-card__visual {
     aspect-ratio: 4 / 5;
-
-    background-image: var(--mc-bg-mobile, var(--mc-bg-desktop, none));
-    background-position: var(--mc-bg-position-mobile, center center);
-    background-size: var(--mc-bg-size-mobile, cover);
-    background-repeat: no-repeat;
-  }
-
-  .tw-match-card__header {
-    padding: 4%;
-  }
-
-  .tw-match-card__eyebrow {
-    font-size: clamp(27px, 7vw, 40px);
-  }
-
-  .tw-match-card__format,
-  .tw-match-card__header time {
-    font-size: 9px;
   }
 
   .tw-match-card__championship {
-    top: 16%;
-    max-width: 94%;
-
     font-size: clamp(18px, 4.8vw, 27px);
-    line-height: 1.05;
-  }
-
-  /* RENDERS 1 VS 1 */
-
-  .tw-match-card__participants {
-    inset: 22% 0 0;
   }
 
   .tw-match-card.is-singles .tw-match-person {
-    width: 68%;
-    height: 100%;
+    width: 82%;
   }
 
-  .tw-match-card.is-singles .tw-match-person:first-child {
-    left: 34%;
+  .tw-match-person__portrait img {
+    height: 115%;
+    bottom: -5%;
   }
-
-  .tw-match-card.is-singles .tw-match-person:last-child {
-    left: 66%;
-  }
-
-  /* EQUIPOS */
-
-  .tw-match-card.is-tag-team .tw-match-person {
-    width: 34%;
-    height: 83%;
-  }
-
-  .tw-match-card.is-tag-team .tw-match-person:nth-child(1) {
-    left: 17%;
-  }
-
-  .tw-match-card.is-tag-team .tw-match-person:nth-child(2) {
-    left: 35%;
-  }
-
-  .tw-match-card.is-tag-team .tw-match-person:nth-child(3) {
-    left: 65%;
-  }
-
-  .tw-match-card.is-tag-team .tw-match-person:nth-child(4) {
-    left: 83%;
-  }
-
-  /* PLACAS */
 
   .tw-match-nameplates {
     gap: 3px;
@@ -697,11 +772,8 @@
   .tw-match-nameplate-score {
     min-width: 62px;
     padding: 9px 7px;
-
     font-size: clamp(26px, 7vw, 39px);
   }
-
-  /* EQUIPOS CON NOMBRES MÁS LARGOS */
 
   .tw-match-card.is-tag-team .tw-match-nameplate {
     font-size: clamp(11px, 3vw, 17px);
@@ -712,8 +784,6 @@
     padding: 4px 8px;
     font-size: 9px;
   }
-
-  /* MULTI-PERSON */
 
   .tw-match-card.is-multi-participant:not(.is-tag-team)
   .tw-match-person {
@@ -741,152 +811,7 @@
   .tw-match-details__list {
     grid-template-columns: 1fr;
   }
-}
 
-/* ==========================================================
-   ACCESIBILIDAD
-   ========================================================== */
-
-@media (prefers-reduced-motion: reduce) {
-  .tw-match-details__arrow {
-    transition: none;
-  }
-}
-/* MULTI-WAY: una placa por cada lado */
-
-.tw-match-nameplates.is-multi {
-  display: grid;
-  grid-template-columns: repeat(var(--side-count), minmax(0, 1fr));
-  gap: 4px;
-  align-items: end;
-}
-
-.tw-match-nameplates.is-multi .tw-match-nameplate {
-  min-width: 0;
-  padding: 7px 4px;
-  text-align: center;
-  font-size: clamp(12px, 1.8vw, 23px);
-  clip-path: none;
-}
-
-.tw-match-nameplates.is-multi .tw-match-nameplate-score {
-  grid-column: 1 / -1;
-  min-width: 0;
-  padding: 5px;
-  font-size: clamp(17px, 2.5vw, 29px);
-}
-
-
-/* ==========================================================
-   ROYAL RUMBLE — GANADOR + 29 PARTICIPANTES
-   ========================================================== */
-
-.tw-match-card.is-royal-rumble .tw-match-card__participants {
-  inset: 0;
-  z-index: 11;
-  overflow: hidden;
-}
-
-.tw-match-card.is-royal-rumble .tw-rumble-winner {
-  position: absolute;
-  z-index: 1;
-  inset: 12% 0 0;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  pointer-events: none;
-}
-
-.tw-match-card.is-royal-rumble .tw-rumble-winner img {
-  width: 65%;
-  height: 88%;
-  object-fit: contain;
-  object-position: center bottom;
-  filter: drop-shadow(0 4px 12px #000);
-}
-
-.tw-match-card.is-royal-rumble .tw-rumble-winner::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to bottom,
-    #09090950 0%,
-    transparent 35%,
-    #09090930 100%
-  );
-}
-
-.tw-match-card.is-royal-rumble .tw-rumble-winner span,
-.tw-match-card.is-royal-rumble .tw-rumble-winner strong {
-  position: absolute;
-  z-index: 2;
-  left: 50%;
-  transform: translateX(-50%);
-  text-align: center;
-  text-shadow: 0 2px 8px #000;
-  white-space: nowrap;
-}
-
-.tw-match-card.is-royal-rumble .tw-rumble-winner span {
-  top: 28%;
-  color: var(--mc-accent);
-  font: 900 clamp(12px, 1.5vw, 19px) Inter, sans-serif;
-  letter-spacing: .2em;
-}
-
-.tw-match-card.is-royal-rumble .tw-rumble-winner strong {
-  top: 33%;
-  color: #fff;
-  font: 900 clamp(25px, 4vw, 52px)/1 "Barlow Condensed", Impact, sans-serif;
-  letter-spacing: .06em;
-}
-
-.tw-match-card.is-royal-rumble .tw-rumble-participants {
-  position: absolute;
-  z-index: 8;
-  inset: 47% 1.5% 2%;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 3%;
-}
-
-.tw-match-card.is-royal-rumble .tw-rumble-row {
-  display: grid;
-  grid-template-columns: repeat(10, minmax(0, 1fr));
-  align-items: end;
-  justify-items: center;
-  width: 100%;
-  height: 31%;
-  gap: 2px;
-}
-
-.tw-match-card.is-royal-rumble .tw-rumble-row--top {
-  width: 90%;
-  margin: 0 auto;
-  grid-template-columns: repeat(9, minmax(0, 1fr));
-}
-
-.tw-match-card.is-royal-rumble .tw-rumble-person {
-  width: 100%;
-  height: 100%;
-  min-width: 0;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-}
-
-.tw-match-card.is-royal-rumble .tw-rumble-person img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center bottom;
-  filter: drop-shadow(0 2px 4px #000);
-}
-
-@media (max-width: 700px) {
   .tw-match-card.is-royal-rumble .tw-rumble-winner {
     inset: 13% 0 0;
   }
@@ -918,5 +843,15 @@
 
   .tw-match-card.is-royal-rumble .tw-rumble-row--top {
     width: 90%;
+  }
+}
+
+/* ==========================================================
+   ACCESIBILIDAD
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .tw-match-details__arrow {
+    transition: none;
   }
 }
