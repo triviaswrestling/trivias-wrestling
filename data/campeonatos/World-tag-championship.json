@@ -298,7 +298,8 @@
     },
     
     {
-  "reignNumber": 1,"champion": ["Bryan Danielson","Jon Moxley","Finn Balor"],
+  "reignNumber": 1,"team": "The Judgment Day",
+      "champion": ["Bryan Danielson","Jon Moxley","Finn Balor"],
   "images": ["images/renders/bryan-danielson.webp",
     "images/renders/jon-moxley.webp",
     "images/renders/finn-balor.webp"],
