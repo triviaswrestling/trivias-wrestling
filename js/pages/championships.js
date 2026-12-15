@@ -37,15 +37,6 @@ const CHAMPIONSHIP_FILES = [
   "speed.json"
 ];
 
-/*
-   RECONOCIMIENTOS ANUALES.
-
-   Cada archivo utiliza la misma estructura que un campeonato,
-   pero sus ediciones se registran en "editions".
-
-   También se admite "reigns" para reutilizar la estructura anterior.
-*/
-
 const ANNUAL_FILES = [
   "royal-rumble.json",
   "andre-the-giant-battle-royale.json",
@@ -209,10 +200,14 @@ function daysBetween(start, end) {
   return Math.max(1, Math.floor((b - a) / 86400000) + 1);
 }
 
+/* Fecha de inicio: compatible con campeonatos y reconocimientos anuales. */
+
 function dateStart(item) {
   return item?.startDate ??
     item?.startdate ??
     item?.date ??
+    item?.winDate ??
+    item?.winnerDate ??
     "";
 }
 
@@ -316,13 +311,22 @@ function normalizeReigns(reigns) {
       [
         reign.champion,
         reign.champions,
+        reign.winner,
+        reign.winners,
+        reign.participant,
+        reign.participants,
         reign.team,
         reign.startDate,
         reign.startdate,
         reign.endDate,
         reign.enddate,
         reign.date,
+        reign.winDate,
+        reign.winnerDate,
         reign.event,
+        reign.eventName,
+        reign.eventId,
+        reign.wonAt,
         reign.image,
         reign.images,
         reign.description,
@@ -343,11 +347,15 @@ function normalizeReigns(reigns) {
   );
 
   chronological.forEach((reign, index) => {
-    const explicitlyHasEnd =
-      Object.prototype.hasOwnProperty.call(reign, "endDate") &&
-      reign.endDate !== undefined;
+    const original = reigns.find(item => item === reign);
 
-    if (explicitlyHasEnd) return;
+    const hasExplicitEnd = original &&
+      (
+        Object.prototype.hasOwnProperty.call(original, "endDate") ||
+        Object.prototype.hasOwnProperty.call(original, "enddate")
+      );
+
+    if (hasExplicitEnd) return;
 
     const next = chronological[index + 1];
 
@@ -698,8 +706,19 @@ function resolveEvent(value) {
   return byName.length === 1 ? byName[0] : null;
 }
 
+/* Unifica las distintas formas de guardar el evento en los JSON. */
+
+function eventValue(reign) {
+  return reign?.event ??
+    reign?.eventName ??
+    reign?.eventId ??
+    reign?.wonAt ??
+    reign?.location ??
+    "";
+}
+
 function eventForReign(reign) {
-  return resolveEvent(reign?.event);
+  return resolveEvent(eventValue(reign));
 }
 
 function eventNameForReign(reign) {
@@ -709,7 +728,7 @@ function eventNameForReign(reign) {
     return String(event.name || event.title || event.id || "");
   }
 
-  const value = reign?.event;
+  const value = eventValue(reign);
 
   if (typeof value === "object" && value) {
     return String(value.title || value.name || value.id || "");
@@ -785,8 +804,10 @@ function eventMarkupFromValue(value, eyebrow = "GANADO EN") {
     </a>`;
 }
 
+/* Exactamente el mismo componente de evento para todos los registros. */
+
 function eventMarkup(reign) {
-  return eventMarkupFromValue(reign?.event, "GANADO EN");
+  return eventMarkupFromValue(eventValue(reign), "GANADO EN");
 }
 
 /* =========================================================================
@@ -891,7 +912,14 @@ function interpreterFor(identifier, dateValue) {
 function championNames(reign) {
   if (!reign) return [];
 
-  const value = reign.champion ?? reign.champions ?? "";
+  const value =
+    reign.champion ??
+    reign.champions ??
+    reign.winner ??
+    reign.winners ??
+    reign.participant ??
+    reign.participants ??
+    "";
 
   if (Array.isArray(value)) {
     return value.map(item => {
@@ -920,9 +948,8 @@ function championName(reign) {
 }
 
 /*
-   IMPORTANTE:
    Si existe "team", ese nombre es el campeón colectivo.
-   Los nombres de champion se conservan para renders e intérpretes.
+   Los nombres individuales se conservan para renders e intérpretes.
 */
 
 function teamName(reign) {
@@ -1013,21 +1040,6 @@ function recordCountLabel(championship) {
    RESULTADO DE OPORTUNIDAD TITULAR
    ========================================================================= */
 
-/*
-   Estructura admitida:
-
-   "cashIn": {
-     "result": "Exitoso",
-     "championship": "Undisputed WWE Championship",
-     "opponent": "Roman Reigns",
-     "date": "07/04/2024",
-     "event": "WrestleMania 40"
-   }
-
-   También acepta:
-   cashInResult, cashin, opportunity.
-*/
-
 function cashInData(reign) {
   const data = reign?.cashIn ??
     reign?.cashin ??
@@ -1100,7 +1112,6 @@ function cashInMarkup(reign) {
   if (!data) return "";
 
   const result = cashInResult(reign);
-
   const successful = normalize(result) === "exitoso";
 
   const championship = data.championship ||
@@ -1192,7 +1203,7 @@ function imagesForReign(reign) {
       return String(reign.image).trim();
     }
 
-    return wrestlerImage(name, reign.startDate);
+    return wrestlerImage(name, dateStart(reign));
   });
 }
 
@@ -1260,7 +1271,7 @@ function championPortraitsMarkup(reign, className = "") {
 
       ${names.map((name, index) => {
         const image = images[index] || "";
-        const interpreter = interpreterFor(name, reign.startDate);
+        const interpreter = interpreterFor(name, dateStart(reign));
 
         return `
           <div class="tw-champion-portrait">
@@ -1295,7 +1306,7 @@ function championPortraitsMarkup(reign, className = "") {
 }
 
 /* =========================================================================
-   INTÉRPRETES DEL REINADO
+   INTÉRPRETES DEL REINADO O EDICIÓN
    ========================================================================= */
 
 function reignInterpretersMarkup(reign) {
@@ -1303,10 +1314,12 @@ function reignInterpretersMarkup(reign) {
 
   if (!names.length || isVacant(reign)) return "";
 
+  const date = dateStart(reign);
+
   const interpreters = names
     .map(name => ({
       wrestler: name,
-      interpreter: interpreterFor(name, reign.startDate)
+      interpreter: interpreterFor(name, date)
     }))
     .filter(item => item.interpreter);
 
@@ -1687,8 +1700,10 @@ function reignMarkup(reign, championship, index) {
             `
         }
 
+        <!-- MISMA UBICACIÓN QUE EN LOS REINADOS DE CAMPEONATOS -->
         ${reignInterpretersMarkup(reign)}
 
+        <!-- MISMO COMPONENTE Y MISMO ENLACE DE EVENTO -->
         ${eventMarkup(reign)}
 
         ${cashInMarkup(reign)}
