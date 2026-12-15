@@ -2,6 +2,7 @@
 /* ==========================================================
    TRIVIAS WRESTLING — MATCH CARD
    POSTER UNIFICADO 4:5 — PC Y MOBILE
+   RENDERS 3:4 — COMPOSICIÓN TIPO WWE INSTAGRAM
    ========================================================== */
 
 .tw-match-card {
@@ -45,28 +46,28 @@
   background-repeat: no-repeat;
 }
 
-/* No mostrar ONE ON ONE, TAG TEAM ni fecha arriba */
+/* Sin encabezado de formato ni fecha */
 
 .tw-match-card__header {
   display: none !important;
 }
 
 /* ==========================================================
-   CAMPEONATO
+   CAMPEONATO — ESPACIO SUPERIOR
    ========================================================== */
 
 .tw-match-card__championship {
   position: absolute;
   z-index: 15;
 
-  top: 4%;
+  top: 3.5%;
   left: 50%;
   transform: translateX(-50%);
 
   width: max-content;
   max-width: 92%;
 
-  padding: 6px 14px;
+  padding: 5px 12px;
 
   color: #fff;
 
@@ -75,9 +76,14 @@
 
   letter-spacing: .08em;
   text-align: center;
-  text-shadow: 0 2px 6px #000;
+  text-shadow: 0 2px 6px #000, 0 0 12px #000b;
 
   overflow-wrap: anywhere;
+}
+
+.tw-match-card__championship-link {
+  color: inherit;
+  text-decoration: none;
 }
 
 /* ==========================================================
@@ -87,40 +93,104 @@
 .tw-match-card__participants {
   position: absolute;
   z-index: 6;
-
   inset: 0;
 
   overflow: hidden;
   pointer-events: none;
 }
 
+/* Contenedor individual */
+
 .tw-match-person {
   position: absolute;
+
+  top: 14%;
   bottom: 0;
 
   width: 76%;
-  height: 100%;
+  height: 86%;
 
   display: block;
 }
 
-/* Primer luchador: delante, izquierda */
+/* ==========================================================
+   ONE VS ONE
+   ========================================================== */
 
-.tw-match-person:first-child {
+/* Primer participante: izquierda y delante */
+
+.tw-match-card.is-singles .tw-match-person:nth-of-type(1) {
+  left: 2%;
+  right: auto;
+
   z-index: 2;
-  left: -5%;
 }
 
-/* Segundo luchador: detrás, derecha */
+/* Segundo participante: derecha y detrás */
 
-.tw-match-person:nth-child(2) {
+.tw-match-card.is-singles .tw-match-person:nth-of-type(2) {
+  right: 2%;
+  left: auto;
+
   z-index: 1;
-  right: -5%;
 }
 
-/* Otros participantes */
+/* Ventana del render */
 
-.tw-match-person:not(:first-child):not(:nth-child(2)) {
+.tw-match-person__portrait {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+
+  overflow: visible;
+}
+
+/* Render original 3:4, sin zoom ni deformación */
+
+.tw-match-person__portrait img {
+  position: absolute;
+  bottom: 0;
+
+  display: block;
+
+  width: auto;
+  height: 100%;
+
+  max-width: none;
+  max-height: 100%;
+
+  object-fit: contain;
+  object-position: center bottom;
+
+  filter:
+    drop-shadow(0 5px 8px #000b)
+    drop-shadow(0 0 3px #ffffff20);
+}
+
+/* Anclaje de cada render */
+
+.tw-match-card.is-singles
+.tw-match-person:nth-of-type(1)
+.tw-match-person__portrait img {
+  left: 0;
+  right: auto;
+}
+
+.tw-match-card.is-singles
+.tw-match-person:nth-of-type(2)
+.tw-match-person__portrait img {
+  right: 0;
+  left: auto;
+}
+
+/* ==========================================================
+   OTROS PARTICIPANTES
+   ========================================================== */
+
+.tw-match-person:not(:nth-of-type(1)):not(:nth-of-type(2)) {
   z-index: 3;
 
   left: calc(
@@ -132,91 +202,34 @@
   transform: translateX(-50%);
 }
 
-.tw-match-person__portrait {
-  position: absolute;
-  inset: 0;
-
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-
-  overflow: hidden;
-}
-
-/* Renders ampliados */
-
-.tw-match-person__portrait img {
-  position: absolute;
-  bottom: -5%;
-
-  display: block;
-
-  width: auto;
-  height: 115%;
-  max-width: none;
-
-  object-fit: contain;
-  object-position: center bottom;
-
-  filter:
-    drop-shadow(0 5px 8px #000b)
-    drop-shadow(0 0 3px #ffffff20);
-}
-
-/* Recorte horizontal por lado */
-
-.tw-match-person:first-child
-.tw-match-person__portrait img {
-  left: 0;
-}
-
-.tw-match-person:nth-child(2)
-.tw-match-person__portrait img {
-  right: 0;
-}
-
-/* ==========================================================
-   ONE VS ONE
-   ========================================================== */
-
-.tw-match-card.is-singles .tw-match-person {
-  width: 78%;
-  height: 100%;
-}
-
-.tw-match-card.is-singles .tw-match-person:first-child {
-  left: -5%;
-}
-
-.tw-match-card.is-singles .tw-match-person:nth-child(2) {
-  right: -5%;
-}
-
 /* ==========================================================
    TAG TEAM
    ========================================================== */
 
 .tw-match-card.is-tag-team .tw-match-person {
+  top: 13%;
+  bottom: 0;
+
   width: 30%;
   height: 87%;
 }
 
-.tw-match-card.is-tag-team .tw-match-person:nth-child(1) {
+.tw-match-card.is-tag-team .tw-match-person:nth-of-type(1) {
   left: 19%;
   right: auto;
 }
 
-.tw-match-card.is-tag-team .tw-match-person:nth-child(2) {
+.tw-match-card.is-tag-team .tw-match-person:nth-of-type(2) {
   left: 38%;
   right: auto;
 }
 
-.tw-match-card.is-tag-team .tw-match-person:nth-child(3) {
+.tw-match-card.is-tag-team .tw-match-person:nth-of-type(3) {
   left: 62%;
   right: auto;
 }
 
-.tw-match-card.is-tag-team .tw-match-person:nth-child(4) {
+.tw-match-card.is-tag-team .tw-match-person:nth-of-type(4) {
   left: 81%;
   right: auto;
 }
@@ -256,16 +269,22 @@
 
 .tw-match-card.is-multi-participant:not(.is-tag-team)
 .tw-match-person {
+  top: 16%;
+  bottom: 0;
+
   width: calc(100% / var(--person-total) * 1.2);
-  height: 82%;
+  height: 84%;
 }
 
 .tw-match-card.is-five-way .tw-match-person,
 .tw-match-card.is-six-way .tw-match-person,
 .tw-match-card.is-seven-way .tw-match-person,
 .tw-match-card.is-multi-way .tw-match-person {
+  top: 20%;
+  bottom: 0;
+
   width: calc(100% / var(--person-total) * 1.12);
-  height: 75%;
+  height: 80%;
 }
 
 /* ==========================================================
@@ -728,7 +747,7 @@
 }
 
 /* ==========================================================
-   MOBILE — MISMO 4:5, SOLO AJUSTES DE TAMAÑO
+   MOBILE — MISMA COMPOSICIÓN 4:5
    ========================================================== */
 
 @media (max-width: 700px) {
@@ -738,16 +757,14 @@
   }
 
   .tw-match-card__championship {
+    top: 3.5%;
     font-size: clamp(18px, 4.8vw, 27px);
   }
 
   .tw-match-card.is-singles .tw-match-person {
-    width: 82%;
-  }
-
-  .tw-match-person__portrait img {
-    height: 115%;
-    bottom: -5%;
+    top: 14%;
+    height: 86%;
+    width: 76%;
   }
 
   .tw-match-nameplates {
@@ -853,109 +870,5 @@
 @media (prefers-reduced-motion: reduce) {
   .tw-match-details__arrow {
     transition: none;
-  }
-}
-
-/* ==========================================================
-   MATCH CARD — RENDERS 3:4 SOBRE PÓSTER 4:5
-   ========================================================== */
-
-.tw-match-card__visual {
-  position: relative;
-  isolation: isolate;
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-}
-
-.tw-match-card__participants {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-/* Contenedor individual de cada render */
-
-.tw-match-person {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-
-  width: 75%;
-  height: 100%;
-
-  display: block;
-}
-
-/* IZQUIERDA: empieza al 20% */
-
-.tw-match-card.is-singles .tw-match-person:first-child {
-  left: 20%;
-  z-index: 2;
-}
-
-/* DERECHA: empieza desde el 20% del borde derecho */
-
-.tw-match-card.is-singles .tw-match-person:nth-child(2) {
-  right: 20%;
-  z-index: 1;
-}
-
-/* Ventana de imagen */
-
-.tw-match-person__portrait {
-  position: absolute;
-  inset: 0;
-
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-
-  overflow: visible;
-}
-
-/* Render original 3:4, sin deformación */
-
-.tw-match-person__portrait img {
-  display: block;
-
-  width: auto;
-  height: 100%;
-  max-width: none;
-  max-height: 100%;
-
-  aspect-ratio: 3 / 4;
-  object-fit: contain;
-  object-position: center bottom;
-
-  position: absolute;
-  top: 0;
-}
-
-/* Anclaje de cada render */
-
-.tw-match-card.is-singles
-.tw-match-person:first-child
-.tw-match-person__portrait img {
-  left: 0;
-}
-
-.tw-match-card.is-singles
-.tw-match-person:nth-child(2)
-.tw-match-person__portrait img {
-  right: 0;
-}
-
-/* PC y celular: exactamente la misma composición */
-
-@media (max-width: 700px) {
-  .tw-match-card__visual {
-    aspect-ratio: 4 / 5;
-  }
-
-  .tw-match-card.is-singles .tw-match-person {
-    width: 75%;
-    height: 100%;
   }
 }
