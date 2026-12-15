@@ -872,3 +872,50 @@
     transition: none;
   }
 }
+/* ========================================================
+   ONE VS ONE — MOBILE 4:5
+   RECORTE LATERAL DE LOS RENDERS 3:4
+   ======================================================== */
+
+.tw-match-card.is-singles .tw-match-person {
+  top: 26%;
+  bottom: 0;
+  width: 76%;
+  height: 74%;
+  overflow: hidden;
+}
+
+/* Ventana de cada render */
+.tw-match-card.is-singles .tw-match-person__portrait {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* Render izquierdo: conservar 2/3 izquierdos */
+.tw-match-card.is-singles
+.tw-match-person:nth-of-type(1)
+.tw-match-person__portrait img {
+  width: auto;
+  height: 116.22%;
+  max-height: none;
+  bottom: 0;
+  left: 0;
+  right: auto;
+
+  clip-path: inset(0 33.333% 0 0);
+}
+
+/* Render derecho: conservar 2/3 derechos */
+.tw-match-card.is-singles
+.tw-match-person:nth-of-type(2)
+.tw-match-person__portrait img {
+  width: auto;
+  height: 116.22%;
+  max-height: none;
+  bottom: 0;
+  right: 0;
+  left: auto;
+
+  clip-path: inset(0 0 0 33.333%);
+}
