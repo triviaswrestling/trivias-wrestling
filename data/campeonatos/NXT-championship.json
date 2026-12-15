@@ -1,310 +1,105 @@
-{ "id": "NXT-championship", "name": "NXT CHAMPIONSHIP",
-  "status": "Activo",
-  "timeline": [
-    { "name": "NXT Title", "from": "01/01/2023",  "to": "03/03/2023","image": "perro.webp"},
-    { "name": "Campeonato NXT", "from": "04/03/2023",  "to": null,"image": "images/NXT2.webp"}
-  ],
-
+{ { "id": "NXT-championship", "name": "NXT CHAMPIONSHIP",
+  "status": "Activo", "timeline": [
+    { "name": "NXT Title", "from": "01/01/2023",  "to": "23/01/2026","image": "images/NXT1.webp"},
+    { "name": "Campeonato NXT", "from": "24/01/2026",  "to": null,"image": "images/NXT2.webp"}],
+ 
+  
   "reigns": [
-    {
-      "reignNumber": 30,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 29,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 28,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 27,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 26,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 25,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 24,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 23,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 22,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 21,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 20,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 19,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 18,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 17,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 16,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 15,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 14,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 13,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 12,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 11,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 10,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 9,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 8,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 7,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 6,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 5,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 4,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 3,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 2,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 1,
-      "champion": "Jeff Jarrett",
-      "startDate": "01/01/2023",
-      "endDate": "02/02/2023",
-      "event": "elimination-chamber-2023",
-      "image": "images/rvd.webp",
-      "description": "lalarila",
-      "notes": "lalarila"
-    }
-  ]
-}
+    
+    
+    {"reignNumber": 16,"champion": "Chris Benoit",
+    "startDate": "27/10/2026","endDate": "",
+    "event": "nxt-takeover-xxi","image": "",
+    "description": "Defeated Bo Dallas in a Singles match",
+    "notes": ""},
+    
+    {"reignNumber": 15,"champion": "Bo Dallas",
+    "startDate": "21/06/2026","endDate": "27/10/2026",
+    "event": "clash-in-italy-2026","image": "",
+    "description": "Defeated Bron Breakker in a Singles match",
+    "notes": ""},
+    
+    {"reignNumber": 14,"champion": "Bron Breakker",
+    "startDate": "26/04/2026","endDate": "21/06/2026",
+    "event": "wrestlemania-4-life","image": "",
+    "description": "Defeated Jacob Fatu in a Unsanctioned match",
+    "notes": ""},
+    
+    {"reignNumber": 13,"champion": "Jacob Fatu",
+    "startDate": "saturday-night-main-event-2026","endDate": "",
+    "event": "24/01/2026","image": "26/04/2026",
+    "description": "Defeated Timothy Thatcher in a Winner Takes All match. The NXT Championship and Speed Championship were unified.",
+    "notes": "During his reign, the new design of the title was introduced"},
+    
+    {"reignNumber": 12,"champion": "Timothy Thatcher",
+    "startDate": "21/10/2025","endDate": "24/01/2026",
+    "event": "nxt-takeover-xv","image": "",
+    "description": "Defeated Trick Williams in a Singles match",
+    "notes": ""},
+    
+    {"reignNumber": 11,"champion": "Trick Williams",
+    "startDate": "26/08/2025","endDate": "21/10/2025",
+    "event": "nxt-takeover-xiv","image": "",
+    "description": "Defeated Edge in the finals of the tournament for the vacant NXT Championship",
+    "notes": ""},
+    
+    {"reignNumber": 10,"champion": "Ethan Page",
+    "startDate": "24/04/2025","endDate": "13/08/2025",
+    "event": "nxt-takeover-xii","image": "",
+    "description": "Defeated Jacob Fatu in the finals of the tournament for the vacant NXT Championship",
+    "notes": "He left the title vacant after NXT#100 following a heated discussion with the Board of Directors for cheating in his match against Jey Uso."},
+    
+    {"reignNumber": 9,"champion": "Christian",
+    "startDate": "18/12/2024","endDate": "26/05/2024",
+    "event": "nxt-takeover-x","image": "",
+    "description": "Defeated Kyle O'Reilly in a Singles match",
+    "notes": "He vacated the title after winning the Intercontinental Championship."},
+    
+    {"reignNumber": 8,"champion": "Kyle O'Reilly",
+    "startDate": "25/09/2024","endDate": "18/12/2024",
+    "event": "nxt-takover-ix","image": "",
+    "description": "Defeated Edge in the finals of the tournament for the vacant NXT Championship",
+    "notes": ""},
+    
+    {"reignNumber": 7,"champion": "Tama Tonga",
+    "startDate": "24/07/2024","endDate": "23/09/2024",
+    "event": "nxt-takeover-viii","image": "",
+    "description": "Defeated Finn Bálor in a Singles match",
+    "notes": "He vacated the title after winning the United States Championship"},
+    
+    {"reignNumber": 6,"champion": "Finn Balor",
+    "startDate": "22/05/2024","endDate": "",
+    "event": "nxt-takeover-vii","image": "",
+    "description": "Defeated Alberto Del Rio in the finals of the tournament for the vacant NXT Championship",
+    "notes": ""},
+    
+    {"reignNumber": 5,"champion": "Bret Hart",
+    "startDate": "18/10/2023","endDate": "21/05/2024",
+    "event": "nxt-23","image": "",
+    "description": "Defeated Ricochet in a Singles match for the vacant NXT Championship",
+    "notes": "He vacated the title after winning the World Heavyweight Championship.This is the longest reign in the history of the championship."},
+    
+    {"reignNumber": 4,"champion": "Dolph Ziggler",
+    "startDate": "04/10/2023","endDate": "15/10/2023",
+    "event": "nxt-takeover-iii","image": "",
+    "description": "Defeated Logan Paul in the finals of the tournament for the vacant NXT Championship",
+    "notes": "He vacated the title after leaving the company."},
+    
+    {"reignNumber": 3,"champion": "Jeff Jarrett",
+    "startDate": "09/08/2023","endDate": "03/10/2023",
+    "event": "nxt-takeover-ii","image": "",
+    "description": "Defeated Karrion Kross in a Singles match",
+    "notes": "He vacated the title after winning the Undisputed WWE Universal Championship."},
+    
+    {"reignNumber": 2,"champion": "Karrion Kross",
+    "startDate": "16/07/2023","endDate": "09/08/2023",
+    "event": "live-8","image": "",
+    "description": "Defeated Owens in a Singles match",
+    "notes": "After the match, Owens demanded his rematch clause be exercised, but was again defeated by Kross"},
+    
+  
+    {"reignNumber": 1, "champion": "Kevin Owens",
+    "startDate": "07/06/2023","endDate": "16/07/2023",
+    "event": "nxt-takeover-i","image": "images/wrestlers/DanielsonWWE.webp",
+    "description": "Defeated Karrion Kross in the finals of the tournament.",
+    "notes": "inaugural NXT Champion"}]}
