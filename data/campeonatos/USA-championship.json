@@ -1,6 +1,6 @@
 { "id": "United States Championship", "name": "UNITED STATES CHAMPIONSHIP",
   "status": "Activo",
-  "timeline": [{ "name": "CAMPEONATO ESTADOUNIDENSE", "from": "01/01/2023",  "to": "null","image": "trivias-WHC.webp"}],
+  "timeline": [{ "name": "CAMPEONATO ESTADOUNIDENSE", "from": "01/01/2023",  "to": null,"image": "trivias-WHC.webp"}],
   
   "reigns": [
 
@@ -58,7 +58,7 @@
     "description": "",
     "notes": ""},
     
-    {"reignNumber": 6,,"champion": "Logan Paul",
+    {"reignNumber": 6,"champion": "Logan Paul",
     "startDate": "03/05/2024","endDate": "20/05/2024",
     "event": "","image": "",
     "description": "",
@@ -90,7 +90,7 @@
     
   
     {"reignNumber": 1, "champion": "Adam Cole",
-    "startDate": "23/09/2023","endDate": "15/09/2023",
+    "startDate": "03/09/2023","endDate": "15/09/2023",
     "event": "","image": "images/wrestlers/DanielsonWWE.webp",
     "description": "",
     "notes": ""}]}
