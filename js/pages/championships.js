@@ -1605,9 +1605,12 @@ function renderDesigns(championship) {
    FICHA — REINADOS Y EDICIONES
    ========================================================================= */
 
+
 function reignMarkup(reign, championship, index) {
   const names = championNames(reign);
   const team = String(reign.team || "").trim();
+
+  const championTitle = team || names.join(" & ");
 
   const annual = championship.recordType === "annual";
   const current = isCurrentReign(reign, championship);
@@ -1681,8 +1684,8 @@ function reignMarkup(reign, championship, index) {
         </div>
 
         ${
-          team
-            ? `<h4 class="tw-reign-champion">${safe(team)}</h4>`
+          championTitle
+            ? `<h4 class="tw-reign-champion">${safe(championTitle)}</h4>`
             : ""
         }
 
@@ -1720,6 +1723,7 @@ function reignMarkup(reign, championship, index) {
 
     </article>`;
 }
+
 
       
 
