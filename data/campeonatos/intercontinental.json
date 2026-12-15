@@ -1,311 +1,99 @@
-
-{ "id": "intercontinental-championship", "name": "INTERCONTINENTAL HEAVYWEIGHT CHAMPIONSHIP",
-  "status": "Activo",
-  "timeline": [
-    { "name": "INTERCONTINENTAL CHAMPIONSHIP", "from": "01/01/2023",  "to": "03/03/2023","image": "perro.webp"},
-    { "name": "INTERCONTINENTAL CHAMPIONSHIP", "from": "04/03/2023",  "to": null,"image": "gato.webp"}
-  ],
-
+{ "id": "Intercontinental Championship", "name": "INTERCONTINENTAL CHAMPIONSHIP",
+  "status": "Activo",  "timeline": 
+  [{ "name": "CAMPEONATO INTERCONTINENTAL", "from": "01/01/2023",  "to": "null","image": "trivias-WHC.webp"}],
+  
   "reigns": [
-    {
-      "reignNumber": 30,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 29,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 28,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 27,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 26,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 25,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 24,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 23,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 22,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 21,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 20,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 19,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 18,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 17,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 16,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 15,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 14,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 13,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 12,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 11,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 10,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 9,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 8,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 7,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 6,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 5,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 4,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 3,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 2,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 1,
-      "champion": "Cody Rhodes",
-      "startDate": "01/01/2023",
-      "endDate": "02/02/2023",
-      "event": "elimination-chamber-2023",
-      "image": "images/rvd.webp",
-      "description": "lalarila",
-      "notes": "lalarila"
-    }
-  ]
-}
+
+  
+    
+    
+    {"reignNumber": 15,"champion": "Finn Balor",
+    "startDate": "22/11/2026","endDate": "",
+    "event": "","image": "",
+    "description": "",
+    "notes": ""},
+    
+    {"reignNumber": 14,"champion": "LA Knight",
+    "startDate": "09/10/2026","endDate": "22/11/2026",
+    "event": "","image": "",
+    "description": "",
+    "notes": ""},
+    
+    {"reignNumber": 13,"champion": "Randy Orton",
+    "startDate": "23/08/2026","endDate": "09/10/2026",
+    "event": "","image": "",
+    "description": "",
+    "notes": ""},
+    
+    {"reignNumber": 12,"champion": "Bryan Danielson",
+    "startDate": "21/06/2026","endDate": "23/08/2026",
+    "event": "","image": "",
+    "description": "",
+    "notes": ""},
+    
+    {"reignNumber": 11,"champion": "Kyle O'Reilly",
+    "startDate": "26/04/2026","endDate": "21/06/2026",
+    "event": "","image": "",
+    "description": "",
+    "notes": ""},
+    
+    {"reignNumber": 10,"champion": "Sheamus",
+    "startDate": "24/01/2026","endDate": "26/04/2026",
+    "event": "","image": "",
+    "description": "",
+    "notes": ""},
+    
+    {"reignNumber": 9,"champion": "Kyle O'Reilly",
+    "startDate": "20/09/2025","endDate": "24/01/2026",
+    "event": "","image": "",
+    "description": "",
+    "notes": ""},
+    
+    {"reignNumber": 8,"champion": "Christian Cage",
+    "startDate": "22/03/2025","endDate": "20/09/2025",
+    "event": "","image": "",
+    "description": "",
+    "notes": ""},
+    
+    {"reignNumber": 7,"champion": "Randy Orton",
+    "startDate": "26/11/2024","endDate": "22/03/2025",
+    "event": "","image": "",
+    "description": "",
+    "notes": ""},
+    
+    {"reignNumber": 6,"champion": "Jimmy Uso",
+    "startDate": "23/09/2024","endDate": "26/11/2024",
+    "event": "","image": "",
+    "description": "",
+    "notes": ""},
+    
+    {"reignNumber": 5,"champion": "Adam Cole",
+    "startDate": "20/05/2024","endDate": "23/09/2024",
+    "event": "","image": "",
+    "description": "",
+    "notes": ""},
+    
+    {"reignNumber": 4,"champion": "MJF",
+    "startDate": "22/01/2024","endDate": "20/05/2024",
+    "event": "","image": "",
+    "description": "",
+    "notes": ""},
+    
+    {"reignNumber": 3,"champion": "Dominik Mysterio",
+    "startDate": "27/11/2023","endDate": "22/01/2024",
+    "event": "","image": "",
+    "description": "",
+    "notes": ""},
+    
+    {"reignNumber": 2,"champion": "Randy Orton",
+    "startDate": "29/10/2023","endDate": "27/11/2023",
+    "event": "","image": "",
+    "description": "",
+    "notes": ""},
+    
+  
+    {"reignNumber": 1, "champion": "MJF",
+    "startDate": "03/09/2023","endDate": "29/10/2023",
+    "event": "summerslam-2023","image": "images/wrestlers/DanielsonWWE.webp",
+    "description": "",
+    "notes": ""}]}
