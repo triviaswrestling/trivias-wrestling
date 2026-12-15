@@ -1602,11 +1602,13 @@ function renderDesigns(championship) {
    FICHA — REINADOS Y EDICIONES
    ========================================================================= */
 
+/* =========================================================================
+   FICHA — REINADOS Y EDICIONES
+   ========================================================================= */
+
 function reignMarkup(reign, championship, index) {
   const names = championNames(reign);
-  const team = teamName(reign);
-
-  const name = team || "SIN REGISTRAR";
+  const team = String(reign.team || "").trim();
 
   const annual = championship.recordType === "annual";
   const current = isCurrentReign(reign, championship);
@@ -1686,17 +1688,46 @@ function reignMarkup(reign, championship, index) {
               <h4 class="tw-reign-champion">
                 ${safe(team)}
               </h4>
-
-              <span class="tw-reign-team-members">
-                ${safe(names.join(" · "))}
-              </span>
             `
-            : `
-              <h4 class="tw-reign-champion">
-                ${safe(name)}
-              </h4>
-            `
+            : ""
         }
+
+        ${reignInterpretersMarkup(reign)}
+
+        ${eventMarkup(reign)}
+
+        ${cashInMarkup(reign)}
+
+        <div class="tw-reign-details">
+
+          ${details.map(([label, value]) => `
+            <div class="tw-reign-detail">
+
+              <span>${safe(label)}</span>
+
+              <strong>${safe(value)}</strong>
+
+            </div>
+          `).join("")}
+
+        </div>
+
+        <button
+          class="tw-reign-expand"
+          type="button"
+          aria-expanded="false"
+        >
+
+          <span>VER ${annual ? "DETALLES DE LA EDICIÓN" : "DETALLES DEL REINADO"}</span>
+
+          <span aria-hidden="true">⌄</span>
+
+        </button>
+
+      </div>
+
+    </article>`;
+}
 
         <!-- MISMA UBICACIÓN QUE EN LOS REINADOS DE CAMPEONATOS -->
         ${reignInterpretersMarkup(reign)}
