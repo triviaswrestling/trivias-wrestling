@@ -1,8 +1,8 @@
 { "id": "WTT-championship", "name": "World Tag Team Championship",
   "status": "Activo",
   "timeline": [
-    { "name": "World Tag Team Championship", "from": "01/01/2023",  "to": "03/03/2023","image": "perro.webp"},
-    { "name": "WTT Championship", "from": "04/03/2023",  "to": null,"image": "gato.webp"}
+    { "name": "WWE Unified Tag Team Championship", "from": "01/01/2023",  "to": "03/03/2023","image": "perro.webp"},
+    { "name": "World Tag Team Championship", "from": "04/03/2023",  "to": null,"image": "gato.webp"}
   ],
 
   "reigns": [
