@@ -12,19 +12,13 @@ const DATA_PATH = "data/campeonatos/";
 const EVENTS_PATH = "data/events/events.json";
 const THEME_KEY = "tw-teams-theme";
 
-/* =========================================================================
-   ORDEN Y CATEGORÍAS DEL CATÁLOGO
-   ========================================================================= */
-
 const CHAMPIONSHIP_ORDER = [
   { id: "undisputed-wwe-championship", group: "world", order: 1 },
   { id: "WHC", group: "world", order: 2 },
   { id: "CROWN-JEWEL-ID", group: "world", order: 3 },
-
   { id: "WTT-championship", group: "tag", order: 4 },
   { id: "intercontinental-championship", group: "midcard", order: 5 },
   { id: "USA-championship", group: "midcard", order: 6 },
-
   { id: "NXT-championship", group: "other", order: 7 },
   { id: "AAA-ID", group: "other", order: 8 },
   { id: "SPEED-ID", group: "other", order: 9 }
@@ -90,9 +84,7 @@ function normalize(value = "") {
 }
 
 function hasContent(value) {
-  if (Array.isArray(value)) {
-    return value.some(hasContent);
-  }
+  if (Array.isArray(value)) return value.some(hasContent);
 
   if (value && typeof value === "object") {
     return Object.values(value).some(hasContent);
@@ -137,9 +129,7 @@ function parseDate(value) {
 function formatDate(value) {
   const date = parseDate(value);
 
-  if (!date) {
-    return value ? String(value) : "FECHA NO INDICADA";
-  }
+  if (!date) return value ? String(value) : "FECHA NO INDICADA";
 
   return new Intl.DateTimeFormat("es-AR", {
     day: "2-digit",
@@ -169,8 +159,28 @@ function daysBetween(start, end) {
   return Math.max(1, Math.floor((b - a) / 86400000) + 1);
 }
 
+function dateStart(item) {
+  return item?.startDate ?? item?.startdate ?? "";
+}
+
+function dateEnd(item) {
+  return item?.endDate ?? item?.enddate ?? null;
+}
+
+function previousDay(value) {
+  const date = parseDate(value);
+  if (!date) return null;
+
+  date.setDate(date.getDate() - 1);
+
+  const day = String(date.getDate()).padStart(2, "0");
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+
+  return `${day}/${month}/${date.getFullYear()}`;
+}
+
 /* =========================================================================
-   CARGA DE DATOS
+   CATEGORÍAS
    ========================================================================= */
 
 function categoryOf(data) {
@@ -232,6 +242,60 @@ function categoryOf(data) {
   return "other";
 }
 
+/* =========================================================================
+   NORMALIZACIÓN DE REINADOS
+   ========================================================================= */
+
+function normalizeReigns(reigns) {
+  const result = (Array.isArray(reigns) ? reigns : [])
+    .filter(reign =>
+      reign &&
+      typeof reign === "object" &&
+      [
+        reign.champion,
+        reign.champions,
+        reign.team,
+        reign.startDate,
+        reign.startdate,
+        reign.endDate,
+        reign.enddate,
+        reign.event,
+        reign.image,
+        reign.images,
+        reign.description,
+        reign.notes
+      ].some(hasContent)
+    )
+    .map(reign => ({
+      ...reign,
+      startDate: dateStart(reign),
+      endDate: dateEnd(reign)
+    }));
+
+  // Orden cronológico para calcular finales faltantes.
+  const chronological = [...result].sort((a, b) =>
+    (parseDate(a.startDate)?.getTime() || 0) -
+    (parseDate(b.startDate)?.getTime() || 0)
+  );
+
+  chronological.forEach((reign, index) => {
+    const explicitlyHasEnd =
+      Object.prototype.hasOwnProperty.call(reign, "endDate") &&
+      reign.endDate !== undefined;
+
+    // Si se especifica null, el reinado permanece abierto.
+    if (explicitlyHasEnd) return;
+
+    const next = chronological[index + 1];
+
+    if (next?.startDate) {
+      reign.endDate = previousDay(next.startDate);
+    }
+  });
+
+  return result;
+}
+
 function normalizeChampionship(data) {
   if (!data || typeof data !== "object" || Array.isArray(data)) {
     return null;
@@ -241,23 +305,6 @@ function normalizeChampionship(data) {
   const name = String(data.name || "").trim();
 
   if (!id || !name) return null;
-
-  const reigns = (
-    Array.isArray(data.reigns) ? data.reigns : []
-  ).filter(reign =>
-    reign &&
-    typeof reign === "object" &&
-    [
-      reign.champion,
-      reign.startDate,
-      reign.endDate,
-      reign.event,
-      reign.image,
-      reign.images,
-      reign.description,
-      reign.notes
-    ].some(hasContent)
-  );
 
   const timeline = (
     Array.isArray(data.timeline) ? data.timeline : []
@@ -279,14 +326,13 @@ function normalizeChampionship(data) {
     status: String(data.status || ""),
     category: categoryOf(data),
     promotion: String(data.promotion || data.brand || ""),
-    reigns,
+    reigns: normalizeReigns(data.reigns),
     timeline
   };
 }
 
 function findChampionship(identifier) {
   const key = normalize(identifier);
-
   if (!key) return null;
 
   return state.championships.find(item =>
@@ -297,6 +343,10 @@ function findChampionship(identifier) {
     ].some(name => normalize(name) === key)
   ) || null;
 }
+
+/* =========================================================================
+   CARGA DE DATOS
+   ========================================================================= */
 
 async function readJSON(path) {
   const response = await fetch(path, { cache: "no-cache" });
@@ -309,15 +359,8 @@ async function readJSON(path) {
 }
 
 async function loadChampionships() {
-  const files = CHAMPIONSHIP_FILES.filter(file =>
-    typeof file === "string" &&
-    file.trim() &&
-    !file.includes("..") &&
-    !file.includes("/")
-  );
-
   const results = await Promise.allSettled(
-    files.map(file => readJSON(`${DATA_PATH}${file}`))
+    CHAMPIONSHIP_FILES.map(file => readJSON(`${DATA_PATH}${file}`))
   );
 
   const loaded = [];
@@ -325,7 +368,7 @@ async function loadChampionships() {
   results.forEach((result, index) => {
     if (result.status !== "fulfilled") {
       console.warn(
-        `[Championships] Se omitió ${files[index]}.`,
+        `[Championships] Se omitió ${CHAMPIONSHIP_FILES[index]}.`,
         result.reason
       );
       return;
@@ -335,7 +378,7 @@ async function loadChampionships() {
 
     if (!item) {
       console.warn(
-        `[Championships] JSON sin ID o nombre: ${files[index]}`
+        `[Championships] JSON sin ID o nombre: ${CHAMPIONSHIP_FILES[index]}`
       );
       return;
     }
@@ -408,10 +451,10 @@ function eventForReign(reign) {
       return state.eventsById.get(String(value.id));
     }
 
-    const objectName = value.title || value.name;
+    const name = value.title || value.name;
 
-    if (objectName) {
-      return state.eventsByName.get(normalize(objectName)) || null;
+    if (name) {
+      return state.eventsByName.get(normalize(name)) || null;
     }
 
     return null;
@@ -451,11 +494,9 @@ function eventAccent(event) {
   if (name.includes("royal rumble")) return "#d8b65d";
   if (name.includes("money in the bank")) return "#d8b65d";
   if (name.includes("crown jewel")) return "#d8b65d";
-
   if (name.includes("summer slam") || name.includes("summerslam")) {
     return "#d69b55";
   }
-
   if (name.includes("survivor series")) return "#b94b4b";
   if (name.includes("elimination chamber")) return "#9ba9bb";
   if (name.includes("backlash")) return "#d47743";
@@ -545,22 +586,41 @@ function wrestlerImage(identifier, dateValue) {
     .find(item => item && item.to == null && item.image);
 
   return current?.image ||
-    [...timeline].reverse().find(item => item && item.image)?.image ||
+    [...timeline].reverse().find(item => item?.image)?.image ||
     "";
 }
 
-function interpreterFor(identifier, dateValue) {
-  const key = normalize(identifier);
+/*
+   Busca el intérprete mediante el ID real del luchador.
+   También comprueba la vigencia histórica de la relación.
+*/
 
-  if (!key) return "";
+function interpreterFor(identifier, dateValue) {
+  const wrestler = findWrestler(identifier);
+  const key = normalize(wrestler?.id || identifier);
+
+  if (!key) return null;
 
   const target = parseDate(dateValue);
 
   for (const player of allPlayers) {
-    const assignment = (
-      Array.isArray(player.wrestlers) ? player.wrestlers : []
-    ).find(item => {
-      if (normalize(item.id) !== key) return false;
+    const assignments = Array.isArray(player.wrestlers)
+      ? player.wrestlers
+      : [];
+
+    const assignment = assignments.find(item => {
+      if (typeof item === "string") {
+        return normalize(item) === key;
+      }
+
+      if (!item || typeof item !== "object") return false;
+
+      const matches = [
+        item.id,
+        item.name
+      ].some(value => normalize(value) === key);
+
+      if (!matches) return false;
 
       if (!target) return true;
 
@@ -572,14 +632,14 @@ function interpreterFor(identifier, dateValue) {
     });
 
     if (assignment) {
-      return [
-        player.name || player.id,
-        player.country
-      ].filter(Boolean).join(" ");
+      return {
+        name: String(player.name || player.id || ""),
+        country: String(player.country || "")
+      };
     }
   }
 
-  return "";
+  return null;
 }
 
 /* =========================================================================
@@ -587,12 +647,20 @@ function interpreterFor(identifier, dateValue) {
    ========================================================================= */
 
 /*
-   champion puede ser:
+   champion:
    - "Jon Moxley"
-   - ["Bryan Danielson", "Jon Moxley", "Finn Balor"]
+   - ["Bryan Danielson", "Jon Moxley"]
+   - [{ id: "id-luchador" }]
 
-   También admite objetos:
-   - { name: "Jon Moxley" }
+   team:
+   - Nombre del equipo o agrupación.
+
+   images:
+   - Una imagen por integrante.
+   - El índice coincide con champion[index].
+
+   image:
+   - Compatibilidad con reinados individuales anteriores.
 */
 
 function championNames(reign) {
@@ -601,15 +669,13 @@ function championNames(reign) {
   const value = reign.champion ?? reign.champions ?? "";
 
   if (Array.isArray(value)) {
-    return value
-      .map(item => {
-        if (item && typeof item === "object") {
-          return String(item.name || item.id || "").trim();
-        }
+    return value.map(item => {
+      if (item && typeof item === "object") {
+        return String(item.name || item.id || "").trim();
+      }
 
-        return String(item || "").trim();
-      })
-      .filter(Boolean);
+      return String(item || "").trim();
+    }).filter(Boolean);
   }
 
   if (value && typeof value === "object") {
@@ -625,6 +691,16 @@ function championNames(reign) {
 
 function championName(reign) {
   return championNames(reign).join(" & ");
+}
+
+function teamName(reign) {
+  const team = reign?.team;
+
+  if (typeof team === "object" && team) {
+    return String(team.name || team.id || "").trim();
+  }
+
+  return String(team || "").trim();
 }
 
 function isVacant(reign) {
@@ -666,14 +742,9 @@ function currentReign(championship) {
   return getReigns(championship).find(isCurrentReign) || null;
 }
 
-/*
-   Obtiene las imágenes de los campeones.
-
-   Prioridad:
-   1. reign.images[index]
-   2. reign.image para reinados individuales antiguos
-   3. Imagen del timeline del luchador según la fecha del reinado.
-*/
+/* =========================================================================
+   IMÁGENES DE LOS REINADOS
+   ========================================================================= */
 
 function imagesForReign(reign) {
   const names = championNames(reign);
@@ -683,14 +754,17 @@ function imagesForReign(reign) {
     : [];
 
   return names.map((name, index) => {
+    // 1. Imagen específica de cada integrante.
     const explicit = String(explicitImages[index] || "").trim();
 
     if (explicit) return explicit;
 
+    // 2. Compatibilidad con imagen individual antigua.
     if (names.length === 1 && reign.image) {
       return String(reign.image).trim();
     }
 
+    // 3. Render histórico del luchador.
     return wrestlerImage(name, reign.startDate);
   });
 }
@@ -724,8 +798,13 @@ function statusLabel(championship) {
    ========================================================================= */
 
 /*
-   Cada integrante tiene su propio bloque.
-   El índice de la imagen corresponde al índice del nombre.
+   Cada integrante tiene:
+   - Su propio render.
+   - Su propio nombre.
+   - Su propio intérprete.
+   - Su propia imagen histórica.
+
+   No se utiliza una imagen compartida para todo el equipo.
 */
 
 function championPortraitsMarkup(reign, className = "") {
@@ -752,9 +831,14 @@ function championPortraitsMarkup(reign, className = "") {
 
             <div class="tw-champion-portrait__info">
               <strong>${safe(name)}</strong>
+
               ${
                 interpreter
-                  ? `<span>INTÉRPRETE: ${safe(interpreter)}</span>`
+                  ? `<span>INTÉRPRETE: ${safe(interpreter.name)}${
+                      interpreter.country
+                        ? ` · ${safe(interpreter.country)}`
+                        : ""
+                    }</span>`
                   : ""
               }
             </div>
@@ -773,7 +857,10 @@ function filteredChampionships() {
       item.name,
       item.id,
       item.promotion,
-      ...item.reigns.flatMap(championNames)
+      ...item.reigns.flatMap(reign => [
+        ...championNames(reign),
+        teamName(reign)
+      ])
     ].join(" "));
 
     const searchOK = text.includes(normalize(state.search));
@@ -812,7 +899,7 @@ function cardMarkup(championship, featured = false) {
   const first = getReigns(championship)[0];
 
   const currentName = reign
-    ? championName(reign)
+    ? (teamName(reign) || championName(reign))
     : (first && isVacant(first) ? "VACANTE" : "SIN REGISTRAR");
 
   const image = designImage(championship);
@@ -836,6 +923,7 @@ function cardMarkup(championship, featured = false) {
       <span class="tw-champ-card__footer">
         <span class="tw-champ-card__caption">
           <span class="tw-champ-card__name">${safe(championship.name)}</span>
+
           <span class="tw-champ-card__meta">
             ${safe(statusLabel(championship))} ·
             ${count} REINADOS ·
@@ -876,9 +964,10 @@ function renderCatalog() {
 
   if (featuredRoot) featuredRoot.innerHTML = "";
 
-  grid.innerHTML = results
-    .map(item => cardMarkup(item))
-    .join("");
+  if (grid) {
+    grid.innerHTML = results.map(item => cardMarkup(item)).join("");
+    bindImageFallback(grid);
+  }
 
   if (count) {
     count.textContent =
@@ -887,8 +976,6 @@ function renderCatalog() {
   }
 
   if (empty) empty.hidden = results.length !== 0;
-
-  bindImageFallback(grid);
 }
 
 /* =========================================================================
@@ -909,12 +996,28 @@ function renderCurrent(championship) {
   section.hidden = false;
 
   const names = championNames(reign);
+  const team = teamName(reign);
 
   root.innerHTML = `
-    ${championPortraitsMarkup(reign, "tw-champion-portraits--current")}
+    ${championPortraitsMarkup(
+      reign,
+      "tw-champion-portraits--current"
+    )}
 
     <div class="tw-current-champion-info">
-      <span>${names.length > 1 ? "CAMPEONES ACTUALES" : "CAMPEÓN ACTUAL"}</span>
+      ${
+        team
+          ? `<strong>${safe(team)}</strong>`
+          : ""
+      }
+
+      <span>
+        ${
+          names.length > 1
+            ? "CAMPEONES ACTUALES"
+            : "CAMPEÓN ACTUAL"
+        }
+      </span>
 
       ${
         reign.startDate
@@ -980,14 +1083,16 @@ function renderDesigns(championship) {
 }
 
 /* =========================================================================
-   FICHA — BOLETOS DE REINADOS
+   FICHA — REINADOS
    ========================================================================= */
 
 function reignMarkup(reign) {
   const names = championNames(reign);
-  const name = names.join(" & ") || "SIN REGISTRAR";
+  const team = teamName(reign);
 
+  const name = names.join(" & ") || "SIN REGISTRAR";
   const days = daysBetween(reign.startDate, reign.endDate);
+
   const current = isCurrentReign(reign);
   const vacant = isVacant(reign);
 
@@ -1017,7 +1122,10 @@ function reignMarkup(reign) {
     <article class="tw-reign-ticket">
 
       <div class="tw-reign-ticket__image">
-        ${championPortraitsMarkup(reign, "tw-champion-portraits--ticket")}
+        ${championPortraitsMarkup(
+          reign,
+          "tw-champion-portraits--ticket"
+        )}
       </div>
 
       <div class="tw-reign-ticket__content">
@@ -1037,7 +1145,12 @@ function reignMarkup(reign) {
           </span>
         </div>
 
-        <h4 class="tw-reign-champion">${safe(name)}</h4>
+        ${
+          team
+            ? `<h4 class="tw-reign-champion">${safe(team)}</h4>
+               <span class="tw-reign-team-members">${safe(name)}</span>`
+            : `<h4 class="tw-reign-champion">${safe(name)}</h4>`
+        }
 
         ${eventMarkup(reign)}
 
