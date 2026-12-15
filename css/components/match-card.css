@@ -855,3 +855,107 @@
     transition: none;
   }
 }
+
+/* ==========================================================
+   MATCH CARD — RENDERS 3:4 SOBRE PÓSTER 4:5
+   ========================================================== */
+
+.tw-match-card__visual {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+
+.tw-match-card__participants {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Contenedor individual de cada render */
+
+.tw-match-person {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+
+  width: 75%;
+  height: 100%;
+
+  display: block;
+}
+
+/* IZQUIERDA: empieza al 20% */
+
+.tw-match-card.is-singles .tw-match-person:first-child {
+  left: 20%;
+  z-index: 2;
+}
+
+/* DERECHA: empieza desde el 20% del borde derecho */
+
+.tw-match-card.is-singles .tw-match-person:nth-child(2) {
+  right: 20%;
+  z-index: 1;
+}
+
+/* Ventana de imagen */
+
+.tw-match-person__portrait {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+
+  overflow: visible;
+}
+
+/* Render original 3:4, sin deformación */
+
+.tw-match-person__portrait img {
+  display: block;
+
+  width: auto;
+  height: 100%;
+  max-width: none;
+  max-height: 100%;
+
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+  object-position: center bottom;
+
+  position: absolute;
+  top: 0;
+}
+
+/* Anclaje de cada render */
+
+.tw-match-card.is-singles
+.tw-match-person:first-child
+.tw-match-person__portrait img {
+  left: 0;
+}
+
+.tw-match-card.is-singles
+.tw-match-person:nth-child(2)
+.tw-match-person__portrait img {
+  right: 0;
+}
+
+/* PC y celular: exactamente la misma composición */
+
+@media (max-width: 700px) {
+  .tw-match-card__visual {
+    aspect-ratio: 4 / 5;
+  }
+
+  .tw-match-card.is-singles .tw-match-person {
+    width: 75%;
+    height: 100%;
+  }
+}
