@@ -953,17 +953,8 @@ function championName(reign) {
 */
 
 function teamName(reign) {
-  const team = reign?.team;
-
-  if (typeof team === "object" && team) {
-    return String(team.name || team.id || "").trim();
-  }
-
-  return String(team || "").trim();
-}
-
-function displayChampionName(reign) {
-  return teamName(reign) || championName(reign) || "SIN REGISTRAR";
+  const team = String(reign?.team || "").trim();
+  return team || championNames(reign).join(" & ");
 }
 
 function isVacant(reign) {
@@ -1608,7 +1599,7 @@ function reignMarkup(reign, championship, index) {
   const names = championNames(reign);
   const team = teamName(reign);
 
-  const name = names.join(" & ") || "SIN REGISTRAR";
+  const name = team || "SIN REGISTRAR";
 
   const annual = championship.recordType === "annual";
   const current = isCurrentReign(reign, championship);
