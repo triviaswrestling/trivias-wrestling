@@ -297,12 +297,13 @@
       "notes": ""
     },
     
-    {"reignNumber": 1,"team": "Blackpool Combat Club",
-  "champion": ["Bryan Danielson", "Jon Moxley","Finn Balor"],
-  "startDate": "14/06/2023","endDate": "",
-  "event": "Live Mexico","image": "",
+    {
+  "reignNumber": 1,"champion": ["Bryan Danielson","Jon Moxley","Finn Balor"],
+  "images": ["images/renders/bryan-danielson.webp",
+    "images/renders/jon-moxley.webp",
+    "images/renders/finn-balor.webp"],
+  "startDate": "14/06/2023","endDate": "","event": "live-mexico",
   "description": "It was the final of the WWE Tag Team Championship tournament.",
-  "notes": "Starting on September 4, 2023, Moxley was crowned champion under the Freebird Rule, due to an injury to Bálor. This is the longest reign in the history of the championship."
-}
+  "notes": "Starting on September 4, 2023, Moxley was crowned champion under the Freebird Rule, due to an injury to Bálor. This is the longest reign in the history of the championship."}
   ]
 }
