@@ -4,303 +4,83 @@
     { "name": "World Tag Team Championship", "from": "04/03/2023",  "to": null,"image": "gato.webp"}],
 
   "reigns": [
-    {
-      "reignNumber": 30,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
+  
+{"reignNumber":11 ,"team":"Hart Re-Foundation",
+"champion":["Shawn Spears","Christian"],
+"image": ["",""  ],
+"startDate": "22/11/2026","endDate": "","event": "crown-jewel-2026",
+"description": "",
+"notes": ""
     },
-    {
-      "reignNumber": 29,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
+{"reignNumber":10 ,"team":"Blackpool Combat Club",
+"champion":["Jon Moxley","Bryan Danielson"],
+"image": ["",""  ],
+"startDate": "26/04/2026","endDate": "22/11/2026","event": "wrestlemania-4-life",
+"description": "",
+"notes": ""
     },
-    {
-      "reignNumber": 28,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
+{"reignNumber": 9,"team":"Legacy",
+"champion":["Randy Orton","Cody Rhodes"],
+"image": ["",""  ],
+"startDate": "23/02/2026","endDate": "26/04/2026","event": "royal-rumble-2026",
+"description": "",
+"notes": ""
     },
-    {
-      "reignNumber": 27,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
+{"reignNumber": 8,"team":"Vision",
+"champion":["Seth Rollins","Bron Breakker"],
+"image": ["",""],
+"startDate": "26/10/2025","endDate": "23/02/2026","event": "wrestlepalooza-2025",
+"description": "Defeated The Brawling Brutes in a Tag Team match",
+"notes": ""
     },
-    {
-      "reignNumber": 26,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
+{"reignNumber": 7,"team":"Brawling Brutes",
+"champion":["Sheamus","Pete Dunne"],
+"image": ["",""  ],
+"startDate": "20/09/2025","endDate": "26/10/2025","event": "summerslam-2025",
+"description": "Defeated Bullet Club, The Vision and Rey Mysterio & Batista in a Fatal 4-Way Elimination Tag Team match for the vacants WWE World Tag Team Championships.",
+"notes": ""
     },
-    {
-      "reignNumber": 25,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
+{"reignNumber": 6,"team":"Undisputed Era",
+"champion":["Bret Hart","Kyle O'Reilly"],
+"image": ["","" ],
+"startDate": "25/01/2025","endDate": "01/09/2025","event": "saturday-night's-main-event-2025",
+"description": "Defeated Blackpool Combat Club in a Tag Team match",
+"notes": "They left the titles vacant after Bret Hart's betrayal of Kyle O'Reilly."
     },
-    {
-      "reignNumber": 24,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
+{"reignNumber":5 ,"team":"Blackpool Combat Club",
+"champion":["Cody Rhodes","Bryan Danielson","Jon Moxley"],
+"image": ["","",""],
+"startDate": "23/06/2024","endDate": "25/01/2025","event": "clash-at-the-castle-2024",
+"description": "Defeated The Nexus in a Tag Team match",
+"notes": "At Survivor Series: WarGames 2024, Rhodes was crowned champion under the Freebird Rule, due to Moxley retirement from full-time wrestling. During his reign, the championship was renamed the WWE World Tag Team Championship."
     },
-    {
-      "reignNumber": 23,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
+{"reignNumber": 4,"team":"Nexus",
+"champion":["Bron Breakker","Tommaso Ciampa"],
+"image": ["",""  ],
+"startDate": "20/05/2024","endDate": "23/06/2024","event": "backlash-2024",
+"description": "Defeated The Undisputed Era in a Winners Take the Titles match.",
+"notes": ""
     },
-    {
-      "reignNumber": 22,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
+{"reignNumber": 3,"team":"Undisputed Era",
+"champion":["AJ Styles","Jey Uso","Bron Breakker"],
+"image": ["","",""],
+"startDate": "25/03/2024","endDate": "20/05/2024","event": "elimination-chamber-2024",
+"description": "Defeated The Banger Bros, #DIY, Blackpool Combat Club, Alberto Del Rio & Andrade and The Judgment Day in a Tag Team Elimination Chamber match.",
+"notes": "Starting on April 10, 2024, Breakker was introduced as a new member of the stable and proclaimed champion under the Freebird Rule, due to an injury to Styles"
     },
-    {
-      "reignNumber": 21,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
+{"reignNumber": 2,"team":"Banger Bros",
+"champion":["Sheamus","Drew McIntyre"],
+"image": ["",""  ],
+"startDate": "24/02/2024","endDate": "25/03/2025","event": "royal-rumble-2024",
+"description": "Defeated Blackpool Combat Club in a Tag Team match",
+"notes": ""
     },
-    {
-      "reignNumber": 20,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 19,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 18,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 17,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 16,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 15,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 14,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 13,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 12,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 11,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 10,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 9,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 8,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 7,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 6,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 5,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 4,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 3,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    {
-      "reignNumber": 2,
-      "champion": "",
-      "startDate": "",
-      "endDate": "",
-      "event": "",
-      "image": "",
-      "description": "",
-      "notes": ""
-    },
-    
 {"reignNumber": 1,"team": "Blackpool Combat Club",
 "champion": ["Bryan Danielson","Jon Moxley","Finn Balor"],
 "images": ["images/renders/bryan-danielson.webp",
 "images/renders/jon-moxley.webp",
 "images/renders/finn-balor.webp"],
-"startDate": "14/06/2023","endDate": "","event": "live-mexico",
+"startDate": "14/06/2023","endDate": "24/02/2024","event": "live-mexico",
 "description": "It was the final of the WWE Tag Team Championship tournament.",
 "notes": "Starting on September 4, 2023, Moxley was crowned champion under the Freebird Rule, due to an injury to Bálor. This is the longest reign in the history of the championship."}
   ]}
