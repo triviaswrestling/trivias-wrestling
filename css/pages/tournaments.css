@@ -3183,3 +3183,41 @@ html[data-tournaments-theme="light"] .tw-bracket-match small {
 .tw-table-scroll {
   background: transparent;
 }
+
+/* =========================================================
+   RESALTADO MÁXIMO — BARRA + NOMBRE + ESTADÍSTICAS
+========================================================= */
+
+.tw-standings-table tbody tr:active .tw-standing-rank::before,
+.tw-standings-table tbody tr.is-highlighted .tw-standing-rank::before,
+.tw-standings-table tbody tr.is-highlighted .tw-standing-bar.is-lit {
+  opacity: 1 !important;
+  width: 10px !important;
+  filter: brightness(2.5) saturate(2) !important;
+
+  box-shadow:
+    0 0 10px var(--tw-position-color, #e5c66f),
+    0 0 25px var(--tw-position-color, #e5c66f),
+    0 0 45px var(--tw-position-color, #e5c66f),
+    0 0 65px var(--tw-position-color, #e5c66f) !important;
+}
+
+/* El nombre acompaña siempre la iluminación */
+.tw-standings-table tbody tr:active .tw-standing-name,
+.tw-standings-table tbody tr.is-highlighted .tw-standing-name {
+  background-color: var(--tw-position-color, #e5c66f) !important;
+  color: #111 !important;
+
+  box-shadow:
+    inset 0 0 0 2px var(--tw-position-color, #e5c66f),
+    0 0 18px var(--tw-position-color, #e5c66f),
+    0 0 35px var(--tw-position-color, #e5c66f) !important;
+
+  filter: brightness(1.8) saturate(1.5);
+}
+
+/* La barra también recupera su color intenso */
+.tw-standings-table tbody tr.is-highlighted .tw-standing-rank {
+  background-color: var(--tw-position-color, #e5c66f) !important;
+  color: #111 !important;
+}
