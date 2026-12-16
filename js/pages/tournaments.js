@@ -182,15 +182,6 @@ function brandAccent(brand) {
   })[key] || "#d0a84f";
 }
 
-/*
-  Detecta la marca de una zona.
-
-  Prioridad:
-  1. zone.brand declarado en el JSON.
-  2. Nombre de la zona: ZONA RAW, ZONA SMACKDOWN, etc.
-  3. Marca general del torneo.
-*/
-
 function zoneBrand(zone,tournamentBrand="WWE") {
   if (zone?.brand) return String(zone.brand).toUpperCase();
 
@@ -1251,11 +1242,6 @@ function renderDraft(t) {
     $("[data-participants-count]").textContent =
       `${total} PARTICIPANTES`;
 
-    /*
-      Esta clase evita que las zonas hereden la cuadrícula
-      general de participantes y permite apilarlas verticalmente.
-    */
-
     container.classList.add("is-zoned-draft");
 
     container.innerHTML = draftGroups.map(group=>{
@@ -1296,11 +1282,6 @@ function renderDraft(t) {
 
     return;
   }
-
-  /*
-    Draft tradicional: se elimina la clase especial para
-    recuperar el diseño general de participantes.
-  */
 
   container.classList.remove("is-zoned-draft");
 
@@ -1471,12 +1452,6 @@ function renderLeague(t) {
         const zoneColor = standingsPositionStyle(
           position,total,config
         );
-
-        /*
-          El color queda aplicado en la fila y se hereda
-          desde la celda de posición para que CSS pueda
-          mostrar la barra o el fondo correspondiente.
-        */
 
         const colorStyle = zoneColor
           ? `--tw-position-color:${esc(zoneColor)};`
@@ -2128,6 +2103,35 @@ root.addEventListener("click",event=>{
 
   if (jump) {
     jumpToMatch(jump.dataset.jumpMatch);
+    return;
+  }
+
+  /* =======================================================
+     SELECCIÓN FIJA DE FILA — TABLA DE POSICIONES
+     Activa la clase CSS is-selected al tocar una fila.
+     Solo permite una fila seleccionada por tabla.
+  ======================================================= */
+
+  const standingRow = target.closest(
+    ".tw-standings-table tbody tr"
+  );
+
+  if (standingRow) {
+    const table = standingRow.closest(
+      ".tw-standings-table"
+    );
+
+    const wasSelected =
+      standingRow.classList.contains("is-selected");
+
+    table.querySelectorAll("tbody tr").forEach(row=>{
+      row.classList.remove("is-selected");
+    });
+
+    if (!wasSelected) {
+      standingRow.classList.add("is-selected");
+    }
+
     return;
   }
 
