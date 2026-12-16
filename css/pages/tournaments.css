@@ -3184,40 +3184,97 @@ html[data-tournaments-theme="light"] .tw-bracket-match small {
   background: transparent;
 }
 
+
 /* =========================================================
-   RESALTADO MÁXIMO — BARRA + NOMBRE + ESTADÍSTICAS
+   RESALTADO PERSISTENTE MÁXIMO
+   BARRA + NOMBRE + TODA LA FILA DE ESTADÍSTICAS
 ========================================================= */
 
-.tw-standings-table tbody tr:active .tw-standing-rank::before,
-.tw-standings-table tbody tr.is-highlighted .tw-standing-rank::before,
-.tw-standings-table tbody tr.is-highlighted .tw-standing-bar.is-lit {
+/* Toda la fila conserva el color mientras esté seleccionada */
+.tw-standings-table tbody tr.is-highlighted > td {
+  background-color: color-mix(
+    in srgb,
+    var(--tw-position-color, #e5c66f) 32%,
+    var(--t-panel)
+  ) !important;
+
+  color: var(--t-text) !important;
+
+  box-shadow:
+    inset 0 3px 0 var(--tw-position-color, #e5c66f),
+    inset 0 -3px 0 var(--tw-position-color, #e5c66f);
+}
+
+/* NOMBRE: MISMO RESALTADO, SIN PERDER EL STICKY */
+.tw-standings-table tbody tr.is-highlighted > td.tw-standing-name {
+  position: sticky !important;
+  left: 42px !important;
+  z-index: 6;
+
+  background: var(--tw-position-color, #e5c66f) !important;
+  color: #080808 !important;
+
+  box-shadow:
+    inset 0 0 0 2px #fff9,
+    0 0 18px var(--tw-position-color, #e5c66f),
+    0 0 35px var(--tw-position-color, #e5c66f),
+    0 0 55px var(--tw-position-color, #e5c66f) !important;
+
+  filter: brightness(1.6) saturate(1.8);
+}
+
+/* POSICIÓN Y BARRA LATERAL */
+.tw-standings-table tbody tr.is-highlighted > td.tw-standing-rank {
+  position: sticky !important;
+  left: 0 !important;
+  z-index: 7;
+
+  background: var(--tw-position-color, #e5c66f) !important;
+  color: #080808 !important;
+}
+
+.tw-standings-table tbody tr.is-highlighted
+.tw-standing-rank::before {
   opacity: 1 !important;
-  width: 10px !important;
+  width: 12px !important;
+  top: 0 !important;
+  bottom: 0 !important;
+
+  background: var(--tw-position-color, #e5c66f) !important;
+
+  box-shadow:
+    0 0 12px var(--tw-position-color, #e5c66f),
+    0 0 30px var(--tw-position-color, #e5c66f),
+    0 0 55px var(--tw-position-color, #e5c66f),
+    0 0 80px var(--tw-position-color, #e5c66f) !important;
+
+  filter: brightness(2.5) saturate(2);
+}
+
+/* ESTADÍSTICAS: RESPLANDOR MÁXIMO */
+.tw-standings-table tbody tr.is-highlighted
+.tw-standing-bar.is-lit {
+  opacity: 1 !important;
   filter: brightness(2.5) saturate(2) !important;
 
   box-shadow:
-    0 0 10px var(--tw-position-color, #e5c66f),
-    0 0 25px var(--tw-position-color, #e5c66f),
-    0 0 45px var(--tw-position-color, #e5c66f),
-    0 0 65px var(--tw-position-color, #e5c66f) !important;
+    0 0 12px var(--tw-position-color, #e5c66f),
+    0 0 30px var(--tw-position-color, #e5c66f),
+    0 0 55px var(--tw-position-color, #e5c66f),
+    0 0 80px var(--tw-position-color, #e5c66f) !important;
 }
 
-/* El nombre acompaña siempre la iluminación */
-.tw-standings-table tbody tr:active .tw-standing-name,
-.tw-standings-table tbody tr.is-highlighted .tw-standing-name {
-  background-color: var(--tw-position-color, #e5c66f) !important;
-  color: #111 !important;
-
-  box-shadow:
-    inset 0 0 0 2px var(--tw-position-color, #e5c66f),
-    0 0 18px var(--tw-position-color, #e5c66f),
-    0 0 35px var(--tw-position-color, #e5c66f) !important;
-
-  filter: brightness(1.8) saturate(1.5);
+/* TAMBIÉN DURANTE EL TOQUE INICIAL */
+.tw-standings-table tbody tr:active > td {
+  background-color: color-mix(
+    in srgb,
+    var(--tw-position-color, #e5c66f) 32%,
+    var(--t-panel)
+  ) !important;
 }
 
-/* La barra también recupera su color intenso */
-.tw-standings-table tbody tr.is-highlighted .tw-standing-rank {
-  background-color: var(--tw-position-color, #e5c66f) !important;
-  color: #111 !important;
+.tw-standings-table tbody tr:active > td.tw-standing-name,
+.tw-standings-table tbody tr:active > td.tw-standing-rank {
+  background: var(--tw-position-color, #e5c66f) !important;
+  color: #080808 !important;
 }
