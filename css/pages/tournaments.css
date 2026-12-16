@@ -3185,96 +3185,94 @@ html[data-tournaments-theme="light"] .tw-bracket-match small {
 }
 
 
+
 /* =========================================================
-   RESALTADO PERSISTENTE MÁXIMO
-   BARRA + NOMBRE + TODA LA FILA DE ESTADÍSTICAS
+   TRIVIAS WRESTLING — BARRA DE POSICIÓN + NOMBRE
+   MISMO COLOR · RESALTADO MÁXIMO · ESTADO PERSISTENTE
 ========================================================= */
 
-/* Toda la fila conserva el color mientras esté seleccionada */
-.tw-standings-table tbody tr.is-highlighted > td {
-  background-color: color-mix(
-    in srgb,
-    var(--tw-position-color, #e5c66f) 32%,
-    var(--t-panel)
-  ) !important;
-
-  color: var(--t-text) !important;
-
-  box-shadow:
-    inset 0 3px 0 var(--tw-position-color, #e5c66f),
-    inset 0 -3px 0 var(--tw-position-color, #e5c66f);
+/* La fila completa toma el color de clasificación */
+.tw-standings-table tbody tr.is-highlighted {
+  --tw-highlight: var(--tw-position-color, #e5c66f);
 }
 
-/* NOMBRE: MISMO RESALTADO, SIN PERDER EL STICKY */
-.tw-standings-table tbody tr.is-highlighted > td.tw-standing-name {
-  position: sticky !important;
-  left: 42px !important;
-  z-index: 6;
-
-  background: var(--tw-position-color, #e5c66f) !important;
+/* NUMERITO + NOMBRE: UNA MISMA FRANJA */
+.tw-standings-table tbody tr.is-highlighted > .tw-standing-rank,
+.tw-standings-table tbody tr.is-highlighted > .tw-standing-name {
+  background: var(--tw-highlight) !important;
   color: #080808 !important;
-
+  font-weight: 900 !important;
+  filter: brightness(1.35) saturate(1.8);
   box-shadow:
-    inset 0 0 0 2px #fff9,
-    0 0 18px var(--tw-position-color, #e5c66f),
-    0 0 35px var(--tw-position-color, #e5c66f),
-    0 0 55px var(--tw-position-color, #e5c66f) !important;
-
-  filter: brightness(1.6) saturate(1.8);
+    inset 0 2px 0 #ffffffaa,
+    inset 0 -2px 0 #00000055,
+    0 0 18px var(--tw-highlight),
+    0 0 35px var(--tw-highlight) !important;
 }
 
-/* POSICIÓN Y BARRA LATERAL */
-.tw-standings-table tbody tr.is-highlighted > td.tw-standing-rank {
+/* POSICIÓN: conserva su columna fija */
+.tw-standings-table tbody tr.is-highlighted > .tw-standing-rank {
   position: sticky !important;
   left: 0 !important;
-  z-index: 7;
-
-  background: var(--tw-position-color, #e5c66f) !important;
-  color: #080808 !important;
+  z-index: 8 !important;
 }
 
+/* NOMBRE: pegado al numerito */
+.tw-standings-table tbody tr.is-highlighted > .tw-standing-name {
+  position: sticky !important;
+  left: 42px !important;
+  z-index: 7 !important;
+  text-align: left !important;
+  white-space: nowrap !important;
+}
+
+/* BARRA LATERAL DE POSICIÓN: INTENSIDAD MÁXIMA */
 .tw-standings-table tbody tr.is-highlighted
-.tw-standing-rank::before {
-  opacity: 1 !important;
-  width: 12px !important;
+> .tw-standing-rank::before {
+  content: "" !important;
+  position: absolute !important;
   top: 0 !important;
   bottom: 0 !important;
-
-  background: var(--tw-position-color, #e5c66f) !important;
-
+  left: 0 !important;
+  width: 12px !important;
+  background: var(--tw-highlight) !important;
+  opacity: 1 !important;
   box-shadow:
-    0 0 12px var(--tw-position-color, #e5c66f),
-    0 0 30px var(--tw-position-color, #e5c66f),
-    0 0 55px var(--tw-position-color, #e5c66f),
-    0 0 80px var(--tw-position-color, #e5c66f) !important;
-
-  filter: brightness(2.5) saturate(2);
+    0 0 12px var(--tw-highlight),
+    0 0 28px var(--tw-highlight),
+    0 0 50px var(--tw-highlight),
+    0 0 75px var(--tw-highlight) !important;
+  filter: brightness(2.5) saturate(2) !important;
 }
 
-/* ESTADÍSTICAS: RESPLANDOR MÁXIMO */
+/* RESTO DE LA FILA: CONTINÚA EL MISMO COLOR */
+.tw-standings-table tbody tr.is-highlighted > td:not(.tw-standing-rank):not(.tw-standing-name) {
+  background: color-mix(
+    in srgb,
+    var(--tw-highlight) 38%,
+    var(--t-panel)
+  ) !important;
+}
+
+/* BARRAS DE ESTADÍSTICAS: MISMA INTENSIDAD */
 .tw-standings-table tbody tr.is-highlighted
 .tw-standing-bar.is-lit {
   opacity: 1 !important;
   filter: brightness(2.5) saturate(2) !important;
-
   box-shadow:
-    0 0 12px var(--tw-position-color, #e5c66f),
-    0 0 30px var(--tw-position-color, #e5c66f),
-    0 0 55px var(--tw-position-color, #e5c66f),
-    0 0 80px var(--tw-position-color, #e5c66f) !important;
+    0 0 12px var(--tw-highlight),
+    0 0 28px var(--tw-highlight),
+    0 0 50px var(--tw-highlight),
+    0 0 75px var(--tw-highlight) !important;
 }
 
-/* TAMBIÉN DURANTE EL TOQUE INICIAL */
-.tw-standings-table tbody tr:active > td {
-  background-color: color-mix(
-    in srgb,
-    var(--tw-position-color, #e5c66f) 32%,
-    var(--t-panel)
-  ) !important;
-}
+/* EVITA QUE EL COLOR SE PIERDA EN MÓVIL */
+@media (max-width: 600px) {
+  .tw-standings-table tbody tr.is-highlighted > .tw-standing-rank {
+    left: 0 !important;
+  }
 
-.tw-standings-table tbody tr:active > td.tw-standing-name,
-.tw-standings-table tbody tr:active > td.tw-standing-rank {
-  background: var(--tw-position-color, #e5c66f) !important;
-  color: #080808 !important;
+  .tw-standings-table tbody tr.is-highlighted > .tw-standing-name {
+    left: 42px !important;
+  }
 }
