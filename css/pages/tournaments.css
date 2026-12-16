@@ -3036,3 +3036,72 @@ html[data-tournaments-theme="light"] .tw-bracket-match small {
     font-size: 11px;
   }
 } 
+/* =========================================================
+   TOURNAMENTS — TABLAS MÓVILES Y RESALTADO TÁCTIL
+========================================================= */
+
+/* La tabla crece: nunca comprime las columnas */
+.tw-table-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto !important;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x;
+}
+
+.tw-standings-table {
+  width: max-content !important;
+  min-width: 100% !important;
+  table-layout: auto !important;
+  border-collapse: separate;
+}
+
+/* Nombres completos, sin cortes ni puntos suspensivos */
+.tw-standings-table .tw-standing-name {
+  min-width: 155px;
+  width: max-content;
+  max-width: none !important;
+  white-space: nowrap !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+}
+
+/* Las estadísticas tampoco deben comprimir el nombre */
+.tw-standings-table th,
+.tw-standings-table td {
+  white-space: nowrap;
+}
+
+/* Resaltado fuerte al tocar la barra de posición */
+.tw-standing-rank::before {
+  opacity: 0.35;
+  width: 4px;
+  transition: opacity .12s ease, width .12s ease, box-shadow .12s ease;
+}
+
+/* Mientras se toca */
+.tw-standing-rank:active::before,
+.tw-standings-table tbody tr:active .tw-standing-rank::before {
+  opacity: 1;
+  width: 7px;
+  box-shadow: 0 0 12px var(--tw-position-color, #e5c66f),
+              0 0 22px var(--tw-position-color, #e5c66f);
+}
+
+/* Si el JS marca una fila como resaltada */
+.tw-standings-table tbody tr.is-highlighted .tw-standing-rank::before,
+.tw-standings-table tbody tr .tw-standing-bar.is-lit {
+  opacity: 1;
+  width: 7px;
+  box-shadow: 0 0 12px var(--tw-position-color, #e5c66f),
+              0 0 22px var(--tw-position-color, #e5c66f);
+}
+
+/* Estadísticas completas: permitir más ancho todavía */
+.tw-standings-table.is-stats-expanded {
+  width: max-content !important;
+  min-width: max-content !important;
+}
