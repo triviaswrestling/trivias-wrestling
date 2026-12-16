@@ -164,6 +164,65 @@ function participantSide(raw) {
 }
 
 /* =========================================================
+   IDENTIDAD DE MARCAS Y ZONAS
+========================================================= */
+
+function brandAccent(brand) {
+  const key = norm(brand).replace(/[^a-z0-9]/g,"");
+
+  return ({
+    raw:"#df3038",
+    smackdown:"#3989e8",
+    sd:"#3989e8",
+    nxt:"#c4c8ce",
+    speed:"#25c9b5",
+    aaa:"#34a96a",
+    aew:"#dedede",
+    wwe:"#d0d0d0"
+  })[key] || "#d0a84f";
+}
+
+/*
+  Detecta la marca de una zona.
+
+  Prioridad:
+  1. zone.brand declarado en el JSON.
+  2. Nombre de la zona: ZONA RAW, ZONA SMACKDOWN, etc.
+  3. Marca general del torneo.
+*/
+
+function zoneBrand(zone,tournamentBrand="WWE") {
+  if (zone?.brand) return String(zone.brand).toUpperCase();
+
+  const name = norm(zone?.name || "");
+
+  const brands = [
+    "SMACKDOWN",
+    "RAW",
+    "NXT",
+    "SPEED",
+    "AAA",
+    "AEW",
+    "WWE"
+  ];
+
+  const detected = brands.find(brand=>
+    name.includes(norm(brand))
+  );
+
+  return detected || String(tournamentBrand || "WWE").toUpperCase();
+}
+
+function zoneAttributes(zone,tournamentBrand="WWE") {
+  const brand = zoneBrand(zone,tournamentBrand);
+
+  return `
+    data-zone-brand="${esc(norm(brand))}"
+    style="--tw-zone-accent:${esc(brandAccent(brand))}"
+  `;
+}
+
+/* =========================================================
    FECHAS
 ========================================================= */
 
@@ -369,26 +428,6 @@ async function loadTournaments() {
 ========================================================= */
 
 const phasesOf = t => list(t.phases);
-
-/*
-  Cada objeto de zones representa una tabla independiente.
-
-  No hay límite de zonas:
-  - ZONA RAW
-  - ZONA SMACKDOWN
-  - ZONA NXT
-  - ZONA A
-  - ZONA B
-  - etc.
-
-  Cada zona puede tener su propio draft y sus propios shows.
-
-  La opción interzonal se configura en la fase:
-  "interzonal": true
-
-  También admite:
-  "interzonal": {"enabled": true}
-*/
 
 function phaseEntries(phase) {
   const zones = list(phase.zones);
@@ -610,14 +649,6 @@ function resultText(match) {
     : "PENDIENTE";
 }
 
-/*
-  Ganador del bracket:
-  - Scores con dos participantes.
-  - Scores con tres o más participantes.
-  - Winner como índice numérico.
-  - Winner como nombre, ID o array de nombres/IDs.
-*/
-
 function bracketWinner(match,sides) {
   if (!sides.length) return -1;
 
@@ -686,17 +717,6 @@ function bracketScore(match,index) {
     : String(value);
 }
 
-/*
-  PARTICIPANTES DE UNA TABLA
-
-  draft:
-    Lista propia de participantes de esa tabla.
-
-  includeMatchParticipants:
-    true  = agrega participantes encontrados en los combates.
-    false = respeta exclusivamente el draft declarado.
-*/
-
 function participantsOf(
   t,
   matches,
@@ -726,12 +746,6 @@ function participantsOf(
   return [...participants.values()];
 }
 
-/*
-  MODO AUTOMÁTICO:
-  Si una zona no tiene draft propio, se toman los participantes
-  directamente de los combates asociados a esa zona.
-*/
-
 function participantsFromMatches(matches) {
   const participants = new Map();
 
@@ -748,7 +762,6 @@ function participantsFromMatches(matches) {
 
 /* =========================================================
    TABLA DE POSICIONES
-   Soporta interzonales sin incorporar rivales externos.
 ========================================================= */
 
 function buildStandings(participants,matches,strictRoster=false) {
@@ -799,13 +812,6 @@ function buildStandings(participants,matches,strictRoster=false) {
     const A = table.get(a.key);
     const B = table.get(b.key);
 
-    /*
-      Con draft estricto:
-      - Si ninguno pertenece a esta zona, se ignora.
-      - Si solo uno pertenece, únicamente ese participante suma.
-      - El rival externo nunca se incorpora a la tabla.
-    */
-
     if (strictRoster) {
       if (!A && !B) return;
 
@@ -825,13 +831,6 @@ function buildStandings(participants,matches,strictRoster=false) {
         return;
       }
     }
-
-    /*
-      Comportamiento tradicional:
-      ambos participantes suman.
-      Si no hay draft estricto, se pueden incorporar
-      participantes detectados en los combates.
-    */
 
     if (!table.has(a.key)) {
       table.set(a.key,createRow(a));
@@ -1037,7 +1036,6 @@ function cardMarkup(t) {
     phasesOf(t).flatMap(phase=>
       phaseEntries(phase).flatMap(entry=>{
         const zoneMatches = phaseMatches(entry);
-
         const ownDraft = Array.isArray(entry.draft);
 
         const participants = ownDraft
@@ -1220,23 +1218,6 @@ function renderHero(t) {
   `;
 }
 
-function brandAccent(brand) {
-  return ({
-    RAW:"#df3038",
-    SMACKDOWN:"#3989e8",
-    NXT:"#c4c8ce",
-    SPEED:"#25c9b5",
-    AAA:"#34a96a",
-    AEW:"#dedede",
-    WWE:"#d0d0d0"
-  })[brand] || "#d0d0d0";
-}
-
-/*
-  Si el torneo tiene drafts por zona, se muestran todos.
-  Si tiene el draft tradicional, se conserva el diseño anterior.
-*/
-
 function renderDraft(t) {
   const section = $("[data-participants-section]");
   const container = $("[data-detail-participants]");
@@ -1253,6 +1234,7 @@ function renderDraft(t) {
 
       draftGroups.push({
         name:zone.name || `ZONA ${index+1}`,
+        brand:zoneBrand(zone,t.brand),
         draft:zone.draft
       });
     });
@@ -1269,11 +1251,21 @@ function renderDraft(t) {
     $("[data-participants-count]").textContent =
       `${total} PARTICIPANTES`;
 
+    /*
+      Esta clase evita que las zonas hereden la cuadrícula
+      general de participantes y permite apilarlas verticalmente.
+    */
+
+    container.classList.add("is-zoned-draft");
+
     container.innerHTML = draftGroups.map(group=>{
       const participants = group.draft.map(resolveParticipant);
 
       return `
-        <section class="tw-draft-zone">
+        <section class="tw-draft-zone"
+          data-zone-brand="${esc(norm(group.brand))}"
+          style="--tw-zone-accent:${esc(brandAccent(group.brand))}">
+
           <header class="tw-standings-zone-header">
             <h4>${esc(group.name)}</h4>
             <span>${participants.length} PARTICIPANTES</span>
@@ -1304,6 +1296,13 @@ function renderDraft(t) {
 
     return;
   }
+
+  /*
+    Draft tradicional: se elimina la clase especial para
+    recuperar el diseño general de participantes.
+  */
+
+  container.classList.remove("is-zoned-draft");
 
   const participants = list(t.draft).map(resolveParticipant);
 
@@ -1411,29 +1410,10 @@ function renderLeague(t) {
     const entries = phaseEntries(phase);
     const hasZones = list(phase.zones).length>0;
 
-    /*
-      INTERZONALES OPCIONALES
-
-      true:
-        Cada tabla consulta los combates de todas las zonas.
-        Solo suma el participante que pertenece a su propia tabla.
-
-      false / ausente:
-        Se conserva el cálculo independiente tradicional.
-
-      También acepta:
-        "interzonal": {"enabled": true}
-    */
-
     const interzonal = hasZones && (
       phase.interzonal===true ||
       phase.interzonal?.enabled===true
     );
-
-    /*
-      Se reúnen todos los combates de todas las zonas.
-      Se eliminan duplicados por evento e índice de combate.
-    */
 
     const allZoneMatches = interzonal
       ? [
@@ -1447,11 +1427,6 @@ function renderLeague(t) {
           ).values()
         ]
       : [];
-
-    /*
-      Los combates generales se agregan una sola vez.
-      No se duplican en la matriz ni en el retorno.
-    */
 
     if (interzonal) {
       allLeagueMatches.push(...allZoneMatches);
@@ -1468,23 +1443,6 @@ function renderLeague(t) {
         allLeagueMatches.push(...matches);
       }
 
-      /*
-        DRAFT PROPIO DE ZONA
-
-        Si entry.draft existe:
-          - La tabla usa exclusivamente esos participantes.
-          - Los participantes del draft aparecen aunque no hayan luchado.
-          - Los rivales externos no se incorporan.
-          - Con interzonales activos, los resultados externos sí suman
-            para el integrante que pertenece a esta zona.
-
-        Si entry.draft no existe:
-          - Se detectan participantes desde los combates propios.
-
-        Si no hay zonas:
-          - Se mantiene el draft general del torneo.
-      */
-
       const hasOwnDraft =
         hasZones &&
         Array.isArray(entry.draft);
@@ -1496,12 +1454,6 @@ function renderLeague(t) {
           : participantsOf(t,matches);
 
       allLeagueParticipants.push(...participants);
-
-      /*
-        Con interzonales activos se aplica roster estricto
-        aunque no exista draft propio, para impedir que el rival
-        externo se incorpore a la clasificación.
-      */
 
       const strictRoster = hasOwnDraft || interzonal;
 
@@ -1520,13 +1472,22 @@ function renderLeague(t) {
           position,total,config
         );
 
+        /*
+          El color queda aplicado en la fila y se hereda
+          desde la celda de posición para que CSS pueda
+          mostrar la barra o el fondo correspondiente.
+        */
+
         const colorStyle = zoneColor
           ? `--tw-position-color:${esc(zoneColor)};`
           : "";
 
         return `
           <tr style="--row-index:${i};${colorStyle}"
-            data-standing-position="${position}">
+            data-standing-position="${position}"
+            ${zoneColor
+              ? `data-position-color="${esc(zoneColor)}"`
+              : ""}>
 
             <td class="tw-standing-rank">
               <span class="tw-standing-position">
@@ -1554,8 +1515,13 @@ function renderLeague(t) {
       const tableName = entry.name ||
         (hasZones ? "ZONA" : "CLASIFICACIÓN GENERAL");
 
+      const brand = zoneBrand(entry,t.brand);
+
       tables.push(`
-        <section class="tw-standings-zone">
+        <section class="tw-standings-zone"
+          data-zone-brand="${esc(norm(brand))}"
+          style="--tw-zone-accent:${esc(brandAccent(brand))}">
+
           <header class="tw-standings-zone-header">
             <h4>${esc(tableName)}</h4>
             <span>${total} PARTICIPANTES</span>
@@ -1589,11 +1555,6 @@ function renderLeague(t) {
       `);
     });
   });
-
-  /*
-    La matriz general reúne los participantes de las tablas.
-    Los combates interzonales se incluyen una sola vez.
-  */
 
   const uniqueParticipants = [
     ...new Map(
@@ -1635,7 +1596,6 @@ function renderLeague(t) {
 
 /* =========================================================
    BRACKET
-   Soporta semifinales, finales y combates multiway.
 ========================================================= */
 
 function renderBrackets(t) {
@@ -2166,14 +2126,10 @@ root.addEventListener("click",event=>{
   const open = target.closest("[data-open-tournament]");
   const jump = target.closest("[data-jump-match]");
 
-  /* NAVEGACIÓN A COMBATE */
-
   if (jump) {
     jumpToMatch(jump.dataset.jumpMatch);
     return;
   }
-
-  /* EXPANDIR / CONTRAER TABLAS */
 
   const expand = target.closest("[data-standings-expand]");
 
@@ -2208,8 +2164,6 @@ root.addEventListener("click",event=>{
     return;
   }
 
-  /* FILTRO DE MARCA */
-
   if (brand) {
     state.brand=brand.dataset.brand;
 
@@ -2223,8 +2177,6 @@ root.addEventListener("click",event=>{
     renderCatalog();
     return;
   }
-
-  /* FILTRO DE FORMATO */
 
   if (format) {
     const value=norm(format.dataset.format);
@@ -2242,8 +2194,6 @@ root.addEventListener("click",event=>{
     return;
   }
 
-  /* FILTRO DE AÑO */
-
   if (year) {
     const value=year.dataset.year;
 
@@ -2260,28 +2210,20 @@ root.addEventListener("click",event=>{
     return;
   }
 
-  /* ABRIR TORNEO */
-
   if (open) {
     openTournament(open.dataset.openTournament);
     return;
   }
-
-  /* LIMPIAR FILTROS */
 
   if (target.closest("[data-clear-filters]")) {
     clearFilters();
     return;
   }
 
-  /* CERRAR FICHA */
-
   if (target.closest("[data-detail-back]")) {
     closeTournament();
     return;
   }
-
-  /* CAMBIAR TEMA */
 
   if (target.closest("[data-theme-toggle]")) {
     applyTheme(state.theme==="dark"?"light":"dark");
