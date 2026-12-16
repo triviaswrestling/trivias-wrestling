@@ -3190,40 +3190,61 @@ html[data-tournaments-theme="light"] .tw-bracket-match small {
 
 
 /* =========================================================
-   RESALTADO DE MARCA — NOMBRE, FONDO Y ESTADÍSTICAS
+   RESALTADO COMPLETO DE FILA — MARCA
 ========================================================= */
 
-.tw-standings-zone .tw-standings-table tbody tr:active > td.tw-standing-name {
-  color: var(--tw-table-accent) !important;
-  -webkit-text-fill-color: var(--tw-table-accent) !important;
-
-  /* El fondo sticky también toma el color de la marca */
-  background: color-mix(
+.tw-standings-zone .tw-standings-table tbody tr:active > td {
+  background-color: color-mix(
     in srgb,
-    var(--tw-table-accent) 28%,
+    var(--tw-table-accent) 32%,
+    #171717
+  ) !important;
+  transition: none !important;
+}
+
+/* Nombre: fondo integrado y texto claro */
+.tw-standings-zone .tw-standings-table tbody tr:active > td.tw-standing-name {
+  background-color: color-mix(
+    in srgb,
+    var(--tw-table-accent) 32%,
     #171717
   ) !important;
 
-  /* Intensidad visible sin quemar las letras */
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
   text-shadow:
-    0 0 2px var(--tw-table-accent),
-    0 0 7px var(--tw-table-accent),
-    0 0 13px var(--tw-table-accent) !important;
+    0 0 4px var(--tw-table-accent),
+    0 0 10px var(--tw-table-accent) !important;
 
-  filter: brightness(1.35) saturate(1.5) !important;
   font-weight: 900 !important;
+  opacity: 1 !important;
+  filter: none !important;
+}
+
+/* Estadísticas */
+.tw-standings-zone .tw-standings-table tbody tr:active > td:not(.tw-standing-rank):not(.tw-standing-name) {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  text-shadow:
+    0 0 4px var(--tw-table-accent),
+    0 0 12px var(--tw-table-accent) !important;
   opacity: 1 !important;
 }
 
-.tw-standings-zone .tw-standings-table tbody tr:active > td:not(.tw-standing-rank):not(.tw-standing-name) {
-  color: var(--tw-table-accent) !important;
-  -webkit-text-fill-color: var(--tw-table-accent) !important;
+/* Barra lateral de clasificación: conserva su color JSON */
+.tw-standings-zone .tw-standings-table tbody tr:active > td.tw-standing-rank {
+  background-color: color-mix(
+    in srgb,
+    var(--tw-table-accent) 32%,
+    #171717
+  ) !important;
+}
 
-  text-shadow:
-    0 0 3px var(--tw-table-accent),
-    0 0 9px var(--tw-table-accent),
-    0 0 18px var(--tw-table-accent) !important;
-
-  filter: brightness(1.65) saturate(2) !important;
+.tw-standings-zone .tw-standings-table tbody tr:active > td.tw-standing-rank::before {
   opacity: 1 !important;
+  width: 9px !important;
+  filter: brightness(2) saturate(2) !important;
+  box-shadow:
+    0 0 8px var(--tw-position-color, var(--tw-table-accent)),
+    0 0 18px var(--tw-position-color, var(--tw-table-accent)) !important;
 }
