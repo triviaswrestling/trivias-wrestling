@@ -1,3 +1,4 @@
+
 /* =========================================================
    TRIVIAS WRESTLING — TOURNAMENT ENGINE
    WCW NITRO INSPIRED · RESPONSIVE · DATA DRIVEN
@@ -5,6 +6,7 @@
    Soporte para:
    - Tablas y drafts independientes ilimitados.
    - Zonas independientes dentro de una misma fase.
+   - Ligas con enfrentamientos interzonales opcionales.
    - Brackets individuales y multiway.
 ========================================================= */
 
@@ -380,6 +382,12 @@ const phasesOf = t => list(t.phases);
   - etc.
 
   Cada zona puede tener su propio draft y sus propios shows.
+
+  La opción interzonal se configura en la fase:
+  "interzonal": true
+
+  También admite:
+  "interzonal": {"enabled": true}
 */
 
 function phaseEntries(phase) {
@@ -740,23 +748,42 @@ function participantsFromMatches(matches) {
 
 /* =========================================================
    TABLA DE POSICIONES
+   Soporta interzonales sin incorporar rivales externos.
 ========================================================= */
 
 function buildStandings(participants,matches,strictRoster=false) {
   const table = new Map();
 
-  participants.forEach(p=>{
-    table.set(p.key,{
-      ...p,
-      played:0,
-      wins:0,
-      draws:0,
-      losses:0,
-      scored:0,
-      conceded:0,
-      points:0
-    });
+  const createRow = p => ({
+    ...p,
+    played:0,
+    wins:0,
+    draws:0,
+    losses:0,
+    scored:0,
+    conceded:0,
+    points:0
   });
+
+  participants.forEach(p=>{
+    table.set(p.key,createRow(p));
+  });
+
+  const update = (p,scored,conceded,winner)=>{
+    p.played++;
+    p.scored+=scored;
+    p.conceded+=conceded;
+
+    if (winner===0) {
+      p.wins++;
+      p.points+=3;
+    } else if (winner===1) {
+      p.losses++;
+    } else {
+      p.draws++;
+      p.points++;
+    }
+  };
 
   matches.forEach(({match})=>{
     const [a,b] = sidesOf(match);
@@ -769,64 +796,61 @@ function buildStandings(participants,matches,strictRoster=false) {
       a.key===b.key
     ) return;
 
-    /*
-      Cuando una zona tiene draft propio:
-      - Solo cuentan enfrentamientos entre sus integrantes.
-      - No se agregan luchadores externos.
-      - No se mezclan estadísticas de otras zonas.
-    */
-
-    if (
-      strictRoster &&
-      (!table.has(a.key) || !table.has(b.key))
-    ) {
-      return;
-    }
-
-    if (!table.has(a.key)) {
-      table.set(a.key,{
-        ...a,
-        played:0,wins:0,draws:0,losses:0,
-        scored:0,conceded:0,points:0
-      });
-    }
-
-    if (!table.has(b.key)) {
-      table.set(b.key,{
-        ...b,
-        played:0,wins:0,draws:0,losses:0,
-        scored:0,conceded:0,points:0
-      });
-    }
-
     const A = table.get(a.key);
     const B = table.get(b.key);
 
-    A.played++;
-    B.played++;
+    /*
+      Con draft estricto:
+      - Si ninguno pertenece a esta zona, se ignora.
+      - Si solo uno pertenece, únicamente ese participante suma.
+      - El rival externo nunca se incorpora a la tabla.
+    */
 
-    A.scored+=result.a;
-    A.conceded+=result.b;
+    if (strictRoster) {
+      if (!A && !B) return;
 
-    B.scored+=result.b;
-    B.conceded+=result.a;
+      if (!A || !B) {
+        if (A) {
+          update(A,result.a,result.b,result.winner);
+        }
 
-    if (result.winner===0) {
-      A.wins++;
-      B.losses++;
-      A.points+=3;
+        if (B) {
+          const reverseWinner =
+            result.winner===0 ? 1 :
+            result.winner===1 ? 0 : -1;
 
-    } else if (result.winner===1) {
-      B.wins++;
-      A.losses++;
-      B.points+=3;
+          update(B,result.b,result.a,reverseWinner);
+        }
 
-    } else {
-      A.draws++;
-      B.draws++;
-      A.points++;
-      B.points++;
+        return;
+      }
     }
+
+    /*
+      Comportamiento tradicional:
+      ambos participantes suman.
+      Si no hay draft estricto, se pueden incorporar
+      participantes detectados en los combates.
+    */
+
+    if (!table.has(a.key)) {
+      table.set(a.key,createRow(a));
+    }
+
+    if (!table.has(b.key)) {
+      table.set(b.key,createRow(b));
+    }
+
+    const rowA = table.get(a.key);
+    const rowB = table.get(b.key);
+
+    update(rowA,result.a,result.b,result.winner);
+
+    const reverseWinner =
+      result.winner===0 ? 1 :
+      result.winner===1 ? 0 : -1;
+
+    update(rowB,result.b,result.a,reverseWinner);
   });
 
   return [...table.values()].sort((a,b)=>
@@ -1387,10 +1411,62 @@ function renderLeague(t) {
     const entries = phaseEntries(phase);
     const hasZones = list(phase.zones).length>0;
 
+    /*
+      INTERZONALES OPCIONALES
+
+      true:
+        Cada tabla consulta los combates de todas las zonas.
+        Solo suma el participante que pertenece a su propia tabla.
+
+      false / ausente:
+        Se conserva el cálculo independiente tradicional.
+
+      También acepta:
+        "interzonal": {"enabled": true}
+    */
+
+    const interzonal = hasZones && (
+      phase.interzonal===true ||
+      phase.interzonal?.enabled===true
+    );
+
+    /*
+      Se reúnen todos los combates de todas las zonas.
+      Se eliminan duplicados por evento e índice de combate.
+    */
+
+    const allZoneMatches = interzonal
+      ? [
+          ...new Map(
+            entries
+              .flatMap(entry=>phaseMatches(entry))
+              .map(item=>[
+                `${item.event.id}:${item.index}`,
+                item
+              ])
+          ).values()
+        ]
+      : [];
+
+    /*
+      Los combates generales se agregan una sola vez.
+      No se duplican en la matriz ni en el retorno.
+    */
+
+    if (interzonal) {
+      allLeagueMatches.push(...allZoneMatches);
+    }
+
     entries.forEach(entry=>{
       const matches = phaseMatches(entry);
 
-      allLeagueMatches.push(...matches);
+      const tableMatches = interzonal
+        ? allZoneMatches
+        : matches;
+
+      if (!interzonal) {
+        allLeagueMatches.push(...matches);
+      }
 
       /*
         DRAFT PROPIO DE ZONA
@@ -1398,11 +1474,12 @@ function renderLeague(t) {
         Si entry.draft existe:
           - La tabla usa exclusivamente esos participantes.
           - Los participantes del draft aparecen aunque no hayan luchado.
-          - Los combates con participantes externos no suman puntos.
-          - Las estadísticas quedan aisladas de otras zonas.
+          - Los rivales externos no se incorporan.
+          - Con interzonales activos, los resultados externos sí suman
+            para el integrante que pertenece a esta zona.
 
         Si entry.draft no existe:
-          - Se detectan participantes desde los combates.
+          - Se detectan participantes desde los combates propios.
 
         Si no hay zonas:
           - Se mantiene el draft general del torneo.
@@ -1420,10 +1497,18 @@ function renderLeague(t) {
 
       allLeagueParticipants.push(...participants);
 
+      /*
+        Con interzonales activos se aplica roster estricto
+        aunque no exista draft propio, para impedir que el rival
+        externo se incorpore a la clasificación.
+      */
+
+      const strictRoster = hasOwnDraft || interzonal;
+
       const standings = buildStandings(
         participants,
-        matches,
-        hasOwnDraft
+        tableMatches,
+        strictRoster
       );
 
       const total = standings.length;
@@ -1506,8 +1591,8 @@ function renderLeague(t) {
   });
 
   /*
-    La matriz general reúne los participantes de las tablas,
-    pero cada tabla de posiciones mantiene sus propias estadísticas.
+    La matriz general reúne los participantes de las tablas.
+    Los combates interzonales se incluyen una sola vez.
   */
 
   const uniqueParticipants = [
