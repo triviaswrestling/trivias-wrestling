@@ -1,3 +1,4 @@
+
 {
   "torneos": {
     "wwe-2": {
@@ -5,21 +6,58 @@
       "brand": "WWE",
       "year": 2023,
       "status": "COMPLETADO",
-      "draft": ["AJ Styles","Kofi Kingston","Damian Priest","Rob Van Dam","Roman Reigns","Cody Rhodes","John Cena","The Rock","Adam Cole","RICOCHET","Bryan Danielson"],
+      "draft": [
+        "AJ Styles",
+        "Kofi Kingston",
+        "Damian Priest",
+        "Rob Van Dam",
+        "Roman Reigns",
+        "Cody Rhodes",
+        "John Cena",
+        "The Rock",
+        "Adam Cole",
+        "RICOCHET",
+        "Bryan Danielson"
+      ],
       "phases": [
         {
           "name": "FASE DE LIGA",
           "format": "League",
+          "interzonal": true,
           "zones": [
             {
               "name": "ZONA RAW",
-              "draft": ["Roman Reigns","AJ Styles","Kofi Kingston","Damian Priest","Rob Van Dam"],
-              "shows": ["raw-1","raw-2","raw-3","raw-4","raw-5","smackdown-5"]
+              "draft": [
+                "Roman Reigns",
+                "AJ Styles",
+                "Kofi Kingston",
+                "Damian Priest",
+                "Rob Van Dam"
+              ],
+              "shows": [
+                "raw-1",
+                "raw-2",
+                "raw-3",
+                "raw-4",
+                "raw-5"
+              ]
             },
             {
               "name": "ZONA SMACKDOWN",
-              "draft": ["Cody Rhodes","John Cena","Ricochet","Adam Cole","The Rock"],
-              "shows": ["smackdown-1","smackdown-2","smackdown-3","smackdown-4","smackdown-5"]
+              "draft": [
+                "Cody Rhodes",
+                "John Cena",
+                "Ricochet",
+                "Adam Cole",
+                "The Rock"
+              ],
+              "shows": [
+                "smackdown-1",
+                "smackdown-2",
+                "smackdown-3",
+                "smackdown-4",
+                "smackdown-5"
+              ]
             }
           ]
         },
@@ -27,39 +65,79 @@
           "name": "ELIMINACIÓN DIRECTA",
           "format": "Bracket",
           "size": 4,
-          "directToFinal": ["Bryan Danielson"],
+          "directToFinal": [
+            "Bryan Danielson"
+          ],
           "shows": [
-            {"id":"wrestlemania-i","matches":[1],"round":"SEMIFINALES"},
-            {"id":"wrestlemania-i","matches":[2],"round":"SEMIFINALES"},
-            {"id":"wrestlemania-i","matches":[3],"round":"FINAL"}
+            {
+              "id": "wrestlemania-i",
+              "matches": [1],
+              "round": "SEMIFINALES"
+            },
+            {
+              "id": "wrestlemania-i",
+              "matches": [2],
+              "round": "SEMIFINALES"
+            },
+            {
+              "id": "wrestlemania-i",
+              "matches": [4],
+              "round": "FINAL"
+            }
           ]
         }
       ],
       "extraShows": []
     },
-    
+
     "wwe-1": {
       "name": "CAMPEONATO WWE",
       "brand": "WWE",
       "year": 2023,
       "status": "COMPLETADO",
-      "draft": ["Cody Rhodes","Seth Rollins","Roman Reigns","The Rock","John Cena","Kevin Owens","Damian Priest","AJ Styles","Bryan Danielson","Kofi Kingston","Chris Jericho","Randy Orton","Adam Cole","RICOCHET","Rob Van Dam"],
+      "draft": [
+        "Cody Rhodes",
+        "Seth Rollins",
+        "Roman Reigns",
+        "The Rock",
+        "John Cena",
+        "Kevin Owens",
+        "Damian Priest",
+        "AJ Styles",
+        "Bryan Danielson",
+        "Kofi Kingston",
+        "Chris Jericho",
+        "Randy Orton",
+        "Adam Cole",
+        "RICOCHET",
+        "Rob Van Dam"
+      ],
       "phases": [
         {
           "name": "FASE DE LIGA",
           "format": "League",
-          "shows": ["live-1","live-2","live-3","live-4","live-5"]
+          "shows": [
+            "live-1",
+            "live-2",
+            "live-3",
+            "live-4",
+            "live-5"
+          ]
         },
         {
           "name": "REPECHAJE",
           "format": "Play-In",
-          "shows": ["live-6"]
+          "shows": [
+            "live-6"
+          ]
         },
         {
           "name": "ELIMINACIÓN DIRECTA",
           "format": "Bracket",
           "size": 8,
-          "shows": ["elimination-chamber-2023"]
+          "shows": [
+            "elimination-chamber-2023"
+          ]
         }
       ],
       "extraShows": []
