@@ -2650,278 +2650,332 @@ html[data-tournaments-theme="light"] .tw-bracket-match small {
   }
 }
 
+
 /* =========================================================
-   TRIVIAS WRESTLING — ZONAS DE TORNEOS
-   RAW / SMACKDOWN / TABLAS DE POSICIONES
+   TRIVIAS WRESTLING — CONEXIÓN VISUAL DEL MOTOR
+   DRAFT · MARCAS · TABLAS · RESALTADORES
 ========================================================= */
 
-/* Colores de marca por zona */
-
-.tw-draft-zone[data-zone-brand="raw"],
-.tw-standings-zone[data-zone-brand="raw"] {
-  --zone-accent: #e32636;
-  --zone-glow: rgba(227, 38, 54, .25);
-  --zone-dark: #68151d;
-}
-
-.tw-draft-zone[data-zone-brand="smackdown"],
-.tw-standings-zone[data-zone-brand="smackdown"] {
-  --zone-accent: #3989e8;
-  --zone-glow: rgba(57, 137, 232, .25);
-  --zone-dark: #173d70;
-}
-
-.tw-draft-zone[data-zone-brand="neutral"],
-.tw-standings-zone[data-zone-brand="neutral"] {
-  --zone-accent: var(--t-accent);
-  --zone-glow: rgba(180, 180, 180, .12);
-  --zone-dark: #292929;
-}
-
-/* Contenedor de cada zona */
+/* ---------------------------------------------------------
+   IDENTIDAD DE CADA ZONA
+--------------------------------------------------------- */
 
 .tw-draft-zone,
 .tw-standings-zone {
-  position: relative;
+  --tw-zone-accent: var(--tw-accent, #d0a84f);
   min-width: 0;
-  margin-bottom: 22px;
-  padding: 15px;
-  overflow: hidden;
-  border: 1px solid color-mix(
-    in srgb,
-    var(--zone-accent, var(--t-line)) 38%,
-    var(--t-line)
-  );
-  background:
-    radial-gradient(
-      ellipse at 0 0,
-      var(--zone-glow, transparent),
-      transparent 65%
-    ),
-    var(--t-panel);
 }
 
-/* Cabecera de zona */
-
-.tw-standings-zone-header {
+.tw-draft-zone {
   position: relative;
+  padding: 16px;
+  margin-bottom: 18px;
+  border: 1px solid color-mix(in srgb, var(--tw-zone-accent) 35%, transparent);
+  border-left: 3px solid var(--tw-zone-accent);
+  border-radius: 10px;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--tw-zone-accent) 9%, var(--t-card)),
+    var(--t-card) 65%
+  );
+}
+
+.tw-standings-zone {
+  position: relative;
+  margin-bottom: 22px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--tw-zone-accent) 30%, transparent);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--t-card);
+}
+
+.tw-draft-zone[data-zone-brand="raw"],
+.tw-standings-zone[data-zone-brand="raw"] {
+  --tw-zone-accent: #df3038;
+}
+
+.tw-draft-zone[data-zone-brand="smackdown"],
+.tw-standings-zone[data-zone-brand="smackdown"],
+.tw-draft-zone[data-zone-brand="sd"],
+.tw-standings-zone[data-zone-brand="sd"] {
+  --tw-zone-accent: #3989e8;
+}
+
+.tw-draft-zone[data-zone-brand="nxt"],
+.tw-standings-zone[data-zone-brand="nxt"] {
+  --tw-zone-accent: #c4c8ce;
+}
+
+.tw-draft-zone[data-zone-brand="speed"],
+.tw-standings-zone[data-zone-brand="speed"] {
+  --tw-zone-accent: #25c9b5;
+}
+
+.tw-draft-zone[data-zone-brand="aaa"],
+.tw-standings-zone[data-zone-brand="aaa"] {
+  --tw-zone-accent: #34a96a;
+}
+
+.tw-draft-zone[data-zone-brand="aew"],
+.tw-standings-zone[data-zone-brand="aew"] {
+  --tw-zone-accent: #dedede;
+}
+
+.tw-draft-zone[data-zone-brand="wwe"],
+.tw-standings-zone[data-zone-brand="wwe"] {
+  --tw-zone-accent: #d0d0d0;
+}
+
+/* ---------------------------------------------------------
+   ENCABEZADOS DE ZONAS
+--------------------------------------------------------- */
+
+.tw-draft-zone .tw-standings-zone-header,
+.tw-standings-zone .tw-standings-zone-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  margin: 0 0 15px;
-  padding: 10px 12px;
-  border-left: 4px solid var(--zone-accent, var(--t-accent));
-  background:
-    linear-gradient(
-      90deg,
-      var(--zone-glow, transparent),
-      transparent 85%
-    ),
-    var(--t-soft);
+  gap: 12px;
+  padding: 12px 15px;
+  border-bottom: 1px solid color-mix(
+    in srgb,
+    var(--tw-zone-accent) 35%,
+    transparent
+  );
+  background: color-mix(
+    in srgb,
+    var(--tw-zone-accent) 10%,
+    var(--t-panel)
+  );
 }
 
-.tw-standings-zone-header h4 {
+.tw-draft-zone .tw-standings-zone-header h4,
+.tw-standings-zone .tw-standings-zone-header h4 {
   margin: 0;
-  color: var(--t-text);
-  font: 900 23px/.95 "Barlow Condensed", sans-serif;
-  letter-spacing: .8px;
+  color: var(--tw-zone-accent);
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: .07em;
   text-transform: uppercase;
 }
 
-.tw-standings-zone-header span {
-  color: var(--zone-accent, var(--t-muted));
-  font: 900 10px Inter, sans-serif;
-  letter-spacing: .7px;
-  text-align: right;
+.tw-draft-zone .tw-standings-zone-header span,
+.tw-standings-zone .tw-standings-zone-header span {
+  color: var(--t-muted);
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: .06em;
 }
 
-/* Draft: tarjetas de participantes */
+/* ---------------------------------------------------------
+   DRAFT — PRESENTACIÓN GENERAL
+--------------------------------------------------------- */
+
+#data-detail-participants,
+[data-detail-participants] {
+  min-width: 0;
+}
+
+[data-detail-participants].is-zoned-draft {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
 
 .tw-draft-zone-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 10px;
+  padding-top: 14px;
 }
 
 .tw-draft-zone .tw-participant-card {
-  border-color: color-mix(
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid color-mix(
     in srgb,
-    var(--zone-accent) 38%,
-    var(--t-line)
+    var(--tw-zone-accent) 27%,
+    var(--t-border, #444)
   );
-  background:
-    linear-gradient(
-      160deg,
-      var(--zone-glow),
-      transparent 65%
-    ),
-    var(--t-panel);
-  transition: transform .2s, border-color .2s, box-shadow .2s;
+  border-radius: 8px;
+  background: var(--t-panel);
+  transition: border-color .18s ease, transform .18s ease;
 }
 
-.tw-draft-zone .tw-participant-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--zone-accent);
-  box-shadow: 0 0 15px var(--zone-glow);
+.tw-draft-zone .tw-participant-card:active {
+  transform: scale(.98);
 }
 
 .tw-draft-zone .tw-participant-number {
-  display: grid;
-  place-items: center;
-  width: 25px;
-  height: 25px;
-  top: 7px;
-  left: 7px;
-  border: 1px solid var(--zone-accent);
-  background: var(--zone-dark);
-  color: #fff;
+  color: var(--tw-zone-accent);
+  font-weight: 900;
 }
 
 .tw-draft-zone .tw-participant-image {
-  background:
-    radial-gradient(
-      circle at 50% 35%,
-      var(--zone-dark),
-      var(--t-card) 75%
-    );
-}
-
-.tw-draft-zone .tw-participant-card>strong {
-  border-top: 2px solid var(--zone-accent);
-}
-
-/* Tabla de posiciones */
-
-.tw-standings-zone .tw-table-scroll {
-  border-color: color-mix(
-    in srgb,
-    var(--zone-accent) 35%,
-    var(--t-line)
-  );
-}
-
-.tw-standings-zone .tw-standings-table thead {
-  background:
-    linear-gradient(
-      90deg,
-      var(--zone-glow),
-      transparent
-    ),
-    var(--t-soft);
-}
-
-.tw-standings-zone .tw-standings-table tbody tr:first-child {
+  border-bottom: 2px solid var(--tw-zone-accent);
   background: color-mix(
     in srgb,
-    var(--zone-accent) 12%,
+    var(--tw-zone-accent) 12%,
+    var(--t-panel)
+  );
+}
+
+.tw-draft-zone .tw-participant-card strong {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding-inline: 7px;
+}
+
+.tw-draft-zone .tw-participant-card small {
+  color: var(--tw-zone-accent);
+}
+
+/* ---------------------------------------------------------
+   TABLAS — IDENTIDAD DE MARCA
+--------------------------------------------------------- */
+
+.tw-standings-zone .tw-table-scroll {
+  width: 100%;
+  min-width: 0;
+}
+
+.tw-standings-zone .tw-standings-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+  --tw-table-accent: var(--tw-zone-accent);
+}
+
+.tw-standings-zone .tw-standings-table thead th {
+  color: var(--tw-table-accent);
+  border-bottom: 1px solid color-mix(
+    in srgb,
+    var(--tw-table-accent) 45%,
     transparent
   );
+}
+
+.tw-standings-zone .tw-standings-table tbody tr {
+  border-bottom: 1px solid var(--t-border, rgba(255,255,255,.07));
+}
+
+.tw-standings-zone .tw-standings-table tbody tr:hover {
+  background: color-mix(
+    in srgb,
+    var(--tw-table-accent) 8%,
+    transparent
+  );
+}
+
+.tw-standings-zone .tw-standing-name {
+  font-weight: 750;
 }
 
 .tw-standings-zone .tw-standing-points {
-  color: var(--zone-accent);
+  color: var(--tw-table-accent);
+  font-weight: 900;
 }
 
-/* Posiciones: indicador con el color definido en JSON */
+/* ---------------------------------------------------------
+   RESALTADORES DE POSICIONES
+   El color viene directamente del JSON.
+--------------------------------------------------------- */
 
-.tw-standing-position {
+.tw-standings-table tbody tr[data-position-color] {
+  --tw-position-color: #d0a84f;
+}
+
+.tw-standings-table tbody tr[data-position-color] .tw-standing-rank {
+  position: relative;
+  color: var(--tw-position-color);
+  font-weight: 900;
+}
+
+.tw-standings-table tbody tr[data-position-color] .tw-standing-position {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 31px;
-  min-height: 29px;
+  min-width: 28px;
+  min-height: 25px;
   padding: 2px 5px;
   border: 1px solid color-mix(
     in srgb,
-    var(--tw-position-color, var(--t-line)) 65%,
+    var(--tw-position-color) 65%,
     transparent
   );
-  border-radius: 3px;
+  border-radius: 4px;
+  color: var(--tw-position-color);
   background: color-mix(
     in srgb,
-    var(--tw-position-color, transparent) 19%,
-    transparent
-  );
-  color: var(--tw-position-color, var(--tw-accent));
-  font: 900 19px "Barlow Condensed", sans-serif;
-  text-shadow: 0 0 9px color-mix(
-    in srgb,
-    var(--tw-position-color, transparent) 40%,
+    var(--tw-position-color) 13%,
     transparent
   );
 }
 
-/* Estadísticas */
-
-.tw-standing-wins {
-  color: #49c982 !important;
-  font-weight: 900 !important;
+.tw-standings-table tbody tr[data-position-color] .tw-standing-points {
+  color: var(--tw-position-color);
 }
 
-.tw-standing-draws {
-  color: #e5b85c !important;
-  font-weight: 900 !important;
+/* Barra lateral de clasificación */
+.tw-standings-table tbody tr[data-position-color] .tw-standing-rank::before {
+  content: "";
+  position: absolute;
+  top: 20%;
+  bottom: 20%;
+  left: 0;
+  width: 3px;
+  border-radius: 4px;
+  background: var(--tw-position-color);
 }
 
-.tw-standing-losses {
-  color: #e36a6a !important;
-  font-weight: 900 !important;
+/* ---------------------------------------------------------
+   MODO CLARO
+--------------------------------------------------------- */
+
+[data-tournaments-theme="light"] .tw-draft-zone,
+[data-tournaments-theme="light"] .tw-standings-zone {
+  background: var(--t-card);
 }
 
-/* Modo claro */
-
-html[data-tournaments-theme="light"] .tw-draft-zone,
-html[data-tournaments-theme="light"] .tw-standings-zone {
-  background:
-    radial-gradient(
-      ellipse at 0 0,
-      var(--zone-glow),
-      transparent 65%
-    ),
-    var(--t-panel);
+[data-tournaments-theme="light"] .tw-draft-zone .tw-participant-card {
+  background: var(--t-panel);
 }
 
-html[data-tournaments-theme="light"] .tw-standings-zone-header {
-  background: color-mix(
-    in srgb,
-    var(--zone-accent) 9%,
-    #fff
-  );
-}
+/* ---------------------------------------------------------
+   RESPONSIVE
+--------------------------------------------------------- */
 
-html[data-tournaments-theme="light"] .tw-draft-zone .tw-participant-image {
-  background:
-    radial-gradient(
-      circle at 50% 35%,
-      color-mix(in srgb, var(--zone-accent) 25%, #fff),
-      #e5e5e5 75%
-    );
-}
-
-/* Móvil */
-
-@media(max-width:600px) {
-  .tw-draft-zone,
-  .tw-standings-zone {
-    padding: 9px;
-    margin-bottom: 15px;
+@media (max-width: 600px) {
+  .tw-draft-zone {
+    padding: 10px;
   }
 
   .tw-draft-zone-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 7px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
   }
 
-  .tw-standings-zone-header {
-    padding: 9px;
+  .tw-draft-zone .tw-participant-card {
+    min-width: 0;
   }
 
-  .tw-standings-zone-header h4 {
-    font-size: 21px;
+  .tw-draft-zone .tw-standings-zone-header,
+  .tw-standings-zone .tw-standings-zone-header {
+    padding: 10px;
   }
 
-  .tw-standings-zone-header span {
-    font-size: 9px;
+  .tw-standings-zone {
+    margin-bottom: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tw-draft-zone .tw-participant-card {
+    transition: none;
   }
 }
