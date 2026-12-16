@@ -3187,63 +3187,72 @@ html[data-tournaments-theme="light"] .tw-bracket-match small {
 
 
 
+
 /* =========================================================
-   RESALTADO SINCRONIZADO CON LAS ESTADÍSTICAS
-   ========================================================= */
+   TOURNAMENTS — RESALTADO UNIFICADO DE POSICIÓN
+   NOMBRE + NUMERO + BARRA LATERAL
+   MISMO COLOR · INTENSIDAD MÁXIMA
+========================================================= */
 
-/* Detecta la fila cuando una estadística está iluminada */
-.tw-standings-table tbody tr:has(.tw-standing-bar.is-lit) {
-  --tw-highlight: var(--tw-position-color, #e5c66f);
+/* COLOR ORIGINAL DEFINIDO POR EL JSON */
+.tw-standings-table tbody tr[data-position-color] {
+  --tw-highlight-color: var(--tw-position-color);
 }
 
-/* NOMBRE: ILUMINACIÓN FUERTE Y PERSISTENTE */
-.tw-standings-table tbody tr:has(.tw-standing-bar.is-lit) .tw-standing-name {
-  background: var(--tw-highlight) !important;
-  background-color: var(--tw-highlight) !important;
+/* ESTADO AL TOCAR CUALQUIER CELDA DE LA FILA */
+.tw-standings-table tbody tr:active {
+  position: relative;
+}
+
+/* NUMERITO Y NOMBRE: MISMA ILUMINACIÓN */
+.tw-standings-table tbody tr:active .tw-standing-rank,
+.tw-standings-table tbody tr:active .tw-standing-name {
+  background: var(--tw-highlight-color, #e5c66f) !important;
+  background-color: var(--tw-highlight-color, #e5c66f) !important;
   color: #080808 !important;
+
   opacity: 1 !important;
-  filter: brightness(1.8) saturate(2) !important;
+
   box-shadow:
-    inset 0 0 0 2px #ffffffaa,
-    0 0 15px var(--tw-highlight),
-    0 0 35px var(--tw-highlight),
-    0 0 55px var(--tw-highlight) !important;
-  text-shadow: none !important;
-  z-index: 8 !important;
+    inset 0 0 0 2px #ffffff,
+    0 0 15px var(--tw-highlight-color, #e5c66f),
+    0 0 35px var(--tw-highlight-color, #e5c66f),
+    0 0 60px var(--tw-highlight-color, #e5c66f),
+    0 0 85px var(--tw-highlight-color, #e5c66f) !important;
+
+  filter: brightness(1.7) saturate(2.2) !important;
 }
 
-/* NUMERITO: MISMO COLOR E INTENSIDAD */
-.tw-standings-table tbody tr:has(.tw-standing-bar.is-lit) .tw-standing-rank {
-  background: var(--tw-highlight) !important;
-  color: #080808 !important;
-  filter: brightness(1.8) saturate(2) !important;
-  box-shadow:
-    inset 0 0 0 2px #ffffffaa,
-    0 0 15px var(--tw-highlight),
-    0 0 35px var(--tw-highlight) !important;
-  z-index: 9 !important;
-}
+/* BARRA LATERAL: MÁS ANCHA Y BRILLANTE */
+.tw-standings-table tbody tr:active .tw-standing-rank::before {
+  content: "" !important;
+  position: absolute !important;
 
-/* BARRA VERTICAL DE POSICIÓN */
-.tw-standings-table tbody tr:has(.tw-standing-bar.is-lit)
-.tw-standing-rank::before {
-  opacity: 1 !important;
-  width: 12px !important;
   top: 0 !important;
   bottom: 0 !important;
-  background: var(--tw-highlight) !important;
+  left: 0 !important;
+
+  width: 12px !important;
+  border-radius: 0 !important;
+
+  background: var(--tw-highlight-color, #e5c66f) !important;
+
+  opacity: 1 !important;
+
   box-shadow:
-    0 0 15px var(--tw-highlight),
-    0 0 35px var(--tw-highlight),
-    0 0 60px var(--tw-highlight) !important;
-  filter: brightness(2.5) saturate(2) !important;
+    0 0 12px var(--tw-highlight-color, #e5c66f),
+    0 0 28px var(--tw-highlight-color, #e5c66f),
+    0 0 50px var(--tw-highlight-color, #e5c66f),
+    0 0 75px var(--tw-highlight-color, #e5c66f) !important;
+
+  filter: brightness(2.5) saturate(2.5) !important;
 }
 
-/* FONDO DEL RESTO DE LA FILA */
-.tw-standings-table tbody tr:has(.tw-standing-bar.is-lit) > td {
-  background-color: color-mix(
-    in srgb,
-    var(--tw-highlight) 38%,
-    var(--t-panel)
-  ) !important;
+/* EVITAR QUE EL STICKY TAPE EL RESPLANDOR */
+.tw-standings-table tbody tr:active .tw-standing-rank {
+  z-index: 10 !important;
+}
+
+.tw-standings-table tbody tr:active .tw-standing-name {
+  z-index: 9 !important;
 }
