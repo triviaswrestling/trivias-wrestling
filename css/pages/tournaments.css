@@ -3188,71 +3188,69 @@ html[data-tournaments-theme="light"] .tw-bracket-match small {
 
 
 
+
 /* =========================================================
-   TOURNAMENTS — RESALTADO UNIFICADO DE POSICIÓN
-   NOMBRE + NUMERO + BARRA LATERAL
-   MISMO COLOR · INTENSIDAD MÁXIMA
+   RESALTADO DE MARCA — NOMBRE Y ESTADÍSTICAS
+   RAW ROJO · SMACKDOWN AZUL · NXT PLATA · ETC.
 ========================================================= */
 
-/* COLOR ORIGINAL DEFINIDO POR EL JSON */
-.tw-standings-table tbody tr[data-position-color] {
-  --tw-highlight-color: var(--tw-position-color);
+/* El color de marca viene de la zona de la tabla */
+.tw-standings-zone {
+  --tw-highlight-brand: var(--tw-zone-accent, var(--t-accent));
 }
 
-/* ESTADO AL TOCAR CUALQUIER CELDA DE LA FILA */
-.tw-standings-table tbody tr:active {
-  position: relative;
-}
-
-/* NUMERITO Y NOMBRE: MISMA ILUMINACIÓN */
-.tw-standings-table tbody tr:active .tw-standing-rank,
+/* NOMBRE: MISMO COLOR QUE LAS ESTADÍSTICAS */
 .tw-standings-table tbody tr:active .tw-standing-name {
-  background: var(--tw-highlight-color, #e5c66f) !important;
-  background-color: var(--tw-highlight-color, #e5c66f) !important;
-  color: #080808 !important;
+  color: var(--tw-highlight-brand) !important;
+  -webkit-text-fill-color: var(--tw-highlight-brand) !important;
 
+  background: var(--t-panel) !important;
   opacity: 1 !important;
 
-  box-shadow:
-    inset 0 0 0 2px #ffffff,
-    0 0 15px var(--tw-highlight-color, #e5c66f),
-    0 0 35px var(--tw-highlight-color, #e5c66f),
-    0 0 60px var(--tw-highlight-color, #e5c66f),
-    0 0 85px var(--tw-highlight-color, #e5c66f) !important;
+  text-shadow:
+    0 0 3px var(--tw-highlight-brand),
+    0 0 9px var(--tw-highlight-brand),
+    0 0 18px var(--tw-highlight-brand),
+    0 0 30px var(--tw-highlight-brand) !important;
 
-  filter: brightness(1.7) saturate(2.2) !important;
+  filter: brightness(1.9) saturate(2.5) !important;
 }
 
-/* BARRA LATERAL: MÁS ANCHA Y BRILLANTE */
+/* NÚMERO: MISMO RESALTADO DE MARCA */
+.tw-standings-table tbody tr:active .tw-standing-rank,
+.tw-standings-table tbody tr:active .tw-standing-position {
+  color: var(--tw-highlight-brand) !important;
+  -webkit-text-fill-color: var(--tw-highlight-brand) !important;
+
+  text-shadow:
+    0 0 5px var(--tw-highlight-brand),
+    0 0 15px var(--tw-highlight-brand),
+    0 0 28px var(--tw-highlight-brand) !important;
+
+  filter: brightness(1.9) saturate(2.5) !important;
+}
+
+/* ESTADÍSTICAS: AUMENTAR LA INTENSIDAD DEL MISMO COLOR */
+.tw-standings-table tbody tr:active > td:not(.tw-standing-rank):not(.tw-standing-name) {
+  color: var(--tw-highlight-brand) !important;
+  text-shadow:
+    0 0 5px var(--tw-highlight-brand),
+    0 0 14px var(--tw-highlight-brand),
+    0 0 25px var(--tw-highlight-brand) !important;
+
+  filter: brightness(1.7) saturate(2.5) !important;
+}
+
+/* LA BARRA LATERAL CONSERVA SU COLOR DE CLASIFICACIÓN */
 .tw-standings-table tbody tr:active .tw-standing-rank::before {
-  content: "" !important;
-  position: absolute !important;
-
-  top: 0 !important;
-  bottom: 0 !important;
-  left: 0 !important;
-
-  width: 12px !important;
-  border-radius: 0 !important;
-
-  background: var(--tw-highlight-color, #e5c66f) !important;
-
+  background: var(--tw-position-color, var(--tw-highlight-brand)) !important;
   opacity: 1 !important;
+  width: 9px !important;
 
   box-shadow:
-    0 0 12px var(--tw-highlight-color, #e5c66f),
-    0 0 28px var(--tw-highlight-color, #e5c66f),
-    0 0 50px var(--tw-highlight-color, #e5c66f),
-    0 0 75px var(--tw-highlight-color, #e5c66f) !important;
+    0 0 12px var(--tw-position-color, var(--tw-highlight-brand)),
+    0 0 30px var(--tw-position-color, var(--tw-highlight-brand)),
+    0 0 55px var(--tw-position-color, var(--tw-highlight-brand)) !important;
 
   filter: brightness(2.5) saturate(2.5) !important;
-}
-
-/* EVITAR QUE EL STICKY TAPE EL RESPLANDOR */
-.tw-standings-table tbody tr:active .tw-standing-rank {
-  z-index: 10 !important;
-}
-
-.tw-standings-table tbody tr:active .tw-standing-name {
-  z-index: 9 !important;
 }
