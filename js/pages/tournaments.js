@@ -1,9 +1,11 @@
-
 /* =========================================================
    TRIVIAS WRESTLING — TOURNAMENT ENGINE
    WCW NITRO INSPIRED · RESPONSIVE · DATA DRIVEN
    Reutiliza components/match-card.js
-   Soporte para zonas independientes y finales multiway.
+   Soporte para:
+   - Tablas y drafts independientes ilimitados.
+   - Zonas independientes dentro de una misma fase.
+   - Brackets individuales y multiway.
 ========================================================= */
 
 import { wrestlers } from "../luchadores.js";
@@ -366,15 +368,29 @@ async function loadTournaments() {
 
 const phasesOf = t => list(t.phases);
 
+/*
+  Cada objeto de zones representa una tabla independiente.
+
+  No hay límite de zonas:
+  - ZONA RAW
+  - ZONA SMACKDOWN
+  - ZONA NXT
+  - ZONA A
+  - ZONA B
+  - etc.
+
+  Cada zona puede tener su propio draft y sus propios shows.
+*/
+
 function phaseEntries(phase) {
   const zones = list(phase.zones);
 
   if (!zones.length) return [phase];
 
-  return zones.map(zone=>({
+  return zones.map((zone,index)=>({
     ...zone,
-    format:phase.format,
-    name:zone.name || "ZONA"
+    format:zone.format || phase.format,
+    name:zone.name || `ZONA ${index+1}`
   }));
 }
 
@@ -586,7 +602,17 @@ function resultText(match) {
     : "PENDIENTE";
 }
 
+/*
+  Ganador del bracket:
+  - Scores con dos participantes.
+  - Scores con tres o más participantes.
+  - Winner como índice numérico.
+  - Winner como nombre, ID o array de nombres/IDs.
+*/
+
 function bracketWinner(match,sides) {
+  if (!sides.length) return -1;
+
   const scores = Array.isArray(match.scores)
     ? match.scores
     : Array.isArray(match.sideScores)
@@ -598,6 +624,7 @@ function bracketWinner(match,sides) {
 
     if (values.every(Number.isFinite)) {
       const max = Math.max(...values);
+
       const winners = values
         .map((value,index)=>value===max ? index : -1)
         .filter(index=>index>=0);
@@ -651,23 +678,51 @@ function bracketScore(match,index) {
     : String(value);
 }
 
-function participantsOf(t,matches) {
+/*
+  PARTICIPANTES DE UNA TABLA
+
+  draft:
+    Lista propia de participantes de esa tabla.
+
+  includeMatchParticipants:
+    true  = agrega participantes encontrados en los combates.
+    false = respeta exclusivamente el draft declarado.
+*/
+
+function participantsOf(
+  t,
+  matches,
+  draft=t.draft,
+  includeMatchParticipants=true
+) {
   const participants = new Map();
 
-  list(t.draft).forEach(raw=>{
+  list(draft).forEach(raw=>{
     const p = resolveParticipant(raw);
 
-    if (p.ids.length) participants.set(p.key,p);
+    if (p.ids.length) {
+      participants.set(p.key,p);
+    }
   });
 
-  matches.forEach(({match})=>{
-    allSidesOf(match).forEach(({participant:p})=>{
-      if (p.ids.length) participants.set(p.key,p);
+  if (includeMatchParticipants) {
+    matches.forEach(({match})=>{
+      allSidesOf(match).forEach(({participant:p})=>{
+        if (p.ids.length) {
+          participants.set(p.key,p);
+        }
+      });
     });
-  });
+  }
 
   return [...participants.values()];
 }
+
+/*
+  MODO AUTOMÁTICO:
+  Si una zona no tiene draft propio, se toman los participantes
+  directamente de los combates asociados a esa zona.
+*/
 
 function participantsFromMatches(matches) {
   const participants = new Map();
@@ -687,7 +742,7 @@ function participantsFromMatches(matches) {
    TABLA DE POSICIONES
 ========================================================= */
 
-function buildStandings(participants,matches) {
+function buildStandings(participants,matches,strictRoster=false) {
   const table = new Map();
 
   participants.forEach(p=>{
@@ -713,6 +768,20 @@ function buildStandings(participants,matches) {
       !b.ids.length ||
       a.key===b.key
     ) return;
+
+    /*
+      Cuando una zona tiene draft propio:
+      - Solo cuentan enfrentamientos entre sus integrantes.
+      - No se agregan luchadores externos.
+      - No se mezclan estadísticas de otras zonas.
+    */
+
+    if (
+      strictRoster &&
+      (!table.has(a.key) || !table.has(b.key))
+    ) {
+      return;
+    }
 
     if (!table.has(a.key)) {
       table.set(a.key,{
@@ -940,6 +1009,24 @@ function cardMarkup(t) {
   const events = linkedEvents(t);
   const brand = t.brand || "WWE";
 
+  const participantCount = unique(
+    phasesOf(t).flatMap(phase=>
+      phaseEntries(phase).flatMap(entry=>{
+        const zoneMatches = phaseMatches(entry);
+
+        const ownDraft = Array.isArray(entry.draft);
+
+        const participants = ownDraft
+          ? participantsOf(t,zoneMatches,entry.draft,false)
+          : list(phase.zones).length
+            ? participantsFromMatches(zoneMatches)
+            : participantsOf(t,zoneMatches);
+
+        return participants.map(p=>p.key);
+      })
+    )
+  ).length || list(t.draft).length;
+
   return `
     <button class="tw-tournament-card"
       type="button"
@@ -971,7 +1058,7 @@ function cardMarkup(t) {
 
       <span class="tw-card-metrics">
         <span><b>${matches.length}</b> COMBATES</span>
-        <span><b>${list(t.draft).length}</b> PARTICIPANTES</span>
+        <span><b>${participantCount}</b> PARTICIPANTES</span>
       </span>
     </button>
   `;
@@ -1070,9 +1157,25 @@ function renderHero(t) {
   const matches = allMatches(t);
   const events = linkedEvents(t);
 
+  const participantCount = unique(
+    phasesOf(t).flatMap(phase=>
+      phaseEntries(phase).flatMap(entry=>{
+        const zoneMatches = phaseMatches(entry);
+
+        const participants = Array.isArray(entry.draft)
+          ? participantsOf(t,zoneMatches,entry.draft,false)
+          : list(phase.zones).length
+            ? participantsFromMatches(zoneMatches)
+            : participantsOf(t,zoneMatches);
+
+        return participants.map(p=>p.key);
+      })
+    )
+  ).length || list(t.draft).length;
+
   $("[data-detail-overview]").innerHTML = `
     <article>
-      <strong>${list(t.draft).length}</strong>
+      <strong>${participantCount}</strong>
       <span>PARTICIPANTES</span>
     </article>
 
@@ -1105,16 +1208,87 @@ function brandAccent(brand) {
   })[brand] || "#d0d0d0";
 }
 
+/*
+  Si el torneo tiene drafts por zona, se muestran todos.
+  Si tiene el draft tradicional, se conserva el diseño anterior.
+*/
+
 function renderDraft(t) {
-  const participants = list(t.draft).map(resolveParticipant);
   const section = $("[data-participants-section]");
+  const container = $("[data-detail-participants]");
+
+  const draftGroups = [];
+
+  phasesOf(t).forEach(phase=>{
+    const zones = list(phase.zones);
+
+    if (!zones.length) return;
+
+    zones.forEach((zone,index)=>{
+      if (!Array.isArray(zone.draft)) return;
+
+      draftGroups.push({
+        name:zone.name || `ZONA ${index+1}`,
+        draft:zone.draft
+      });
+    });
+  });
+
+  if (draftGroups.length) {
+    const total = draftGroups.reduce(
+      (sum,group)=>sum+group.draft.length,
+      0
+    );
+
+    section.hidden = !total;
+
+    $("[data-participants-count]").textContent =
+      `${total} PARTICIPANTES`;
+
+    container.innerHTML = draftGroups.map(group=>{
+      const participants = group.draft.map(resolveParticipant);
+
+      return `
+        <section class="tw-draft-zone">
+          <header class="tw-standings-zone-header">
+            <h4>${esc(group.name)}</h4>
+            <span>${participants.length} PARTICIPANTES</span>
+          </header>
+
+          <div class="tw-draft-zone-grid">
+            ${participants.map((p,i)=>`
+              <article class="tw-participant-card">
+                <span class="tw-participant-number">
+                  ${String(i+1).padStart(2,"0")}
+                </span>
+
+                <span class="tw-participant-image">
+                  ${p.image
+                    ? `<img src="${esc(p.image)}" alt="" loading="lazy">`
+                    : `<b>${esc(p.name.slice(0,2).toUpperCase())}</b>`}
+                </span>
+
+                <strong title="${esc(p.name)}">${esc(p.name)}</strong>
+
+                <small>${p.isTeam?"EQUIPO":"INDIVIDUAL"}</small>
+              </article>
+            `).join("")}
+          </div>
+        </section>
+      `;
+    }).join("");
+
+    return;
+  }
+
+  const participants = list(t.draft).map(resolveParticipant);
 
   section.hidden = !participants.length;
 
   $("[data-participants-count]").textContent =
     `${participants.length} PARTICIPANTES`;
 
-  $("[data-detail-participants]").innerHTML =
+  container.innerHTML =
     participants.map((p,i)=>`
       <article class="tw-participant-card">
         <span class="tw-participant-number">
@@ -1207,6 +1381,8 @@ function renderLeague(t) {
   const allLeagueParticipants = [];
   const tables = [];
 
+  const config = standingsConfig(t);
+
   phases.forEach(phase=>{
     const entries = phaseEntries(phase);
     const hasZones = list(phase.zones).length>0;
@@ -1216,14 +1392,40 @@ function renderLeague(t) {
 
       allLeagueMatches.push(...matches);
 
-      const participants = hasZones
-        ? participantsFromMatches(matches)
-        : participantsOf(t,matches);
+      /*
+        DRAFT PROPIO DE ZONA
+
+        Si entry.draft existe:
+          - La tabla usa exclusivamente esos participantes.
+          - Los participantes del draft aparecen aunque no hayan luchado.
+          - Los combates con participantes externos no suman puntos.
+          - Las estadísticas quedan aisladas de otras zonas.
+
+        Si entry.draft no existe:
+          - Se detectan participantes desde los combates.
+
+        Si no hay zonas:
+          - Se mantiene el draft general del torneo.
+      */
+
+      const hasOwnDraft =
+        hasZones &&
+        Array.isArray(entry.draft);
+
+      const participants = hasOwnDraft
+        ? participantsOf(t,matches,entry.draft,false)
+        : hasZones
+          ? participantsFromMatches(matches)
+          : participantsOf(t,matches);
 
       allLeagueParticipants.push(...participants);
 
-      const standings = buildStandings(participants,matches);
-      const config = standingsConfig(t);
+      const standings = buildStandings(
+        participants,
+        matches,
+        hasOwnDraft
+      );
+
       const total = standings.length;
 
       const rows = standings.map((p,i)=>{
@@ -1264,10 +1466,13 @@ function renderLeague(t) {
         `;
       }).join("");
 
+      const tableName = entry.name ||
+        (hasZones ? "ZONA" : "CLASIFICACIÓN GENERAL");
+
       tables.push(`
         <section class="tw-standings-zone">
           <header class="tw-standings-zone-header">
-            <h4>${esc(entry.name || "CLASIFICACIÓN GENERAL")}</h4>
+            <h4>${esc(tableName)}</h4>
             <span>${total} PARTICIPANTES</span>
           </header>
 
@@ -1299,6 +1504,11 @@ function renderLeague(t) {
       `);
     });
   });
+
+  /*
+    La matriz general reúne los participantes de las tablas,
+    pero cada tabla de posiciones mantiene sus propias estadísticas.
+  */
 
   const uniqueParticipants = [
     ...new Map(
@@ -1340,7 +1550,7 @@ function renderLeague(t) {
 
 /* =========================================================
    BRACKET
-   Soporta semifinales, finales y triple amenaza.
+   Soporta semifinales, finales y combates multiway.
 ========================================================= */
 
 function renderBrackets(t) {
@@ -1452,7 +1662,7 @@ function renderBrackets(t) {
                   scores.length===sides.length &&
                   scores.length>0;
 
-                const isFinal = norm(round.label)==="final";
+                const isFinal = norm(round.label).includes("final");
 
                 const rows = sides.map((side,index)=>{
                   const participant = side.participant;
@@ -1492,16 +1702,23 @@ function renderBrackets(t) {
                   `;
                 }).join("");
 
-                const resultLabel = !hasScores && item.match.winner
+                const resultLabel = !hasScores && winner>=0
                   ? "GANADOR DEFINIDO"
                   : !hasScores
                     ? "PENDIENTE"
+                    : winner<0
+                      ? "RESULTADO EMPATADO"
+                      : "";
+
+                const multiwayClass = sides.length===3
+                  ? "is-triple-threat"
+                  : sides.length>3
+                    ? "is-multiway"
                     : "";
 
                 return `
                   <button type="button"
-                    class="tw-bracket-match
-                      ${sides.length===3?"is-triple-threat":""}"
+                    class="tw-bracket-match ${multiwayClass}"
                     data-jump-match="${esc(item.event.id)}:${item.index}"
                     aria-label="Ver combate del bracket">
 
@@ -2018,9 +2235,25 @@ async function init() {
       state.tournaments.length;
 
     $("[data-stat-participants]").textContent=unique(
-      state.tournaments.flatMap(t=>
-        list(t.draft).map(p=>resolveParticipant(p).key)
-      )
+      state.tournaments.flatMap(t=>{
+        const zonedParticipants = phasesOf(t).flatMap(phase=>
+          phaseEntries(phase).flatMap(entry=>{
+            const matches = phaseMatches(entry);
+
+            const participants = Array.isArray(entry.draft)
+              ? participantsOf(t,matches,entry.draft,false)
+              : list(phase.zones).length
+                ? participantsFromMatches(matches)
+                : participantsOf(t,matches);
+
+            return participants.map(p=>p.key);
+          })
+        );
+
+        return zonedParticipants.length
+          ? zonedParticipants
+          : list(t.draft).map(p=>resolveParticipant(p).key);
+      })
     ).length;
 
     $("[data-stat-matches]").textContent=
