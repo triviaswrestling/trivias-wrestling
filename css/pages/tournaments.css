@@ -3190,67 +3190,40 @@ html[data-tournaments-theme="light"] .tw-bracket-match small {
 
 
 /* =========================================================
-   RESALTADO DE MARCA — NOMBRE Y ESTADÍSTICAS
-   RAW ROJO · SMACKDOWN AZUL · NXT PLATA · ETC.
+   RESALTADO DE MARCA — NOMBRE, FONDO Y ESTADÍSTICAS
 ========================================================= */
 
-/* El color de marca viene de la zona de la tabla */
-.tw-standings-zone {
-  --tw-highlight-brand: var(--tw-zone-accent, var(--t-accent));
-}
+.tw-standings-zone .tw-standings-table tbody tr:active > td.tw-standing-name {
+  color: var(--tw-table-accent) !important;
+  -webkit-text-fill-color: var(--tw-table-accent) !important;
 
-/* NOMBRE: MISMO COLOR QUE LAS ESTADÍSTICAS */
-.tw-standings-table tbody tr:active .tw-standing-name {
-  color: var(--tw-highlight-brand) !important;
-  -webkit-text-fill-color: var(--tw-highlight-brand) !important;
+  /* El fondo sticky también toma el color de la marca */
+  background: color-mix(
+    in srgb,
+    var(--tw-table-accent) 28%,
+    #171717
+  ) !important;
 
-  background: var(--t-panel) !important;
+  /* Intensidad visible sin quemar las letras */
+  text-shadow:
+    0 0 2px var(--tw-table-accent),
+    0 0 7px var(--tw-table-accent),
+    0 0 13px var(--tw-table-accent) !important;
+
+  filter: brightness(1.35) saturate(1.5) !important;
+  font-weight: 900 !important;
   opacity: 1 !important;
-
-  text-shadow:
-    0 0 3px var(--tw-highlight-brand),
-    0 0 9px var(--tw-highlight-brand),
-    0 0 18px var(--tw-highlight-brand),
-    0 0 30px var(--tw-highlight-brand) !important;
-
-  filter: brightness(1.9) saturate(2.5) !important;
 }
 
-/* NÚMERO: MISMO RESALTADO DE MARCA */
-.tw-standings-table tbody tr:active .tw-standing-rank,
-.tw-standings-table tbody tr:active .tw-standing-position {
-  color: var(--tw-highlight-brand) !important;
-  -webkit-text-fill-color: var(--tw-highlight-brand) !important;
+.tw-standings-zone .tw-standings-table tbody tr:active > td:not(.tw-standing-rank):not(.tw-standing-name) {
+  color: var(--tw-table-accent) !important;
+  -webkit-text-fill-color: var(--tw-table-accent) !important;
 
   text-shadow:
-    0 0 5px var(--tw-highlight-brand),
-    0 0 15px var(--tw-highlight-brand),
-    0 0 28px var(--tw-highlight-brand) !important;
+    0 0 3px var(--tw-table-accent),
+    0 0 9px var(--tw-table-accent),
+    0 0 18px var(--tw-table-accent) !important;
 
-  filter: brightness(1.9) saturate(2.5) !important;
-}
-
-/* ESTADÍSTICAS: AUMENTAR LA INTENSIDAD DEL MISMO COLOR */
-.tw-standings-table tbody tr:active > td:not(.tw-standing-rank):not(.tw-standing-name) {
-  color: var(--tw-highlight-brand) !important;
-  text-shadow:
-    0 0 5px var(--tw-highlight-brand),
-    0 0 14px var(--tw-highlight-brand),
-    0 0 25px var(--tw-highlight-brand) !important;
-
-  filter: brightness(1.7) saturate(2.5) !important;
-}
-
-/* LA BARRA LATERAL CONSERVA SU COLOR DE CLASIFICACIÓN */
-.tw-standings-table tbody tr:active .tw-standing-rank::before {
-  background: var(--tw-position-color, var(--tw-highlight-brand)) !important;
+  filter: brightness(1.65) saturate(2) !important;
   opacity: 1 !important;
-  width: 9px !important;
-
-  box-shadow:
-    0 0 12px var(--tw-position-color, var(--tw-highlight-brand)),
-    0 0 30px var(--tw-position-color, var(--tw-highlight-brand)),
-    0 0 55px var(--tw-position-color, var(--tw-highlight-brand)) !important;
-
-  filter: brightness(2.5) saturate(2.5) !important;
 }
