@@ -3036,32 +3036,46 @@ html[data-tournaments-theme="light"] .tw-bracket-match small {
     font-size: 11px;
   }
 } 
+
 /* =========================================================
-   TOURNAMENTS — TABLAS MÓVILES Y RESALTADO TÁCTIL
+   TOURNAMENTS — TABLAS MÓVILES
+   MATRIX STICKY · FULL WIDTH · TOUCH HIGHLIGHT
 ========================================================= */
 
-/* La tabla crece: nunca comprime las columnas */
+/* DESPLAZAMIENTO */
 .tw-table-scroll {
   width: 100%;
   max-width: 100%;
   overflow-x: auto !important;
-  overflow-y: hidden;
+  overflow-y: visible !important;
   -webkit-overflow-scrolling: touch;
-  touch-action: pan-x;
+
+  /* Permite desplazamiento horizontal Y vertical */
+  touch-action: pan-x pan-y pinch-zoom;
+  overscroll-behavior-x: contain;
 }
 
+/* TABLA: OCUPA TODO EL ANCHO DISPONIBLE */
 .tw-standings-table {
-  width: max-content !important;
+  width: 100% !important;
   min-width: 100% !important;
   table-layout: auto !important;
-  border-collapse: separate;
+  border-collapse: separate !important;
+  border-spacing: 0;
 }
 
-/* Nombres completos, sin cortes ni puntos suspensivos */
+/* LAS CELDAS NO SE COMPRIMEN */
+.tw-standings-table th,
+.tw-standings-table td {
+  white-space: nowrap !important;
+}
+
+/* NOMBRE COMPLETO */
 .tw-standings-table .tw-standing-name {
-  min-width: 155px;
-  width: max-content;
+  min-width: 155px !important;
+  width: 155px !important;
   max-width: none !important;
+
   white-space: nowrap !important;
   overflow: visible !important;
   text-overflow: clip !important;
@@ -3069,39 +3083,103 @@ html[data-tournaments-theme="light"] .tw-bracket-match small {
   word-break: normal !important;
 }
 
-/* Las estadísticas tampoco deben comprimir el nombre */
-.tw-standings-table th,
-.tw-standings-table td {
-  white-space: nowrap;
+/* =========================================================
+   COLUMNAS FIJAS — ESTILO MATRIX
+========================================================= */
+
+/* BARRA / POSICIÓN FIJA A LA IZQUIERDA */
+.tw-standings-table .tw-standing-rank {
+  position: sticky !important;
+  left: 0 !important;
+  z-index: 5;
+
+  min-width: 42px;
+  background: var(--tw-table-bg, #171717);
 }
 
-/* Resaltado fuerte al tocar la barra de posición */
+/* NOMBRE FIJO DESPUÉS DE LA POSICIÓN */
+.tw-standings-table .tw-standing-name {
+  position: sticky !important;
+  left: 42px !important;
+  z-index: 4;
+
+  background: var(--tw-table-bg, #171717);
+  box-shadow: 7px 0 12px rgba(0, 0, 0, .30);
+}
+
+/* ENCABEZADOS POR ENCIMA DE LAS FILAS */
+.tw-standings-table thead .tw-standing-rank {
+  z-index: 9;
+}
+
+.tw-standings-table thead .tw-standing-name {
+  z-index: 8;
+}
+
+/* =========================================================
+   RESALTADO FUERTE DE LA BARRA
+========================================================= */
+
 .tw-standing-rank::before {
-  opacity: 0.35;
-  width: 4px;
-  transition: opacity .12s ease, width .12s ease, box-shadow .12s ease;
+  opacity: .45 !important;
+  width: 4px !important;
+
+  transition:
+    opacity .12s ease,
+    width .12s ease,
+    box-shadow .12s ease,
+    filter .12s ease;
 }
 
-/* Mientras se toca */
+/* AL TOCAR */
 .tw-standing-rank:active::before,
-.tw-standings-table tbody tr:active .tw-standing-rank::before {
-  opacity: 1;
-  width: 7px;
-  box-shadow: 0 0 12px var(--tw-position-color, #e5c66f),
-              0 0 22px var(--tw-position-color, #e5c66f);
+.tw-standings-table tbody tr:active .tw-standing-rank::before,
+.tw-standing-bar:active {
+  opacity: 1 !important;
+  width: 9px !important;
+
+  filter: brightness(1.8) saturate(1.5);
+
+  box-shadow:
+    0 0 8px var(--tw-position-color, #e5c66f),
+    0 0 18px var(--tw-position-color, #e5c66f),
+    0 0 32px var(--tw-position-color, #e5c66f) !important;
 }
 
-/* Si el JS marca una fila como resaltada */
-.tw-standings-table tbody tr.is-highlighted .tw-standing-rank::before,
-.tw-standings-table tbody tr .tw-standing-bar.is-lit {
-  opacity: 1;
-  width: 7px;
-  box-shadow: 0 0 12px var(--tw-position-color, #e5c66f),
-              0 0 22px var(--tw-position-color, #e5c66f);
+/* ESTADO ACTIVADO POR JAVASCRIPT */
+.tw-standings-table tbody tr.is-highlighted
+.tw-standing-rank::before,
+.tw-standings-table tbody tr
+.tw-standing-bar.is-lit {
+  opacity: 1 !important;
+  width: 9px !important;
+
+  filter: brightness(1.8) saturate(1.5);
+
+  box-shadow:
+    0 0 8px var(--tw-position-color, #e5c66f),
+    0 0 18px var(--tw-position-color, #e5c66f),
+    0 0 32px var(--tw-position-color, #e5c66f) !important;
 }
 
-/* Estadísticas completas: permitir más ancho todavía */
+/* =========================================================
+   ESTADÍSTICAS EXPANDIDAS
+========================================================= */
+
+/* Eliminar el max-content que dejaba el espacio gris */
 .tw-standings-table.is-stats-expanded {
-  width: max-content !important;
-  min-width: max-content !important;
+  width: 100% !important;
+  min-width: 100% !important;
+  table-layout: auto !important;
+}
+
+/* Mantener las columnas estadísticas legibles */
+.tw-standings-table.is-stats-expanded th:not(.tw-standing-name),
+.tw-standings-table.is-stats-expanded td:not(.tw-standing-name) {
+  white-space: nowrap !important;
+}
+
+/* No permitir que el fondo sobrante parezca otra columna */
+.tw-table-scroll {
+  background: transparent;
 }
