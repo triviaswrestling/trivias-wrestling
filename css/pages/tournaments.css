@@ -3191,9 +3191,10 @@ html[data-tournaments-theme="light"] .tw-bracket-match small {
 
 /* =========================================================
    RESALTADO COMPLETO DE FILA — MARCA
+   SELECCIÓN PERSISTENTE AL TOCAR
 ========================================================= */
 
-.tw-standings-zone .tw-standings-table tbody tr:active > td {
+.tw-standings-zone .tw-standings-table tbody tr.is-selected > td {
   background-color: color-mix(
     in srgb,
     var(--tw-table-accent) 32%,
@@ -3203,7 +3204,7 @@ html[data-tournaments-theme="light"] .tw-bracket-match small {
 }
 
 /* Nombre: fondo integrado y texto claro */
-.tw-standings-zone .tw-standings-table tbody tr:active > td.tw-standing-name {
+.tw-standings-zone .tw-standings-table tbody tr.is-selected > td.tw-standing-name {
   background-color: color-mix(
     in srgb,
     var(--tw-table-accent) 32%,
@@ -3222,7 +3223,7 @@ html[data-tournaments-theme="light"] .tw-bracket-match small {
 }
 
 /* Estadísticas */
-.tw-standings-zone .tw-standings-table tbody tr:active > td:not(.tw-standing-rank):not(.tw-standing-name) {
+.tw-standings-zone .tw-standings-table tbody tr.is-selected > td:not(.tw-standing-rank):not(.tw-standing-name) {
   color: #fff !important;
   -webkit-text-fill-color: #fff !important;
   text-shadow:
@@ -3232,7 +3233,7 @@ html[data-tournaments-theme="light"] .tw-bracket-match small {
 }
 
 /* Barra lateral de clasificación: conserva su color JSON */
-.tw-standings-zone .tw-standings-table tbody tr:active > td.tw-standing-rank {
+.tw-standings-zone .tw-standings-table tbody tr.is-selected > td.tw-standing-rank {
   background-color: color-mix(
     in srgb,
     var(--tw-table-accent) 32%,
@@ -3240,7 +3241,7 @@ html[data-tournaments-theme="light"] .tw-bracket-match small {
   ) !important;
 }
 
-.tw-standings-zone .tw-standings-table tbody tr:active > td.tw-standing-rank::before {
+.tw-standings-zone .tw-standings-table tbody tr.is-selected > td.tw-standing-rank::before {
   opacity: 1 !important;
   width: 9px !important;
   filter: brightness(2) saturate(2) !important;
