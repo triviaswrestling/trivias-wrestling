@@ -2979,3 +2979,60 @@ html[data-tournaments-theme="light"] .tw-bracket-match small {
     transition: none;
   }
 }
+
+    /* =========================================================
+   TOURNAMENTS — AJUSTES DE DRAFT Y BRACKET
+========================================================= */
+
+/* DRAFT: cuatro luchadores por fila */
+.tw-detail-participants,
+.tw-detail-participants.is-zoned-draft,
+.is-zoned-draft .tw-draft-zone-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.is-zoned-draft .tw-draft-zone {
+  min-width: 0;
+}
+
+.tw-participant-card {
+  min-width: 0;
+}
+
+.tw-participant-card > strong {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+/* BRACKET: barras más largas en PC */
+.tw-detail-brackets .tw-bracket-round {
+  flex: 0 0 290px;
+  width: 290px;
+}
+
+.tw-bracket-match span {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  white-space: nowrap;
+  word-break: normal;
+  overflow-wrap: normal;
+  overflow: visible;
+  text-overflow: clip;
+}
+
+/* En pantallas chicas, conservar el desplazamiento horizontal */
+@media (max-width: 700px) {
+  .tw-detail-participants,
+  .tw-detail-participants.is-zoned-draft,
+  .is-zoned-draft .tw-draft-zone-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .tw-participant-card > strong {
+    font-size: 11px;
+  }
+} 
