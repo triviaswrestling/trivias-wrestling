@@ -4,8 +4,7 @@
 
 "wwe-5":{"name":"BATTLE OF THE BRANDS","brand":"WWE","year":2024,"status":"COMPLETADO",
     "draft":["Bron Breakker","Tommaso Ciampa","Jey Uso","Jimmy Uso","Kyle O'Reilly","Edge","Finn Balor","Rob Van Dam","Cody Rhodes","Adam Cole","Bret Hart","Roman Reigns","Jeff Jarrett","Randy Orton","Tama Tonga","Bryan Danielson"],
-    "phases":[{"name":"FASE DE LIGA","format":"League",
-    "shows":["raw-77","raw-78","raw-79","smackdown-77","smackdown-78","smackdown-79"]}],
+    "phases":[{"name":"FASE DE LIGA","format":"League","tagTeamAsIndividuals":true,"shows":["raw-77","raw-78","raw-79","smackdown-77","smackdown-78","smackdown-79"]}],
     "extraShows":["survivor-series-wargames-2024"]},
     
 "wwe-4": {"name": "CAMPEONATO WWE 4","brand": "WWE","year": 2023,"status": "COMPLETADO",
