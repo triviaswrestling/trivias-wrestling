@@ -1,4 +1,3 @@
-
 /* =========================================================
    TRIVIAS WRESTLING — TOURNAMENT ENGINE
    WCW NITRO INSPIRED · RESPONSIVE · DATA DRIVEN
@@ -8,6 +7,7 @@
    - Zonas independientes dentro de una misma fase.
    - Ligas con enfrentamientos interzonales opcionales.
    - Brackets individuales y multiway.
+   - Equipos como participantes individuales opcionales.
 ========================================================= */
 
 import { wrestlers } from "../luchadores.js";
@@ -428,8 +428,39 @@ function phaseEntries(phase) {
   return zones.map((zone,index)=>({
     ...zone,
     format:zone.format || phase.format,
+    tagTeamAsIndividuals:
+      zone.tagTeamAsIndividuals ??
+      phase.tagTeamAsIndividuals,
     name:zone.name || `ZONA ${index+1}`
   }));
+}
+
+/* =========================================================
+   EQUIPOS COMO PARTICIPANTES INDIVIDUALES
+========================================================= */
+
+function tagTeamMode(t,entry) {
+  return entry?.tagTeamAsIndividuals ??
+    t?.tagTeamAsIndividuals ??
+    false;
+}
+
+function individualParticipants(participant) {
+  if (!participant?.isTeam) return [participant];
+
+  const ids = participant.members.length
+    ? participant.members.map(w=>String(w.id))
+    : participant.ids.map(String);
+
+  return unique(ids)
+    .map(id=>resolveParticipant(id))
+    .filter(p=>p.ids.length);
+}
+
+function expandParticipant(participant,enabled=false) {
+  return enabled
+    ? individualParticipants(participant)
+    : [participant];
 }
 
 function yearOf(t) {
@@ -712,24 +743,28 @@ function participantsOf(
   t,
   matches,
   draft=t.draft,
-  includeMatchParticipants=true
+  includeMatchParticipants=true,
+  tagTeamAsIndividuals=false
 ) {
   const participants = new Map();
 
-  list(draft).forEach(raw=>{
-    const p = resolveParticipant(raw);
+  const add = participant => {
+    expandParticipant(participant,tagTeamAsIndividuals)
+      .forEach(person=>{
+        if (person?.ids.length) {
+          participants.set(person.key,person);
+        }
+      });
+  };
 
-    if (p.ids.length) {
-      participants.set(p.key,p);
-    }
+  list(draft).forEach(raw=>{
+    add(resolveParticipant(raw));
   });
 
   if (includeMatchParticipants) {
     matches.forEach(({match})=>{
-      allSidesOf(match).forEach(({participant:p})=>{
-        if (p.ids.length) {
-          participants.set(p.key,p);
-        }
+      allSidesOf(match).forEach(({participant})=>{
+        add(participant);
       });
     });
   }
@@ -737,14 +772,22 @@ function participantsOf(
   return [...participants.values()];
 }
 
-function participantsFromMatches(matches) {
+function participantsFromMatches(
+  matches,
+  tagTeamAsIndividuals=false
+) {
   const participants = new Map();
 
-  matches.forEach(({match})=>{
+  matches.forEach(({match,tagTeamAsIndividuals:matchMode})=>{
     allSidesOf(match).forEach(({participant})=>{
-      if (participant.ids.length) {
-        participants.set(participant.key,participant);
-      }
+      expandParticipant(
+        participant,
+        matchMode ?? tagTeamAsIndividuals
+      ).forEach(person=>{
+        if (person?.ids.length) {
+          participants.set(person.key,person);
+        }
+      });
     });
   });
 
@@ -755,7 +798,12 @@ function participantsFromMatches(matches) {
    TABLA DE POSICIONES
 ========================================================= */
 
-function buildStandings(participants,matches,strictRoster=false) {
+function buildStandings(
+  participants,
+  matches,
+  strictRoster=false,
+  tagTeamAsIndividuals=false
+) {
   const table = new Map();
 
   const createRow = p => ({
@@ -789,58 +837,55 @@ function buildStandings(participants,matches,strictRoster=false) {
     }
   };
 
-  matches.forEach(({match})=>{
-    const [a,b] = sidesOf(match);
+  matches.forEach(item=>{
+    const {match} = item;
+    const [rawA,rawB] = sidesOf(match);
     const result = outcome(match);
 
     if (
       !result ||
-      !a.ids.length ||
-      !b.ids.length ||
-      a.key===b.key
+      !rawA.ids.length ||
+      !rawB.ids.length ||
+      rawA.key===rawB.key
     ) return;
 
-    const A = table.get(a.key);
-    const B = table.get(b.key);
+    const mode =
+      item.tagTeamAsIndividuals ??
+      match.tagTeamAsIndividuals ??
+      tagTeamAsIndividuals;
 
-    if (strictRoster) {
-      if (!A && !B) return;
-
-      if (!A || !B) {
-        if (A) {
-          update(A,result.a,result.b,result.winner);
-        }
-
-        if (B) {
-          const reverseWinner =
-            result.winner===0 ? 1 :
-            result.winner===1 ? 0 : -1;
-
-          update(B,result.b,result.a,reverseWinner);
-        }
-
-        return;
-      }
-    }
-
-    if (!table.has(a.key)) {
-      table.set(a.key,createRow(a));
-    }
-
-    if (!table.has(b.key)) {
-      table.set(b.key,createRow(b));
-    }
-
-    const rowA = table.get(a.key);
-    const rowB = table.get(b.key);
-
-    update(rowA,result.a,result.b,result.winner);
+    const sideA = expandParticipant(rawA,mode);
+    const sideB = expandParticipant(rawB,mode);
 
     const reverseWinner =
       result.winner===0 ? 1 :
       result.winner===1 ? 0 : -1;
 
-    update(rowB,result.b,result.a,reverseWinner);
+    sideA.forEach(a=>{
+      let row = table.get(a.key);
+
+      if (!row && !strictRoster) {
+        row = createRow(a);
+        table.set(a.key,row);
+      }
+
+      if (row) {
+        update(row,result.a,result.b,result.winner);
+      }
+    });
+
+    sideB.forEach(b=>{
+      let row = table.get(b.key);
+
+      if (!row && !strictRoster) {
+        row = createRow(b);
+        table.set(b.key,row);
+      }
+
+      if (row) {
+        update(row,result.b,result.a,reverseWinner);
+      }
+    });
   });
 
   return [...table.values()].sort((a,b)=>
@@ -906,27 +951,41 @@ function buildMatrix(participants,matches) {
   const matrix = new Map();
 
   matches.forEach(item=>{
-    const [a,b] = sidesOf(item.match);
+    const [rawA,rawB] = sidesOf(item.match);
     const result = outcome(item.match);
 
-    if (!result || !a.ids.length || !b.ids.length) return;
+    if (!result || !rawA.ids.length || !rawB.ids.length) return;
 
-    const key = `${a.key}|${b.key}`;
-    const reverse = `${b.key}|${a.key}`;
+    const mode =
+      item.tagTeamAsIndividuals ??
+      item.match.tagTeamAsIndividuals ??
+      false;
 
-    if (!matrix.has(key)) matrix.set(key,[]);
-    if (!matrix.has(reverse)) matrix.set(reverse,[]);
+    const sideA = expandParticipant(rawA,mode);
+    const sideB = expandParticipant(rawB,mode);
 
-    matrix.get(key).push({
-      text:`${result.a}–${result.b}`,
-      item,
-      reverse:false
-    });
+    sideA.forEach(a=>{
+      sideB.forEach(b=>{
+        if (a.key===b.key) return;
 
-    matrix.get(reverse).push({
-      text:`${result.b}–${result.a}`,
-      item,
-      reverse:true
+        const key = `${a.key}|${b.key}`;
+        const reverse = `${b.key}|${a.key}`;
+
+        if (!matrix.has(key)) matrix.set(key,[]);
+        if (!matrix.has(reverse)) matrix.set(reverse,[]);
+
+        matrix.get(key).push({
+          text:`${result.a}–${result.b}`,
+          item,
+          reverse:false
+        });
+
+        matrix.get(reverse).push({
+          text:`${result.b}–${result.a}`,
+          item,
+          reverse:true
+        });
+      });
     });
   });
 
@@ -1028,12 +1087,31 @@ function cardMarkup(t) {
       phaseEntries(phase).flatMap(entry=>{
         const zoneMatches = phaseMatches(entry);
         const ownDraft = Array.isArray(entry.draft);
+        const individualMode = tagTeamMode(t,entry);
 
         const participants = ownDraft
-          ? participantsOf(t,zoneMatches,entry.draft,false)
+          ? participantsOf(
+              t,
+              zoneMatches,
+              entry.draft,
+              false,
+              individualMode
+            )
           : list(phase.zones).length
-            ? participantsFromMatches(zoneMatches)
-            : participantsOf(t,zoneMatches);
+            ? participantsFromMatches(
+                zoneMatches.map(item=>({
+                  ...item,
+                  tagTeamAsIndividuals:individualMode
+                })),
+                individualMode
+              )
+            : participantsOf(
+                t,
+                zoneMatches,
+                t.draft,
+                true,
+                individualMode
+              );
 
         return participants.map(p=>p.key);
       })
@@ -1174,12 +1252,31 @@ function renderHero(t) {
     phasesOf(t).flatMap(phase=>
       phaseEntries(phase).flatMap(entry=>{
         const zoneMatches = phaseMatches(entry);
+        const individualMode = tagTeamMode(t,entry);
 
         const participants = Array.isArray(entry.draft)
-          ? participantsOf(t,zoneMatches,entry.draft,false)
+          ? participantsOf(
+              t,
+              zoneMatches,
+              entry.draft,
+              false,
+              individualMode
+            )
           : list(phase.zones).length
-            ? participantsFromMatches(zoneMatches)
-            : participantsOf(t,zoneMatches);
+            ? participantsFromMatches(
+                zoneMatches.map(item=>({
+                  ...item,
+                  tagTeamAsIndividuals:individualMode
+                })),
+                individualMode
+              )
+            : participantsOf(
+                t,
+                zoneMatches,
+                t.draft,
+                true,
+                individualMode
+              );
 
         return participants.map(p=>p.key);
       })
@@ -1399,12 +1496,15 @@ function renderLeague(t) {
     const allZoneMatches = interzonal
       ? [
           ...new Map(
-            entries
-              .flatMap(entry=>phaseMatches(entry))
-              .map(item=>[
-                `${item.event.id}:${item.index}`,
-                item
-              ])
+            entries.flatMap(entry=>
+              phaseMatches(entry).map(item=>({
+                ...item,
+                tagTeamAsIndividuals:tagTeamMode(t,entry)
+              }))
+            ).map(item=>[
+              `${item.event.id}:${item.index}`,
+              item
+            ])
           ).values()
         ]
       : [];
@@ -1414,7 +1514,12 @@ function renderLeague(t) {
     }
 
     entries.forEach(entry=>{
-      const matches = phaseMatches(entry);
+      const tagTeamAsIndividuals = tagTeamMode(t,entry);
+
+      const matches = phaseMatches(entry).map(item=>({
+        ...item,
+        tagTeamAsIndividuals
+      }));
 
       const tableMatches = interzonal
         ? allZoneMatches
@@ -1429,10 +1534,25 @@ function renderLeague(t) {
         Array.isArray(entry.draft);
 
       const participants = hasOwnDraft
-        ? participantsOf(t,matches,entry.draft,false)
+        ? participantsOf(
+            t,
+            matches,
+            entry.draft,
+            false,
+            tagTeamAsIndividuals
+          )
         : hasZones
-          ? participantsFromMatches(matches)
-          : participantsOf(t,matches);
+          ? participantsFromMatches(
+              matches,
+              tagTeamAsIndividuals
+            )
+          : participantsOf(
+              t,
+              matches,
+              t.draft,
+              true,
+              tagTeamAsIndividuals
+            );
 
       allLeagueParticipants.push(...participants);
 
@@ -1441,7 +1561,8 @@ function renderLeague(t) {
       const standings = buildStandings(
         participants,
         tableMatches,
-        strictRoster
+        strictRoster,
+        tagTeamAsIndividuals
       );
 
       const total = standings.length;
@@ -2270,12 +2391,31 @@ async function init() {
         const zonedParticipants = phasesOf(t).flatMap(phase=>
           phaseEntries(phase).flatMap(entry=>{
             const matches = phaseMatches(entry);
+            const individualMode = tagTeamMode(t,entry);
 
             const participants = Array.isArray(entry.draft)
-              ? participantsOf(t,matches,entry.draft,false)
+              ? participantsOf(
+                  t,
+                  matches,
+                  entry.draft,
+                  false,
+                  individualMode
+                )
               : list(phase.zones).length
-                ? participantsFromMatches(matches)
-                : participantsOf(t,matches);
+                ? participantsFromMatches(
+                    matches.map(item=>({
+                      ...item,
+                      tagTeamAsIndividuals:individualMode
+                    })),
+                    individualMode
+                  )
+                : participantsOf(
+                    t,
+                    matches,
+                    t.draft,
+                    true,
+                    individualMode
+                  );
 
             return participants.map(p=>p.key);
           })
