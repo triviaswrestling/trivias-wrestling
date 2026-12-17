@@ -1,6 +1,50 @@
 
 {"torneos": {
 
+
+"wwe-4": {
+  "name": "CAMPEONATO WWE 4",
+  "brand": "WWE",
+  "year": 2023,
+  "status": "COMPLETADO",
+  "draft": [
+    ["AJ Styles", "Kevin Owens"],
+    ["Roman Reigns", "Seth Rollins"],
+    ["Drew McIntyre", "John Cena"],
+    ["Cody Rhodes", "Adam Cole"],
+    ["Bryan Danielson", "Finn Balor"],
+    ["Eddie Guerrero", "Shawn Michaels"],
+    ["Rob Van Dam", "RICOCHET"],
+    ["Damian Priest", "Dominik Mysterio"]
+  ],
+  "phases": [
+    {
+      "name": "ELIMINACIÓN POR PAREJAS",
+      "format": "Bracket",
+      "size": 8,
+      "shows": [
+        {
+          "id": "live-8",
+          "matches": [1, 2, 3, 4],
+          "round": "CUARTOS DE FINAL"
+        },
+        {
+          "id": "live-8",
+          "matches": [5, 6],
+          "round": "SEMIFINALES"
+        },
+        {
+          "id": "live-8",
+          "matches": [7],
+          "round": "FINAL"
+        }
+      ]
+    }
+  ],
+  "extraShows": []
+}
+
+
     
 "wwe-2": {"name": "CAMPEONATO WWE 2",
 "brand": "WWE","year": 2023,
