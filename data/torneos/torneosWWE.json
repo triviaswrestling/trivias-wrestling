@@ -33,6 +33,72 @@
 },
 
 
+"wwe-3": {
+  "name": "CAMPEONATO WWE 3",
+  "brand": "WWE",
+  "year": 2023,
+  "status": "COMPLETADO",
+  "draft": [
+    "Bryan Danielson",
+    "Cody Rhodes",
+    "Ricochet",
+    "Rob Van Dam",
+    "Adam Cole",
+    "AJ Styles",
+    "John Cena",
+    "Roman Reigns",
+    "Kofi Kingston",
+    "Damian Priest"
+  ],
+  "phases": [
+    {
+      "name": "FASE DE LIGA",
+      "format": "League",
+      "shows": [
+        "nxt-1",
+        "nxt-2",
+        "nxt-3",
+        "raw-6",
+        "raw-7",
+        "raw-8",
+        "smackdown-6",
+        "smackdown-7",
+        "smackdown-8"
+      ]
+    },
+    {
+      "name": "PLAY-IN",
+      "format": "Bracket",
+      "size": 4,
+      "shows": [
+        {
+          "id": "backlash-2023",
+          "matches": [1, 2],
+          "round": "PLAY-IN"
+        }
+      ]
+    },
+    {
+      "name": "SEMIFINALES Y FINAL",
+      "format": "Bracket",
+      "size": 4,
+      "shows": [
+        {
+          "id": "backlash-2023",
+          "matches": [3, 4],
+          "round": "SEMIFINALES"
+        },
+        {
+          "id": "backlash-2023",
+          "matches": [5],
+          "round": "FINAL"
+        }
+      ]
+    }
+  ],
+  "extraShows": []
+},
+
     
 "wwe-2": {"name": "CAMPEONATO WWE 2",
 "brand": "WWE","year": 2023,
