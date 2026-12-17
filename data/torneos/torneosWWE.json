@@ -2,6 +2,48 @@
 {"torneos": {
 
 
+"wwe-6": {
+  "name": "KINGS OF THE RING 2024",
+  "brand": "WWE",
+  "year": 2024,
+  "status": "COMPLETADO",
+  "draft": [
+    ["Adam Copeland", "Finn Balor"],
+    ["Rey Mysterio", "Andrade"],
+    ["Jey Uso", "Tama Tonga"],
+    ["RVD", "The Sandman"],
+    ["Claudio Castagnoli", "Sheamus"],
+    ["Bryan Danielson", "Jon Moxley"],
+    ["R-Truth", "The Miz"],
+    ["🇺🇲 Adam Cole", "MJF"]
+  ],
+  "phases": [
+    {
+      "name": "ELIMINACIÓN POR PAREJAS",
+      "format": "Bracket",
+      "size": 8,
+      "shows": [
+        {
+          "id": "live-11",
+          "matches": [1, 2, 3, 4],
+          "round": "CUARTOS DE FINAL"
+        },
+        {
+          "id": "live-11",
+          "matches": [5, 6],
+          "round": "SEMIFINALES"
+        },
+        {
+          "id": "live-11",
+          "matches": [7],
+          "round": "FINAL"
+        }
+      ]
+    }
+  ],
+  "extraShows": []
+},
+
 "wwe-5":{"name":"BATTLE OF THE BRANDS","brand":"WWE","year":2024,"status":"COMPLETADO",
     "draft":["Bron Breakker","Tommaso Ciampa","Jey Uso","Jimmy Uso","Kyle O'Reilly","Edge","Finn Balor","Rob Van Dam","Cody Rhodes","Adam Cole","Bret Hart","Roman Reigns","Jeff Jarrett","Randy Orton","Tama Tonga","Bryan Danielson"],
     "phases":[{"name":"FASE DE LIGA","format":"League","tagTeamAsIndividuals":true,"shows":["raw-77","raw-78","raw-79","smackdown-77","smackdown-78","smackdown-79"]}],
