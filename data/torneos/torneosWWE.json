@@ -2,29 +2,17 @@
 {"torneos": {
 
 
-"wwe-4": {
-  "name": "CAMPEONATO WWE 4",
-  "brand": "WWE",
-  "year": 2023,
-  "status": "COMPLETADO",
-  "draft": [
-    ["AJ Styles", "Kevin Owens"],
+"wwe-4": {"name": "CAMPEONATO WWE 4","brand": "WWE","year": 2023,"status": "COMPLETADO",
+"draft": [["AJ Styles", "Kevin Owens"],
     ["Roman Reigns", "Seth Rollins"],
     ["Drew McIntyre", "John Cena"],
     ["Cody Rhodes", "Adam Cole"],
     ["Bryan Danielson", "Finn Balor"],
     ["Eddie Guerrero", "Shawn Michaels"],
     ["Rob Van Dam", "RICOCHET"],
-    ["Damian Priest", "Dominik Mysterio"]
-  ],
-  "phases": [
-    {
-      "name": "ELIMINACIÓN POR PAREJAS",
-      "format": "Bracket",
-      "size": 8,
-      "shows": [
-        {
-          "id": "live-8",
+    ["Damian Priest", "Dominik Mysterio"]],
+  "phases": [{"name": "ELIMINACIÓN POR PAREJAS","format": "Bracket","size": 8,
+  "shows":[{"id": "live-8",
           "matches": [1, 2, 3, 4],
           "round": "CUARTOS DE FINAL"
         },
@@ -55,17 +43,8 @@
 "phases": [{"name": "FASE DE LIGA", "format": "League", "interzonal": true,
 "zones": [{"name": "ZONA RAW",
 "draft": ["Roman Reigns","AJ Styles", "Kofi Kingston","Damian Priest","Rob Van Dam"],
-              "shows": [
-                "raw-1",
-                "raw-2",
-                "raw-3",
-                "raw-4",
-                "raw-5"
-              ]
-            },
-            {
-              "name": "ZONA SMACKDOWN",
-              "draft": [
+"shows": ["raw-1","raw-2","raw-3","raw-4","raw-5"]},
+{"name": "ZONA SMACKDOWN", "draft": [
                 "Cody Rhodes",
                 "John Cena",
                 "Ricochet",
@@ -106,10 +85,8 @@
               "round": "FINAL"
             }
           ]
-        }
-      ],
-      "extraShows": []
-    },
+        }],
+      "extraShows": [] },
 
   "wwe-1": {"name": "CAMPEONATO WWE","brand": "WWE","year": 2023,
 "status": "COMPLETADO","draft": ["Cody Rhodes","Seth Rollins","Roman Reigns",
