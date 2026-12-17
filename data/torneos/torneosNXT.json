@@ -1,3 +1,78 @@
 {
-  "torneos": {}
+  "torneos": {
+
+    
+
+{
+  "torneos": {
+    "nxt-1": {
+      "name": "CAMPEONATO NXT",
+      "brand": "NXT",
+      "year": 2023,
+      "status": "COMPLETADO",
+      "draft": [
+        "Bobby Lashley",
+        "Jeff Hardy",
+        "Karrion Kross",
+        "Kevin Owens",
+        "Seth Rollins",
+        "Drew McIntyre",
+        "Eddie Guerrero",
+        "Finn Balor",
+        "Randy Orton",
+        "Sin Cara"
+      ],
+      "phases": [
+        {
+          "name": "FASE DE LIGA",
+          "format": "League",
+          "zones": [
+            {
+              "name": "GRUPO A",
+              "draft": [
+                "Bobby Lashley",
+                "Jeff Hardy",
+                "Karrion Kross",
+                "Kevin Owens",
+                "Seth Rollins"
+              ],
+              "shows": ["nxt-4", "nxt-5", "nxt-6", "nxt-7"]
+            },
+            {
+              "name": "GRUPO B",
+              "draft": [
+                "Drew McIntyre",
+                "Eddie Guerrero",
+                "Finn Balor",
+                "Randy Orton",
+                "Sin Cara"
+              ],
+              "shows": ["nxt-4", "nxt-5", "nxt-6", "nxt-7"]
+            }
+          ]
+        },
+        {
+          "name": "ELIMINACIÓN DIRECTA",
+          "format": "Bracket",
+          "size": 4,
+          "shows": [
+            {
+              "id": "takeover-1",
+              "matches": [3,4],
+              "round": "SEMIFINALES"
+            },
+            {
+              "id": "takeover-1",
+              "matches": [5],
+              "round": "FINAL"
+            }
+          ]
+        }
+      ],
+      "extraShows": []
+    }
+  }
 }
+
+    
+  }
