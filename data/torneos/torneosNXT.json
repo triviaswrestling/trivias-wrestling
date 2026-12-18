@@ -1,5 +1,14 @@
 {"torneos": {
 
+"nxt-2": {"name": "CAMPEONATO NXT 2",
+"brand": "NXT","year": 2023,"status": "COMPLETADO",
+"draft": ["Damian Priest", "Dominik Mysterio", "Jeff Hardy", "Seth Rollins", "Eddie Guerrero", "Kofi Kingston", "GUNTHER", "LA Knight", "Chad Gable", "Logan Paul", "Jeff Jarrett"],
+"phases": [{"name": "FASE DE LIGA 1","format": "League",
+"shows": ["nxt-8", "nxt-9", "nxt-10", "nxt-11", "nxt-12", "nxt-13", "nxt-14"]},
+{"name": "ELIMINACIÓN DIRECTA","format": "Bracket","size": 4,
+"shows": [{"id": "takeover-2","matches": [1, 2],"round": "SEMIFINALES"},
+{"id": "takeover-2","matches": [3],"round": "FINAL"}]}],
+"extraShows": []},
     
 "nxt-1": {"name": "CAMPEONATO NXT",
 "brand": "NXT","year": 2023,"status": "COMPLETADO",
