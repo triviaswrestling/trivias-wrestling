@@ -7,7 +7,7 @@
 "shows": ["nxt-8", "nxt-9", "nxt-10", "nxt-11", "nxt-12", "nxt-13", "nxt-14"]},
 {"name": "ELIMINACIÓN DIRECTA","format": "Bracket","size": 4,
 "shows": [{"id": "takeover-2","matches": [1, 2],"round": "SEMIFINALES"},
-{"id": "takeover-2","matches": [3],"round": "FINAL"}]}],
+{"id": "takeover-2","matches": [3,4],"round": "FINAL"}]}],
 "extraShows": []},
     
 "nxt-1": {"name": "CAMPEONATO NXT",
