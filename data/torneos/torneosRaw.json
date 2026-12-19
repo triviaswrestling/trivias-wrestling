@@ -1,30 +1,19 @@
-{
-  "torneos": {
-    "monday-night-raw-1": {
-      "name": "MONDAY NIGHT RAW #1",
-      "brand": "RAW",
-      "year": 2023,
-      "status": "COMPLETADO",
-      "draft": ["AJ Styles", "Cody Rhodes", "Damian Priest", "Johnny Gargano", "Rob Van Dam", "Roman Reigns"],
-      "phases": [
-        {
-          "name": "FASE DE LIGA",
-          "format": "League",
-          "shows": ["raw-9", "raw-10", "raw-11", "raw-12", "raw-13"]
-        },
-        {
-          "name": "ELIMINACIÓN DIRECTA",
-          "format": "Bracket",
-          "size": 4,
-          "shows": [
-            {
-              "id": "night-of-champions-2023",
-              "matches": [1, 2, 5]
-            }
-          ]
-        }
-      ],
-      "extraShows": ["live-7"]
-    }
-  }
+{"torneos": {
+
+"monday-night-raw-2":{"name":"MONDAY NIGHT RAW 2",
+"brand":"RAW","year":2023,"status":"COMPLETADO",
+"draft":["Finn Balor","Drew McIntyre","Ricochet","Bryan Danielson","Chris Jericho","Randy Orton","Shawn Michaels","Cody Rhodes"],
+"phases":[{"name":"FASE DE LIGA","format":"League","shows":["raw-14","raw-15","raw-16","raw-17","raw-18","raw-19","raw-20"]}],
+"extraShows":["live-9","money-in-the-bank-2023"]},
+    
+"monday-night-raw-1": {
+"name": "MONDAY NIGHT RAW #1",
+"brand": "RAW","year": 2023,
+"status": "COMPLETADO",
+"draft": ["AJ Styles", "Cody Rhodes", "Damian Priest", "Johnny Gargano", "Rob Van Dam", "Roman Reigns"],
+"phases": [{"name": "FASE DE LIGA","format": "League",
+"shows": ["raw-9", "raw-10", "raw-11", "raw-12", "raw-13"]},
+{"name": "ELIMINACIÓN DIRECTA","format": "Bracket","size": 4,
+"shows": [{"id": "night-of-champions-2023","matches": [1, 2, 5]}]}],
+"extraShows": ["live-7"]}}
 }
