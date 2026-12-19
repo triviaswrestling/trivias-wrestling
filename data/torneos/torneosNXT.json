@@ -10,7 +10,7 @@
 "brand":"NXT","year":2025,"status":"COMPLETADO",
 "draft":["Timothy Thatcher","Trick Williams","Damian Priest","Rey Mysterio","AJ Styles","Sami Zayn","Batista","Joe Hendry","Jon Moxley","Edge","Karrion Kross","Rob Van Dam","Bray Wyatt","Alberto Del Rio","Kane","Penta","Roman Reigns","Keith Lee","Wade Barrett","Ted DiBiase","Ethan Page","Jey Uso"],
 "phases":[{"name":"FASE DE LIGA","format":"League","shows":["nxt-95","nxt-96","nxt-97","nxt-98","nxt-99","nxt-100","nxt-101"]},
-{"name":"ELIMINACIÓN DIRECTA","format":"Bracket","size":4,"shows":[{"id":"takeover-15","matches":[1,2],"round":"SEMIFINALES"},{"id":"takeover-15","matches":[3],"round":"FINAL"}]}],"extraShows":[]},
+{"name":"ELIMINACIÓN DIRECTA","format":"Bracket","size":4,"shows":[{"id":"takeover-14","matches":[1,2],"round":"SEMIFINALES"},{"id":"takeover-15","matches":[3],"round":"FINAL"}]}],"extraShows":[]},
 
 "nxt-13":{"name":"CAMPEONATO NXT 13",
 "brand":"NXT","year":2025,"status":"COMPLETADO",
