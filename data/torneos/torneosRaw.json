@@ -1,5 +1,11 @@
 {"torneos": {
 
+"monday-night-raw-3":{"name":"MONDAY NIGHT RAW 3",
+"brand":"RAW","year":2023,"status":"COMPLETADO",
+"draft":["Cody Rhodes","RICOCHET","Chris Jericho","Karrion Kross","Bron Breakker","Dominik Mysterio","AJ Styles","GUNTHER","Bryan Danielson","Finn Balor","Roman Reigns","Solo Sikoa","Jon Moxley","Drew McIntyre","Sheamus"],
+"phases":[{"name":"FASE DE LIGA","format":"League","shows":["raw-21","raw-22","raw-23","raw-24","raw-25","raw-26","raw-27"]}],
+"extraShows":["summerslam-2023","payback-2023"]},
+
 "monday-night-raw-2":{"name":"MONDAY NIGHT RAW 2",
 "brand":"RAW","year":2023,"status":"COMPLETADO",
 "draft":["Finn Balor","Drew McIntyre","Ricochet","Bryan Danielson","Chris Jericho","Randy Orton","Shawn Michaels","Cody Rhodes"],
