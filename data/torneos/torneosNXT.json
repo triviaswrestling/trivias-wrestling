@@ -1,10 +1,16 @@
 {"torneos": {
 
+"nxt-8":{"name":"CAMPEONATO NXT 8",
+"brand":"NXT","year":2024,"status":"COMPLETADO",
+"draft":["Jon Moxley","R-Truth","Cesaro","CM Punk","Edge","AJ Styles","PAC","Aleister","Seth Rollins","Drew McIntyre","LA Knight","Kevin Owens","Tama Tonga","Shawn Spears","Rey Mysterio","Damian Priest","Johnny Gargano","Tonga Loa","The Sandman","Chad Gable","Finn Balor","Wade Barrett","Ilja Dragunov"],
+"phases":[{"name":"FASE DE LIGA","format":"League","shows":["nxt-50","nxt-51","nxt-52","nxt-53","nxt-54","nxt-55","nxt-56"]},
+{"name":"ELIMINACIÓN DIRECTA","format":"Bracket","size":4,"shows":[{"id":"takeover-8","matches":[1,2],"round":"SEMIFINALES"},{"id":"takeover-8","matches":[3,4],"round":"FINAL"}]}],"extraShows":[]},
+
 "nxt-7":{"name":"CAMPEONATO NXT 7",
 "brand":"NXT","year":2024,"status":"COMPLETADO",
 "draft":["Jon Moxley","Johnny Gargano","Drew McIntyre","Enzo Amore","Seth Rollins","The Miz","Cesaro","LA Knight","Finn Balor","The Sandman","Pete Dunne","Kevin Owens","Rey Mysterio","Alberto Del Rio","Chad Gable","Ilja Dragunov","Damian Priest","Tama Tonga","AJ Styles","Bret Hart","Adam Cole","R-Truth"],
 "phases":[{"name":"FASE DE LIGA","format":"League","shows":["nxt-43","nxt-44","nxt-45","nxt-46","nxt-47","nxt-48","nxt-49"]},
-{"name":"ELIMINACIÓN DIRECTA","format":"Bracket","size":4,"shows":[{"id":"takeover-7","matches":[1,2],"round":"SEMIFINALES"},{"id":"takeover-7","matches":[3,4],"round":"FINAL"}]}],"extraShows":[]},
+{"name":"ELIMINACIÓN DIRECTA","format":"Bracket","size":4,"shows":[{"id":"takeover-7","matches":[2,3],"round":"SEMIFINALES"},{"id":"takeover-7","matches":[4],"round":"FINAL"}]}],"extraShows":[]},
 
 "nxt-6":{"name":"CAMPEONATO NXT 6",
 "brand":"NXT","year":2024,"status":"COMPLETADO",
