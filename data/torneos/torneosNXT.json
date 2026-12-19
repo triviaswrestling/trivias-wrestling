@@ -4,7 +4,7 @@
 "brand":"NXT","year":2023,"status":"COMPLETADO",
 "draft":["Sami Zayn","Damian Priest","Sheamus","Kofi Kingston","Johnny Gargano","Solo Sikoa","Dolph Ziggler","LA Knight","Logan Paul","Brock Lesnar","Seth Rollins","Bret Hart","Chad Gable","Jeff Hardy","Pete Dunne","John Cena"],
 "phases":[{"name":"FASE DE LIGA","format":"League","shows":["nxt-15","nxt-16","nxt-17","nxt-18","nxt-19","nxt-20","nxt-21"]},
-{"name":"ELIMINACIÓN DIRECTA","format":"Bracket","size":4,"shows":[{"id":"takeover-3","matches":[1,2],"round":"SEMIFINALES"},{"id":"takeover-3","matches":[3],"round":"FINAL"}]}],"extraShows":[]}
+{"name":"ELIMINACIÓN DIRECTA","format":"Bracket","size":4,"shows":[{"id":"takeover-3","matches":[1,2],"round":"SEMIFINALES"},{"id":"takeover-3","matches":[3],"round":"FINAL"}]}],"extraShows":[]},
     
 "nxt-2": {"name": "CAMPEONATO NXT 2",
 "brand": "NXT","year": 2023,"status": "COMPLETADO",
