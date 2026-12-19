@@ -1,5 +1,7 @@
 {"torneos": {
 
+"nxt-10":{"name":"CAMPEONATO NXT 10","brand":"NXT","year":2024,"status":"COMPLETADO","draft":["Alberto Del Rio","Rey Mysterio","AJ Styles","Batista","Sheamus","CM Punk","Jon Moxley","Cesaro","Christian","Swerve Strickland","LA Knight","Pete Dunne","Drew McIntyre","Aleister","Roman Reigns","Jacob Fatu","Tommaso Ciampa","Kevin Owens","Roderick Strong","Wade Barrett","Matt Cardona","Kyle O'Reilly"],"phases":[{"name":"FASE DE LIGA","format":"League","shows":["nxt-67","nxt-68","nxt-69","nxt-70","nxt-71","nxt-72","nxt-73"]},{"name":"ELIMINACIÓN DIRECTA","format":"Bracket","size":4,"shows":[{"id":"takeover-10","matches":[1,2],"round":"SEMIFINALES"},{"id":"takeover-10","matches":[3],"round":"FINAL"}]}],"extraShows":[]},
+
 "nxt-9":{"name":"CAMPEONATO NXT 9",
 "brand":"NXT","year":2024,"status":"COMPLETADO",
 "draft":["Rey Mysterio","R-Truth","LA Knight","Wade Barrett","Sheamus","Kyle O'Reilly","CM Punk","Drew McIntyre","Edge","Alberto Del Rio","Chad Gable","AJ Styles","Jon Moxley","Aleister","Kevin Owens","Seth Rollins","Tama Tonga"],
