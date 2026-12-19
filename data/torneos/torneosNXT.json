@@ -1,5 +1,42 @@
 {"torneos": {
 
+
+"nxt-21":{"name":"CAMPEONATO NXT 21",
+"brand":"NXT","year":2026,"status":"COMPLETADO",
+"draft":["Karrion Kross","Rey Mysterio","Alberto Del Rio","Chris Benoit","Bron Breakker","Buddy Murphy","Batista","El Grande Americano","Jimmy Uso","Sheamus","Bo Dallas","Bravo Americano","Chad Gable","Wes Lee","Austin Theory","CM Punk"],
+"phases":[{"name":"FASE DE LIGA","format":"League","shows":["nxt-143","nxt-144","nxt-145","nxt-146","nxt-147","nxt-148","nxt-149"]},
+{"name":"ELIMINACIÓN DIRECTA","format":"Bracket","size":4,"shows":[{"id":"takeover-21","matches":[1,2],"round":"SEMIFINALES"},{"id":"takeover-21","matches":[3],"round":"FINAL"}]}],"extraShows":[]},
+
+"nxt-20":{"name":"CAMPEONATO NXT 20",
+"brand":"NXT","year":2026,"status":"COMPLETADO",
+"draft":["Bravo Americano","Damian Priest","CM Punk","Wes Lee","Chris Benoit","El Grande Americano","Alberto Del Rio","Sheamus","Charlie Dempsey","Shawn Spears","Bo Dallas","Karrion Kross","Buddy Murphy","Chad Gable","Je'Von Evans","Austin Theory"],
+"phases":[{"name":"FASE DE LIGA","format":"League","shows":["nxt-136","nxt-137","nxt-138","nxt-139","nxt-140","nxt-141","nxt-142"]},
+{"name":"ELIMINACIÓN DIRECTA","format":"Bracket","size":4,"shows":[{"id":"takeover-20","matches":[1,2],"round":"SEMIFINALES"},{"id":"takeover-20","matches":[3],"round":"FINAL"}]}],"extraShows":[]},
+
+"nxt-19":{"name":"CAMPEONATO NXT 19",
+"brand":"NXT","year":2026,"status":"COMPLETADO",
+"draft":["Ludwig Kaiser","Rey Mysterio","Je'Von Evans","Leon Slater","JD McDonagh","Wes Lee","Alberto Del Rio","CM Punk","Finn Balor","Shawn Spears","Jon Moxley","Karrion Kross","Austin Theory","Charlie Dempsey","Bo Dallas","Shinsuke Nakamura","Bravo Americano","Chad Gable","Buddy Murphy"],
+"phases":[{"name":"FASE DE LIGA","format":"League","shows":["nxt-129","nxt-130","nxt-131","nxt-132","nxt-133","nxt-134","nxt-135"]},
+{"name":"ELIMINACIÓN DIRECTA","format":"Bracket","size":4,"shows":[{"id":"takeover-19","matches":[1,2],"round":"SEMIFINALES"},{"id":"takeover-19","matches":[3],"round":"FINAL"}]}],"extraShows":[]},
+
+"nxt-18":{"name":"CAMPEONATO NXT 18",
+"brand":"NXT","year":2026,"status":"COMPLETADO",
+"draft":["Axiom","JD McDonagh","Alberto Del Rio","Joe Hendry","Jon Moxley","Wes Lee","Bo Dallas","Karrion Kross","CM Punk","Finn Balor","Jacob Fatu","Austin Theory","Ilja Dragunov","Damian Priest","Wade Barrett","Rob Van Dam","Chad Gable"],
+"phases":[{"name":"FASE DE LIGA","format":"League","shows":["nxt-122","nxt-123","nxt-124","nxt-125","nxt-126","nxt-127","nxt-128"]},
+{"name":"ELIMINACIÓN DIRECTA","format":"Bracket","size":4,"shows":[{"id":"takeover-18","matches":[1,2],"round":"SEMIFINALES"},{"id":"takeover-18","matches":[3],"round":"FINAL"}]}],"extraShows":[]},
+
+"nxt-17":{"name":"CAMPEONATO NXT 17",
+"brand":"NXT","year":2026,"status":"COMPLETADO",
+"draft":["Axiom","Swerve Strickland","Bo Dallas","CM Punk","Rey Fenix","Rob Van Dam","JD McDonagh","Penta","LA Knight","Shinsuke Nakamura","Alberto Del Rio","Karrion Kross","Wade Barrett","Damian Priest","Joe Hendry","Velveteen Dream","Chad Gable","Austin Theory","Ilja Dragunov"],
+"phases":[{"name":"FASE DE LIGA","format":"League","shows":["nxt-115","nxt-116","nxt-117","nxt-118","nxt-119","nxt-120","nxt-121"]},
+{"name":"ELIMINACIÓN DIRECTA","format":"Bracket","size":4,"shows":[{"id":"takeover-17","matches":[1,2],"round":"SEMIFINALES"},{"id":"takeover-17","matches":[3],"round":"FINAL"}]}],"extraShows":[]},
+
+"nxt-16":{"name":"CAMPEONATO NXT 16",
+"brand":"NXT","year":2025,"status":"COMPLETADO",
+"draft":["Austin Theory","Rey Mysterio","Axiom","Bron Breakker","JD McDonagh","Kane","Alberto Del Rio","Damian Priest","CM Punk","Rob Van Dam","Jey Uso","Shinsuke Nakamura","Bray Wyatt","Joe Hendry","Penta","Chad Gable","Wade Barrett","Karrion Kross","Ilja Dragunov","Rey Fenix"],
+"phases":[{"name":"FASE DE LIGA","format":"League","shows":["nxt-109","nxt-110","nxt-111","nxt-112","nxt-113","nxt-114"]},
+{"name":"ELIMINACIÓN DIRECTA","format":"Bracket","size":4,"shows":[{"id":"takeover-16","matches":[1,2],"round":"SEMIFINALES"},{"id":"takeover-16","matches":[3],"round":"FINAL"}]}],"extraShows":[]},
+
 "nxt-15":{"name":"CAMPEONATO NXT 15",
 "brand":"NXT","year":2025,"status":"COMPLETADO",
 "draft":["Penta","Rob Van Dam","Dragon Lee","Keith Lee","Seth Rollins","Wade Barrett","Bron Breakker","CM Punk","Batista","Sami Zayn","Jey Uso","Timothy Thatcher","JD McDonagh","Alberto Del Rio","Axiom","Nathan Frazer","Joe Hendry","Rey Mysterio","Kane","Bray Wyatt"],
