@@ -1,5 +1,11 @@
 {"torneos": {
 
+"nxt-4":{"name":"CAMPEONATO NXT 4",
+"brand":"NXT","year":2023,"status":"COMPLETADO",
+"draft":["RICOCHET","Tyler Bate","Pete Dunne","Bret Hart","Solo Sikoa","Rey Mysterio","Damian Priest","Sheamus","Jon Moxley","Roman Reigns","LA Knight","John Cena","Johnny Gargano","Sami Zayn","Chad Gable","The Undertaker","Axiom"],
+"phases":[{"name":"FASE DE LIGA","format":"League","shows":["nxt-22","nxt-23","nxt-24","nxt-25","nxt-26","nxt-27","nxt-28"]},
+{"name":"ELIMINACIÓN DIRECTA","format":"Bracket","size":4,"shows":[{"id":"takeover-4","matches":[1,2],"round":"SEMIFINALES"},{"id":"takeover-4","matches":[3],"round":"FINAL"}]}],"extraShows":[]},
+
 "wwe-nxt-3":{"name":"CAMPEONATO NXT 3",
 "brand":"NXT","year":2023,"status":"COMPLETADO",
 "draft":["Sami Zayn","Damian Priest","Sheamus","Kofi Kingston","Johnny Gargano","Solo Sikoa","Dolph Ziggler","LA Knight","Logan Paul","Brock Lesnar","Seth Rollins","Bret Hart","Chad Gable","Jeff Hardy","Pete Dunne","John Cena"],
