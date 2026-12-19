@@ -1,5 +1,35 @@
 {"torneos": {
 
+"nxt-15":{"name":"CAMPEONATO NXT 15",
+"brand":"NXT","year":2025,"status":"COMPLETADO",
+"draft":["Penta","Rob Van Dam","Dragon Lee","Keith Lee","Seth Rollins","Wade Barrett","Bron Breakker","CM Punk","Batista","Sami Zayn","Jey Uso","Timothy Thatcher","JD McDonagh","Alberto Del Rio","Axiom","Nathan Frazer","Joe Hendry","Rey Mysterio","Kane","Bray Wyatt"],
+"phases":[{"name":"FASE DE LIGA","format":"League","shows":["nxt-102","nxt-103","nxt-104","nxt-105","nxt-106","nxt-107","nxt-108"]},
+{"name":"ELIMINACIÓN DIRECTA","format":"Bracket","size":4,"shows":[{"id":"takeover-15","matches":[1,2],"round":"SEMIFINALES"},{"id":"takeover-15","matches":[3],"round":"FINAL"}]}],"extraShows":[]},
+
+"nxt-14":{"name":"CAMPEONATO NXT 14",
+"brand":"NXT","year":2025,"status":"COMPLETADO",
+"draft":["Timothy Thatcher","Trick Williams","Damian Priest","Rey Mysterio","AJ Styles","Sami Zayn","Batista","Joe Hendry","Jon Moxley","Edge","Karrion Kross","Rob Van Dam","Bray Wyatt","Alberto Del Rio","Kane","Penta","Roman Reigns","Keith Lee","Wade Barrett","Ted DiBiase","Ethan Page","Jey Uso"],
+"phases":[{"name":"FASE DE LIGA","format":"League","shows":["nxt-95","nxt-96","nxt-97","nxt-98","nxt-99","nxt-100","nxt-101"]},
+{"name":"ELIMINACIÓN DIRECTA","format":"Bracket","size":4,"shows":[{"id":"takeover-15","matches":[1,2],"round":"SEMIFINALES"},{"id":"takeover-15","matches":[3],"round":"FINAL"}]}],"extraShows":[]},
+
+"nxt-13":{"name":"CAMPEONATO NXT 13",
+"brand":"NXT","year":2025,"status":"COMPLETADO",
+"draft":["Batista","Trick Williams","Alberto Del Rio","Seth Rollins","Bron Breakker","Kane","Karrion Kross","Wade Barrett","LA Knight","Rob Van Dam","Swerve Strickland","Matt Cardona","Rey Mysterio","Damian Priest","Joe Hendry","AJ Styles","CM Punk","Sami Zayn","Jon Moxley"],
+"phases":[{"name":"FASE DE LIGA","format":"League","shows":["nxt-88","nxt-89","nxt-90","nxt-91","nxt-92","nxt-93","nxt-94"]},
+{"name":"ELIMINACIÓN DIRECTA","format":"Bracket","size":4,"shows":[{"id":"takeover-13","matches":[1,2],"round":"SEMIFINALES"},{"id":"takeover-13","matches":[3],"round":"FINAL"}]}],"extraShows":[]},
+
+"nxt-12":{"name":"CAMPEONATO NXT 12",
+"brand":"NXT","year":2025,"status":"COMPLETADO",
+"draft":["AJ Styles","Kane","Alberto Del Rio","LA Knight","Batista","Jacob Fatu","Cesaro","Swerve Strickland","Bron Breakker","Rey Mysterio","Ethan Page","Matt Cardona","Trick Williams","CM Punk","Damian Priest","Wade Barrett"],
+"phases":[{"name":"FASE DE LIGA","format":"League","shows":["nxt-81","nxt-82","nxt-83","nxt-84","nxt-85","nxt-86","nxt-87"]},
+{"name":"ELIMINACIÓN DIRECTA","format":"Bracket","size":4,"shows":[{"id":"takeover-12","matches":[1,2],"round":"SEMIFINALES"},{"id":"takeover-12","matches":[3],"round":"FINAL"}]}],"extraShows":[]},
+    
+"nxt-11":{"name":"CAMPEONATO NXT 11",
+"brand":"NXT","year":2025,"status":"COMPLETADO",
+"draft":["LA Knight","Trick Williams","AJ Styles","Rey Mysterio","Jacob Fatu","Wade Barrett","R-Truth","Sheamus","Batista","Jey Uso","Swerve Strickland","Shinsuke Nakamura","Cesaro","Matt Cardona","Owen Hart","Drew McIntyre","Roderick Strong","CM Punk","Alberto Del Rio"],
+"phases":[{"name":"FASE DE LIGA","format":"League","shows":["nxt-74","nxt-75","nxt-76","nxt-77","nxt-78","nxt-79","nxt-80"]},
+{"name":"ELIMINACIÓN DIRECTA","format":"Bracket","size":4,"shows":[{"id":"takeover-11","matches":[1,2],"round":"SEMIFINALES"},{"id":"takeover-11","matches":[3],"round":"FINAL"}]}],"extraShows":[]},
+
 "nxt-10":{"name":"CAMPEONATO NXT 10",
 "brand":"NXT","year":2024,"status":"COMPLETADO",
 "draft":["Alberto Del Rio","Rey Mysterio","AJ Styles","Batista","Sheamus","CM Punk","Jon Moxley","Cesaro","Christian","Swerve Strickland","LA Knight","Pete Dunne","Drew McIntyre","Aleister","Roman Reigns","Jacob Fatu","Tommaso Ciampa","Kevin Owens","Roderick Strong","Wade Barrett","Matt Cardona","Kyle O'Reilly"],
