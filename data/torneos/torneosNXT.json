@@ -1,5 +1,10 @@
 {"torneos": {
 
+"nxt-22":{"name":"CAMPEONATO NXT 22",
+"brand":"NXT","year":2026,"status":"COMPLETADO",
+"draft":["Big Cass","Bo Dallas","Santos Escobar","Shawn Spears","Carmelo Hayes","CM Punk","Karrion Kross","Zilla Fatu","Alberto Del Rio","Batista","Bravo Americano","Jimmy Uso","Rey Mysterio","Penta","Grayson Waller","Sheamus","Bron Breakker","Chad Gable","Dragon Lee","Ricky Saints","Austin Theory","Wes Lee","Psycho Clown","Swerve Strickland"],
+"phases":[{"name":"FASE DE LIGA","format":"League","shows":["nxt-150","nxt-151","nxt-152","nxt-153","nxt-154","nxt-155"]},
+{"name":"ELIMINACIÓN DIRECTA","format":"Bracket","size":4,"shows":[{"id":"takeover-22","matches":[1,2],"round":"SEMIFINALES"},{"id":"takeover-22","matches":[3],"round":"FINAL"}]}],"extraShows":[]},
 
 "nxt-21":{"name":"CAMPEONATO NXT 21",
 "brand":"NXT","year":2026,"status":"COMPLETADO",
