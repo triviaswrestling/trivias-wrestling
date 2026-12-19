@@ -1,5 +1,11 @@
 {"torneos": {
 
+"nxt-6":{"name":"CAMPEONATO NXT 6",
+"brand":"NXT","year":2024,"status":"COMPLETADO",
+"draft":["Jon Moxley","Tommaso Ciampa","Axiom","Drew McIntyre","Johnny Gargano","AJ Styles","Bron Breakker","Damian Priest","Seth Rollins","Alberto Del Rio","Cesaro","CM Punk","Finn Balor","LA Knight","Chad Gable","Andrade","Bret Hart","MJF"],
+"phases":[{"name":"FASE DE LIGA","format":"League","shows":["nxt-36","nxt-37","nxt-38","nxt-39","nxt-40","nxt-41","nxt-42"]},
+{"name":"ELIMINACIÓN DIRECTA","format":"Bracket","size":4,"shows":[{"id":"takeover-6","matches":[2,3],"round":"SEMIFINALES"},{"id":"takeover-6","matches":[4,5],"round":"FINAL"}]}],"extraShows":[]},
+
 "nxt-5":{"name":"CAMPEONATO NXT 5",
 "brand":"NXT","year":2024,"status":"COMPLETADO",
 "draft":["AJ Styles","Cesaro","Damian Priest","The Undertaker","Jon Moxley","Axiom","Sheamus","Johnny Gargano","Bret Hart","Tyler Bate","Alberto Del Rio","Cody Rhodes","Roman Reigns","Jeff Hardy","Seth Rollins"],
