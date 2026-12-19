@@ -4,7 +4,7 @@
 "brand":"NXT","year":2024,"status":"COMPLETADO",
 "draft":["AJ Styles","Cesaro","Damian Priest","The Undertaker","Jon Moxley","Axiom","Sheamus","Johnny Gargano","Bret Hart","Tyler Bate","Alberto Del Rio","Cody Rhodes","Roman Reigns","Jeff Hardy","Seth Rollins"],
 "phases":[{"name":"FASE DE LIGA","format":"League","shows":["nxt-29","nxt-30","nxt-31","nxt-32","nxt-33","nxt-34","nxt-35"]},
-{"name":"ELIMINACIÓN DIRECTA","format":"Bracket","size":4,"shows":[{"id":"takeover-5","matches":[1,2],"round":"SEMIFINALES"},{"id":"takeover-5","matches":[4,5],"round":"FINAL"}]}],"extraShows":[]},
+{"name":"ELIMINACIÓN DIRECTA","format":"Bracket","size":4,"shows":[{"id":"takeover-5","matches":[1,2],"round":"SEMIFINALES"},{"id":"takeover-5","matches":[3],"round":"FINAL"}]}],"extraShows":[]},
 
 "nxt-4":{"name":"CAMPEONATO NXT 4",
 "brand":"NXT","year":2023,"status":"COMPLETADO",
