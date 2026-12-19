@@ -1,8 +1,14 @@
 {"torneos": {
 
+"nxt-7":{"name":"CAMPEONATO NXT 7",
+"brand":"NXT","year":2024,"status":"COMPLETADO",
+"draft":["Jon Moxley","Johnny Gargano","Drew McIntyre","Enzo Amore","Seth Rollins","The Miz","Cesaro","LA Knight","Finn Balor","The Sandman","Pete Dunne","Kevin Owens","Rey Mysterio","Alberto Del Rio","Chad Gable","Ilja Dragunov","Damian Priest","Tama Tonga","AJ Styles","Bret Hart","Adam Cole","R-Truth"],
+"phases":[{"name":"FASE DE LIGA","format":"League","shows":["nxt-43","nxt-44","nxt-45","nxt-46","nxt-47","nxt-48","nxt-49"]},
+{"name":"ELIMINACIÓN DIRECTA","format":"Bracket","size":4,"shows":[{"id":"takeover-7","matches":[1,2],"round":"SEMIFINALES"},{"id":"takeover-7","matches":[3,4],"round":"FINAL"}]}],"extraShows":[]},
+
 "nxt-6":{"name":"CAMPEONATO NXT 6",
 "brand":"NXT","year":2024,"status":"COMPLETADO",
-"draft":["Jon Moxley","Tommaso Ciampa","Axiom","Drew McIntyre","Johnny Gargano","AJ Styles","Bron Breakker","Damian Priest","Seth Rollins","Alberto Del Rio","Cesaro","CM Punk","Finn Balor","LA Knight","Chad Gable","Andrade","Bret Hart","MJF"],
+"draft":["Jon Moxley","Tommaso Ciampa","Axiom","Drew McIntyre","Johnny Gargano","AJ Styles","Bron Breakker","Damian Priest","Seth Rollins","Alberto Del Rio","Cesaro","CM Punk","Finn Balor","LA Knight","Chad Gable","Andrade","Bret Hart"],
 "phases":[{"name":"FASE DE LIGA","format":"League","shows":["nxt-36","nxt-37","nxt-38","nxt-39","nxt-40","nxt-41","nxt-42"]},
 {"name":"ELIMINACIÓN DIRECTA","format":"Bracket","size":4,"shows":[{"id":"takeover-6","matches":[2,3],"round":"SEMIFINALES"},{"id":"takeover-6","matches":[4,5],"round":"FINAL"}]}],"extraShows":[]},
 
