@@ -1,5 +1,11 @@
 {"torneos": {
 
+"nxt-9":{"name":"CAMPEONATO NXT 9",
+"brand":"NXT","year":2024,"status":"COMPLETADO",
+"draft":["Rey Mysterio","R-Truth","LA Knight","Wade Barrett","Sheamus","Kyle O'Reilly","CM Punk","Drew McIntyre","Edge","Alberto Del Rio","Chad Gable","AJ Styles","Jon Moxley","Aleister","Kevin Owens","Seth Rollins","Tama Tonga"],
+"phases":[{"name":"FASE DE LIGA","format":"League","shows":["nxt-57","nxt-58","nxt-59","nxt-60","nxt-61","nxt-62","nxt-63"]},
+{"name":"ELIMINACIÓN DIRECTA","format":"Bracket","size":4,"shows":[{"id":"takeover-9","matches":[1,2],"round":"SEMIFINALES"},{"id":"takeover-9","matches":[3],"round":"FINAL"}]}],"extraShows":[]},
+
 "nxt-8":{"name":"CAMPEONATO NXT 8",
 "brand":"NXT","year":2024,"status":"COMPLETADO",
 "draft":["Jon Moxley","R-Truth","Cesaro","CM Punk","Edge","AJ Styles","PAC","Aleister","Seth Rollins","Drew McIntyre","LA Knight","Kevin Owens","Tama Tonga","Shawn Spears","Rey Mysterio","Damian Priest","Johnny Gargano","Tonga Loa","The Sandman","Chad Gable","Finn Balor","Wade Barrett","Ilja Dragunov"],
