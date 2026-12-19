@@ -2,8 +2,8 @@
 
 "monday-night-raw-3":{"name":"MONDAY NIGHT RAW 3",
 "brand":"RAW","year":2023,"status":"COMPLETADO",
-"draft":["Cody Rhodes","RICOCHET","Chris Jericho","Karrion Kross","Bron Breakker","Dominik Mysterio","AJ Styles","GUNTHER"],
-"phases":[{"name":"FASE DE LIGA","format":"League","shows":["raw-21","raw-22","raw-23","raw-24","raw-25","raw-26","raw-27"]}],
+"draft":["Cody Rhodes","Ricochet","Chris Jericho","Karrion Kross","Bron Breakker","Dominik Mysterio","AJ Styles","GUNTHER"],
+"phases":[{"name":"FASE DE LIGA","format":"League","shows":[{"id":"raw-21","matches":[1,2,3,4]},{"id":"raw-22","matches":[1,2,3,4]},{"id":"raw-23","matches":[1,2,3,4]},{"id":"raw-24","matches":[1,2,3,4]},{"id":"raw-25","matches":[1,2,3,4]},{"id":"raw-26","matches":[1,2,3,4]},{"id":"raw-27","matches":[1,2,3,4]}]}],
 "extraShows":["summerslam-2023","payback-2023"]},
 
 "monday-night-raw-2":{"name":"MONDAY NIGHT RAW 2",
