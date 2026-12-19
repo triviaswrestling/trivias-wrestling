@@ -1,5 +1,11 @@
 {"torneos": {
 
+"monday-night-raw-4":{"name":"MONDAY NIGHT RAW 4",
+"brand":"RAW","year":2023,"status":"COMPLETADO",
+"draft":["Cody Rhodes","Dominik Mysterio","Adam Cole","Randy Orton","GUNTHER","Karrion Kross","Roman Reigns","Chris Jericho"],
+"phases":[{"name":"FASE DE LIGA","format":"League","shows":[{"id":"raw-28","matches":[1,2,3]},{"id":"raw-29","matches":[1,2,3,4]},{"id":"raw-30","matches":[1,2,3,4]},{"id":"raw-31","matches":[1,2,3,4]},{"id":"raw-32","matches":[1,2,3]},{"id":"raw-33","matches":[1,2,3]},{"id":"raw-34","matches":[1,2,4]}]}],
+"extraShows":["fastlane-2023","crown-jewel-2023"]},
+    
 "monday-night-raw-3":{"name":"MONDAY NIGHT RAW 3",
 "brand":"RAW","year":2023,"status":"COMPLETADO",
 "draft":["Cody Rhodes","Ricochet","Chris Jericho","Karrion Kross","Bron Breakker","Dominik Mysterio","AJ Styles","GUNTHER"],
