@@ -1,5 +1,11 @@
 {"torneos": {
 
+"monday-night-raw-7":{"name":"MONDAY NIGHT RAW 7",
+"brand":"RAW","year":2024,"status":"COMPLETADO",
+"draft":["MJF","Tommaso Ciampa","Jey Uso","R-Truth","Adam Cole","Bret Hart","Cody Rhodes","Sheamus"],
+"phases":[{"name":"FASE DE LIGA","format":"League","shows":["raw-49","raw-50","raw-51","raw-52","raw-53","raw-54","raw-55"]}],
+"extraShows":["wrestlemania-ii","backlash-2024"]},
+
 "monday-night-raw-6":{"name":"MONDAY NIGHT RAW 6",
 "brand":"RAW","year":2024,"status":"COMPLETADO",
 "draft":["Jeff Jarrett","Pete Dunne","MJF","Rob Van Dam","GUNTHER","Sheamus","Cody Rhodes","R-Truth"],
