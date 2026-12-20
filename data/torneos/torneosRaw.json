@@ -1,5 +1,11 @@
 {"torneos": {
 
+"monday-night-raw-10":{"name":"MONDAY NIGHT RAW 10",
+"brand":"RAW","year":2024,"status":"COMPLETADO",
+"draft":["Bryan Danielson","Jey Uso","Kyle O'Reilly","Bron Breakker","Jimmy Uso","Randy Orton","Bret Hart","Tommaso Ciampa"],
+"phases":[{"name":"FASE DE LIGA","format":"League","shows":["raw-70","raw-71","raw-72","raw-73","raw-74","raw-75","raw-76"]}],
+"extraShows":["bad-blood-2024","crown-jewel-2024","survivor-series-wargames-2024"]},
+
 "monday-night-raw-9":{"name":"MONDAY NIGHT RAW 9",
 "brand":"RAW","year":2024,"status":"COMPLETADO",
 "draft":["Finn Balor","Jimmy Uso","Bryan Danielson","Tommaso Ciampa","Adam Cole","Bron Breakker","Bret Hart","Cesaro"],
