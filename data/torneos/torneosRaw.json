@@ -1,5 +1,11 @@
 {"torneos": {
 
+"monday-night-raw-6":{"name":"MONDAY NIGHT RAW 6",
+"brand":"RAW","year":2024,"status":"COMPLETADO",
+"draft":["Jeff Jarrett","Pete Dunne","MJF","Rob Van Dam","GUNTHER","Sheamus","Cody Rhodes","R-Truth"],
+"phases":[{"name":"FASE DE LIGA","format":"League","shows":["raw-42","raw-43","raw-44","raw-45","raw-46","raw-47","raw-48"]}],
+"extraShows":["live-10","royal-rumble-2024","elimination-chamber-perth-2024"]},
+
 "monday-night-raw-5":{"name":"MONDAY NIGHT RAW 5",
 "brand":"RAW","year":2023,"status":"COMPLETADO",
 "draft":["Adam Cole","MJF","Drew McIntyre","Kevin Owens","Dominik Mysterio","GUNTHER","Cody Rhodes","Solo Sikoa"],
