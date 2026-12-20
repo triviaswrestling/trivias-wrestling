@@ -9,7 +9,8 @@
 "monday-night-raw-9":{"name":"MONDAY NIGHT RAW 9",
 "brand":"RAW","year":2024,"status":"COMPLETADO",
 "draft":["Finn Balor","Jimmy Uso","Bryan Danielson","Tommaso Ciampa","Adam Cole","Bron Breakker","Bret Hart","Cesaro"],
-"phases":[{"name":"FASE DE LIGA","format":"League","shows":["raw-63","raw-64","raw-65","raw-66","raw-67","raw-68",{"id":"raw-69","matches":[1,2]}]}],
+"phases":[{"name":"FASE DE LIGA","format":"League","tagTeamAsIndividuals":true,
+"shows":["raw-63","raw-64","raw-65","raw-66","raw-67","raw-68","raw-69"]}],
 "extraShows":["summerslam-2024","bash-in-berlin-2024"]},
 
 "monday-night-raw-8":{"name":"MONDAY NIGHT RAW 8",
