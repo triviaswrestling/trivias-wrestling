@@ -1,5 +1,13 @@
 {"torneos": {
 
+"monday-night-raw-17":{"name":"MONDAY NIGHT RAW 17","brand":"RAW","year":2025,"status":"COMPLETADO","draft":["Bret Hart","Rey Mysterio","Adam Cole","Bron Breakker","Cody Rhodes","Finn Balor","Chris Benoit","Seth Rollins","Swerve Strickland","Joe Hendry","Batista","Jacob Fatu"],"phases":[{"name":"FASE DE LIGA","format":"League","shows":["raw-122","raw-123","raw-124","raw-125","raw-126","raw-127","raw-128"]}],"extraShows":["saturday-nights-main-event-2025","royal-rumble-2026"]},
+
+"monday-night-raw-16":{"name":"MONDAY NIGHT RAW 16","brand":"RAW","year":2025,"status":"COMPLETADO","draft":["Jacob Fatu","LA Knight","Bret Hart","Finn Balor","Chris Benoit","Sheamus","Cody Rhodes","Seth Rollins"],"phases":[{"name":"FASE DE LIGA","format":"League","shows":["raw-115","raw-116","raw-117","raw-118","raw-119","raw-120","raw-121"]}],"extraShows":["crown-jewel-2025","survivor-series-wargames-2025"]},
+
+"monday-night-raw-15":{"name":"MONDAY NIGHT RAW 15","brand":"RAW","year":2025,"status":"COMPLETADO","draft":["Jacob Fatu","LA Knight","Bret Hart","Finn Balor","Chris Benoit","Sheamus","Cody Rhodes","Seth Rollins","Jon Moxley","Karrion Kross"],"phases":[{"name":"FASE DE LIGA","format":"League","shows":["raw-108","raw-109","raw-110","raw-111","raw-112","raw-113","raw-114"]}],"extraShows":["money-in-the-bank-2025","clash-in-paris-2025","wrestlepalooza-2025"]},
+
+"monday-night-raw-14":{"name":"MONDAY NIGHT RAW 14","brand":"RAW","year":2025,"status":"COMPLETADO","draft":["Alberto Del Rio","Wade Barrett","Trick Williams","Karrion Kross","Finn Balor","Jacob Fatu","Kyle O'Reilly","Pete Dunne","Seth Rollins","Tommaso Ciampa","Cody Rhodes","Sheamus","Bray Wyatt","Kane","Edge","Christian"],"phases":[{"name":"FASE DE LIGA","format":"League","shows":["raw-101","raw-102","raw-103","raw-104","raw-105","raw-106","raw-107"]}],"extraShows":["night-of-champions-2025","summerslam-2025"]},
+
 "monday-night-raw-13":{"name":"MONDAY NIGHT RAW 13","brand":"RAW","year":2025,"status":"COMPLETADO","draft":["Cody Rhodes","Finn Balor","Edge","Sheamus","Ethan Page","Pete Dunne","Tama Tonga","Tommaso Ciampa","Swerve Strickland"],"phases":[{"name":"FASE DE LIGA","format":"League","shows":["raw-94","raw-95","raw-96","raw-97","raw-98","raw-99","raw-100"]}],"extraShows":["wrestlemania-iii-saturday","wrestlemania-iii-sunday","backlash-2025"]},
 
 "monday-night-raw-12":{"name":"MONDAY NIGHT RAW 12","brand":"RAW","year":2025,"status":"COMPLETADO","draft":["Jeff Jarrett","Rob Van Dam","Edge","Tama Tonga","Pete Dunne","Tommaso Ciampa","Cody Rhodes","Jey Uso"],"phases":[{"name":"FASE DE LIGA","format":"League","shows":["raw-87","raw-88","raw-89","raw-90","raw-91","raw-92","raw-93"]}],"extraShows":["royal-rumble-2025","elimination-chamber-2025"]},
