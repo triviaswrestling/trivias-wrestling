@@ -1,5 +1,7 @@
 {"torneos": {
 
+"monday-night-raw-11":{"name":"MONDAY NIGHT RAW 11","brand":"RAW","year":2025,"status":"COMPLETADO","draft":["Bron Breakker","Tama Tonga","Bryan Danielson","Rob Van Dam","Cody Rhodes","Pete Dunne","Adam Cole","Tommaso Ciampa","Owen Hart","Sheamus"],"phases":[{"name":"FASE DE LIGA","format":"League","shows":["raw-80","raw-81","raw-82","raw-83","raw-84","raw-85","raw-86"]}],"extraShows":["saturday-night-main-event-2025","tlc-2025"]}
+
 "monday-night-raw-10":{"name":"MONDAY NIGHT RAW 10",
 "brand":"RAW","year":2024,"status":"COMPLETADO",
 "draft":["Bryan Danielson","Jey Uso","Kyle O'Reilly","Bron Breakker","Jimmy Uso","Randy Orton","Bret Hart","Tommaso Ciampa"],
