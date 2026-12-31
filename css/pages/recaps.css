@@ -1,6 +1,7 @@
 
 /* =========================================
-   TRIVIAS WRESTLING — LEGACY / RECAPS
+   TRIVIAS WRESTLING — LEGACY
+   Archivo histórico / Slammy Awards
 ========================================= */
 
 body[data-page="recaps"] {
@@ -13,14 +14,15 @@ body[data-page="recaps"] {
   --lg-gold: #e5c66f;
   --lg-gold-soft: rgba(229,198,111,.12);
   --lg-shadow: 0 18px 50px rgba(0,0,0,.32);
+
+  min-height: 100vh;
   background: var(--lg-bg);
   color: var(--lg-text);
-  min-height: 100vh;
 }
 
 html[data-recaps-theme="light"] body[data-page="recaps"] {
   --lg-bg: #efeee9;
-  --lg-surface: #ffffff;
+  --lg-surface: #fff;
   --lg-surface-2: #f4f1e8;
   --lg-border: rgba(0,0,0,.1);
   --lg-text: #191919;
@@ -30,9 +32,9 @@ html[data-recaps-theme="light"] body[data-page="recaps"] {
   --lg-shadow: 0 18px 50px rgba(0,0,0,.1);
 }
 
-/* BASE */
-
-body[data-page="recaps"] * {
+body[data-page="recaps"] *,
+body[data-page="recaps"] *::before,
+body[data-page="recaps"] *::after {
   box-sizing: border-box;
 }
 
@@ -40,135 +42,248 @@ body[data-page="recaps"] button {
   font: inherit;
 }
 
-body[data-page="recaps"] .legacy-page {
-  width: 100%;
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 24px 16px 100px;
+body[data-page="recaps"].legacy-panel-open {
+  overflow: hidden;
 }
 
-/* HEADER */
+/* =========================================
+   CONTENEDOR
+========================================= */
 
-body[data-page="recaps"] .legacy-header {
+body[data-page="recaps"] .tw-legacy-page {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px 16px 80px;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+body[data-page="recaps"] .legacy-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  margin-bottom: 28px;
+  margin-bottom: 26px;
 }
 
-body[data-page="recaps"] .legacy-brand {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
-body[data-page="recaps"] .legacy-brand span {
+body[data-page="recaps"] .legacy-kicker {
+  margin: 0 0 7px;
   color: var(--lg-gold);
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 800;
-  letter-spacing: .22em;
+  letter-spacing: .19em;
+  line-height: 1.4;
 }
 
-body[data-page="recaps"] .legacy-brand h1 {
+body[data-page="recaps"] .legacy-top h1 {
   margin: 0;
   font-family: "Barlow Condensed", sans-serif;
-  font-size: clamp(32px, 8vw, 48px);
-  line-height: .95;
+  font-size: clamp(48px, 12vw, 72px);
   font-weight: 900;
-  letter-spacing: .025em;
+  line-height: .82;
+  letter-spacing: -.025em;
 }
 
-body[data-page="recaps"] .legacy-theme-button {
-  width: 42px;
-  height: 42px;
-  display: grid;
-  place-items: center;
+body[data-page="recaps"] .legacy-top h1 span {
+  color: var(--lg-gold);
+}
+
+body[data-page="recaps"] .legacy-subtitle {
+  margin: 9px 0 0;
+  color: var(--lg-muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .16em;
+}
+
+body[data-page="recaps"] .legacy-theme {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 74px;
+  height: 40px;
+  padding: 0 10px;
   flex-shrink: 0;
   color: var(--lg-text);
   background: var(--lg-surface);
   border: 1px solid var(--lg-border);
-  border-radius: 10px;
+  border-radius: 8px;
   cursor: pointer;
 }
 
-/* HERO */
+body[data-page="recaps"] .legacy-theme span {
+  color: var(--lg-gold);
+  font-size: 17px;
+}
+
+body[data-page="recaps"] .legacy-theme b {
+  font-size: 9px;
+  letter-spacing: .08em;
+}
+
+/* =========================================
+   HERO PRINCIPAL
+========================================= */
 
 body[data-page="recaps"] .legacy-hero {
   position: relative;
+  min-height: 285px;
+  display: flex;
+  align-items: flex-end;
   overflow: hidden;
-  padding: 28px 22px;
-  margin-bottom: 30px;
-  border: 1px solid rgba(229,198,111,.22);
-  border-radius: 14px;
+  isolation: isolate;
+  padding: 27px 22px;
+  margin-bottom: 35px;
   background:
-    radial-gradient(ellipse at 100% 0%, rgba(229,198,111,.15), transparent 55%),
-    linear-gradient(135deg, var(--lg-surface-2), var(--lg-surface));
+    radial-gradient(ellipse at 85% 15%, rgba(229,198,111,.17), transparent 45%),
+    linear-gradient(135deg, #292720, #141414 65%);
+  border: 1px solid rgba(229,198,111,.2);
+  border-radius: 12px;
+}
+
+body[data-page="recaps"] .legacy-hero__image {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  opacity: .25;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.95), rgba(0,0,0,.25)),
+    radial-gradient(ellipse at 80% 40%, rgba(229,198,111,.2), transparent 60%);
 }
 
 body[data-page="recaps"] .legacy-hero::after {
   content: "";
   position: absolute;
-  width: 150px;
-  height: 150px;
-  right: -55px;
-  bottom: -80px;
-  border: 1px solid rgba(229,198,111,.2);
+  z-index: -1;
+  width: 230px;
+  height: 230px;
+  right: -85px;
+  bottom: -130px;
+  border: 1px solid rgba(229,198,111,.25);
   border-radius: 50%;
+  box-shadow:
+    0 0 0 25px rgba(229,198,111,.025),
+    0 0 0 50px rgba(229,198,111,.02);
   pointer-events: none;
 }
 
-body[data-page="recaps"] .legacy-hero__eyebrow {
+body[data-page="recaps"] .legacy-hero__content {
+  position: relative;
+  z-index: 1;
+  max-width: 510px;
+}
+
+body[data-page="recaps"] .legacy-eyebrow {
+  display: inline-block;
   color: var(--lg-gold);
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 800;
   letter-spacing: .2em;
-  text-transform: uppercase;
+  line-height: 1.5;
 }
 
 body[data-page="recaps"] .legacy-hero h2 {
-  position: relative;
-  z-index: 1;
-  margin: 9px 0 8px;
+  margin: 10px 0 9px;
+  color: #f6f2e8;
   font-family: "Barlow Condensed", sans-serif;
-  font-size: clamp(34px, 9vw, 56px);
-  line-height: .95;
+  font-size: clamp(39px, 10vw, 65px);
   font-weight: 900;
-  text-transform: uppercase;
+  line-height: .87;
+  letter-spacing: -.015em;
 }
 
 body[data-page="recaps"] .legacy-hero p {
-  max-width: 480px;
+  max-width: 390px;
   margin: 0;
-  color: var(--lg-muted);
-  font-size: 13px;
-  line-height: 1.55;
+  color: rgba(255,255,255,.7);
+  font-size: 12px;
+  line-height: 1.6;
 }
 
-/* COLLECTIONS */
-
-body[data-page="recaps"] .legacy-section-title {
+body[data-page="recaps"] .legacy-meta {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin: 30px 0 14px;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 19px;
+  color: rgba(255,255,255,.65);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .12em;
 }
 
-body[data-page="recaps"] .legacy-section-title h2 {
-  margin: 0;
+body[data-page="recaps"] .legacy-meta i {
+  width: 3px;
+  height: 3px;
+  background: var(--lg-gold);
+  border-radius: 50%;
+}
+
+body[data-page="recaps"] .legacy-watermark {
+  position: absolute;
+  right: 12px;
+  bottom: 7px;
+  color: rgba(229,198,111,.055);
   font-family: "Barlow Condensed", sans-serif;
-  font-size: 24px;
-  font-weight: 800;
+  font-size: clamp(60px, 15vw, 120px);
+  font-weight: 900;
+  line-height: .8;
+  pointer-events: none;
+}
+
+/* =========================================
+   INTRODUCCIÓN
+========================================= */
+
+body[data-page="recaps"] .legacy-intro {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 0 0 17px;
+}
+
+body[data-page="recaps"] .legacy-intro h2 {
+  margin: 5px 0 4px;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 27px;
+  font-weight: 900;
+  line-height: 1;
   text-transform: uppercase;
 }
 
-body[data-page="recaps"] .legacy-section-title span {
+body[data-page="recaps"] .legacy-intro p {
+  margin: 0;
   color: var(--lg-muted);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: .12em;
+  font-size: 11px;
+  line-height: 1.5;
 }
+
+body[data-page="recaps"] .legacy-live {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  color: var(--lg-muted);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .08em;
+}
+
+body[data-page="recaps"] .legacy-live i {
+  width: 6px;
+  height: 6px;
+  background: var(--lg-gold);
+  border-radius: 50%;
+}
+
+/* =========================================
+   TARJETAS DE COLECCIONES
+========================================= */
 
 body[data-page="recaps"] .legacy-collections {
   display: grid;
@@ -176,56 +291,147 @@ body[data-page="recaps"] .legacy-collections {
   gap: 10px;
 }
 
-body[data-page="recaps"] .legacy-collection {
+body[data-page="recaps"] .legacy-card {
   position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  min-height: 132px;
+  align-items: flex-start;
+  min-width: 0;
+  min-height: 190px;
   padding: 15px;
   overflow: hidden;
   text-align: left;
   color: var(--lg-text);
-  background: var(--lg-surface);
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(229,198,111,.075), transparent 65%),
+    var(--lg-surface);
   border: 1px solid var(--lg-border);
-  border-radius: 11px;
+  border-radius: 9px;
   cursor: pointer;
-  transition: border-color .18s ease, background .18s ease, transform .18s ease;
+  transition: border-color .18s ease, transform .18s ease;
 }
 
-body[data-page="recaps"] .legacy-collection:active {
+body[data-page="recaps"] .legacy-card:active {
   transform: scale(.98);
 }
 
-body[data-page="recaps"] .legacy-collection:hover {
-  border-color: rgba(229,198,111,.45);
+body[data-page="recaps"] .legacy-card:hover,
+body[data-page="recaps"] .legacy-card:focus-visible {
+  border-color: rgba(229,198,111,.5);
+  outline: none;
 }
 
-body[data-page="recaps"] .legacy-collection__icon {
-  color: var(--lg-gold);
-  font-size: 23px;
-  line-height: 1;
-}
-
-body[data-page="recaps"] .legacy-collection__name {
-  display: block;
-  margin-top: 18px;
+body[data-page="recaps"] .legacy-card__number {
+  position: absolute;
+  top: 11px;
+  right: 12px;
+  color: var(--lg-muted);
   font-family: "Barlow Condensed", sans-serif;
-  font-size: 21px;
+  font-size: 13px;
   font-weight: 800;
-  line-height: 1;
-  text-transform: uppercase;
+  opacity: .65;
 }
 
-body[data-page="recaps"] .legacy-collection__description {
+body[data-page="recaps"] .legacy-card__eyebrow {
+  max-width: calc(100% - 20px);
+  color: var(--lg-gold);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  line-height: 1.4;
+}
+
+body[data-page="recaps"] .legacy-card strong {
   display: block;
-  margin-top: 5px;
+  margin-top: auto;
+  padding-top: 24px;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: clamp(23px, 6vw, 33px);
+  font-weight: 900;
+  line-height: .9;
+  overflow-wrap: anywhere;
+}
+
+body[data-page="recaps"] .legacy-card__desc {
+  display: block;
+  min-height: 34px;
+  margin-top: 9px;
   color: var(--lg-muted);
   font-size: 10px;
-  line-height: 1.35;
+  line-height: 1.45;
 }
 
-/* FULLSCREEN PANEL */
+body[data-page="recaps"] .legacy-card__action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 5px;
+  margin-top: 13px;
+  padding-top: 10px;
+  color: var(--lg-gold);
+  border-top: 1px solid var(--lg-border);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .08em;
+}
+
+body[data-page="recaps"] .legacy-card__action b {
+  font-size: 14px;
+}
+
+/* Variantes sutiles */
+
+body[data-page="recaps"] .legacy-card--slammy {
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(229,198,111,.17), transparent 65%),
+    var(--lg-surface);
+}
+
+body[data-page="recaps"] .legacy-card--hof {
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(255,255,255,.07), transparent 65%),
+    var(--lg-surface);
+}
+
+/* =========================================
+   MANIFIESTO FINAL
+========================================= */
+
+body[data-page="recaps"] .legacy-manifesto {
+  position: relative;
+  margin-top: 35px;
+  padding: 28px 20px;
+  overflow: hidden;
+  text-align: center;
+  background: var(--lg-surface);
+  border: 1px solid var(--lg-border);
+  border-radius: 9px;
+}
+
+body[data-page="recaps"] .legacy-manifesto h2 {
+  margin: 12px 0;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: clamp(34px, 9vw, 53px);
+  font-weight: 900;
+  line-height: .9;
+}
+
+body[data-page="recaps"] .legacy-manifesto h2 span {
+  color: var(--lg-gold);
+}
+
+body[data-page="recaps"] .legacy-manifesto p {
+  max-width: 390px;
+  margin: 0 auto;
+  color: var(--lg-muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   PANEL FULLSCREEN
+========================================= */
 
 body[data-page="recaps"] .legacy-overlay {
   position: fixed;
@@ -234,7 +440,7 @@ body[data-page="recaps"] .legacy-overlay {
   display: flex;
   align-items: stretch;
   justify-content: center;
-  background: rgba(0,0,0,.72);
+  background: rgba(0,0,0,.76);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -251,7 +457,6 @@ body[data-page="recaps"] .legacy-panel {
   display: flex;
   flex-direction: column;
   width: 100%;
-  max-width: 900px;
   height: 100%;
   overflow: hidden;
   color: var(--lg-text);
@@ -264,88 +469,131 @@ body[data-page="recaps"] .legacy-overlay.is-open .legacy-panel {
   transform: translateY(0);
 }
 
-body[data-page="recaps"] .legacy-panel__header {
+/* Barra superior real del HTML */
+
+body[data-page="recaps"] .legacy-panel__bar {
   position: relative;
   z-index: 2;
   display: flex;
   align-items: center;
-  gap: 12px;
-  min-height: 66px;
-  padding: 10px 16px;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 60px;
+  padding: 9px 13px;
   background: var(--lg-surface);
   border-bottom: 1px solid var(--lg-border);
 }
 
-body[data-page="recaps"] .legacy-panel__back {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
+body[data-page="recaps"] .legacy-panel__bar > span {
+  overflow: hidden;
+  color: var(--lg-muted);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body[data-page="recaps"] .legacy-back {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 39px;
+  padding: 0 9px;
   flex-shrink: 0;
   color: var(--lg-text);
   background: var(--lg-surface-2);
   border: 1px solid var(--lg-border);
-  border-radius: 9px;
+  border-radius: 7px;
+  font-size: 9px;
+  font-weight: 800;
   cursor: pointer;
 }
 
-body[data-page="recaps"] .legacy-panel__heading {
-  min-width: 0;
-  flex: 1;
-}
-
-body[data-page="recaps"] .legacy-panel__heading small {
-  display: block;
+body[data-page="recaps"] .legacy-back span {
   color: var(--lg-gold);
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: .16em;
-  text-transform: uppercase;
+  font-size: 22px;
+  line-height: .7;
 }
 
-body[data-page="recaps"] .legacy-panel__heading h2 {
-  overflow: hidden;
-  margin: 2px 0 0;
-  font-family: "Barlow Condensed", sans-serif;
-  font-size: 25px;
-  font-weight: 900;
-  line-height: 1;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  text-transform: uppercase;
+body[data-page="recaps"] .legacy-theme--panel {
+  width: 39px;
+  min-width: 39px;
+  height: 39px;
+  padding: 0;
+  font-size: 17px;
 }
 
-body[data-page="recaps"] .legacy-panel__content {
+/* Scroll real */
+
+body[data-page="recaps"] .legacy-panel__scroll {
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 18px 16px 40px;
   -webkit-overflow-scrolling: touch;
 }
 
-/* SLAMMY YEARS */
+/* Hero interior */
+
+body[data-page="recaps"] .legacy-panel__hero {
+  padding: 25px 17px 22px;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(229,198,111,.11), transparent 65%),
+    var(--lg-surface);
+  border-bottom: 1px solid var(--lg-border);
+}
+
+body[data-page="recaps"] .legacy-panel__hero h2 {
+  margin: 7px 0 6px;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: clamp(35px, 9vw, 49px);
+  font-weight: 900;
+  line-height: .95;
+}
+
+body[data-page="recaps"] .legacy-panel__hero p {
+  max-width: 600px;
+  margin: 0;
+  color: var(--lg-muted);
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+/* Contenido interior */
+
+body[data-page="recaps"] .legacy-panel__content {
+  padding: 17px 14px 45px;
+}
+
+/* =========================================
+   EDICIONES SLAMMY
+========================================= */
 
 body[data-page="recaps"] .slammy-years {
   display: grid;
   grid-template-columns: repeat(2, minmax(0,1fr));
-  gap: 12px;
+  gap: 10px;
+  margin-bottom: 24px;
 }
 
 body[data-page="recaps"] .slammy-year {
   position: relative;
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   justify-content: flex-end;
-  min-height: 150px;
-  padding: 17px;
+  min-height: 125px;
+  padding: 15px;
   overflow: hidden;
   text-align: left;
   color: var(--lg-text);
   background:
-    radial-gradient(ellipse at 100% 0%, rgba(229,198,111,.18), transparent 65%),
+    radial-gradient(ellipse at 100% 0%, rgba(229,198,111,.16), transparent 65%),
     var(--lg-surface);
   border: 1px solid var(--lg-border);
-  border-radius: 11px;
+  border-radius: 8px;
   cursor: pointer;
   transition: border-color .18s ease, transform .18s ease;
 }
@@ -354,91 +602,103 @@ body[data-page="recaps"] .slammy-year:active {
   transform: scale(.98);
 }
 
-body[data-page="recaps"] .slammy-year:hover {
-  border-color: rgba(229,198,111,.55);
-}
-
-body[data-page="recaps"] .slammy-year__label {
-  color: var(--lg-gold);
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: .16em;
-  text-transform: uppercase;
+body[data-page="recaps"] .slammy-year.is-active {
+  border-color: var(--lg-gold);
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(229,198,111,.2), transparent 65%),
+    var(--lg-surface);
 }
 
 body[data-page="recaps"] .slammy-year strong {
   display: block;
-  margin-top: 7px;
   font-family: "Barlow Condensed", sans-serif;
-  font-size: 42px;
+  font-size: 45px;
   font-weight: 900;
-  line-height: .9;
+  line-height: .85;
+}
+
+body[data-page="recaps"] .slammy-year span {
+  margin-top: 8px;
+  color: var(--lg-gold);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .13em;
 }
 
 body[data-page="recaps"] .slammy-year small {
-  display: block;
-  margin-top: 9px;
+  margin-top: 6px;
   color: var(--lg-muted);
-  font-size: 10px;
+  font-size: 9px;
+  font-weight: 700;
 }
 
-/* SLAMMY EDITION */
+/* =========================================
+   CABECERA DE EDICIÓN
+========================================= */
 
 body[data-page="recaps"] .slammy-edition {
-  margin-bottom: 18px;
+  margin-top: 4px;
 }
 
-body[data-page="recaps"] .slammy-edition__header {
-  margin-bottom: 18px;
-  padding-bottom: 15px;
+body[data-page="recaps"] .slammy-edition__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 15px;
+  padding-bottom: 12px;
   border-bottom: 1px solid var(--lg-border);
 }
 
-body[data-page="recaps"] .slammy-edition__header small {
-  color: var(--lg-gold);
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-}
-
-body[data-page="recaps"] .slammy-edition__header h3 {
-  margin: 5px 0 0;
+body[data-page="recaps"] .slammy-edition__head h3 {
+  margin: 0;
   font-family: "Barlow Condensed", sans-serif;
-  font-size: 34px;
+  font-size: 31px;
   font-weight: 900;
   line-height: 1;
 }
 
-/* AWARD GRID */
+body[data-page="recaps"] .slammy-edition__head p {
+  margin: 5px 0 0;
+  color: var(--lg-muted);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .1em;
+}
+
+/* =========================================
+   TARJETAS DE CATEGORÍAS
+========================================= */
 
 body[data-page="recaps"] .slammy-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0,1fr));
+  align-items: start;
   gap: 10px;
 }
 
 body[data-page="recaps"] .slammy-award {
-  align-self: start;
   min-width: 0;
   overflow: hidden;
   color: var(--lg-text);
   background: var(--lg-surface);
   border: 1px solid var(--lg-border);
-  border-radius: 10px;
+  border-radius: 8px;
   transition: border-color .18s ease;
 }
 
 body[data-page="recaps"] .slammy-award.is-expanded {
-  border-color: rgba(229,198,111,.55);
+  border-color: rgba(229,198,111,.65);
 }
 
-body[data-page="recaps"] .slammy-award__trigger {
+/* El botón real contiene ganador y arte */
+
+body[data-page="recaps"] .slammy-award__winner {
   display: flex;
   flex-direction: column;
   width: 100%;
-  min-height: 165px;
-  padding: 13px;
+  min-height: 220px;
+  padding: 0;
   text-align: left;
   color: inherit;
   background: transparent;
@@ -446,182 +706,265 @@ body[data-page="recaps"] .slammy-award__trigger {
   cursor: pointer;
 }
 
-body[data-page="recaps"] .slammy-award__category {
-  display: block;
-  min-height: 30px;
-  color: var(--lg-muted);
-  font-size: 9px;
-  font-weight: 800;
-  line-height: 1.35;
-  letter-spacing: .08em;
-  text-transform: uppercase;
+body[data-page="recaps"] .slammy-award__winner:focus-visible {
+  outline: 2px solid var(--lg-gold);
+  outline-offset: -3px;
 }
 
-body[data-page="recaps"] .slammy-award__winner {
+/* Parte gráfica de la tarjeta */
+
+body[data-page="recaps"] .slammy-award__art {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  width: 100%;
+  min-height: 83px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 100%, rgba(229,198,111,.18), transparent 65%),
+    linear-gradient(145deg, #28251d, #171717);
+  border-bottom: 1px solid rgba(229,198,111,.16);
+}
+
+body[data-page="recaps"] .slammy-award__symbol {
+  color: rgba(229,198,111,.9);
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 39px;
+  font-weight: 900;
+  line-height: .9;
+}
+
+body[data-page="recaps"] .slammy-award__art-label {
+  margin-top: 5px;
+  color: rgba(255,255,255,.48);
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: .16em;
+}
+
+/* Texto de la tarjeta */
+
+body[data-page="recaps"] .slammy-award__body {
   display: flex;
   flex: 1;
   flex-direction: column;
-  justify-content: flex-end;
+  align-items: flex-start;
   width: 100%;
-  padding-top: 15px;
+  padding: 12px;
 }
 
-body[data-page="recaps"] .slammy-award__winner strong {
+body[data-page="recaps"] .slammy-award__category {
   display: block;
+  min-height: 29px;
+  color: var(--lg-muted);
+  font-size: 8px;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: .07em;
+}
+
+body[data-page="recaps"] .slammy-award__winner-name {
+  display: block;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 14px;
   color: var(--lg-gold);
   font-family: "Barlow Condensed", sans-serif;
-  font-size: clamp(17px, 4.5vw, 23px);
+  font-size: clamp(18px, 4.8vw, 25px);
   font-weight: 800;
-  line-height: 1.05;
+  line-height: 1.02;
   overflow-wrap: anywhere;
 }
 
-body[data-page="recaps"] .slammy-award__winner small {
+body[data-page="recaps"] .slammy-award__winner-note {
   display: block;
   margin-top: 6px;
   color: var(--lg-muted);
-  font-size: 9px;
-  line-height: 1.35;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .08em;
 }
 
 body[data-page="recaps"] .slammy-award__expand {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  width: 100%;
+  gap: 5px;
   margin-top: 13px;
   padding-top: 9px;
   color: var(--lg-muted);
   border-top: 1px solid var(--lg-border);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: .06em;
-  text-transform: uppercase;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .045em;
 }
 
-body[data-page="recaps"] .slammy-award__expand::after {
-  content: "+";
+body[data-page="recaps"] .slammy-award__chevron {
   color: var(--lg-gold);
   font-size: 17px;
-  line-height: .8;
+  transition: transform .2s ease;
 }
 
-body[data-page="recaps"] .slammy-award.is-expanded .slammy-award__expand::after {
-  content: "−";
+body[data-page="recaps"] .slammy-award.is-expanded .slammy-award__chevron {
+  transform: rotate(180deg);
 }
 
-/* AWARD DETAILS */
+/* =========================================
+   POSICIONES RESTANTES
+========================================= */
 
 body[data-page="recaps"] .slammy-award__details {
-  display: none;
-  padding: 0 13px 13px;
-  border-top: 1px solid var(--lg-border);
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  border-top: 0 solid var(--lg-border);
+  transition: grid-template-rows .22s ease, opacity .2s ease;
 }
 
 body[data-page="recaps"] .slammy-award.is-expanded .slammy-award__details {
-  display: block;
-  animation: slammyDetailsIn .2s ease both;
+  grid-template-rows: 1fr;
+  opacity: 1;
+  border-top-width: 1px;
 }
 
-@keyframes slammyDetailsIn {
-  from {
-    opacity: 0;
-    transform: translateY(-5px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+body[data-page="recaps"] .slammy-award__details-inner {
+  min-height: 0;
+  overflow: hidden;
 }
 
-body[data-page="recaps"] .slammy-award__details ol {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+body[data-page="recaps"] .slammy-nominees {
+  padding: 12px;
 }
 
-body[data-page="recaps"] .slammy-award__details li {
+body[data-page="recaps"] .slammy-nominees__title {
+  margin: 0 0 8px;
+  color: var(--lg-muted);
+  font-size: 8px;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: .08em;
+}
+
+body[data-page="recaps"] .slammy-nominee {
   display: flex;
   align-items: flex-start;
   gap: 9px;
   padding: 9px 0;
   border-bottom: 1px solid var(--lg-border);
-  font-size: 11px;
-  line-height: 1.4;
 }
 
-body[data-page="recaps"] .slammy-award__details li:last-child {
+body[data-page="recaps"] .slammy-nominee:last-child {
   padding-bottom: 0;
   border-bottom: 0;
 }
 
-body[data-page="recaps"] .slammy-award__details li strong {
-  min-width: 19px;
+body[data-page="recaps"] .slammy-nominee__rank {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
   color: var(--lg-gold);
-  font-size: 10px;
+  background: var(--lg-gold-soft);
+  border: 1px solid rgba(229,198,111,.2);
+  border-radius: 4px;
+  font-size: 9px;
   font-weight: 900;
 }
 
-body[data-page="recaps"] .slammy-award__details li span {
+body[data-page="recaps"] .slammy-nominee__name {
   min-width: 0;
+  padding-top: 2px;
+  color: var(--lg-text);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.4;
   overflow-wrap: anywhere;
 }
 
-/* EMPTY COLLECTIONS */
+body[data-page="recaps"] .slammy-nominee__note {
+  display: block;
+  margin-top: 3px;
+  color: var(--lg-muted);
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: .08em;
+}
 
-body[data-page="recaps"] .legacy-empty {
+/* =========================================
+   FUENTE
+========================================= */
+
+body[data-page="recaps"] .legacy-note {
+  margin: 17px 0 0;
+  padding: 11px;
+  color: var(--lg-muted);
+  background: var(--lg-surface);
+  border: 1px solid var(--lg-border);
+  border-radius: 6px;
+  font-size: 8px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: .04em;
+}
+
+/* =========================================
+   COLECCIONES SIN DATOS
+========================================= */
+
+body[data-page="recaps"] .slammy-empty {
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 230px;
+  min-height: 190px;
   padding: 25px;
-  text-align: center;
   color: var(--lg-muted);
   background: var(--lg-surface);
   border: 1px dashed var(--lg-border);
-  border-radius: 12px;
+  border-radius: 8px;
+  font-size: 11px;
+  line-height: 1.6;
+  text-align: center;
 }
 
-body[data-page="recaps"] .legacy-empty strong {
-  margin-bottom: 7px;
-  color: var(--lg-text);
-  font-family: "Barlow Condensed", sans-serif;
-  font-size: 23px;
-  text-transform: uppercase;
-}
+/* =========================================
+   SCROLLBAR
+========================================= */
 
-body[data-page="recaps"] .legacy-empty p {
-  max-width: 260px;
-  margin: 0;
-  font-size: 12px;
-  line-height: 1.5;
-}
-
-/* SCROLLBAR */
-
-body[data-page="recaps"] .legacy-panel__content::-webkit-scrollbar {
+body[data-page="recaps"] .legacy-panel__scroll::-webkit-scrollbar {
   width: 4px;
 }
 
-body[data-page="recaps"] .legacy-panel__content::-webkit-scrollbar-thumb {
+body[data-page="recaps"] .legacy-panel__scroll::-webkit-scrollbar-thumb {
   background: rgba(229,198,111,.35);
   border-radius: 10px;
 }
 
-/* RESPONSIVE */
+/* =========================================
+   RESPONSIVE
+========================================= */
 
 @media (min-width: 600px) {
-  body[data-page="recaps"] .legacy-page {
-    padding: 32px 24px 100px;
+  body[data-page="recaps"] .tw-legacy-page {
+    padding: 32px 24px 90px;
+  }
+
+  body[data-page="recaps"] .legacy-hero {
+    min-height: 340px;
+    padding: 35px;
   }
 
   body[data-page="recaps"] .legacy-collections {
     grid-template-columns: repeat(3, minmax(0,1fr));
     gap: 14px;
+  }
+
+  body[data-page="recaps"] .legacy-card {
+    min-height: 210px;
+    padding: 19px;
   }
 
   body[data-page="recaps"] .slammy-years {
@@ -633,42 +976,71 @@ body[data-page="recaps"] .legacy-panel__content::-webkit-scrollbar-thumb {
     gap: 14px;
   }
 
-  body[data-page="recaps"] .slammy-award__trigger {
-    min-height: 185px;
-    padding: 16px;
+  body[data-page="recaps"] .slammy-award__winner {
+    min-height: 235px;
+  }
+
+  body[data-page="recaps"] .slammy-award__body {
+    padding: 15px;
   }
 
   body[data-page="recaps"] .legacy-panel {
+    max-width: 960px;
     margin: 0 auto;
     border-left: 1px solid var(--lg-border);
     border-right: 1px solid var(--lg-border);
   }
+
+  body[data-page="recaps"] .legacy-panel__content {
+    padding: 22px 24px 50px;
+  }
 }
 
 @media (max-width: 390px) {
-  body[data-page="recaps"] .legacy-page {
+  body[data-page="recaps"] .tw-legacy-page {
     padding-right: 12px;
     padding-left: 12px;
+  }
+
+  body[data-page="recaps"] .legacy-hero {
+    min-height: 260px;
+    padding: 22px 17px;
+  }
+
+  body[data-page="recaps"] .legacy-intro {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  body[data-page="recaps"] .legacy-card {
+    min-height: 180px;
+    padding: 12px;
+  }
+
+  body[data-page="recaps"] .legacy-card strong {
+    font-size: 25px;
   }
 
   body[data-page="recaps"] .slammy-grid {
     grid-template-columns: 1fr;
   }
 
-  body[data-page="recaps"] .slammy-award__trigger {
-    min-height: 135px;
+  body[data-page="recaps"] .slammy-award__winner {
+    min-height: 190px;
   }
 
-  body[data-page="recaps"] .slammy-award__winner strong {
-    font-size: 21px;
+  body[data-page="recaps"] .slammy-award__art {
+    min-height: 70px;
   }
 
-  body[data-page="recaps"] .legacy-collections {
-    gap: 8px;
+  body[data-page="recaps"] .slammy-award__body {
+    padding: 13px;
   }
 }
 
-/* ACCESSIBILITY */
+/* =========================================
+   ACCESIBILIDAD
+========================================= */
 
 @media (prefers-reduced-motion: reduce) {
   body[data-page="recaps"] *,
