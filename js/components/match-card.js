@@ -8,7 +8,6 @@ import { wrestlers } from "../luchadores.js";
 import { teams } from "../equipos.js";
 import { players } from "../../data/jugadores.js";
 
-
 import AAA from "../../data/campeonatos/AAA-megacampeonato.json" with { type: "json" };
 import NXT from "../../data/campeonatos/NXT-championship.json" with { type: "json" };
 import USA from "../../data/campeonatos/USA-championship.json" with { type: "json" };
@@ -18,6 +17,7 @@ import IC from "../../data/campeonatos/intercontinental.json" with { type: "json
 import SPEED from "../../data/campeonatos/speed.json" with { type: "json" };
 import WWE from "../../data/campeonatos/undisputed-wwe.json" with { type: "json" };
 import WHC from "../../data/campeonatos/world-heavyweight.json" with { type: "json" };
+
 /* ==========================================================
    CONFIGURACIÓN
    ========================================================== */
@@ -202,6 +202,36 @@ function dateIncludes(from, to, date) {
   if (to && !end) return false;
 
   return current >= start && current <= end;
+}
+
+/*
+  CAMPEONATOS:
+
+  El inicio del reinado se excluye.
+  El final del reinado se incluye.
+
+  Ejemplo:
+  startDate: 19/03/2023
+  endDate:   12/06/2023
+
+  19/03 -> NO campeón
+  20/03 -> SÍ campeón
+  12/06 -> SÍ campeón
+  13/06 -> NO campeón
+*/
+
+function dateIncludesAfterStart(from, to, date) {
+  const current = dateValue(date);
+
+  if (!current) return false;
+
+  const start = from ? dateValue(from) : 0;
+  const end = to ? dateValue(to) : Infinity;
+
+  if (from && !start) return false;
+  if (to && !end) return false;
+
+  return current > start && current <= end;
 }
 
 function formatDate(value) {
@@ -511,6 +541,12 @@ const CHAMPIONSHIPS = [
 /*
   Busca el render de campeón correspondiente a una fecha.
 
+  REGLA:
+  - startDate: día de la victoria, todavía render anterior.
+  - Día siguiente: comienza el render de campeón.
+  - endDate: último día con render de campeón.
+  - Día siguiente: deja de mostrar el render de campeón.
+
   Formato individual:
   {
     champion: "Bryan Danielson",
@@ -519,7 +555,7 @@ const CHAMPIONSHIPS = [
     image: "images/..."
   }
 
-  Formato compartido esperado:
+  Formato compartido:
   {
     champions: [
       {
@@ -543,8 +579,13 @@ function championPresentation(wrestler, date) {
     for (const reign of arr(championship.reigns)) {
       if (!reign || typeof reign !== "object") continue;
 
+      /*
+        El reinado individual empieza a contar desde
+        el día siguiente a startDate.
+      */
+
       if (
-        !dateIncludes(
+        !dateIncludesAfterStart(
           reign.startDate,
           reign.endDate,
           date
@@ -581,7 +622,7 @@ function championPresentation(wrestler, date) {
 
         return (
           keys.includes(norm(id)) &&
-          dateIncludes(from, to, date)
+          dateIncludesAfterStart(from, to, date)
         );
       });
 
