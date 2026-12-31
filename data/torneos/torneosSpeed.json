@@ -1,3 +1,5 @@
-{
-  "torneos": {}
-}
+{"torneos":{"wwe-speed-2":{"name":"WWE SPEED 2","brand":"SPEED","year":2024,"status":"COMPLETADO","draft":["Ilja Dragunov","Kyle O'Reilly","AJ Styles","Johnny Gargano","Rey Mysterio","LA Knight","Sheamus","Chad Gable"],"phases":[{"name":"ELIMINACIÓN DIRECTA","format":"Bracket","size":8,"shows":[{"id":"speed-4","round":"CUARTOS DE FINAL"},{"id":"speed-5","round":"CUARTOS DE FINAL"},{"id":"speed-6","round":"SEMIFINALES"},{"id":"speed-7","round":"FINAL"}]}],"extraShows":[{"id":"bash-in-berlin-2024","matches":[1]}]},
+
+
+
+"wwe-speed-1":{"name":"WWE SPEED 1","brand":"SPEED","year":2024,"status":"COMPLETADO","draft":["Bron Breakker","Aleister","Tommaso Ciampa","CM Punk","Jey Uso","Edge","Rob Van Dam","Wade Barrett"],"phases":[{"name":"ELIMINACIÓN DIRECTA","format":"Bracket","size":8,"shows":[{"id":"speed-1","round":"CUARTOS DE FINAL"},{"id":"speed-2","round":"CUARTOS DE FINAL"},{"id":"speed-3","round":"SEMIFINALES"},{"id":"summerslam-2024","matches":[1],"round":"FINAL"}]}],"extraShows":[]}}}
