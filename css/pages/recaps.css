@@ -1125,3 +1125,130 @@ body[data-page="recaps"] .legacy-panel__scroll::-webkit-scrollbar-thumb {
     transition-duration: .01ms !important;
   }
 }
+
+
+/* =====================================================
+   LEGACY — PERFORMANCE OPTIMIZATION
+   MOBILE FIRST / LOW-END DEVICES
+===================================================== */
+
+/* Evitar animaciones y efectos innecesarios */
+body[data-page="recaps"] *,
+body[data-page="recaps"] *::before,
+body[data-page="recaps"] *::after {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Fondo más económico */
+body[data-page="recaps"] {
+  background: var(--lg-bg);
+}
+
+/* Reducir sombras costosas */
+body[data-page="recaps"] .legacy-card,
+body[data-page="recaps"] .slammy-award,
+body[data-page="recaps"] .slammy-year {
+  box-shadow: none;
+}
+
+/* Evitar transiciones pesadas */
+body[data-page="recaps"] .legacy-card,
+body[data-page="recaps"] .slammy-year,
+body[data-page="recaps"] .slammy-award {
+  transition:
+    border-color .12s ease,
+    background-color .12s ease;
+}
+
+/* Eliminar escalados durante el toque */
+body[data-page="recaps"] .legacy-card:active,
+body[data-page="recaps"] .slammy-year:active,
+body[data-page="recaps"] .slammy-award:active {
+  transform: none;
+}
+
+/* Panel: movimiento más corto y sencillo */
+body[data-page="recaps"] .legacy-overlay {
+  transition: opacity .16s ease, visibility .16s ease;
+}
+
+body[data-page="recaps"] .legacy-panel {
+  transition: transform .18s ease;
+}
+
+/* Tarjetas Slammy */
+body[data-page="recaps"] .slammy-award {
+  contain: layout paint;
+}
+
+body[data-page="recaps"] .slammy-award__art {
+  background:
+    linear-gradient(145deg, #292317, #15130f);
+}
+
+body[data-page="recaps"] .slammy-award__art::after {
+  display: none;
+}
+
+body[data-page="recaps"] .slammy-award__symbol,
+body[data-page="recaps"] .slammy-award__winner-name {
+  text-shadow: none;
+}
+
+/* Expandir posiciones sin animar el cálculo de filas */
+body[data-page="recaps"] .slammy-award__details {
+  display: block;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  border-top: 0;
+  transition:
+    max-height .16s ease,
+    opacity .12s ease;
+}
+
+body[data-page="recaps"] .slammy-award.is-expanded .slammy-award__details {
+  max-height: 700px;
+  opacity: 1;
+  border-top: 1px solid var(--lg-border);
+}
+
+body[data-page="recaps"] .slammy-award__details-inner {
+  overflow: visible;
+}
+
+/* Menos trabajo durante el desplazamiento */
+body[data-page="recaps"] .legacy-panel__scroll {
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: auto;
+}
+
+/* Reducir decoraciones en pantallas pequeñas */
+@media (max-width: 600px) {
+  body[data-page="recaps"] .legacy-hero {
+    box-shadow: none;
+  }
+
+  body[data-page="recaps"] .slammy-award {
+    border-radius: 7px;
+  }
+
+  body[data-page="recaps"] .slammy-award__art {
+    background: #1b1811;
+  }
+
+  body[data-page="recaps"] .slammy-award__body {
+    padding: 10px;
+  }
+}
+
+/* Accesibilidad y máximo rendimiento */
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="recaps"] *,
+  body[data-page="recaps"] *::before,
+  body[data-page="recaps"] *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
