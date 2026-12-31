@@ -1,4 +1,9 @@
-{"torneos":{"wwe-speed-2":{"name":"WWE SPEED 2","brand":"SPEED","year":2024,"status":"COMPLETADO","draft":["Ilja Dragunov","Kyle O'Reilly","AJ Styles","Johnny Gargano","Rey Mysterio","LA Knight","Sheamus","Chad Gable"],"phases":[{"name":"ELIMINACIÓN DIRECTA","format":"Bracket","size":8,"shows":[{"id":"speed-4","round":"CUARTOS DE FINAL"},{"id":"speed-5","round":"CUARTOS DE FINAL"},{"id":"speed-6","round":"SEMIFINALES"},{"id":"speed-7","round":"FINAL"}]}],"extraShows":[{"id":"bash-in-berlin-2024","matches":[1]}]},
+{"torneos":{
+
+
+
+
+"wwe-speed-2":{"name":"WWE SPEED 2","brand":"SPEED","year":2024,"status":"COMPLETADO","draft":["Ilja Dragunov","Kyle O'Reilly","AJ Styles","Johnny Gargano","Rey Mysterio","LA Knight","Sheamus","Chad Gable"],"phases":[{"name":"ELIMINACIÓN DIRECTA","format":"Bracket","size":8,"shows":[{"id":"speed-4","round":"CUARTOS DE FINAL"},{"id":"speed-5","round":"CUARTOS DE FINAL"},{"id":"speed-6","round":"SEMIFINALES"},{"id":"speed-7","round":"FINAL"}]}],"extraShows":[{"id":"bash-in-berlin-2024","matches":[1]}]},
 
 
 
