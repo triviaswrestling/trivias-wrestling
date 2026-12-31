@@ -1,430 +1,75 @@
-
 <!DOCTYPE html>
 <html lang="es" data-recaps-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#090909">
-  <meta name="description" content="Legacy: el archivo histórico de Trivias Wrestling. Slammy Awards, galardones, Hall of Fame, torneos y momentos históricos.">
-  <title>Legacy | Trivias Wrestling</title>
-
+  <meta name="description" content="LEGACY: el archivo histórico de Trivias Wrestling. Slammy Awards, reconocimientos y momentos históricos.">
+  <title>LEGACY | Trivias Wrestling</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/mi-wrestling.css">
   <link rel="stylesheet" href="css/pages/recaps.css">
-
   <script src="js/mi-wrestling.js" defer></script>
   <script src="js/sound-effects.js" defer></script>
   <script type="module" src="js/pages/recaps.js"></script>
 </head>
-
 <body data-page="recaps">
-
   <main class="site-main tw-legacy-page" data-page-content>
-
-    <!-- CABECERA PRINCIPAL -->
-    <header class="tw-legacy-header">
-
-      <div class="tw-legacy-heading">
-        <p class="tw-legacy-kicker">
-          TRIVIAS WRESTLING <span>/</span> THE HISTORICAL ARCHIVE
-        </p>
-
-        <h1>
-          LEG<span>ACY</span>
-        </h1>
-
-        <p class="tw-legacy-subtitle">
-          EL PASADO CONSTRUYE LA HISTORIA.
-        </p>
+    <header class="legacy-top">
+      <div>
+        <p class="legacy-kicker">TRIVIAS WRESTLING / THE HISTORICAL ARCHIVE</p>
+        <h1>LEG<span>ACY</span></h1>
+        <p class="legacy-subtitle">EL PASADO CONSTRUYE LA HISTORIA.</p>
       </div>
-
-      <button
-        class="tw-theme-toggle"
-        type="button"
-        data-theme-toggle
-        aria-label="Cambiar a modo claro"
-        title="Cambiar modo"
-      >
-        <span class="tw-theme-icon" data-theme-icon aria-hidden="true">☼</span>
-        <span data-theme-label>CLARO</span>
-      </button>
-
+      <button class="legacy-theme" type="button" data-theme-toggle aria-label="Cambiar tema"><span data-theme-icon>☼</span><b data-theme-label>CLARO</b></button>
     </header>
 
-
-    <!-- PORTADA EDITORIAL -->
-    <section class="tw-legacy-hero" aria-label="Archivo histórico">
-
-      <div class="tw-legacy-hero__image" aria-hidden="true"></div>
-
-      <div class="tw-legacy-hero__overlay" aria-hidden="true"></div>
-
-      <div class="tw-legacy-hero__content">
-
-        <span class="tw-legacy-hero__eyebrow">
-          THE LEGACY COLLECTION
-        </span>
-
-        <h2>
-          SOME MOMENTS<br>
-          LAST FOREVER.
-        </h2>
-
-        <p>
-          Premios, leyendas, conquistas y momentos
-          que dejaron su huella en Trivias Wrestling.
-        </p>
-
-        <div class="tw-legacy-hero__meta">
-          <span>HISTORIA</span>
-          <i></i>
-          <span>RECONOCIMIENTO</span>
-          <i></i>
-          <span>LEGADO</span>
-        </div>
-
+    <section class="legacy-hero">
+      <div class="legacy-hero__image" aria-hidden="true"></div>
+      <div class="legacy-hero__content">
+        <span class="legacy-eyebrow">THE LEGACY COLLECTION</span>
+        <h2>SOME MOMENTS<br>LAST FOREVER.</h2>
+        <p>Premios, leyendas, conquistas y momentos que dejaron su huella en Trivias Wrestling.</p>
+        <div class="legacy-meta"><span>HISTORIA</span><i></i><span>RECONOCIMIENTO</span><i></i><span>LEGADO</span></div>
       </div>
-
-      <span class="tw-legacy-hero__watermark" aria-hidden="true">
-        LEGACY
-      </span>
-
+      <span class="legacy-watermark">LEGACY</span>
     </section>
 
-
-    <!-- RESUMEN DEL ARCHIVO -->
-    <section class="tw-legacy-overview" aria-label="Resumen del legado">
-
-      <div class="tw-legacy-overview__heading">
-        <div>
-          <p class="tw-legacy-section-kicker">THE ARCHIVE</p>
-          <h2>EL ARCHIVO HISTÓRICO</h2>
-        </div>
-
-        <span class="tw-legacy-live">
-          <i></i> ARCHIVO VIVO
-        </span>
-      </div>
-
-      <div class="tw-legacy-stats">
-
-        <article class="tw-legacy-stat">
-          <span class="tw-legacy-stat__label">SLAMMY AWARDS</span>
-          <strong data-legacy-stat="slammys">—</strong>
-          <small>Ediciones registradas</small>
-        </article>
-
-        <article class="tw-legacy-stat">
-          <span class="tw-legacy-stat__label">GALARDONES</span>
-          <strong data-legacy-stat="awards">—</strong>
-          <small>Distinciones históricas</small>
-        </article>
-
-        <article class="tw-legacy-stat">
-          <span class="tw-legacy-stat__label">HALL OF FAME</span>
-          <strong data-legacy-stat="hall-of-fame">—</strong>
-          <small>Ingresos registrados</small>
-        </article>
-
-        <article class="tw-legacy-stat">
-          <span class="tw-legacy-stat__label">TORNEOS</span>
-          <strong data-legacy-stat="tournaments">—</strong>
-          <small>Ganadores históricos</small>
-        </article>
-
-      </div>
-
+    <section class="legacy-intro">
+      <div><span class="legacy-eyebrow">EXPLORE THE COLLECTION</span><h2>EL ARCHIVO HISTÓRICO</h2><p>Un lugar para conservar y volver a descubrir nuestra historia.</p></div>
+      <div class="legacy-live"><i></i> ARCHIVO HISTÓRICO</div>
     </section>
 
-
-    <!-- EXPLORADOR PRINCIPAL -->
-    <section class="tw-legacy-explorer" aria-label="Explorar Legacy">
-
-      <div class="tw-legacy-section-heading">
-        <div>
-          <p class="tw-legacy-section-kicker">EXPLORE THE COLLECTION</p>
-          <h2>EXPLORAR EL LEGADO</h2>
-          <p>
-            Cada reconocimiento cuenta una historia.
-            Elegí una colección para descubrirla.
-          </p>
-        </div>
-
-        <span class="tw-legacy-section-number">01 / 07</span>
-      </div>
-
-
-      <!-- COLECCIÓN DESTACADA -->
-      <button
-        class="tw-legacy-card tw-legacy-card--featured"
-        type="button"
-        data-legacy-open="slammys"
-        aria-label="Abrir Slammy Awards"
-      >
-
-        <span class="tw-legacy-card__background tw-legacy-card__background--slammys" aria-hidden="true"></span>
-        <span class="tw-legacy-card__shade" aria-hidden="true"></span>
-
-        <span class="tw-legacy-card__content">
-          <span class="tw-legacy-card__eyebrow">
-            THE ANNUAL AWARDS
-          </span>
-
-          <strong class="tw-legacy-card__title">
-            SLAMMY<br>AWARDS
-          </strong>
-
-          <span class="tw-legacy-card__description">
-            Las grandes estrellas, combates y momentos
-            reconocidos en cada edición.
-          </span>
-
-          <span class="tw-legacy-card__action">
-            EXPLORAR EDICIONES <b aria-hidden="true">↗</b>
-          </span>
-        </span>
-
-        <span class="tw-legacy-card__index" aria-hidden="true">01</span>
-
+    <section class="legacy-collections" aria-label="Colecciones de Legacy">
+      <button class="legacy-card legacy-card--slammy" type="button" data-legacy-open="slammys">
+        <span class="legacy-card__number">01</span><span class="legacy-card__eyebrow">THE ANNUAL AWARDS</span>
+        <strong>SLAMMY<br>AWARDS</strong><span class="legacy-card__desc">Las estrellas, combates y momentos reconocidos en cada edición.</span><span class="legacy-card__action">EXPLORAR EDICIONES <b>↗</b></span>
       </button>
-
-
-      <!-- RESTO DE COLECCIONES -->
-      <div class="tw-legacy-grid">
-
-        <button
-          class="tw-legacy-card"
-          type="button"
-          data-legacy-open="awards"
-          aria-label="Abrir galardones"
-        >
-          <span class="tw-legacy-card__background tw-legacy-card__background--awards" aria-hidden="true"></span>
-          <span class="tw-legacy-card__shade" aria-hidden="true"></span>
-
-          <span class="tw-legacy-card__content">
-            <span class="tw-legacy-card__eyebrow">SPECIAL RECOGNITION</span>
-            <strong class="tw-legacy-card__title">GALARDONES</strong>
-            <span class="tw-legacy-card__description">
-              Distinciones y reconocimientos especiales.
-            </span>
-            <span class="tw-legacy-card__action">DESCUBRIR <b aria-hidden="true">↗</b></span>
-          </span>
-
-          <span class="tw-legacy-card__index" aria-hidden="true">02</span>
-        </button>
-
-
-        <button
-          class="tw-legacy-card"
-          type="button"
-          data-legacy-open="hall-of-fame"
-          aria-label="Abrir Hall of Fame"
-        >
-          <span class="tw-legacy-card__background tw-legacy-card__background--hof" aria-hidden="true"></span>
-          <span class="tw-legacy-card__shade" aria-hidden="true"></span>
-
-          <span class="tw-legacy-card__content">
-            <span class="tw-legacy-card__eyebrow">IMMORTALIZED</span>
-            <strong class="tw-legacy-card__title">HALL OF FAME</strong>
-            <span class="tw-legacy-card__description">
-              Los nombres que hicieron historia.
-            </span>
-            <span class="tw-legacy-card__action">DESCUBRIR <b aria-hidden="true">↗</b></span>
-          </span>
-
-          <span class="tw-legacy-card__index" aria-hidden="true">03</span>
-        </button>
-
-
-        <button
-          class="tw-legacy-card"
-          type="button"
-          data-legacy-open="tournaments"
-          aria-label="Abrir ganadores de torneos"
-        >
-          <span class="tw-legacy-card__background tw-legacy-card__background--tournaments" aria-hidden="true"></span>
-          <span class="tw-legacy-card__shade" aria-hidden="true"></span>
-
-          <span class="tw-legacy-card__content">
-            <span class="tw-legacy-card__eyebrow">TOURNAMENT HISTORY</span>
-            <strong class="tw-legacy-card__title">TORNEOS</strong>
-            <span class="tw-legacy-card__description">
-              Campeones y ganadores de cada competencia.
-            </span>
-            <span class="tw-legacy-card__action">VER HISTORIAL <b aria-hidden="true">↗</b></span>
-          </span>
-
-          <span class="tw-legacy-card__index" aria-hidden="true">04</span>
-        </button>
-
-
-        <button
-          class="tw-legacy-card"
-          type="button"
-          data-legacy-open="records"
-          aria-label="Abrir récords históricos"
-        >
-          <span class="tw-legacy-card__background tw-legacy-card__background--records" aria-hidden="true"></span>
-          <span class="tw-legacy-card__shade" aria-hidden="true"></span>
-
-          <span class="tw-legacy-card__content">
-            <span class="tw-legacy-card__eyebrow">ALL-TIME RECORDS</span>
-            <strong class="tw-legacy-card__title">RÉCORDS</strong>
-            <span class="tw-legacy-card__description">
-              Marcas, estadísticas y hazañas históricas.
-            </span>
-            <span class="tw-legacy-card__action">VER RÉCORDS <b aria-hidden="true">↗</b></span>
-          </span>
-
-          <span class="tw-legacy-card__index" aria-hidden="true">05</span>
-        </button>
-
-
-        <button
-          class="tw-legacy-card"
-          type="button"
-          data-legacy-open="moments"
-          aria-label="Abrir momentos históricos"
-        >
-          <span class="tw-legacy-card__background tw-legacy-card__background--moments" aria-hidden="true"></span>
-          <span class="tw-legacy-card__shade" aria-hidden="true"></span>
-
-          <span class="tw-legacy-card__content">
-            <span class="tw-legacy-card__eyebrow">UNFORGETTABLE</span>
-            <strong class="tw-legacy-card__title">MOMENTOS</strong>
-            <span class="tw-legacy-card__description">
-              Los acontecimientos que marcaron una época.
-            </span>
-            <span class="tw-legacy-card__action">REVIVIR <b aria-hidden="true">↗</b></span>
-          </span>
-
-          <span class="tw-legacy-card__index" aria-hidden="true">06</span>
-        </button>
-
-      </div>
-
+      <button class="legacy-card legacy-card--awards" type="button" data-legacy-open="awards"><span class="legacy-card__number">02</span><span class="legacy-card__eyebrow">SPECIAL RECOGNITION</span><strong>GALARDONES</strong><span class="legacy-card__desc">Distinciones y reconocimientos especiales.</span><span class="legacy-card__action">DESCUBRIR ↗</span></button>
+      <button class="legacy-card legacy-card--hof" type="button" data-legacy-open="hall-of-fame"><span class="legacy-card__number">03</span><span class="legacy-card__eyebrow">IMMORTALIZED</span><strong>HALL OF FAME</strong><span class="legacy-card__desc">Los nombres que hicieron historia.</span><span class="legacy-card__action">DESCUBRIR ↗</span></button>
+      <button class="legacy-card legacy-card--tournaments" type="button" data-legacy-open="tournaments"><span class="legacy-card__number">04</span><span class="legacy-card__eyebrow">TOURNAMENT HISTORY</span><strong>TORNEOS</strong><span class="legacy-card__desc">Campeones y ganadores de cada competencia.</span><span class="legacy-card__action">VER HISTORIAL ↗</span></button>
+      <button class="legacy-card legacy-card--records" type="button" data-legacy-open="records"><span class="legacy-card__number">05</span><span class="legacy-card__eyebrow">ALL-TIME RECORDS</span><strong>RÉCORDS</strong><span class="legacy-card__desc">Marcas, estadísticas y hazañas históricas.</span><span class="legacy-card__action">VER RÉCORDS ↗</span></button>
+      <button class="legacy-card legacy-card--moments" type="button" data-legacy-open="moments"><span class="legacy-card__number">06</span><span class="legacy-card__eyebrow">UNFORGETTABLE</span><strong>MOMENTOS</strong><span class="legacy-card__desc">Los acontecimientos que marcaron una época.</span><span class="legacy-card__action">REVIVIR ↗</span></button>
     </section>
 
-
-    <!-- CIERRE EDITORIAL -->
-    <section class="tw-legacy-manifesto">
-
-      <span class="tw-legacy-manifesto__line"></span>
-
-      <p class="tw-legacy-manifesto__eyebrow">
-        TRIVIAS WRESTLING · LEGACY
-      </p>
-
-      <h2>
-        LEGENDS ARE<br>
-        <span>NEVER FORGOTTEN.</span>
-      </h2>
-
-      <p class="tw-legacy-manifesto__text">
-        Los resultados definen una carrera.
-        Los momentos construyen una historia.
-        El legado permanece.
-      </p>
-
-    </section>
-
+    <section class="legacy-manifesto"><span class="legacy-eyebrow">TRIVIAS WRESTLING · LEGACY</span><h2>LEGENDS ARE<br><span>NEVER FORGOTTEN.</span></h2><p>Los resultados definen una carrera. Los momentos construyen una historia. El legado permanece.</p></section>
   </main>
 
-
-  <!-- PANEL INTERNO FULLSCREEN -->
-  <section
-    class="tw-legacy-detail"
-    data-legacy-detail
-    aria-hidden="true"
-    inert
-  >
-
-    <div
-      class="tw-legacy-detail__panel"
-      role="region"
-      aria-labelledby="tw-legacy-detail-title"
-      tabindex="-1"
-    >
-
-      <header class="tw-legacy-detail__header">
-
-        <button
-          class="tw-legacy-detail__back"
-          type="button"
-          data-legacy-back
-        >
-          <span aria-hidden="true">‹</span>
-          VOLVER A LEGACY
-        </button>
-
-        <div class="tw-legacy-detail__tools">
-
-          <span class="tw-legacy-detail__brand">
-            TRIVIAS WRESTLING / LEGACY
-          </span>
-
-          <button
-            class="tw-detail-theme"
-            type="button"
-            data-detail-theme
-            aria-label="Cambiar modo de color"
-          >
-            ☼
-          </button>
-
-        </div>
-
+  <section class="legacy-overlay" data-legacy-detail aria-hidden="true" inert>
+    <div class="legacy-panel" role="dialog" aria-modal="true" aria-labelledby="legacy-detail-title" tabindex="-1">
+      <header class="legacy-panel__bar">
+        <button type="button" class="legacy-back" data-legacy-back><span>‹</span> VOLVER A LEGACY</button>
+        <span>TRIVIAS WRESTLING / LEGACY</span>
+        <button type="button" class="legacy-theme legacy-theme--panel" data-detail-theme aria-label="Cambiar tema">☼</button>
       </header>
-
-
-      <!-- CONTENIDO DINÁMICO DE CADA COLECCIÓN -->
-      <div class="tw-legacy-detail__scroll" data-legacy-detail-scroll>
-
-        <section class="tw-legacy-detail__hero">
-
-          <div class="tw-legacy-detail__hero-background" aria-hidden="true"></div>
-
-          <div class="tw-legacy-detail__hero-content">
-
-            <p
-              class="tw-legacy-detail__eyebrow"
-              data-legacy-detail-eyebrow
-            ></p>
-
-            <h2
-              id="tw-legacy-detail-title"
-              data-legacy-detail-title
-            ></h2>
-
-            <p
-              class="tw-legacy-detail__description"
-              data-legacy-detail-description
-            ></p>
-
-          </div>
-
-        </section>
-
-
-        <div
-          class="tw-legacy-detail__content"
-          data-legacy-detail-content
-          aria-live="polite"
-        ></div>
-
+      <div class="legacy-panel__scroll" data-legacy-detail-scroll>
+        <section class="legacy-panel__hero"><span class="legacy-eyebrow" data-legacy-detail-eyebrow></span><h2 id="legacy-detail-title" data-legacy-detail-title></h2><p data-legacy-detail-description></p></section>
+        <div class="legacy-panel__content" data-legacy-detail-content aria-live="polite"></div>
       </div>
-
     </div>
-
   </section>
-
-
-  <footer class="footer">
-    TRIVIAS WRESTLING · LEGACY · THE HISTORICAL ARCHIVE
-  </footer>
-
+  <footer class="footer">TRIVIAS WRESTLING · LEGACY · THE HISTORICAL ARCHIVE</footer>
 </body>
 </html>
