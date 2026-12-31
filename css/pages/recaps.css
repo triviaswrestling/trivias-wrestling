@@ -1,34 +1,42 @@
 
-/* =========================================
+/* =====================================================
    TRIVIAS WRESTLING — LEGACY
-   Archivo histórico / Slammy Awards
-========================================= */
+   SLAMMY AWARDS — GOLDEN GALA EDITION
+===================================================== */
 
 body[data-page="recaps"] {
-  --lg-bg: #101010;
-  --lg-surface: #191919;
-  --lg-surface-2: #222222;
-  --lg-border: rgba(255,255,255,.09);
-  --lg-text: #f3f1eb;
-  --lg-muted: #99958d;
-  --lg-gold: #e5c66f;
-  --lg-gold-soft: rgba(229,198,111,.12);
-  --lg-shadow: 0 18px 50px rgba(0,0,0,.32);
+  --lg-bg: #0b0b0a;
+  --lg-surface: #151513;
+  --lg-surface-2: #1d1c19;
+  --lg-border: rgba(211, 185, 119, .19);
+  --lg-text: #f3f0e8;
+  --lg-muted: #969187;
+  --lg-gold: #d9b968;
+  --lg-gold-light: #f4dda0;
+  --lg-gold-dark: #806329;
+  --lg-gold-soft: rgba(217,185,104,.11);
+  --lg-silver: #a9a9a5;
+  --lg-shadow: 0 18px 50px rgba(0,0,0,.38);
 
   min-height: 100vh;
-  background: var(--lg-bg);
+  background:
+    radial-gradient(ellipse at 50% -15%, rgba(176,139,58,.09), transparent 42%),
+    var(--lg-bg);
   color: var(--lg-text);
 }
 
 html[data-recaps-theme="light"] body[data-page="recaps"] {
-  --lg-bg: #efeee9;
-  --lg-surface: #fff;
-  --lg-surface-2: #f4f1e8;
-  --lg-border: rgba(0,0,0,.1);
-  --lg-text: #191919;
-  --lg-muted: #77736a;
-  --lg-gold: #9c7927;
-  --lg-gold-soft: rgba(156,121,39,.11);
+  --lg-bg: #eeece6;
+  --lg-surface: #fffefa;
+  --lg-surface-2: #f1eee6;
+  --lg-border: rgba(119,91,39,.2);
+  --lg-text: #211f1a;
+  --lg-muted: #79746a;
+  --lg-gold: #96722b;
+  --lg-gold-light: #c4a253;
+  --lg-gold-dark: #6d511d;
+  --lg-gold-soft: rgba(150,114,43,.1);
+  --lg-silver: #77756e;
   --lg-shadow: 0 18px 50px rgba(0,0,0,.1);
 }
 
@@ -46,9 +54,9 @@ body[data-page="recaps"].legacy-panel-open {
   overflow: hidden;
 }
 
-/* =========================================
-   CONTENEDOR
-========================================= */
+/* =====================================================
+   PAGE CONTAINER
+===================================================== */
 
 body[data-page="recaps"] .tw-legacy-page {
   width: 100%;
@@ -57,9 +65,9 @@ body[data-page="recaps"] .tw-legacy-page {
   padding: 24px 16px 80px;
 }
 
-/* =========================================
+/* =====================================================
    HEADER
-========================================= */
+===================================================== */
 
 body[data-page="recaps"] .legacy-top {
   display: flex;
@@ -80,7 +88,7 @@ body[data-page="recaps"] .legacy-kicker {
 
 body[data-page="recaps"] .legacy-top h1 {
   margin: 0;
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: "Barlow Condensed", Impact, sans-serif;
   font-size: clamp(48px, 12vw, 72px);
   font-weight: 900;
   line-height: .82;
@@ -111,7 +119,7 @@ body[data-page="recaps"] .legacy-theme {
   color: var(--lg-text);
   background: var(--lg-surface);
   border: 1px solid var(--lg-border);
-  border-radius: 8px;
+  border-radius: 7px;
   cursor: pointer;
 }
 
@@ -125,9 +133,9 @@ body[data-page="recaps"] .legacy-theme b {
   letter-spacing: .08em;
 }
 
-/* =========================================
-   HERO PRINCIPAL
-========================================= */
+/* =====================================================
+   MAIN HERO
+===================================================== */
 
 body[data-page="recaps"] .legacy-hero {
   position: relative;
@@ -139,10 +147,11 @@ body[data-page="recaps"] .legacy-hero {
   padding: 27px 22px;
   margin-bottom: 35px;
   background:
-    radial-gradient(ellipse at 85% 15%, rgba(229,198,111,.17), transparent 45%),
-    linear-gradient(135deg, #292720, #141414 65%);
-  border: 1px solid rgba(229,198,111,.2);
-  border-radius: 12px;
+    radial-gradient(ellipse at 82% 18%, rgba(217,185,104,.2), transparent 43%),
+    linear-gradient(135deg, #29251b, #151410 60%, #0c0c0b);
+  border: 1px solid rgba(217,185,104,.3);
+  border-radius: 10px;
+  box-shadow: inset 0 1px rgba(255,255,255,.06);
 }
 
 body[data-page="recaps"] .legacy-hero__image {
@@ -152,7 +161,7 @@ body[data-page="recaps"] .legacy-hero__image {
   opacity: .25;
   background:
     linear-gradient(90deg, rgba(0,0,0,.95), rgba(0,0,0,.25)),
-    radial-gradient(ellipse at 80% 40%, rgba(229,198,111,.2), transparent 60%);
+    radial-gradient(ellipse at 80% 40%, rgba(217,185,104,.2), transparent 60%);
 }
 
 body[data-page="recaps"] .legacy-hero::after {
@@ -163,11 +172,11 @@ body[data-page="recaps"] .legacy-hero::after {
   height: 230px;
   right: -85px;
   bottom: -130px;
-  border: 1px solid rgba(229,198,111,.25);
+  border: 1px solid rgba(217,185,104,.3);
   border-radius: 50%;
   box-shadow:
-    0 0 0 25px rgba(229,198,111,.025),
-    0 0 0 50px rgba(229,198,111,.02);
+    0 0 0 25px rgba(217,185,104,.035),
+    0 0 0 50px rgba(217,185,104,.025);
   pointer-events: none;
 }
 
@@ -179,7 +188,7 @@ body[data-page="recaps"] .legacy-hero__content {
 
 body[data-page="recaps"] .legacy-eyebrow {
   display: inline-block;
-  color: var(--lg-gold);
+  color: var(--lg-gold-light);
   font-size: 9px;
   font-weight: 800;
   letter-spacing: .2em;
@@ -189,7 +198,7 @@ body[data-page="recaps"] .legacy-eyebrow {
 body[data-page="recaps"] .legacy-hero h2 {
   margin: 10px 0 9px;
   color: #f6f2e8;
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: "Barlow Condensed", Impact, sans-serif;
   font-size: clamp(39px, 10vw, 65px);
   font-weight: 900;
   line-height: .87;
@@ -227,7 +236,7 @@ body[data-page="recaps"] .legacy-watermark {
   position: absolute;
   right: 12px;
   bottom: 7px;
-  color: rgba(229,198,111,.055);
+  color: rgba(217,185,104,.07);
   font-family: "Barlow Condensed", sans-serif;
   font-size: clamp(60px, 15vw, 120px);
   font-weight: 900;
@@ -235,9 +244,9 @@ body[data-page="recaps"] .legacy-watermark {
   pointer-events: none;
 }
 
-/* =========================================
-   INTRODUCCIÓN
-========================================= */
+/* =====================================================
+   INTRO
+===================================================== */
 
 body[data-page="recaps"] .legacy-intro {
   display: flex;
@@ -281,9 +290,9 @@ body[data-page="recaps"] .legacy-live i {
   border-radius: 50%;
 }
 
-/* =========================================
-   TARJETAS DE COLECCIONES
-========================================= */
+/* =====================================================
+   COLLECTION CARDS
+===================================================== */
 
 body[data-page="recaps"] .legacy-collections {
   display: grid;
@@ -303,7 +312,7 @@ body[data-page="recaps"] .legacy-card {
   text-align: left;
   color: var(--lg-text);
   background:
-    radial-gradient(ellipse at 100% 0%, rgba(229,198,111,.075), transparent 65%),
+    radial-gradient(ellipse at 100% 0%, rgba(217,185,104,.09), transparent 65%),
     var(--lg-surface);
   border: 1px solid var(--lg-border);
   border-radius: 9px;
@@ -317,7 +326,7 @@ body[data-page="recaps"] .legacy-card:active {
 
 body[data-page="recaps"] .legacy-card:hover,
 body[data-page="recaps"] .legacy-card:focus-visible {
-  border-color: rgba(229,198,111,.5);
+  border-color: rgba(217,185,104,.55);
   outline: none;
 }
 
@@ -380,11 +389,9 @@ body[data-page="recaps"] .legacy-card__action b {
   font-size: 14px;
 }
 
-/* Variantes sutiles */
-
 body[data-page="recaps"] .legacy-card--slammy {
   background:
-    radial-gradient(ellipse at 100% 0%, rgba(229,198,111,.17), transparent 65%),
+    radial-gradient(ellipse at 100% 0%, rgba(217,185,104,.17), transparent 65%),
     var(--lg-surface);
 }
 
@@ -394,9 +401,9 @@ body[data-page="recaps"] .legacy-card--hof {
     var(--lg-surface);
 }
 
-/* =========================================
-   MANIFIESTO FINAL
-========================================= */
+/* =====================================================
+   MANIFESTO
+===================================================== */
 
 body[data-page="recaps"] .legacy-manifesto {
   position: relative;
@@ -404,7 +411,9 @@ body[data-page="recaps"] .legacy-manifesto {
   padding: 28px 20px;
   overflow: hidden;
   text-align: center;
-  background: var(--lg-surface);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(217,185,104,.09), transparent 70%),
+    var(--lg-surface);
   border: 1px solid var(--lg-border);
   border-radius: 9px;
 }
@@ -429,9 +438,9 @@ body[data-page="recaps"] .legacy-manifesto p {
   line-height: 1.6;
 }
 
-/* =========================================
-   PANEL FULLSCREEN
-========================================= */
+/* =====================================================
+   FULLSCREEN PANEL
+===================================================== */
 
 body[data-page="recaps"] .legacy-overlay {
   position: fixed;
@@ -440,7 +449,7 @@ body[data-page="recaps"] .legacy-overlay {
   display: flex;
   align-items: stretch;
   justify-content: center;
-  background: rgba(0,0,0,.76);
+  background: rgba(0,0,0,.82);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -460,7 +469,9 @@ body[data-page="recaps"] .legacy-panel {
   height: 100%;
   overflow: hidden;
   color: var(--lg-text);
-  background: var(--lg-bg);
+  background:
+    radial-gradient(ellipse at 50% -20%, rgba(176,139,58,.08), transparent 42%),
+    var(--lg-bg);
   transform: translateY(100%);
   transition: transform .32s cubic-bezier(.2,.75,.25,1);
 }
@@ -468,8 +479,6 @@ body[data-page="recaps"] .legacy-panel {
 body[data-page="recaps"] .legacy-overlay.is-open .legacy-panel {
   transform: translateY(0);
 }
-
-/* Barra superior real del HTML */
 
 body[data-page="recaps"] .legacy-panel__bar {
   position: relative;
@@ -525,8 +534,6 @@ body[data-page="recaps"] .legacy-theme--panel {
   font-size: 17px;
 }
 
-/* Scroll real */
-
 body[data-page="recaps"] .legacy-panel__scroll {
   flex: 1;
   min-height: 0;
@@ -535,12 +542,12 @@ body[data-page="recaps"] .legacy-panel__scroll {
   -webkit-overflow-scrolling: touch;
 }
 
-/* Hero interior */
+/* Panel hero */
 
 body[data-page="recaps"] .legacy-panel__hero {
   padding: 25px 17px 22px;
   background:
-    radial-gradient(ellipse at 100% 0%, rgba(229,198,111,.11), transparent 65%),
+    radial-gradient(ellipse at 100% 0%, rgba(217,185,104,.13), transparent 65%),
     var(--lg-surface);
   border-bottom: 1px solid var(--lg-border);
 }
@@ -561,15 +568,13 @@ body[data-page="recaps"] .legacy-panel__hero p {
   line-height: 1.55;
 }
 
-/* Contenido interior */
-
 body[data-page="recaps"] .legacy-panel__content {
   padding: 17px 14px 45px;
 }
 
-/* =========================================
-   EDICIONES SLAMMY
-========================================= */
+/* =====================================================
+   SLAMMY YEARS
+===================================================== */
 
 body[data-page="recaps"] .slammy-years {
   display: grid;
@@ -590,8 +595,8 @@ body[data-page="recaps"] .slammy-year {
   text-align: left;
   color: var(--lg-text);
   background:
-    radial-gradient(ellipse at 100% 0%, rgba(229,198,111,.16), transparent 65%),
-    var(--lg-surface);
+    radial-gradient(ellipse at 100% 0%, rgba(217,185,104,.18), transparent 65%),
+    linear-gradient(145deg, #1d1b16, #11110f);
   border: 1px solid var(--lg-border);
   border-radius: 8px;
   cursor: pointer;
@@ -604,13 +609,12 @@ body[data-page="recaps"] .slammy-year:active {
 
 body[data-page="recaps"] .slammy-year.is-active {
   border-color: var(--lg-gold);
-  background:
-    radial-gradient(ellipse at 100% 0%, rgba(229,198,111,.2), transparent 65%),
-    var(--lg-surface);
+  box-shadow: inset 0 0 24px rgba(217,185,104,.07);
 }
 
 body[data-page="recaps"] .slammy-year strong {
   display: block;
+  color: var(--lg-gold-light);
   font-family: "Barlow Condensed", sans-serif;
   font-size: 45px;
   font-weight: 900;
@@ -632,9 +636,9 @@ body[data-page="recaps"] .slammy-year small {
   font-weight: 700;
 }
 
-/* =========================================
-   CABECERA DE EDICIÓN
-========================================= */
+/* =====================================================
+   EDITION HEADER
+===================================================== */
 
 body[data-page="recaps"] .slammy-edition {
   margin-top: 4px;
@@ -645,13 +649,14 @@ body[data-page="recaps"] .slammy-edition__head {
   align-items: flex-end;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 15px;
-  padding-bottom: 12px;
+  margin-bottom: 17px;
+  padding-bottom: 13px;
   border-bottom: 1px solid var(--lg-border);
 }
 
 body[data-page="recaps"] .slammy-edition__head h3 {
   margin: 0;
+  color: var(--lg-gold-light);
   font-family: "Barlow Condensed", sans-serif;
   font-size: 31px;
   font-weight: 900;
@@ -666,38 +671,52 @@ body[data-page="recaps"] .slammy-edition__head p {
   letter-spacing: .1em;
 }
 
-/* =========================================
-   TARJETAS DE CATEGORÍAS
-========================================= */
+/* =====================================================
+   SLAMMY AWARDS — ALWAYS TWO COLUMNS
+===================================================== */
 
 body[data-page="recaps"] .slammy-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0,1fr));
-  align-items: start;
-  gap: 10px;
+  align-items: stretch;
+  gap: 12px;
+  width: 100%;
 }
 
 body[data-page="recaps"] .slammy-award {
+  display: flex;
+  flex-direction: column;
   min-width: 0;
   overflow: hidden;
   color: var(--lg-text);
-  background: var(--lg-surface);
-  border: 1px solid var(--lg-border);
-  border-radius: 8px;
-  transition: border-color .18s ease;
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.035), transparent 55%),
+    var(--lg-surface);
+  border: 1px solid rgba(217,185,104,.2);
+  border-radius: 10px;
+  box-shadow:
+    0 5px 18px rgba(0,0,0,.2),
+    inset 0 1px rgba(255,255,255,.035);
+  transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+
+body[data-page="recaps"] .slammy-award:active {
+  transform: scale(.985);
 }
 
 body[data-page="recaps"] .slammy-award.is-expanded {
-  border-color: rgba(229,198,111,.65);
+  border-color: var(--lg-gold);
+  box-shadow:
+    0 7px 24px rgba(0,0,0,.25),
+    0 0 18px rgba(217,185,104,.07);
 }
-
-/* El botón real contiene ganador y arte */
 
 body[data-page="recaps"] .slammy-award__winner {
   display: flex;
+  flex: 1;
   flex-direction: column;
   width: 100%;
-  min-height: 220px;
+  min-height: 225px;
   padding: 0;
   text-align: left;
   color: inherit;
@@ -711,7 +730,7 @@ body[data-page="recaps"] .slammy-award__winner:focus-visible {
   outline-offset: -3px;
 }
 
-/* Parte gráfica de la tarjeta */
+/* Trophy-inspired artwork */
 
 body[data-page="recaps"] .slammy-award__art {
   position: relative;
@@ -720,31 +739,60 @@ body[data-page="recaps"] .slammy-award__art {
   justify-content: center;
   flex-direction: column;
   width: 100%;
-  min-height: 83px;
+  min-height: 94px;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 50% 100%, rgba(229,198,111,.18), transparent 65%),
-    linear-gradient(145deg, #28251d, #171717);
-  border-bottom: 1px solid rgba(229,198,111,.16);
+    radial-gradient(ellipse at 50% 80%, rgba(217,185,104,.23), transparent 55%),
+    linear-gradient(145deg, #30291b, #181611 65%, #10100e);
+  border-bottom: 1px solid rgba(217,185,104,.25);
+}
+
+body[data-page="recaps"] .slammy-award__art::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(217,185,104,.13);
+  border-radius: 5px;
+  pointer-events: none;
+}
+
+body[data-page="recaps"] .slammy-award__art::after {
+  content: "";
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  top: -67px;
+  right: -55px;
+  border: 1px solid rgba(244,221,160,.13);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 12px rgba(244,221,160,.025),
+    0 0 0 24px rgba(244,221,160,.02);
+  pointer-events: none;
 }
 
 body[data-page="recaps"] .slammy-award__symbol {
-  color: rgba(229,198,111,.9);
+  position: relative;
+  z-index: 1;
+  color: var(--lg-gold-light);
   font-family: "Barlow Condensed", sans-serif;
-  font-size: 39px;
+  font-size: 40px;
   font-weight: 900;
   line-height: .9;
+  text-shadow: 0 2px 12px rgba(217,185,104,.22);
 }
 
 body[data-page="recaps"] .slammy-award__art-label {
-  margin-top: 5px;
-  color: rgba(255,255,255,.48);
+  position: relative;
+  z-index: 1;
+  margin-top: 7px;
+  color: rgba(244,221,160,.6);
   font-size: 7px;
   font-weight: 800;
   letter-spacing: .16em;
 }
 
-/* Texto de la tarjeta */
+/* Award information */
 
 body[data-page="recaps"] .slammy-award__body {
   display: flex;
@@ -757,25 +805,27 @@ body[data-page="recaps"] .slammy-award__body {
 
 body[data-page="recaps"] .slammy-award__category {
   display: block;
-  min-height: 29px;
+  min-height: 36px;
   color: var(--lg-muted);
   font-size: 8px;
   font-weight: 800;
   line-height: 1.4;
-  letter-spacing: .07em;
+  letter-spacing: .055em;
+  text-transform: uppercase;
 }
 
 body[data-page="recaps"] .slammy-award__winner-name {
   display: block;
   width: 100%;
   margin-top: auto;
-  padding-top: 14px;
-  color: var(--lg-gold);
+  padding-top: 13px;
+  color: var(--lg-gold-light);
   font-family: "Barlow Condensed", sans-serif;
-  font-size: clamp(18px, 4.8vw, 25px);
+  font-size: clamp(17px, 3vw, 25px);
   font-weight: 800;
-  line-height: 1.02;
+  line-height: 1.05;
   overflow-wrap: anywhere;
+  text-shadow: 0 1px 12px rgba(217,185,104,.1);
 }
 
 body[data-page="recaps"] .slammy-award__winner-note {
@@ -784,7 +834,7 @@ body[data-page="recaps"] .slammy-award__winner-note {
   color: var(--lg-muted);
   font-size: 8px;
   font-weight: 800;
-  letter-spacing: .08em;
+  letter-spacing: .06em;
 }
 
 body[data-page="recaps"] .slammy-award__expand {
@@ -794,12 +844,12 @@ body[data-page="recaps"] .slammy-award__expand {
   width: 100%;
   gap: 5px;
   margin-top: 13px;
-  padding-top: 9px;
+  padding-top: 10px;
   color: var(--lg-muted);
   border-top: 1px solid var(--lg-border);
   font-size: 8px;
   font-weight: 800;
-  letter-spacing: .045em;
+  letter-spacing: .04em;
 }
 
 body[data-page="recaps"] .slammy-award__chevron {
@@ -812,9 +862,9 @@ body[data-page="recaps"] .slammy-award.is-expanded .slammy-award__chevron {
   transform: rotate(180deg);
 }
 
-/* =========================================
-   POSICIONES RESTANTES
-========================================= */
+/* =====================================================
+   NOMINEES / REMAINING POSITIONS
+===================================================== */
 
 body[data-page="recaps"] .slammy-award__details {
   display: grid;
@@ -841,7 +891,7 @@ body[data-page="recaps"] .slammy-nominees {
 
 body[data-page="recaps"] .slammy-nominees__title {
   margin: 0 0 8px;
-  color: var(--lg-muted);
+  color: var(--lg-gold);
   font-size: 8px;
   font-weight: 800;
   line-height: 1.4;
@@ -867,9 +917,9 @@ body[data-page="recaps"] .slammy-nominee__rank {
   width: 22px;
   height: 22px;
   flex-shrink: 0;
-  color: var(--lg-gold);
+  color: var(--lg-gold-light);
   background: var(--lg-gold-soft);
-  border: 1px solid rgba(229,198,111,.2);
+  border: 1px solid rgba(217,185,104,.3);
   border-radius: 4px;
   font-size: 9px;
   font-weight: 900;
@@ -894,16 +944,16 @@ body[data-page="recaps"] .slammy-nominee__note {
   letter-spacing: .08em;
 }
 
-/* =========================================
-   FUENTE
-========================================= */
+/* =====================================================
+   SOURCE NOTE
+===================================================== */
 
 body[data-page="recaps"] .legacy-note {
   margin: 17px 0 0;
   padding: 11px;
   color: var(--lg-muted);
   background: var(--lg-surface);
-  border: 1px solid var(--lg-border);
+  border: 1px dashed var(--lg-border);
   border-radius: 6px;
   font-size: 8px;
   font-weight: 700;
@@ -911,9 +961,9 @@ body[data-page="recaps"] .legacy-note {
   letter-spacing: .04em;
 }
 
-/* =========================================
-   COLECCIONES SIN DATOS
-========================================= */
+/* =====================================================
+   EMPTY COLLECTIONS
+===================================================== */
 
 body[data-page="recaps"] .slammy-empty {
   display: flex;
@@ -930,22 +980,23 @@ body[data-page="recaps"] .slammy-empty {
   text-align: center;
 }
 
-/* =========================================
+/* =====================================================
    SCROLLBAR
-========================================= */
+===================================================== */
 
 body[data-page="recaps"] .legacy-panel__scroll::-webkit-scrollbar {
   width: 4px;
 }
 
 body[data-page="recaps"] .legacy-panel__scroll::-webkit-scrollbar-thumb {
-  background: rgba(229,198,111,.35);
+  background: rgba(217,185,104,.35);
   border-radius: 10px;
 }
 
-/* =========================================
-   RESPONSIVE
-========================================= */
+/* =====================================================
+   TABLET / DESKTOP
+   SLAMMY GRID REMAINS TWO COLUMNS
+===================================================== */
 
 @media (min-width: 600px) {
   body[data-page="recaps"] .tw-legacy-page {
@@ -972,16 +1023,20 @@ body[data-page="recaps"] .legacy-panel__scroll::-webkit-scrollbar-thumb {
   }
 
   body[data-page="recaps"] .slammy-grid {
-    grid-template-columns: repeat(3, minmax(0,1fr));
-    gap: 14px;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 16px;
   }
 
   body[data-page="recaps"] .slammy-award__winner {
-    min-height: 235px;
+    min-height: 250px;
+  }
+
+  body[data-page="recaps"] .slammy-award__art {
+    min-height: 110px;
   }
 
   body[data-page="recaps"] .slammy-award__body {
-    padding: 15px;
+    padding: 16px;
   }
 
   body[data-page="recaps"] .legacy-panel {
@@ -995,6 +1050,11 @@ body[data-page="recaps"] .legacy-panel__scroll::-webkit-scrollbar-thumb {
     padding: 22px 24px 50px;
   }
 }
+
+/* =====================================================
+   SMALL MOBILE
+   NEVER SWITCH TO ONE COLUMN
+===================================================== */
 
 @media (max-width: 390px) {
   body[data-page="recaps"] .tw-legacy-page {
@@ -1022,25 +1082,39 @@ body[data-page="recaps"] .legacy-panel__scroll::-webkit-scrollbar-thumb {
   }
 
   body[data-page="recaps"] .slammy-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 8px;
   }
 
   body[data-page="recaps"] .slammy-award__winner {
-    min-height: 190px;
+    min-height: 210px;
   }
 
   body[data-page="recaps"] .slammy-award__art {
-    min-height: 70px;
+    min-height: 78px;
   }
 
   body[data-page="recaps"] .slammy-award__body {
-    padding: 13px;
+    padding: 10px;
+  }
+
+  body[data-page="recaps"] .slammy-award__category {
+    font-size: 7px;
+    min-height: 34px;
+  }
+
+  body[data-page="recaps"] .slammy-award__winner-name {
+    font-size: 18px;
+  }
+
+  body[data-page="recaps"] .slammy-award__expand {
+    font-size: 7px;
   }
 }
 
-/* =========================================
-   ACCESIBILIDAD
-========================================= */
+/* =====================================================
+   ACCESSIBILITY
+===================================================== */
 
 @media (prefers-reduced-motion: reduce) {
   body[data-page="recaps"] *,
