@@ -26,7 +26,7 @@ const CONFIG = {
 export const wrestlers = [
 
 
-{id: "Adam Cole", name: "🇺🇲 Adam Cole", nickname: "The Panama City Playboy",
+{id: "Adam Cole", name: "Adam Cole", nickname: "The Panama City Playboy",
   stable: "", brand: "Alumni", timeline:[
 {from: "", to: null, image: "images/renders/adam-cole-actual.webp"}
 ],alteregos: []},
@@ -121,7 +121,7 @@ attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "NXT", timeline:[
 alteregos:[{ name: "", from: "", to: "", image: "" }]
 },
 
-{id: "Bryan Danielson", name: "Bryan Danielson", nickname: "American Dragon", finisher:"Running Knee",
+{id: "Bryan Danielson", name: "Daniel Bryan", nickname: "American Dragon", finisher:"Running Knee",
 attributes: {power: 0,charisma:0, micro:0}, stable: "", brand: "RAW", timeline:[
 {from: "", to: null, image: ""}], 
 alteregos:[{ name: "", from: "", to: "", image: "" }]
